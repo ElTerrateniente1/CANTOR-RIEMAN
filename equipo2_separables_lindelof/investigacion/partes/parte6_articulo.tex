@@ -1,0 +1,150 @@
+% ============================================================ PARTE VI
+\part{Del estudio al artículo}
+
+\section{Plan del artículo según la consigna}
+
+La consigna pide ocho elementos. Esta tabla propone qué poner en cada uno y qué partes de la guía usar. La extensión sugerida corresponde a un artículo breve (unas 5 a 7 páginas de revista con figuras).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{8.4cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+\textbf{Sección} & \textbf{Contenido sugerido} & \textbf{Fuente en la guía}\\ \midrule\endhead
+1. Título & Claro y atractivo (ver propuestas abajo). & ---\\
+2. Introducción & Un párrafo: el infinito numerable como herramienta de control; por qué importa (análisis, métricos, variedades); qué se verá. & \S1, Parte IV, \S\ref{sec:otras}\\
+3. Desarrollo teórico & Definición de denso y de separable; definición de cubierta y de Lindelöf; cada una con su explicación en palabras propias y la advertencia «separable $\neq$ separación». & \S5, \S8\\
+4. Ejemplos (mín.~2) & \textbf{Recomendados:} (a) $\R$ es separable y Lindelöf, paso a paso; (b) topología co-numerable: Lindelöf, no separable; (c) punto particular: separable, no Lindelöf. \textbf{Opcional:} recta y plano de Sorgenfrey. & Ej.~\ref{ej:Rsep}, \ref{ej:conum-lin}, \ref{ej:pp-lin}, \ref{ej:sorg-plano}\\
+5. Propiedades (mín.~2) & (1) 2AN $\Rightarrow$ separable y Lindelöf; (2) en métricos, separable $\Leftrightarrow$ Lindelöf; (3) tabla de permanencia. & Teor.~\ref{teo:2an-ambos}, \ref{teo:metricos}\\
+6. Desafío & Uno de la sección siguiente, con la solución al final del artículo. & \S\ref{sec:desafios}\\
+7. Cierre & Qué aprendieron: dos propiedades «hermanas» que coinciden en métricos y se separan en general; el tema sigue abierto (S y L). & Parte V\\
+8. Referencias & Mínimo: Munkres, Willard o Engelking, Steen y Seebach, y una fuente en español. & Doc.~de bibliografía\\ \bottomrule
+\end{longtable}
+\end{center}
+
+\paragraph{Propuestas de título.}
+\begin{itemize}
+  \item «Contar para cubrir: separabilidad y la propiedad de Lindelöf»
+  \item «Lo numerable gobierna lo infinito: espacios separables y de Lindelöf»
+  \item «Pocos puntos, pocas piezas: dos maneras de ser pequeño en topología»
+  \item «Hermanas, no gemelas: separabilidad y Lindelöf»
+  \item «De $\Q$ a Sorgenfrey: cuándo lo numerable alcanza»
+\end{itemize}
+
+\paragraph{Figuras recomendadas para la revista} (todas en el archivo de ilustraciones): densidad de $\Q$ (f01), mecanismo del lema de Lindelöf (f02), mapa de implicaciones (f04), diagrama de ejemplos (f05), plano de Sorgenfrey (f07), métrico Lindelöf $\Rightarrow$ separable (f12) y tabla de permanencia (f16). La consigna pide que cada recurso visual explique algo: acompañen cada figura con una frase que diga qué muestra.
+
+\paragraph{Conexiones con otros equipos.} Equipo 1: 2AN $\Rightarrow$ separable y Lindelöf. Equipo 3: compacto $\Rightarrow$ Lindelöf; compacto $=$ Lindelöf $+$ numerablemente compacto. Equipo 5: subespacios y productos (tabla de permanencia, plano de Sorgenfrey como producto). Mencionarlas da unidad a la revista y suma en «Comprensión y dominio del tema».
+
+\section{Desafíos para el lector (con solución)}\label{sec:desafios}
+
+Elijan uno para el artículo. Están ordenados por dificultad.
+
+\begin{desafio}[Básico]
+Sea $X=\R$ con la topología co-numerable. ¿Es $X$ separable? ¿Es de Lindelöf? Justifique ambas respuestas.
+\end{desafio}
+\noindent\textbf{Solución.} \emph{No es separable:} si $A$ es numerable, $\R\setminus A$ es abierto, luego $A$ es cerrado y $\cl A=A\neq\R$. \emph{Es Lindelöf:} dada una cubierta abierta $\U$, se elige $U_0\in\U$ no vacío; su complemento es numerable, $\{x_1,x_2,\dots\}$; para cada $x_n$ se elige $U_n\in\U$ que lo contenga. $\{U_0,U_1,\dots\}$ es una subcubierta numerable. \emph{Moraleja:} Lindelöf no implica separable.
+
+\begin{desafio}[Intermedio]
+Demuestre que todo espacio métrico de Lindelöf es separable. ¿Qué parte del argumento falla si el espacio no es métrico?
+\end{desafio}
+\noindent\textbf{Solución.} Es la prueba (c)$\Rightarrow$(b) del Teorema~\ref{teo:metricos}: para cada $n$ se cubre $X$ con bolas de radio $\frac1n$, se extrae una subcubierta numerable con centros $D_n$, y $D=\bigcup_nD_n$ es denso. Sin métrica no hay «bolas de radio $\frac1n$», es decir, no hay una sucesión numerable de cubiertas cada vez más finas que controle todos los entornos. El Desafío~1 muestra que la conclusión es falsa en general.
+
+\begin{desafio}[Avanzado]
+Demuestre que el plano de Sorgenfrey $\Rl\times\Rl$ es separable pero no de Lindelöf, y concluya que el producto de dos espacios de Lindelöf puede no ser Lindelöf.
+\end{desafio}
+\noindent\textbf{Solución.} Ver el Ejemplo~\ref{ej:sorg-plano}: $\Q\times\Q$ es denso; la antidiagonal $L$ es cerrada (lo es en la topología usual, que es más gruesa) y cada $[x,x+1)\times[-x,-x+1)$ la corta sólo en $(x,-x)$; la cubierta $\{\R^2\setminus L\}\cup\{[x,x+1)\times[-x,-x+1)\}$ no tiene subcubierta numerable. Como $\Rl$ es Lindelöf (Ejemplo~\ref{ej:sorg-lin}), el producto de dos Lindelöf no lo es.
+
+\begin{desafio}[Pregunta conceptual]
+Verdadero o falso: «Todo subespacio de un espacio separable es separable». Si es falso, dé un contraejemplo. ¿Mejora la situación si el espacio es métrico?
+\end{desafio}
+\noindent\textbf{Solución.} Falso: en la topología del punto particular sobre un conjunto no numerable, $\{p\}$ es denso, pero $X\setminus\{p\}$ es discreto no numerable. En espacios métricos sí es verdadero: un métrico separable es 2AN, 2AN se hereda y 2AN implica separable.
+
+\section{Errores frecuentes}
+
+\begin{enumerate}
+  \item \textbf{Confundir «separable» con los axiomas de separación.} No tienen relación.
+  \item \textbf{Confundir «existe una cubierta numerable» con «toda cubierta tiene una subcubierta numerable».} Lo primero es trivial.
+  \item \textbf{Pensar que separable y Lindelöf son equivalentes siempre.} Sólo en espacios metrizables (y en algunas clases especiales).
+  \item \textbf{Creer que ambas propiedades se heredan.} Separable pasa a abiertos, Lindelöf pasa a cerrados; ninguna pasa a subespacios arbitrarios.
+  \item \textbf{Afirmar que Lindelöf se conserva en productos} (como la compacidad, por Tychonoff). Falso: plano de Sorgenfrey.
+  \item \textbf{Confundir Lindelöf con «numerablemente compacto».} Son las dos mitades complementarias de la compacidad.
+  \item \textbf{Olvidar la convención de «numerable»} (¿incluye finitos?) y de los axiomas de separación (¿«regular» incluye $T_1$?).
+  \item \textbf{Escribir «Lindelof» sin diéresis} o pronunciarlo como si fuera inglés. Es un apellido sueco-finlandés: aproximadamente «LÍN-de-löf».
+\end{enumerate}
+
+\section{Preguntas probables en la exposición}
+
+\begin{enumerate}[label=\textbf{P\arabic*.}]
+  \item \emph{¿Por qué $\R$ es Lindelöf si tiene una cantidad no numerable de puntos?} Porque Lindelöf no limita el número de puntos sino el de abiertos necesarios para cubrir; la base numerable de intervalos racionales «filtra» cualquier cubierta (lema de Lindelöf).
+  \item \emph{¿Hay un espacio separable que no sea Lindelöf?} Sí: el plano de Sorgenfrey, o la topología del punto particular sobre un conjunto no numerable.
+  \item \emph{¿Y al revés?} Sí: la topología co-numerable sobre $\R$, o $[0,\omega_1]$.
+  \item \emph{¿Cuándo son equivalentes?} En espacios metrizables: separable $\Leftrightarrow$ Lindelöf $\Leftrightarrow$ 2AN.
+  \item \emph{¿Qué relación tiene Lindelöf con la compacidad?} Todo compacto es Lindelöf; compacto $=$ Lindelöf $+$ numerablemente compacto. $\R$ es Lindelöf y no compacto.
+  \item \emph{¿Por qué $\ell^\infty$ no es separable?} Porque contiene $\cont$ bolas abiertas disjuntas de radio $\frac12$, centradas en las sucesiones de ceros y unos.
+  \item \emph{¿Para qué sirve todo esto?} En análisis (uniones numerables de abiertos, espacios de Banach separables), en geometría (las variedades se definen con 2AN, que para ellas equivale a Lindelöf) y como herramienta para construir contraejemplos.
+  \item \emph{¿Hay problemas abiertos?} Sí, por ejemplo el problema de Michael. Además, la existencia de espacios S no se decide en ZFC, mientras que Moore probó en 2006 que los espacios L existen.
+\end{enumerate}
+
+\section{Plan para la exposición (10--12 minutos, dos integrantes)}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+Tiempo & Quién & Contenido \\ \midrule
+0:00--1:00 & Integrante A & Motivación: ¿cuándo lo numerable alcanza para controlar lo infinito? Cantor y $\Q$. \\
+1:00--3:30 & Integrante A & Separable: definición, explicación propia, ejemplo de $\R$ paso a paso, trampa de vocabulario. \\
+3:30--6:00 & Integrante B & Lindelöf: definición, explicación propia, lema de Lindelöf con la figura del mecanismo. \\
+6:00--8:30 & Integrante A & Relación: 2AN $\Rightarrow$ ambas; en métricos son equivalentes (prueba con la figura de bolas); contraejemplos (punto particular, co-numerable). \\
+8:30--10:00 & Integrante B & Sorgenfrey: la recta (separable, Lindelöf, no 2AN) y el plano (no Lindelöf). Tabla de permanencia. \\
+10:00--11:30 & Integrante B & Desafío y su solución; cierre con S y L. \\
+11:30--12:00 & Ambos & Preguntas. \\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Lista de verificación antes de entregar}
+
+\begin{itemize}[label=$\square$]
+  \item Las definiciones coinciden con al menos un libro de la bibliografía, y está indicada la convención de «numerable» y de «regular».
+  \item Hay al menos dos ejemplos desarrollados paso a paso, explicando \emph{qué} se hace y \emph{por qué}.
+  \item Hay al menos dos propiedades o teoremas, cada uno con lo que afirma y por qué ayuda a entender el tema.
+  \item El desafío tiene su solución explicada en una sección aparte o al final.
+  \item Cada figura tiene relación directa con el texto y una leyenda que la explica.
+  \item Las fórmulas se ven completas en el PDF exportado (revisen subíndices, barras de clausura y la diéresis de «Lindelöf»).
+  \item Las referencias están completas (autor, año, título, editorial o revista) y en un formato uniforme con el resto de la revista.
+  \item El texto está escrito con palabras propias; nada copiado literalmente de esta guía ni de los libros.
+  \item Ambos integrantes pueden explicar las definiciones, un ejemplo y el desafío sin leer.
+  \item Se entregan el PDF y el archivo editable.
+\end{itemize}
+
+\section{Glosario español--inglés}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Español} & \textbf{Inglés} & \textbf{Español} & \textbf{Inglés}\\ \midrule
+numerable & countable & cubierta, recubrimiento & cover\\
+no numerable & uncountable & subcubierta & subcover\\
+denso & dense & entorno, vecindad & neighbourhood\\
+separable & separable & base local & local base\\
+de Lindelöf & Lindelöf & segundo axioma de numerabilidad & second countable\\
+numerablemente compacto & countably compact & primer axioma de numerabilidad & first countable\\
+condición de cadena numerable & countable chain condition (ccc) & hereditariamente & hereditarily\\
+peso, densidad, carácter & weight, density, character & cerrado discreto & closed discrete\\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Referencias esenciales}
+
+La bibliografía completa, comentada y con ruta de lectura está en el documento \emph{Bibliografía para la investigación}. Las imprescindibles:
+
+\begin{enumerate}[label={[\arabic*]}]
+  \item J.\,R. Munkres, \emph{Topology}, 2.ª ed., Prentice Hall, 2000, §30 (axiomas de numerabilidad, separable, Lindelöf, Sorgenfrey) y §32 (espacios normales). Traducción: \emph{Topología}, Pearson.
+  \item S. Willard, \emph{General Topology}, Addison-Wesley, 1970; reimpr. Dover, 2004 (capítulos de numerabilidad y compacidad).
+  \item R. Engelking, \emph{General Topology}, ed. revisada, Heldermann, 1989 (§1.3 densidad; §3.8 espacios de Lindelöf; notas históricas).
+  \item L.\,A. Steen y J.\,A. Seebach, \emph{Counterexamples in Topology}, 2.ª ed., Springer, 1978; reimpr. Dover, 1995.
+  \item F. Casarrubias Segura y Á. Tamariz Mascarúa, \emph{Elementos de Topología General}, Sociedad Matemática Mexicana (ed. 2015 y otras).
+  \item E. Lindelöf, «Sur quelques points de la théorie des ensembles», \emph{C. R. Acad. Sci. Paris} 137 (1903), 697--700.
+  \item R.\,H. Sorgenfrey, «On the topological product of paracompact spaces», \emph{Bull. Amer. Math. Soc.} 53 (1947), 631--632.
+  \item J.\,T. Moore, «A solution to the L space problem», \emph{J. Amer. Math. Soc.} 19 (2006), 717--736.
+\end{enumerate}

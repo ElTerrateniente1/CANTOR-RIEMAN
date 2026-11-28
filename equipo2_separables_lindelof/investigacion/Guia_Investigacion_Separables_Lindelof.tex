@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage{estilo_equipo2}
+\graphicspath{{../ilustraciones/pdf/}}
+
+\title{Guía de investigación: espacios separables y de Lindelöf}
+\hypersetup{pdftitle={Guía de investigación: espacios separables y de Lindelöf},pdfauthor={Equipo 2 - Explorando la Topología}}
+
+\begin{document}
+
+% ------------------------------------------------------------ portada
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-8.2cm]current page.north east);
+  \fill[teal] ([yshift=-8.2cm]current page.north west) rectangle ([yshift=-8.5cm]current page.north east);
+  \node[anchor=north west,text=white,font=\sffamily\small] at ([xshift=2.5cm,yshift=-1.6cm]current page.north west)
+    {REVISTA «EXPLORANDO LA TOPOLOGÍA» \,·\, EQUIPO 2 \,·\, MATERIAL DE INVESTIGACIÓN};
+  \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{30}{36}\selectfont,align=left]
+    at ([xshift=2.5cm,yshift=-2.6cm]current page.north west) {Contar para cubrir};
+  \node[anchor=north west,text=oro,font=\sffamily\fontsize{17}{22}\selectfont,align=left]
+    at ([xshift=2.5cm,yshift=-4.3cm]current page.north west)
+    {Espacios separables y de Lindelöf:\\ guía completa, de los axiomas a la frontera de la investigación};
+\end{tikzpicture}
+\vspace*{8.3cm}
+
+\begin{center}
+\includegraphics[width=0.78\linewidth]{f04_diagrama_implicaciones}
+\end{center}
+
+\vfill
+{\sffamily\small\color{navy}
+\begin{tabular}{@{}l@{\quad}l@{}}
+Asignatura: & Topología General — Universidad de Panamá\\
+Tema: & Equipo 2. Espacios separables y de Lindelöf\\
+Uso: & Documento de estudio para preparar el artículo y la exposición\\
+Versión: & noviembre de 2026
+\end{tabular}}
+\end{titlepage}
+
+% ------------------------------------------------------------ cómo usar
+\section*{Cómo usar esta guía}
+\addcontentsline{toc}{section}{Cómo usar esta guía}
+
+Este documento reúne lo que conviene dominar para investigar con seriedad el tema del Equipo 2: \emph{espacios separables y espacios de Lindelöf}. Va desde los axiomas de espacio topológico hasta resultados de investigación actuales. No está pensado para copiarse en la revista. Está pensado para que ustedes \emph{entiendan} el tema y puedan escribir y defender su propio artículo.
+
+\begin{itemize}
+  \item \textbf{Parte I (Fundamentos).} Cardinalidad, espacios topológicos, bases, axiomas de separación y de numerabilidad. Si algún concepto de las Partes II–III les resulta oscuro, vuelvan aquí.
+  \item \textbf{Parte II (Separabilidad)} y \textbf{Parte III (Lindelöf).} El núcleo del artículo: definiciones, ejemplos desarrollados paso a paso, propiedades con demostración.
+  \item \textbf{Parte IV (Relación entre ambos conceptos).} Lo que la consigna pide explícitamente: cuándo una propiedad implica la otra y cuándo no.
+  \item \textbf{Parte V (Nivel avanzado).} Funciones cardinales, espacios S y L, el problema de Michael, variedades. Sirve para responder preguntas difíciles y para el cierre del artículo.
+  \item \textbf{Parte VI (Del estudio al artículo).} Plan del artículo según la consigna, desafíos con solución, errores frecuentes, preguntas probables en la exposición y lista de verificación.
+\end{itemize}
+
+\noindent Recuadros que encontrarán:
+\begin{idea}[Idea en palabras propias]
+Traducción informal de una definición o un teorema. Úsenla como modelo para redactar \emph{sus} explicaciones; no la copien literalmente.
+\end{idea}
+\begin{matiz}
+Señala supuestos, convenciones que cambian entre libros o afirmaciones que no pude verificar con una fuente primaria. La consigna exige verificar: estos recuadros les dicen \emph{qué} verificar.
+\end{matiz}
+\begin{revista}
+Sugerencias concretas para el artículo y la exposición.
+\end{revista}
+
+\begin{cuidado}[Honestidad académica]
+La consigna permite usar inteligencia artificial como apoyo, pero exige revisar la exactitud matemática y escribir con palabras propias. Esta guía fue preparada con ayuda de una IA y revisada contra los textos clásicos (Munkres, Engelking, Willard, Steen y Seebach). Aun así, \textbf{comprueben cada definición y cada resultado en al menos uno de los libros} del documento de bibliografía antes de llevarlo a la revista. Citen los libros que consulten, no esta guía.
+\end{cuidado}
+
+\paragraph{Convenciones.} $\N=\{0,1,2,\dots\}$ o $\{1,2,\dots\}$ según convenga (no afecta nada). «Numerable» significa \emph{finito o infinito numerable}; cuando haga falta distinguir diremos «infinito numerable». $\aleph_0=\card{\N}$, $\cont=\card{\R}=2^{\aleph_0}$. Trabajamos en ZFC (la teoría de conjuntos usual con el axioma de elección). Cuando un argumento use elecciones numerables lo señalaremos.
+
+\tableofcontents
+\newpage
+
+\input{partes/parte1_fundamentos}
+\input{partes/parte2_separabilidad}
+\input{partes/parte3_lindelof}
+\input{partes/parte4_relacion}
+\input{partes/parte5_avanzado}
+\input{partes/parte6_articulo}
+
+\end{document}

@@ -1,3 +1,10 @@
 documento/.fuentes/
 __pycache__/
 presentacion/node_modules/
+equipo2_separables_lindelof/video/build/
+equipo2_separables_lindelof/**/*.aux
+equipo2_separables_lindelof/**/*.log
+equipo2_separables_lindelof/**/*.fls
+equipo2_separables_lindelof/**/*.fdb_latexmk
+equipo2_separables_lindelof/**/*.out
+equipo2_separables_lindelof/**/*.toc

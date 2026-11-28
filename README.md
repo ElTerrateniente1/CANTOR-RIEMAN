@@ -17,6 +17,12 @@ topología, con una transición para enlazarlo con los aportes de Cauchy y Weier
 La presentación (3 diapositivas sobre el tema más 1 de transición, con notas del
 orador) está publicada como Artifact de claude.ai y se descarga desde allí como .pptx o PDF.
 
+## Revista «Explorando la Topología» · Equipo 2
+
+La carpeta [`equipo2_separables_lindelof/`](equipo2_separables_lindelof/README.md) contiene el material
+sobre **espacios separables y de Lindelöf**: guía de investigación, bibliografía comentada, atlas de
+ilustraciones, video explicativo en MP4 y guion para un video con presentador.
+
 ## Regenerar los archivos
 
 ```bash

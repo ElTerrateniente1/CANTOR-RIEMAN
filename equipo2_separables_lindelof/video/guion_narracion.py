@@ -1,0 +1,121 @@
+"""Guion de narración del video generado (voz sintética).
+
+Cada escena: (clave, título en pantalla, lista de frases).
+Cada frase: (subtítulo, texto para la voz o None, pausa extra en segundos).
+El texto para la voz adapta la pronunciación (p. ej. «Líndelof», «Sórguenfrai»).
+"""
+
+ESCENAS = [
+    ("titulo", "Contar para cubrir", [
+        ("Bienvenidos a «Explorando la Topología».", "Bienvenidos a Explorando la Topología.", 0),
+        ("En este video estudiaremos dos propiedades de los espacios topológicos: la separabilidad y la propiedad de Lindelöf.",
+         "En este video estudiaremos dos propiedades de los espacios topológicos: la separabilidad, y la propiedad de Líndelof.", 0),
+        ("Ambas responden a la misma pregunta: ¿cuándo alcanza lo numerable para controlar lo infinito?", None, 0.3),
+    ]),
+    ("numerable", "Lo numerable y lo no numerable", [
+        ("Un conjunto es numerable si sus elementos se pueden poner en una lista, uno tras otro, como los números naturales.", None, 0),
+        ("Georg Cantor mostró que los racionales son numerables: basta recorrer la tabla de fracciones por diagonales.", None, 0),
+        ("En cambio, los números reales no se pueden enumerar: hay más reales que naturales.", None, 0),
+        ("Esta diferencia entre lo numerable y lo no numerable es la clave de todo lo que sigue.", None, 0.2),
+    ]),
+    ("repaso", "Tres nociones previas", [
+        ("Una topología es una familia de subconjuntos, los abiertos, que contiene al vacío y al total, y es cerrada bajo uniones arbitrarias e intersecciones finitas.",
+         "Recordemos: una topología es una familia de subconjuntos, los abiertos, que contiene al vacío y al total, y es cerrada bajo uniones arbitrarias, e intersecciones finitas.", 0),
+        ("Un subconjunto es denso si corta a todo abierto no vacío: está en todas partes.", None, 0),
+        ("Una cubierta abierta es una familia de abiertos cuya unión es todo el espacio; una subcubierta es una parte de ella que todavía cubre.", None, 0.2),
+    ]),
+    ("separable", "Espacios separables", [
+        ("Un espacio es separable si tiene un subconjunto denso y numerable.", None, 0),
+        ("El ejemplo modelo es la recta real: los racionales son numerables, y todo intervalo abierto, por pequeño que sea, contiene racionales.", None, 0),
+        ("Por eso ℝ es separable; lo mismo ocurre con ℝⁿ, usando los puntos de coordenadas racionales.",
+         "Por eso, la recta real es separable; lo mismo ocurre con erre ene, usando los puntos de coordenadas racionales.", 0),
+        ("Atención: «separable» no tiene relación con los axiomas de separación. Es una coincidencia de nombres.",
+         "Atención: la palabra separable no tiene relación con los axiomas de separación. Es una coincidencia de nombres.", 0.3),
+    ]),
+    ("lindelof", "Espacios de Lindelöf", [
+        ("Un espacio es de Lindelöf si toda cubierta abierta tiene una subcubierta numerable.",
+         "Un espacio es de Líndelof si toda cubierta abierta tiene una subcubierta numerable.", 0),
+        ("Es una versión debilitada de la compacidad: en lugar de reducir cualquier cubierta a finitos abiertos, basta reducirla a una cantidad numerable.", None, 0),
+        ("La recta real es de Lindelöf. La idea es usar los intervalos con extremos racionales, que son numerables.",
+         "La recta real es de Líndelof. La idea es usar los intervalos con extremos racionales, que son numerables.", 0),
+        ("Alrededor de cada punto, dentro de un abierto de la cubierta, cabe uno de esos intervalos. Elegimos un abierto por cada intervalo útil y obtenemos una subcubierta numerable.", None, 0),
+        ("Este argumento es el lema de Lindelöf, por el matemático finlandés Ernst Lindelöf, que lo publicó en 1903.",
+         "Este argumento es el lema de Líndelof, por el matemático finlandés Ernst Líndelof, que lo publicó en mil novecientos tres.", 0.3),
+    ]),
+    ("base", "Una base numerable implica ambas", [
+        ("El mismo razonamiento funciona en cualquier espacio con una base numerable, es decir, que cumple el segundo axioma de numerabilidad.", None, 0),
+        ("Para obtener un denso numerable, se elige un punto en cada abierto básico.", None, 0),
+        ("Para obtener una subcubierta numerable, se usa el lema de Lindelöf. Así, una base numerable implica ser separable y de Lindelöf.",
+         "Para obtener una subcubierta numerable, se usa el lema de Líndelof. Así, una base numerable implica ser separable, y de Líndelof.", 0.3),
+    ]),
+    ("metricos", "En espacios métricos: son equivalentes", [
+        ("En los espacios métricos las dos propiedades coinciden.", None, 0),
+        ("Si un espacio métrico es de Lindelöf, para cada n lo cubrimos con bolas de radio uno sobre n, y nos quedamos con una cantidad numerable de ellas.",
+         "Si un espacio métrico es de Líndelof, para cada ene lo cubrimos con bolas de radio uno sobre ene, y nos quedamos con una cantidad numerable de ellas.", 0),
+        ("Los centros de todas esas bolas forman un conjunto numerable que se acerca a cualquier punto tanto como queramos: es denso.", None, 0),
+        ("Y si es separable, las bolas de radio racional centradas en el denso forman una base numerable. En métricos: separable, Lindelöf y base numerable son lo mismo.",
+         "Y si es separable, las bolas de radio racional centradas en el denso forman una base numerable. En métricos: separable, Líndelof, y base numerable, son lo mismo.", 0.3),
+    ]),
+    ("contraejemplos", "Fuera de los métricos: se separan", [
+        ("Fuera de los espacios métricos, las dos propiedades se separan.", None, 0),
+        ("Tomemos un conjunto no numerable con un punto especial p, y declaremos abiertos a los conjuntos que contienen a p.",
+         "Tomemos un conjunto no numerable con un punto especial, pe, y declaremos abiertos a los conjuntos que contienen a pe.", 0),
+        ("p está en todo abierto no vacío, así que {p} es denso: el espacio es separable.",
+         "El punto pe está en todo abierto no vacío, así que el conjunto formado sólo por pe es denso: el espacio es separable.", 0),
+        ("Pero los abiertos {p, x} cubren el espacio y ninguno sobra: no hay subcubierta numerable. No es de Lindelöf.",
+         "Pero los abiertos formados por pe y otro punto cubren el espacio, y ninguno sobra: no hay subcubierta numerable. No es de Líndelof.", 0),
+        ("Al revés: en la topología co-numerable de la recta, los abiertos son los complementos de conjuntos numerables.",
+         "Al revés: en la topología conumerable de la recta, los abiertos son los complementos de conjuntos numerables.", 0),
+        ("Un abierto deja fuera sólo numerables puntos, que se cubren uno a uno: es de Lindelöf. Pero todo numerable es cerrado, así que ninguno es denso: no es separable.",
+         "Un abierto deja fuera sólo numerables puntos, que se cubren uno a uno: es de Líndelof. Pero todo conjunto numerable es cerrado, así que ninguno es denso: no es separable.", 0.3),
+    ]),
+    ("sorgenfrey", "La recta y el plano de Sorgenfrey", [
+        ("Un ejemplo célebre es la recta de Sorgenfrey: la recta real con la topología generada por los intervalos [a, b), cerrados a la izquierda y abiertos a la derecha.",
+         "Un ejemplo célebre es la recta de Sórguenfrai: la recta real con la topología generada por los intervalos semiabiertos, cerrados a la izquierda y abiertos a la derecha.", 0),
+        ("Es separable, porque los racionales siguen siendo densos, y es de Lindelöf, aunque la prueba es más delicada. Sin embargo, no tiene base numerable.",
+         "Es separable, porque los racionales siguen siendo densos, y es de Líndelof, aunque la prueba es más delicada. Sin embargo, no tiene base numerable.", 0),
+        ("Su cuadrado, el plano de Sorgenfrey, sigue siendo separable, pero la antidiagonal es un conjunto cerrado, discreto y no numerable.",
+         "Su cuadrado, el plano de Sórguenfrai, sigue siendo separable, pero la antidiagonal es un conjunto cerrado, discreto, y no numerable.", 0),
+        ("Cada cuadrado semiabierto apoyado en la antidiagonal la toca en un solo punto. Por eso el plano no es de Lindelöf.",
+         "Cada cuadrado semiabierto apoyado en la antidiagonal la toca en un solo punto. Por eso el plano no es de Líndelof.", 0),
+        ("Conclusión: el producto de dos espacios de Lindelöf puede no ser de Lindelöf.",
+         "Conclusión: el producto de dos espacios de Líndelof puede no ser de Líndelof.", 0.3),
+    ]),
+    ("permanencia", "Comportamiento ante las construcciones", [
+        ("Las dos propiedades se comportan casi al revés frente a las construcciones habituales.", None, 0),
+        ("La separabilidad pasa a los subespacios abiertos y a los productos de hasta |ℝ| factores, pero no a los cerrados.",
+         "La separabilidad pasa a los subespacios abiertos y a los productos de hasta continuo factores, pero no a los subespacios cerrados.", 0),
+        ("La propiedad de Lindelöf pasa a los subespacios cerrados, pero no a los abiertos ni a los productos.",
+         "La propiedad de Líndelof pasa a los subespacios cerrados, pero no a los abiertos, ni a los productos.", 0),
+        ("Ambas se conservan por funciones continuas sobreyectivas y por uniones numerables.", None, 0.3),
+    ]),
+    ("conexiones", "Conexiones con otras propiedades", [
+        ("La propiedad de Lindelöf se relaciona con otras nociones de la topología.",
+         "La propiedad de Líndelof se relaciona con otras nociones de la topología.", 0),
+        ("Un espacio es compacto si y sólo si es de Lindelöf y numerablemente compacto: primero se reduce la cubierta a numerable, después a finita.",
+         "Un espacio es compacto si y sólo si es de Líndelof, y numerablemente compacto: primero se reduce la cubierta a numerable, después a finita.", 0),
+        ("Y todo espacio regular de Lindelöf es normal: dos cerrados disjuntos se separan con abiertos disjuntos.",
+         "Y todo espacio regular de Líndelof es normal: dos cerrados disjuntos se separan con abiertos disjuntos.", 0.3),
+    ]),
+    ("frontera", "Una pregunta que sigue viva", [
+        ("La historia no termina aquí.", None, 0),
+        ("Para espacios regulares se preguntó si ser hereditariamente separable equivale a ser hereditariamente Lindelöf.",
+         "Para espacios regulares, se preguntó si ser hereditariamente separable equivale a ser hereditariamente Líndelof.", 0),
+        ("La existencia de los llamados espacios S no se puede decidir con los axiomas usuales; en cambio, Justin Moore demostró en 2006 que los espacios L sí existen.",
+         "La existencia de los llamados espacios ese no se puede decidir con los axiomas usuales; en cambio, Yástin Mur demostró en dos mil seis que los espacios ele sí existen.", 0),
+        ("Una definición de una línea, formulada hace más de un siglo, todavía produce preguntas abiertas.", None, 0.3),
+    ]),
+    ("desafio", "Desafío para el lector", [
+        ("Un desafío: en la recta con la topología co-numerable, ¿el espacio es separable? ¿Es de Lindelöf?",
+         "Un desafío: en la recta con la topología conumerable, ¿el espacio es separable? ¿Es de Líndelof?", 0),
+        ("Piénsenlo un momento.", None, 3.5),
+        ("Respuesta: es de Lindelöf, pero no es separable. Es el ejemplo que vimos hace un momento.",
+         "Respuesta: es de Líndelof, pero no es separable. Es el ejemplo que vimos hace un momento.", 0.3),
+    ]),
+    ("cierre", "En resumen", [
+        ("Separable significa que pocos puntos alcanzan para acercarse a todo; Lindelöf, que pocas piezas alcanzan para cubrir.",
+         "Separable significa que pocos puntos alcanzan para acercarse a todo; Líndelof, que pocas piezas alcanzan para cubrir.", 0),
+        ("Ambas se siguen de tener una base numerable, coinciden en los espacios métricos y, en general, son independientes.", None, 0),
+        ("Gracias por acompañarnos en esta exploración de la topología.", None, 1.0),
+    ]),
+]

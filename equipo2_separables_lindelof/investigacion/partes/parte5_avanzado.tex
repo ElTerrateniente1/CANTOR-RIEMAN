@@ -1,0 +1,123 @@
+% ============================================================ PARTE V
+\part{Nivel avanzado: hacia la frontera}
+
+\begin{matiz}[Para qué sirve esta parte]
+Nada de lo que sigue es obligatorio para el artículo. Sirve para tres cosas: entender por qué el tema sigue vivo en la investigación, contestar preguntas difíciles en la exposición y escribir un cierre con perspectiva. Los resultados se enuncian sin demostración; quien quiera profundizar tiene las referencias en el documento de bibliografía.
+\end{matiz}
+
+\section{Funciones cardinales}
+
+La separabilidad y la propiedad de Lindelöf son los casos «numerables» de dos \emph{funciones cardinales}. Las funciones cardinales asignan a cada espacio un cardinal infinito y permiten comparar propiedades de manera cuantitativa. Las más relevantes para el tema (todas se definen con «$+\aleph_0$», es decir, nunca son menores que $\aleph_0$):
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+Símbolo & Nombre & Definición (mínimo cardinal tal que\dots / supremo de\dots)\\ \midrule
+$w(X)$ & peso & cardinal mínimo de una base\\
+$d(X)$ & densidad & cardinal mínimo de un denso\\
+$L(X)$ & número de Lindelöf & toda cubierta abierta tiene subcubierta de ese tamaño\\
+$\chi(X)$ & carácter & supremo, sobre los puntos, del mínimo cardinal de una base local\\
+$c(X)$ & celularidad & supremo de los cardinales de familias de abiertos disjuntos\\
+$e(X)$ & \emph{extent} & supremo de los cardinales de cerrados discretos\\
+$s(X)$ & \emph{spread} & supremo de los cardinales de subespacios discretos\\
+$hd(X)$, $hL(X)$ & versiones hereditarias & supremo de $d(Y)$, resp.\ $L(Y)$, para $Y\subseteq X$\\ \bottomrule
+\end{tabularx}
+\end{center}
+
+Así: separable $\Leftrightarrow d(X)=\aleph_0$; Lindelöf $\Leftrightarrow L(X)=\aleph_0$; 2AN $\Leftrightarrow w(X)=\aleph_0$; 1AN $\Leftrightarrow\chi(X)=\aleph_0$; ccc $\Leftrightarrow c(X)=\aleph_0$.
+
+\figura[0.72]{f18_funciones_cardinales}{Desigualdades entre funciones cardinales válidas en todo espacio.}
+
+\begin{teorema}[Desigualdades básicas]
+En todo espacio: $c\leq d\leq hd\leq w$, $\ e\leq L\leq hL\leq w$, $\ e\leq s$, $\ c\leq s$, $\ s\leq hd$, $\ s\leq hL$. Si $X$ es metrizable, $w=d=L=c=e=s=hd=hL$.
+\end{teorema}
+
+\begin{teorema}[Cotas para el cardinal de un espacio Hausdorff]\label{teo:arh}
+Sea $X$ Hausdorff.
+\begin{enumerate}[label=(\alph*)]
+  \item (Pospíšil) $\card X\leq2^{2^{d(X)}}$.
+  \item (Arhangel'skii, 1969) $\card X\leq2^{L(X)\cdot\chi(X)}$.
+\end{enumerate}
+En particular, \textbf{todo espacio Hausdorff, Lindelöf y 1AN tiene a lo sumo $\cont$ puntos}.
+\end{teorema}
+
+\begin{historia}
+El teorema de Arhangel'skii resolvió un problema planteado en 1923 por Alexandroff y Urysohn: ¿tiene todo compacto Hausdorff 1AN a lo sumo $\cont$ puntos? La respuesta es sí, y la propiedad de Lindelöf (más débil que la compacidad) ya basta. La demostración original usa un argumento de «cierre» transfinito; la demostración moderna con submodelos elementales es un clásico de la topología conjuntista (Dow, 1988).
+\end{historia}
+
+\begin{matiz}
+Hay más cotas famosas, como $\card X\leq2^{hL(X)}$ para Hausdorff, que suele atribuirse a de Groot, o $\card X\leq2^{2^{s(X)}}$ (Hajnal–Juhász). Si las usan, verifiquen enunciados y atribuciones en el capítulo de Hodel del \emph{Handbook of Set-Theoretic Topology} o en el libro de Juhász.
+\end{matiz}
+
+\section{Espacios S y L: la simetría rota}\label{sec:SL}
+
+\begin{definicion}
+Un \textbf{espacio S} es un espacio regular, hereditariamente separable y \emph{no} hereditariamente Lindelöf. Un \textbf{espacio L} es un espacio regular, hereditariamente Lindelöf y \emph{no} hereditariamente separable.
+\end{definicion}
+
+En espacios métricos ambas propiedades hereditarias coinciden (Teorema~\ref{teo:metricos}). La pregunta natural era si, para espacios regulares, «hereditariamente separable» y «hereditariamente Lindelöf» son equivalentes. La respuesta resultó asimétrica:
+
+\begin{itemize}
+  \item Bajo la hipótesis del continuo existen espacios S y espacios L (construcciones clásicas de los años sesenta y setenta).
+  \item \textbf{Todorčević (1983)} probó que el axioma de forzamiento propio (PFA) implica que \emph{no hay espacios S}. Por tanto, la existencia de espacios S no se puede decidir en ZFC.
+  \item \textbf{Moore (2006)} construyó, sin hipótesis adicionales, un espacio L: \emph{los espacios L existen en ZFC}. El resultado se publicó en el \emph{Journal of the American Mathematical Society} y cerró un problema abierto durante décadas.
+\end{itemize}
+
+\figura[0.8]{f19_espacios_S_L}{El problema S y L: separabilidad y Lindelöf hereditarios no son simétricos.}
+
+\begin{matiz}
+Las definiciones de espacio S y L varían ligeramente entre autores (algunos piden $T_3$, otros Hausdorff, otros cardinalidad $\aleph_1$). Sin la hipótesis de regularidad el problema es trivial: hay ejemplos sencillos en ZFC. Para un panorama, véase el capítulo de Roitman «Basic S and L» en el \emph{Handbook of Set-Theoretic Topology} (1984), anterior al resultado de Moore.
+\end{matiz}
+
+\section{Productos y el problema de Michael}\label{sec:michael}
+
+Ya vimos que el producto de dos espacios de Lindelöf puede no ser Lindelöf. ¿Y si uno de los factores es muy bueno, por ejemplo un espacio métrico separable completo como los irracionales $\Irr$?
+
+\begin{itemize}
+  \item \textbf{La recta de Michael} $M$ es $\R$ con los abiertos usuales más todos los subconjuntos de irracionales. Es hereditariamente paracompacta, pero $M\times\Irr$ no es normal (Michael, 1963). $M$ no es Lindelöf (los irracionales forman un abierto discreto «grande»).
+  \item Un \textbf{espacio de Michael} es un espacio de Lindelöf regular $X$ tal que $X\times\Irr$ no es Lindelöf. Michael construyó uno suponiendo CH; después se obtuvieron otros con hipótesis más débiles (por ejemplo, Moore, 1999, bajo $\mathfrak{d}=\operatorname{cov}(\mathcal{M})$).
+  \item \textbf{Problema abierto:} ¿existe un espacio de Michael en ZFC, sin hipótesis adicionales?
+\end{itemize}
+
+\begin{matiz}
+El estado «abierto» del problema de Michael está documentado en el panorama de F.\,D.~Tall «Set-theoretic problems concerning Lindelöf spaces» (2011). No conozco una solución posterior, pero no puedo garantizar que no la haya: verifiquen en publicaciones recientes antes de afirmarlo en la revista.
+\end{matiz}
+
+\section{Variedades: por qué los geómetras exigen una base numerable}
+
+Una \emph{variedad topológica} de dimensión $n$ es un espacio Hausdorff en el que cada punto tiene un entorno homeomorfo a $\R^n$. Para variedades conexas se cumple
+\[
+\text{metrizable}\iff\text{paracompacta}\iff\dosAN\iff\text{Lindelöf}\iff\sigma\text{-compacta},
+\]
+mientras que la separabilidad es estrictamente más débil (la superficie de Prüfer es separable y no metrizable). La \emph{recta larga}, que se obtiene pegando $\omega_1$ copias de $[0,1)$, es una variedad conexa de dimensión 1 que no es Lindelöf ni separable; es localmente igual a $\R$ y, sin embargo, globalmente «demasiado larga».
+
+Por eso los textos de geometría diferencial (Lee, por ejemplo) incluyen 2AN en la definición de variedad: garantiza particiones de la unidad, métricas riemannianas e inmersiones en $\R^N$. \textbf{Para variedades, Lindelöf y 2AN son la misma condición.}
+
+\begin{matiz}
+La equivalencia para variedades conexas y los ejemplos de Prüfer y la recta larga están en el libro de D.~Gauld, \emph{Non-metrisable Manifolds} (2014). Comprueben allí los enunciados exactos si los usan.
+\end{matiz}
+
+\section{La propiedad de Lindelöf en otras áreas}\label{sec:otras}
+
+\begin{itemize}
+  \item \textbf{Análisis real y medida.} El lema de Lindelöf garantiza que toda unión de abiertos de $\R^n$ coincide con una unión numerable de ellos. Así, todo abierto de $\R$ es unión numerable disjunta de intervalos abiertos, y las uniones arbitrarias de abiertos se pueden manejar con la aditividad numerable de la medida.
+  \item \textbf{Análisis funcional.} Muchos teoremas se enuncian para espacios de Banach separables (por ejemplo, la bola unidad del dual con la topología débil-* es metrizable si y sólo si el espacio es separable). $C[0,1]$ y $\ell^p$ ($p<\infty$) son separables; $\ell^\infty$ no.
+  \item \textbf{Topología de espacios de funciones.} La propiedad de Lindelöf de los espacios $C_p(X)$ (funciones continuas con la topología de la convergencia puntual) es un área activa con problemas abiertos.
+\end{itemize}
+
+\section{Problemas abiertos y preguntas de investigación}
+
+\begin{matiz}[Grado de certeza]
+Estos problemas figuraban como abiertos en la literatura que conozco (panoramas de Tall, 2011, y \emph{Open Problems in Topology II}, 2007). La investigación avanza: verifiquen su estado antes de afirmar en la revista que siguen abiertos.
+\end{matiz}
+
+\begin{enumerate}
+  \item \textbf{Problema de Michael:} ¿hay en ZFC un Lindelöf regular cuyo producto con los irracionales no sea Lindelöf?
+  \item \textbf{Problema de los espacios D} (van Douwen): ¿es todo espacio de Lindelöf regular un espacio D? (Un espacio es D si para toda asignación de entornos $x\mapsto N(x)$ existe un cerrado discreto $F$ con $\bigcup_{x\in F}N(x)=X$.)
+  \item \textbf{Problema de Arhangel'skii sobre puntos $G_\delta$:} ¿qué cota tiene el cardinal de un espacio de Lindelöf Hausdorff en el que cada punto es intersección numerable de abiertos? Se sabe que puede superar a $\cont$ en algunos modelos de la teoría de conjuntos; determinar la cota óptima demostrable en ZFC sigue abierto.
+\end{enumerate}
+
+\begin{revista}
+Una frase de cierre con perspectiva podría ser: «Que la definición de Lindelöf quepa en una línea no significa que esté agotada: todavía hoy hay preguntas sobre ella que la teoría de conjuntos usual no puede decidir». Respáldenla citando a Moore (2006) o el panorama de Tall.
+\end{revista}

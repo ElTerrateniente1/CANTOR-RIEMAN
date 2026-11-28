@@ -1,0 +1,269 @@
+\documentclass[11pt]{article}
+\usepackage{estilo_equipo2}
+\usepackage{pifont}
+\hypersetup{pdftitle={Guion para video con presentador: espacios separables y de Lindelöf}}
+\fancyhead[R]{\sffamily\footnotesize\color{gris}Guion para video con presentador}
+
+% ---------- entornos del guion
+\newcounter{escena}
+\newenvironment{escena}[2]{%
+  \stepcounter{escena}\par\medskip
+  \begin{tcolorbox}[enhanced,breakable,colback=white,colframe=navy,arc=2pt,boxrule=0.8pt,
+    title={\sffamily\bfseries ESCENA \theescena.\quad #1\hfill #2},fonttitle=\large,coltitle=white,colbacktitle=navy]
+  \setlength{\parskip}{4pt}}{\end{tcolorbox}}
+\newcommand{\plano}[1]{\noindent{\sffamily\small\bfseries\color{teal}PLANO:} #1\par}
+\newcommand{\accion}[1]{\noindent{\sffamily\small\bfseries\color{teal}ACCIÓN:} #1\par}
+\newcommand{\pantalla}[1]{\noindent{\sffamily\small\bfseries\color{naranja}EN PANTALLA:} #1\par}
+\newcommand{\notas}[1]{\noindent{\sffamily\small\bfseries\color{morado}NOTAS:} {\small #1}\par}
+\newtcolorbox{dialogo}{enhanced,breakable,colback=claro,colframe=teal!60!black,boxrule=0pt,leftrule=3pt,arc=0pt,
+  left=8pt,right=6pt,top=4pt,bottom=4pt,fontupper=\large,before upper={\setlength{\parskip}{6pt}},before skip=4pt,after skip=6pt}
+\newcommand{\pausa}{\,{\sffamily\small\color{gris}[pausa]}\,}
+\newcommand{\gesto}[1]{\,{\sffamily\small\color{gris}[#1]}\,}
+
+\begin{document}
+
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-7cm]current page.north east);
+  \fill[teal] ([yshift=-7cm]current page.north west) rectangle ([yshift=-7.3cm]current page.north east);
+  \node[anchor=north west,text=white,font=\sffamily\small] at ([xshift=2.5cm,yshift=-1.6cm]current page.north west)
+    {REVISTA «EXPLORANDO LA TOPOLOGÍA» \,·\, EQUIPO 2 \,·\, GUION AUDIOVISUAL};
+  \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{28}{34}\selectfont,align=left]
+    at ([xshift=2.5cm,yshift=-2.5cm]current page.north west) {Contar para cubrir};
+  \node[anchor=north west,text=oro,font=\sffamily\fontsize{16}{21}\selectfont,align=left]
+    at ([xshift=2.5cm,yshift=-4.1cm]current page.north west)
+    {Guion para un video protagonizado por una persona:\\ espacios separables y de Lindelöf};
+\end{tikzpicture}
+\vspace*{7.6cm}
+
+\section*{Ficha técnica}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Duración & 10 a 11 minutos (unas 1\,350 palabras de diálogo a ritmo pausado).\\
+Formato & Horizontal 16:9, 1920$\times$1080, 30 fps. Subtítulos recomendados.\\
+Protagonista & Una persona que presenta frente a la cámara y escribe en una pizarra. En el Anexo A se explica cómo repartir el texto entre los dos integrantes para la exposición.\\
+Público & Compañeros del curso de Topología General.\\
+Tono & Cercano y riguroso: frases cortas, definiciones exactas, ejemplos antes que fórmulas.\\
+Locación & Aula con pizarra blanca, o pared lisa con un rotafolio. Buena luz frontal (ventana delante de la persona, nunca detrás).\\
+Materiales & Marcadores de tres colores (\textcolor{navy}{azul}: definiciones; \textcolor{teal}{verde}: separable; \textcolor{naranja}{naranja}: Lindelöf), notas adhesivas, ilustraciones impresas del atlas (opcional) y una hoja con el desafío.\\
+Equipo & Celular en trípode a la altura de los ojos, micrófono de solapa (o el celular a menos de un metro), aplicación de edición (CapCut, DaVinci Resolve, Canva).\\
+Gráficos & Figuras del \emph{Atlas de ilustraciones} (carpeta \texttt{ilustraciones/png}); el nombre de archivo se indica en cada escena.\\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\vfill
+{\small\color{gris}Convenciones del guion: \textbf{PG} plano general (cuerpo entero y pizarra), \textbf{PM} plano medio (cintura hacia arriba), \textbf{PP} primer plano (rostro), \textbf{INSERTO} gráfico a pantalla completa. Lo que va entre corchetes grises son indicaciones de actuación, no se dice.}
+\end{titlepage}
+
+\section*{Escaleta (resumen de escenas)}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rlll@{}}
+\toprule
+\# & Escena & Tiempo & Gráfico principal\\ \midrule
+1 & Gancho y presentación & 0:00--0:40 & título; \texttt{f01}\\
+2 & Lo numerable & 0:40--1:40 & \texttt{f00}\\
+3 & Dos herramientas: denso y cubierta & 1:40--2:30 & pizarra\\
+4 & Espacios separables & 2:30--3:50 & \texttt{f01}\\
+5 & Espacios de Lindelöf & 3:50--5:20 & \texttt{f02}\\
+6 & La relación entre ambos & 5:20--6:40 & \texttt{f04}, \texttt{f12}\\
+7 & Contraejemplos & 6:40--7:55 & \texttt{f08}, \texttt{f09}\\
+8 & Sorgenfrey & 7:55--8:55 & \texttt{f06}, \texttt{f07}\\
+9 & Cómo se comportan & 8:55--9:25 & \texttt{f16}\\
+10 & La frontera & 9:25--9:55 & \texttt{f19}\\
+11 & Desafío & 9:55--10:30 & tarjeta del desafío\\
+12 & Cierre & 10:30--11:00 & \texttt{f04}; referencias\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Guía de pronunciación}
+\begin{itemize}
+  \item \textbf{Lindelöf}: «LÍN-de-löf». La «ö» suena entre «e» y «o»; si cuesta, «LÍN-de-lef» es aceptable.
+  \item \textbf{Sorgenfrey}: «SÓR-guen-frai». \textbf{Niemytzki}: «nie-MÍTS-ki». \textbf{Fréchet}: «fre-CHÉ». \textbf{Urysohn}: «u-RÍ-son».
+  \item $\aleph_0$: «álef cero». $\omega_1$: «omega uno». $\mathbb{R}_\ell$: «erre ele».
+\end{itemize}
+
+\newpage
+% ====================================================================
+\begin{escena}{Gancho y presentación}{0:00--0:40}
+\plano{PM frontal. La persona junto a la pizarra, que tiene dibujada una recta horizontal larga.}
+\accion{Mientras habla, pega notas adhesivas pequeñas sobre la recta, cada vez más juntas.}
+\pantalla{Al final de la escena, título: «Contar para cubrir · Espacios separables y de Lindelöf» y rótulo con el nombre del presentador.}
+\begin{dialogo}
+Si tuvieran que marcar puntos en esta recta de modo que, cerca de \emph{cualquier} número, haya uno de sus puntos\dots{} ¿cuántos necesitarían? \pausa ¿Infinitos? Sí. ¿Tantos como números reales hay? \gesto{niega con la cabeza} Sorprendentemente, no: alcanza con una \emph{lista}.
+
+Hoy vamos a hablar de dos ideas que nacen de esa sorpresa: los espacios \textbf{separables} y los espacios \textbf{de Lindelöf}. Soy [nombre], del Equipo 2, y esto es «Explorando la Topología».
+\end{dialogo}
+\notas{Ritmo ágil. La pregunta inicial es el gancho: hagan una pausa real antes de responderla.}
+\end{escena}
+
+\begin{escena}{Lo numerable}{0:40--1:40}
+\plano{PM; a los 20 s, INSERTO de \texttt{f00\_enumeracion\_Q} durante 15 s; vuelta a PM.}
+\accion{Escribe en azul: «numerable = se puede poner en lista $a_1,a_2,a_3,\dots$».}
+\pantalla{Rótulo: «Numerable: $\N$, $\Z$, $\Q$ \quad·\quad No numerable: $\R$».}
+\begin{dialogo}
+Un conjunto es \textbf{numerable} si sus elementos se pueden poner en una lista: primero, segundo, tercero\dots{} como los números naturales. Los enteros se pueden listar: cero, uno, menos uno, dos, menos dos\dots
+
+¿Y las fracciones? Georg Cantor encontró la forma: se ordenan en una tabla y se recorren por diagonales, saltando las repetidas. \gesto{señala el inserto} Así, cada fracción recibe su número de lista. Los racionales son numerables.
+
+Pero los números reales \emph{no}: Cantor demostró en 1874 que cualquier lista de reales deja alguno afuera. Hay «más» reales que naturales. Esta diferencia entre lo numerable y lo no numerable es la clave de todo lo que sigue.
+\end{dialogo}
+\notas{No es necesario demostrar que $\R$ no es numerable; basta citarlo. Si preguntan, mencionen el argumento diagonal (1891).}
+\end{escena}
+
+\begin{escena}{Dos herramientas: denso y cubierta}{1:40--2:30}
+\plano{PG con pizarra; PP al dar las definiciones.}
+\accion{Escribe en azul las dos definiciones. Para «cubierta», dibuja una recta tapada por varios arcos (los «toldos»).}
+\pantalla{Rótulos con las definiciones exactas: «$D$ denso: corta a todo abierto no vacío» y «Cubierta abierta: abiertos cuya unión es $X$».}
+\begin{dialogo}
+Necesitamos dos herramientas. La primera: un conjunto es \textbf{denso} si corta a todo abierto no vacío. Dicho fácil: está en todas partes; por pequeña que sea la zona que miremos, ahí hay puntos suyos.
+
+La segunda: una \textbf{cubierta abierta} es una familia de abiertos cuya unión es todo el espacio. Imaginen toldos que tapan toda una plaza. Una \textbf{subcubierta} es quedarse con algunos de esos toldos, siempre que la plaza siga tapada.
+\end{dialogo}
+\notas{Aclaren que la imagen de los toldos es una analogía, no la definición.}
+\end{escena}
+
+\begin{escena}{Espacios separables}{2:30--3:50}
+\plano{PM; INSERTO de \texttt{f01\_densidad\_Q} durante el ejemplo.}
+\accion{Escribe en verde: «$X$ separable $\iff$ existe $D\subseteq X$ numerable y denso». Luego desarrolla el ejemplo en la pizarra: intervalo $(a,b)$, $n$ con $1/n<b-a$, fracción $m/n$ dentro.}
+\pantalla{Rótulo de advertencia en rojo: «separable $\neq$ axiomas de separación».}
+\begin{dialogo}
+Primera definición. Un espacio es \textbf{separable} si tiene un subconjunto \emph{denso} y \emph{numerable}. Es decir: una lista de puntos que llega a todas partes.
+
+El ejemplo modelo es la recta real con los racionales. ¿Por qué $\Q$ es denso? Tomen cualquier intervalo $(a,b)$. Como $b-a$ es positivo, hay un natural $n$ con $1/n$ más pequeño que $b-a$. \gesto{escribe} Los múltiplos de $1/n$ avanzan en pasos más cortos que el intervalo, así que alguno, $m/n$, cae adentro. Ese $m/n$ es racional. Conclusión: $\Q$ corta a todo intervalo, es denso y es numerable. $\R$ es separable. Lo mismo pasa en el plano y en el espacio, con puntos de coordenadas racionales.
+
+\gesto{se acerca a la cámara} Una advertencia importante: la palabra «separable» \emph{no} tiene nada que ver con los axiomas de separación, como Hausdorff. Es una coincidencia de nombres que confunde a mucha gente.
+\end{dialogo}
+\notas{Este es el «ejemplo paso a paso» que pide la consigna. Que se vea escrito completo en la pizarra.}
+\end{escena}
+
+\begin{escena}{Espacios de Lindelöf}{3:50--5:20}
+\plano{PM; INSERTO de \texttt{f02\_lindelof\_R} (paneles a, b y c, uno por vez).}
+\accion{Escribe en naranja: «$X$ de Lindelöf $\iff$ toda cubierta abierta tiene una subcubierta numerable».}
+\pantalla{Rótulo: «Ernst Lindelöf (1870--1946) · \emph{Comptes Rendus}, 1903».}
+\begin{dialogo}
+Segunda definición. Un espacio es \textbf{de Lindelöf} si \emph{toda} cubierta abierta tiene una subcubierta \emph{numerable}. Recuerden la compacidad: cualquier cubierta se puede reducir a \emph{finitos} abiertos. Lindelöf pide menos: basta reducirla a una cantidad numerable.
+
+¿La recta real es de Lindelöf? Sí, y la idea es bonita. \gesto{panel a} Nos dan una cubierta cualquiera, quizá con una cantidad no numerable de abiertos. \gesto{panel b} Tomemos un punto $x$ dentro de uno de esos abiertos, $U$. Siempre cabe un intervalo con extremos racionales que contiene a $x$ y está dentro de $U$. \gesto{panel c} Y esos intervalos racionales son numerables, porque cada uno está determinado por dos racionales. Para cada intervalo racional que cabe en algún miembro de la cubierta, elegimos \emph{uno} de esos miembros. Resultado: una subcubierta numerable.
+
+Este argumento se llama lema de Lindelöf, por el matemático finlandés Ernst Lindelöf, que lo publicó en 1903.
+\end{dialogo}
+\notas{Señalen la diferencia: no es «existe una cubierta numerable» (eso es trivial), sino que \emph{toda} cubierta se puede reducir.}
+\end{escena}
+
+\begin{escena}{La relación entre ambos}{5:20--6:40}
+\plano{INSERTO de \texttt{f04\_diagrama\_implicaciones}; PM; INSERTO de \texttt{f12\_metrico\_lindelof\_separable}.}
+\accion{Escribe: «base numerable $\Rightarrow$ separable y Lindelöf» y debajo, recuadrado: «en métricos: separable $\iff$ Lindelöf».}
+\pantalla{Rótulo final: «En espacios métricos: separable $\iff$ Lindelöf $\iff$ base numerable».}
+\begin{dialogo}
+¿Qué relación hay entre las dos? Lo que usamos en la recta fue una \textbf{base numerable}: los intervalos racionales. Todo espacio con base numerable es separable, porque basta elegir un punto en cada abierto básico, y es de Lindelöf, por el mismo argumento de antes.
+
+En los espacios \textbf{métricos} pasa algo más fuerte: las dos propiedades son equivalentes. \gesto{inserto de bolas} Si un espacio métrico es de Lindelöf, para cada $n$ lo cubrimos con bolas de radio $1/n$ y nos quedamos con una cantidad numerable. Los centros de todas esas bolas forman un conjunto numerable. ¿Es denso? Sí: si me dan un punto y una distancia $\varepsilon$, elijo $n$ con $1/n<\varepsilon$; el punto está en alguna bola de radio $1/n$, y su centro está a menos de $\varepsilon$. Y al revés, si es separable, las bolas de radio racional centradas en el denso son una base numerable.
+\end{dialogo}
+\notas{Este es el resultado central del artículo. Si el tiempo aprieta, recorten otras escenas, no esta.}
+\end{escena}
+
+\begin{escena}{Contraejemplos: fuera de los métricos se separan}{6:40--7:55}
+\plano{PG con pizarra; INSERTO de \texttt{f08\_punto\_particular} y luego de \texttt{f09\_conumerable}.}
+\accion{Dibuja un punto grande $p$ con «pétalos» hacia otros puntos. Luego, con el otro color, una recta a la que le «faltan» algunos puntos marcados con círculos vacíos.}
+\pantalla{Etiquetas: «Punto particular: \ding{51} separable, \ding{55} Lindelöf» y «Co-numerable: \ding{51} Lindelöf, \ding{55} separable».}
+\begin{dialogo}
+Fuera de los métricos, las dos propiedades se separan. Dos ejemplos muy sencillos.
+
+Primero: un conjunto no numerable con un punto especial $p$, donde los abiertos son los conjuntos que contienen a $p$. Como $p$ está en todo abierto no vacío, el conjunto $\{p\}$ es denso: ¡el espacio es separable con un solo punto! Pero los abiertos $\{p,x\}$ cubren el espacio y ninguno sobra, porque cada $x$ sólo está en el suyo. No hay subcubierta numerable: \textbf{separable, pero no de Lindelöf}.
+
+Segundo: la recta real donde los abiertos son los complementos de conjuntos numerables. Dada una cubierta, cualquier abierto deja afuera sólo una cantidad numerable de puntos, y esos se cubren uno por uno: es de Lindelöf. Pero todo conjunto numerable es cerrado, así que su clausura es él mismo y nunca es denso: \textbf{de Lindelöf, pero no separable}.
+\end{dialogo}
+\notas{Estos ejemplos también sirven para la sección «Ejemplos» del artículo.}
+\end{escena}
+
+\begin{escena}{La recta y el plano de Sorgenfrey}{7:55--8:55}
+\plano{INSERTO de \texttt{f06\_recta\_sorgenfrey}; PM; INSERTO de \texttt{f07\_plano\_sorgenfrey}.}
+\accion{Dibuja un intervalo con el extremo izquierdo relleno y el derecho vacío: $[a,b)$.}
+\pantalla{Rótulo: «Lindelöf $\times$ Lindelöf $\not\Rightarrow$ Lindelöf».}
+\begin{dialogo}
+Un ejemplo célebre: la \textbf{recta de Sorgenfrey}, que es la recta real con la topología generada por intervalos cerrados a la izquierda y abiertos a la derecha. Es separable, porque los racionales siguen siendo densos, y es de Lindelöf, aunque la prueba es más delicada. Pero no tiene base numerable.
+
+Su cuadrado, el plano de Sorgenfrey, sigue siendo separable. Sin embargo, miren la antidiagonal, los puntos de la forma $(x,-x)$: cada cuadradito semiabierto apoyado en ella la toca en un solo punto. Esa antidiagonal es cerrada, discreta y no numerable, y eso impide extraer una subcubierta numerable. Conclusión: \textbf{el producto de dos espacios de Lindelöf puede no ser de Lindelöf}.
+\end{dialogo}
+\notas{Contrasten con el teorema de Tychonoff (Equipo 3/5): la compacidad sí se conserva en productos.}
+\end{escena}
+
+\begin{escena}{Cómo se comportan}{8:55--9:25}
+\plano{INSERTO de \texttt{f16\_tabla\_permanencia} con la voz en off; vuelta a PP.}
+\accion{---}
+\pantalla{Resaltar la columna «Separable» y luego la columna «Lindelöf».}
+\begin{dialogo}
+En resumen, se comportan casi al revés. La separabilidad pasa a los subespacios abiertos y a los productos, pero no a los cerrados. La propiedad de Lindelöf pasa a los subespacios cerrados, pero no a los abiertos ni a los productos. Ambas se conservan por funciones continuas sobreyectivas.
+\end{dialogo}
+\end{escena}
+
+\begin{escena}{La frontera de la investigación}{9:25--9:55}
+\plano{PP; INSERTO de \texttt{f19\_espacios\_S\_L}.}
+\accion{---}
+\pantalla{Rótulo: «Moore (2006): existen espacios L en ZFC».}
+\begin{dialogo}
+¿Y esto ya está todo resuelto? No. Para espacios regulares se preguntó si ser «hereditariamente separable» equivale a ser «hereditariamente Lindelöf». La respuesta sorprendió: la existencia de los llamados espacios S no se puede decidir con los axiomas usuales de la matemática, mientras que en 2006 Justin Moore demostró que los espacios L sí existen. Una definición de una línea, de hace más de cien años, todavía da trabajo a los investigadores.
+\end{dialogo}
+\notas{Si preguntan qué significa «no se puede decidir», digan que hay modelos de la teoría de conjuntos donde existen y otros donde no (Todorčević, 1983), igual que con la hipótesis del continuo.}
+\end{escena}
+
+\begin{escena}{Desafío}{9:55--10:30}
+\plano{PM sosteniendo una hoja con el desafío; INSERTO con el texto del desafío y un contador de 5 segundos.}
+\accion{Muestra la hoja a la cámara.}
+\pantalla{«Desafío: $\R$ con la topología co-numerable. ¿Es separable? ¿Es de Lindelöf?»}
+\begin{dialogo}
+Ahora les toca a ustedes. Tomen la recta real con la topología co-numerable. ¿Es separable? ¿Es de Lindelöf? \gesto{sonríe} Pausen el video y piénsenlo.
+
+\pausa
+
+¿Listo? Es de Lindelöf, pero no es separable. Es justo el segundo ejemplo que vimos: un abierto deja afuera sólo numerables puntos, que se cubren uno a uno; y ningún conjunto numerable es denso, porque es cerrado.
+\end{dialogo}
+\notas{En el artículo, la solución va en una sección aparte, al final.}
+\end{escena}
+
+\begin{escena}{Cierre}{10:30--11:00}
+\plano{PM; INSERTO final con las referencias principales.}
+\accion{Señala lo escrito en la pizarra, que a esta altura resume el video.}
+\pantalla{Referencias: Munkres (2000), §30; Willard (2004); Steen y Seebach (1995); Lindelöf (1903); Moore (2006).}
+\begin{dialogo}
+Para cerrar: \textbf{separable} quiere decir que pocos puntos alcanzan para acercarse a todo; \textbf{Lindelöf}, que pocas piezas alcanzan para cubrir. Las dos se siguen de tener una base numerable, coinciden en los espacios métricos y, en general, son independientes. Lo numerable, bien usado, controla lo infinito.
+
+Gracias por acompañarnos en esta exploración de la topología. Las referencias están en pantalla y en nuestro artículo de la revista.
+\end{dialogo}
+\end{escena}
+
+% ====================================================================
+\section*{Anexo A. Versión para dos integrantes}
+La exposición exige que participen ambos integrantes. Este reparto equilibra el tiempo (unos 5,5 minutos cada uno) y alterna voces para mantener la atención:
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Integrante A & Integrante B & Notas\\ \midrule
+Escenas 1, 2, 4 & Escenas 3, 5 & B introduce las herramientas y Lindelöf.\\
+Escena 6 & Escena 7 & A da el teorema central; B, los contraejemplos.\\
+Escena 9 & Escenas 8, 10 & B cuenta Sorgenfrey y la frontera.\\
+Escena 11 (pregunta) & Escena 11 (respuesta) & Ambos interactúan en el desafío.\\
+Escena 12 (primera mitad) & Escena 12 (despedida) & Cierre compartido.\\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{Anexo B. Consejos de grabación y edición}
+\begin{itemize}
+  \item \textbf{Ensayen con el texto en voz alta} dos o tres veces y luego díganlo con sus palabras: el guion es una guía, no hay que memorizarlo literalmente. Las definiciones, en cambio, sí deben decirse exactas.
+  \item \textbf{Graben por escenas}, no todo de corrido. Dejen dos segundos de silencio al principio y al final de cada toma para facilitar los cortes.
+  \item \textbf{Teleprompter casero:} una tableta detrás del celular con una aplicación de teleprompter gratuita, o el texto impreso en letra grande pegado junto a la lente.
+  \item \textbf{Audio:} es más importante que la imagen. Graben en un lugar sin eco (cortinas, ropa, libros ayudan) y lejos de ventiladores.
+  \item \textbf{Pizarra:} escriban grande, con buen contraste, y no le den la espalda a la cámara al hablar: escriban, giren y expliquen.
+  \item \textbf{Insertos:} usen las PNG del atlas a pantalla completa durante 5--15 s; no pongan una figura sin explicarla.
+  \item \textbf{Subtítulos:} CapCut y otros editores los generan automáticamente; revisen siempre «Lindelöf», «Sorgenfrey» y los símbolos.
+  \item \textbf{Revisión matemática final:} comparen cada definición dicha en el video con la de su artículo y con un libro de la bibliografía.
+\end{itemize}
+
+\section*{Anexo C. Material complementario}
+El video generado automáticamente (\texttt{Video\_Separables\_y\_Lindelof.mp4}, con voz sintética) sigue esta misma estructura y puede servir como borrador visual o como apoyo durante el ensayo. Sus subtítulos están en \texttt{Video\_Separables\_y\_Lindelof.srt}.
+
+\end{document}

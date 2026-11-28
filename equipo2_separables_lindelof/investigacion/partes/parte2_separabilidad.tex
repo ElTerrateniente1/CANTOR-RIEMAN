@@ -1,0 +1,171 @@
+% ============================================================ PARTE II
+\part{Espacios separables}
+
+\section{Definición}
+
+\begin{definicion}\label{def:separable}
+Un espacio topológico $X$ es \textbf{separable} si contiene un subconjunto numerable y denso. La \textbf{densidad} de $X$, $d(X)$, es el menor cardinal de un denso (más $\aleph_0$, por convención). Así, $X$ es separable si y sólo si $d(X)=\aleph_0$.
+\end{definicion}
+
+Por la Proposición~\ref{prop:denso}, $X$ es separable si y sólo si existe $D=\{d_1,d_2,\dots\}$ que corta a todo abierto no vacío. En un espacio métrico esto se lee así: \emph{para todo $x\in X$ y todo $\varepsilon>0$ existe $n$ con $d(x,d_n)<\varepsilon$}.
+
+\begin{idea}
+Un espacio es separable cuando una lista numerable de puntos alcanza para aproximar cualquier punto tanto como se quiera. Es la situación de $\R$: cualquier número real se aproxima con decimales finitos, que son racionales. Dicho de otro modo, el espacio tiene un «esqueleto» numerable que llega a todas partes.
+\end{idea}
+
+\begin{cuidado}[Trampa de vocabulario]
+«Separable» \textbf{no} tiene relación con los axiomas de \emph{separación} ($T_0$, $T_1$, Hausdorff, \dots). Un espacio separable puede no separar puntos en absoluto (por ejemplo, la topología indiscreta es separable). Conviene aclararlo en el artículo y en la exposición: es una confusión muy frecuente.
+\end{cuidado}
+
+\begin{historia}
+Fréchet introdujo los espacios métricos en su tesis de 1906 (el nombre «espacio métrico» se debe a Hausdorff). El término «separable» suele atribuirse a esa tesis, aunque algunas fuentes lo vinculan a Hausdorff (1914).
+\end{historia}
+
+\begin{matiz}[Atribución no verificada]
+No pude confirmar con la fuente primaria quién usó primero la palabra «séparable». Si quieren incluir este dato, verifíquenlo en las notas históricas de Engelking (\S1.3 y notas del capítulo 4) o en la tesis de Fréchet, disponible en línea (ver bibliografía). Si no lo verifican, no lo afirmen.
+\end{matiz}
+
+\section{Ejemplos desarrollados}
+
+\begin{ejemplo}[$\R$ es separable: paso a paso]\label{ej:Rsep}
+\textbf{Qué queremos.} Un subconjunto numerable de $\R$ que corte a todo abierto no vacío.\\
+\textbf{Candidato.} $\Q$, que es numerable (Proposición~\ref{prop:numerables}).\\
+\textbf{Paso 1.} Basta probar que $\Q$ corta a todo intervalo $(a,b)$ con $a<b$, porque los intervalos forman una base (Proposición~\ref{prop:denso}(c)).\\
+\textbf{Paso 2.} Como $b-a>0$, por la propiedad arquimediana existe $n\in\N$ con $1/n<b-a$.\\
+\textbf{Paso 3.} Sea $m$ el menor entero con $m>na$ (existe por la propiedad arquimediana y el buen orden). Entonces $m-1\leq na<m$, de donde $a<\frac mn\leq a+\frac1n<b$.\\
+\textbf{Conclusión.} $\frac mn\in\Q\cap(a,b)$; $\Q$ es denso y $\R$ es separable. Igual, $\Q^n$ es denso en $\R^n$ (cada bola contiene un cubo con vértices racionales).
+\end{ejemplo}
+
+\figura[0.9]{f01_densidad_Q}{Densidad de $\Q$: en cualquier ventana, por pequeña que sea, aparecen infinitos racionales.}
+
+\begin{ejemplo}[Un espacio discreto no numerable no es separable]
+En $X$ discreto, cada $\{x\}$ es abierto. Si $D$ es denso, corta a cada $\{x\}$, luego $D=X$. Por tanto $X$ es separable si y sólo si $X$ es numerable. \emph{Moraleja:} los puntos aislados deben estar en todo denso.
+\end{ejemplo}
+
+\begin{ejemplo}[{Topología co-numerable sobre $\R$: no separable}]
+Si $A\subseteq\R$ es numerable, su complemento es abierto, luego $A$ es cerrado y $\cl A=A\neq\R$. Ningún numerable es denso. (Ver Figura~\ref{fig:conumerable}.)
+\end{ejemplo}
+
+\begin{ejemplo}[{Topología cofinita sobre $\R$: separable}]
+Los cerrados son $\R$ y los finitos. Si $A$ es infinito, el único cerrado que lo contiene es $\R$, así que $\cl A=\R$. En particular $\N$ es denso y el espacio es separable. Observen la diferencia con el ejemplo anterior: aquí los cerrados propios son «muy pequeños» (finitos), allí eran «grandes» (numerables).
+\end{ejemplo}
+
+\begin{ejemplo}[Topología del punto particular: separable]\label{ej:pp-sep}
+Sea $X$ no numerable con la topología del punto particular $p$. Todo abierto no vacío contiene a $p$, luego $\{p\}$ es denso: $X$ es separable con un denso de \emph{un solo punto}. Pero el subespacio $X\setminus\{p\}$ tiene topología discreta (sus abiertos son los $\{p,x\}\cap(X\setminus\{p\})=\{x\}$) y es no numerable, luego no es separable. \textbf{La separabilidad no se hereda a subespacios.}
+\end{ejemplo}
+
+\begin{ejemplo}[Espacios de sucesiones: $\ell^p$ sí, $\ell^\infty$ no]\label{ej:linf}
+\textbf{(a)} Para $1\leq p<\infty$, $\ell^p$ es separable: las sucesiones con finitos términos no nulos, todos racionales, forman un conjunto numerable (Proposición~\ref{prop:numerables}(d)) y denso (se truncan las colas, que son pequeñas en norma $p$, y se aproximan los primeros términos por racionales).
+
+\textbf{(b)} $\ell^\infty$ (sucesiones acotadas con la norma del supremo) \emph{no} es separable. Para cada $A\subseteq\N$ sea $\chi_A$ su función característica. Si $A\neq B$, hay un $n$ en uno y no en el otro, y $\norm{\chi_A-\chi_B}_\infty=1$. Las bolas $B(\chi_A,\frac12)$ son disjuntas dos a dos (si $f$ estuviera en dos de ellas, la desigualdad triangular daría $1<\frac12+\frac12$). Hay $\card{\mathcal{P}(\N)}=\cont$ bolas, y un denso debe tener un punto en cada una: no puede ser numerable.
+\end{ejemplo}
+
+\figura[0.95]{f13_ell_infinito}{En $\ell^\infty$ hay $\cont$ bolas abiertas disjuntas de radio $\frac12$; por eso no es separable.}
+
+\begin{ejemplo}[{$C[0,1]$ es separable}]
+Con la norma del supremo, el teorema de aproximación de Weierstrass dice que los polinomios son densos en $C[0,1]$. Cada polinomio se aproxima uniformemente en $[0,1]$ por uno con coeficientes racionales, y estos forman un conjunto numerable. Es un ejemplo importante en análisis funcional.
+\end{ejemplo}
+
+\begin{ejemplo}[La recta de Sorgenfrey es separable]
+Todo abierto básico $[a,b)$ contiene a $(a,b)$, que contiene racionales. Luego $\Q$ es denso en $\Rl$. (Veremos en el Ejemplo~\ref{ej:sorg-no2an} que $\Rl$ no es 2AN.)
+\end{ejemplo}
+
+\begin{ejemplo}[{$[0,\omega_1)$ no es separable}]
+Si $D\subseteq[0,\omega_1)$ es numerable, está acotado por algún $\beta<\omega_1$ (propiedad clave de \S1.3). Entonces $(\beta,\omega_1)$ es un abierto no vacío que no corta a $D$.
+\end{ejemplo}
+
+\section{Propiedades de la separabilidad}
+
+\begin{proposicion}[Imágenes continuas]\label{prop:sep-imagen}
+Si $X$ es separable y $f:X\to Y$ es continua y sobreyectiva, $Y$ es separable.
+\end{proposicion}
+\begin{proof}
+Sea $D$ denso numerable en $X$. Por continuidad, $Y=f(X)=f(\cl D)\subseteq\cl{f(D)}$, así que $f(D)$ es denso, y es numerable por ser imagen de un numerable.
+\end{proof}
+
+\begin{proposicion}[Subespacios abiertos]\label{prop:sep-abierto}
+Si $X$ es separable y $U\subseteq X$ es abierto, $U$ es separable.
+\end{proposicion}
+\begin{proof}
+Sea $D$ denso numerable. Si $W$ es abierto no vacío en $U$, también lo es en $X$ (porque $U$ es abierto), luego $W\cap D\neq\varnothing$, es decir, $W\cap(D\cap U)\neq\varnothing$. Así $D\cap U$ es denso en $U$.
+\end{proof}
+
+\begin{cuidado}[No vale para cerrados]
+Un subespacio \emph{cerrado} de un separable puede no ser separable: en el plano de Sorgenfrey (separable) la antidiagonal $\{(x,-x)\}$ es cerrada y discreta, con $\cont$ puntos (Ejemplo~\ref{ej:sorg-plano}); en el plano de Niemytzki, el eje $x$ es cerrado y discreto. Es justo al revés que para Lindelöf (Proposición~\ref{prop:lin-cerrado}).
+\end{cuidado}
+
+\begin{proposicion}\label{prop:2an-sep}
+Todo espacio 2AN es separable.
+\end{proposicion}
+\begin{proof}
+Sea $\B=\{B_n\}$ una base numerable. Para cada $B_n\neq\varnothing$ elegimos $d_n\in B_n$. $D=\{d_n\}$ es numerable y corta a todo básico no vacío, luego es denso (Proposición~\ref{prop:denso}(c)).
+\end{proof}
+
+\begin{proposicion}[El recíproco vale en espacios métricos]\label{prop:sep-metr-2an}
+Todo espacio métrico separable es 2AN.
+\end{proposicion}
+\begin{proof}
+Sea $D$ denso numerable y $\B=\{B(d,\frac1n):d\in D,\ n\geq1\}$, que es numerable. Dados $U$ abierto y $x\in U$, tomamos $\varepsilon>0$ con $B(x,\varepsilon)\subseteq U$ y $n$ con $\frac2n<\varepsilon$. Por densidad existe $d\in D$ con $d(x,d)<\frac1n$. Entonces $x\in B(d,\frac1n)$ y, si $y\in B(d,\frac1n)$, $d(x,y)<\frac2n<\varepsilon$; es decir, $x\in B(d,\frac1n)\subseteq B(x,\varepsilon)\subseteq U$.
+\end{proof}
+
+\begin{corolario}
+En espacios métricos la separabilidad sí se hereda: todo subespacio de un métrico separable es separable (porque 2AN se hereda).
+\end{corolario}
+
+\begin{proposicion}[Uniones y productos]\label{prop:sep-prod}
+\begin{enumerate}[label=(\alph*)]
+  \item Si $X=\bigcup_n A_n$ y cada subespacio $A_n$ es separable, $X$ es separable.
+  \item Un producto finito o numerable de espacios separables es separable.
+\end{enumerate}
+\end{proposicion}
+\begin{proof}[Idea]
+(a) Si $D_n$ es denso en $A_n$, $D=\bigcup_n D_n$ es numerable y $\cl D\supseteq\cl{D_n}\supseteq A_n$ para todo $n$. (b) Para dos factores, si $D$ y $E$ son densos, $D\times E$ corta a todo rectángulo abierto no vacío $U\times V$. Para una cantidad numerable de factores se fija un punto $x^0$ del producto y se toman los puntos que coinciden con algún elemento de $\prod_{i\leq n}D_i$ en las primeras $n$ coordenadas y con $x^0$ en las demás.
+\end{proof}
+
+\begin{teorema}[Hewitt–Marczewski–Pondiczery]\label{teo:hmp}
+Un producto de a lo sumo $\cont$ espacios separables es separable. Más en general, si $d(X_i)\leq\kappa$ para todo $i$ y $\card{I}\leq2^\kappa$, entonces $d\bigl(\prod_{i\in I}X_i\bigr)\leq\kappa$.
+\end{teorema}
+
+En particular $[0,1]^{\R}$ y $\{0,1\}^{\R}$ son separables, aunque no son 2AN (ni siquiera 1AN). El límite $\cont$ es exacto:
+
+\begin{proposicion}\label{prop:mas-de-c}
+Si $\card{I}>\cont$ y cada $X_i$ tiene dos abiertos no vacíos disjuntos (por ejemplo, si es Hausdorff con al menos dos puntos), entonces $\prod_{i\in I}X_i$ no es separable.
+\end{proposicion}
+\begin{proof}
+Supongamos que $D$ es denso numerable. Para cada $i$ elegimos abiertos no vacíos disjuntos $U_i,V_i\subseteq X_i$ y definimos $A_i=D\cap\pi_i^{-1}(U_i)\subseteq D$. Si $i\neq j$, el abierto $\pi_i^{-1}(U_i)\cap\pi_j^{-1}(V_j)$ es no vacío, luego contiene un $d\in D$, que está en $A_i$ pero no en $A_j$ (su coordenada $j$ está en $V_j$, disjunto de $U_j$). Así $i\mapsto A_i$ es inyectiva de $I$ en $\mathcal{P}(D)$, y $\card I\leq2^{\aleph_0}=\cont$, contradicción.
+\end{proof}
+
+\begin{proposicion}[Separable implica ccc]\label{prop:ccc}
+Si $X$ es separable, toda familia de abiertos no vacíos disjuntos dos a dos es numerable (se dice que $X$ cumple la \emph{condición de cadena numerable}, ccc). El recíproco es falso: la topología co-numerable sobre $\R$ es ccc (dos abiertos no vacíos siempre se cortan) y no es separable.
+\end{proposicion}
+\begin{proof}
+Si $\{W_i\}$ son abiertos disjuntos no vacíos y $D$ es denso numerable, elegimos $d_i\in W_i\cap D$. Los $d_i$ son distintos porque los $W_i$ son disjuntos, así que $i\mapsto d_i$ es inyectiva en $D$.
+\end{proof}
+
+\begin{proposicion}[Límites de cardinalidad]\label{prop:cotas-sep}
+Sea $X$ separable.
+\begin{enumerate}[label=(\alph*)]
+  \item Hay a lo sumo $\cont$ funciones continuas $X\to\R$.
+  \item (Pospíšil) Si $X$ es Hausdorff, $\card X\leq2^{\cont}$.
+\end{enumerate}
+\end{proposicion}
+\begin{proof}
+(a) Dos funciones continuas con valores en un Hausdorff que coinciden en un denso $D$ son iguales; luego $f\mapsto f|_D$ es inyectiva en $\R^{D}$, que tiene $\cont^{\aleph_0}=\cont$ elementos. (b) La función $x\mapsto\{U\cap D: U\text{ entorno abierto de }x\}\in\mathcal{P}(\mathcal{P}(D))$ es inyectiva cuando $X$ es Hausdorff (si $x\neq y$ tienen entornos disjuntos $U,V$, ningún entorno $W$ de $y$ cumple $W\cap D=U\cap D$, porque $W\cap V$ es un abierto no vacío que corta a $D$ fuera de $U$).
+\end{proof}
+
+\begin{lema}[Lema de Jones, 1937]\label{lem:jones}
+Si $X$ es separable y normal y $F\subseteq X$ es cerrado y discreto, entonces $2^{\card F}\leq\cont$; en particular $\card F<\cont$.
+\end{lema}
+\begin{proof}
+Para cada $A\subseteq F$, la función que vale $1$ en $A$ y $0$ en $F\setminus A$ es continua en $F$ (porque $F$ es discreto). Como $F$ es cerrado y $X$ normal, por Tietze se extiende a $f_A:X\to[0,1]$ continua. Si $A\neq B$, $f_A\neq f_B$. Por la Proposición~\ref{prop:cotas-sep}(a), $2^{\card F}\leq\cont=2^{\aleph_0}$, y por Cantor $\card F<2^{\card F}\leq\cont$.
+\end{proof}
+
+\figura[0.92]{f22_lema_jones}{Esquema de la demostración del lema de Jones.}
+
+\begin{corolario}
+El plano de Sorgenfrey y el plano de Niemytzki no son normales: ambos son separables y tienen cerrados discretos de cardinal $\cont$.
+\end{corolario}
+
+\begin{revista}
+Para el apartado «Propiedades» del artículo, una buena selección sobre separabilidad es: (1) la imagen continua de un separable es separable, con su demostración de dos líneas; (2) 2AN $\Rightarrow$ separable, y el recíproco en espacios métricos. El lema de Jones es ideal para quien quiera mostrar un resultado más profundo en la exposición.
+\end{revista}

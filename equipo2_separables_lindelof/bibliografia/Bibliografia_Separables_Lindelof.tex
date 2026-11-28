@@ -1,0 +1,310 @@
+\documentclass[11pt]{article}
+\usepackage{estilo_equipo2}
+\hypersetup{pdftitle={Bibliografía: espacios separables y de Lindelöf},pdfauthor={Equipo 2 - Explorando la Topología}}
+\usepackage{pifont,needspace}
+\newcommand{\ver}{\textcolor{teal}{\ding{51}\,verificada en línea}}
+\newcommand{\mem}{\textcolor{naranja}{\ding{115}\,datos de memoria: verificar}}
+\newcommand{\parc}{\textcolor{oro!70!black}{\ding{108}\,parcialmente verificada}}
+\newenvironment{fuente}[1]{\par\medskip\noindent\begin{minipage}{\linewidth}\textbf{#1}\par\smallskip\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=1pt]}{\end{itemize}\end{minipage}\par}
+
+\begin{document}
+
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-7cm]current page.north east);
+  \fill[teal] ([yshift=-7cm]current page.north west) rectangle ([yshift=-7.3cm]current page.north east);
+  \node[anchor=north west,text=white,font=\sffamily\small] at ([xshift=2.5cm,yshift=-1.6cm]current page.north west)
+    {REVISTA «EXPLORANDO LA TOPOLOGÍA» \,·\, EQUIPO 2};
+  \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{28}{34}\selectfont,align=left]
+    at ([xshift=2.5cm,yshift=-2.5cm]current page.north west) {Bibliografía para la investigación};
+  \node[anchor=north west,text=oro,font=\sffamily\fontsize{16}{21}\selectfont,align=left]
+    at ([xshift=2.5cm,yshift=-4.2cm]current page.north west)
+    {Espacios separables y de Lindelöf:\\ fuentes comentadas, ruta de lectura y formato de cita};
+\end{tikzpicture}
+\vspace*{7.4cm}
+
+\section*{Cómo leer este documento}
+Cada fuente indica \emph{qué leer}, \emph{para qué sirve} y su \emph{nivel} (básico, intermedio, avanzado). Además lleva una marca sobre la verificación de sus datos bibliográficos:
+
+\begin{itemize}
+  \item \ver: autor, título, revista o editorial, volumen y páginas contrastados en noviembre de 2026 con el sitio de la editorial (AMS, Project Euclid, arXiv) o con catálogos académicos.
+  \item \parc: los datos principales están contrastados, pero algún detalle (páginas, año de una edición o traducción) no.
+  \item \mem: datos de memoria, con alto grado de confianza pero sin contrastar en esta revisión. Antes de incluirlos en la revista, confirmen editorial, año y edición en el catálogo de la biblioteca o en la portada del libro.
+\end{itemize}
+
+\begin{cuidado}[Regla de oro]
+Citen sólo lo que hayan consultado. Si una idea la tomaron de esta guía o de una página web, busquen el resultado en uno de los libros y citen el libro. No incluyan ISBN, DOI ni páginas que no hayan comprobado ustedes mismos.
+\end{cuidado}
+
+\vfill
+{\sffamily\small\color{navy}Topología General — Universidad de Panamá \quad·\quad Versión de noviembre de 2026}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{Ruta de lectura recomendada}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X l@{}}
+\toprule
+\textbf{Etapa} & \textbf{Qué leer} & \textbf{Tiempo aprox.}\\ \midrule
+1. Fundamentos & Munkres §12--13 (topologías y bases), §16--17 (subespacios, cerrados, clausura); o Casarrubias–Tamariz, capítulos iniciales. & 3--4 h\\
+2. Núcleo del tema & Munkres §30 (axiomas de numerabilidad, separable, Lindelöf, recta y plano de Sorgenfrey) y ejercicios de §30. Willard, capítulo de numerabilidad. & 4--5 h\\
+3. Ejemplos & Steen y Seebach: buscar por nombre «Countable complement topology», «Particular point topology», «Excluded point topology», «Right half-open interval topology» (Sorgenfrey), «Niemytzki's tangent disc topology», «Ordinal space». Contrastar con $\pi$-Base. & 2--3 h\\
+4. Profundización & Engelking §1.3 y §3.8 (con sus notas históricas); Munkres §32 y §41 (normalidad, paracompacidad). & 3--4 h\\
+5. Frontera (opcional) & Hodel y Roitman en el \emph{Handbook}; Moore (2006), introducción; panorama de Tall (2011). & 2 h\\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Qué fuente usar en cada sección del artículo}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Sección del artículo} & \textbf{Fuentes recomendadas}\\ \midrule
+Introducción y contexto histórico & MacTutor (Lindelöf, Fréchet); Lindelöf (1903); notas históricas de Engelking.\\
+Definiciones & Munkres §30; Willard; Engelking §1.3 y §3.8; Casarrubias–Tamariz (para la terminología en español).\\
+Ejemplos & Munkres §30 (Sorgenfrey); Steen y Seebach; $\pi$-Base.\\
+Propiedades y teoremas & Munkres §30, §32; Engelking §2.3 (productos, Hewitt–Marczewski–Pondiczery), §3.8; Willard.\\
+Desafío & Ejercicios de Munkres §30 y §32; Arhangel'skii–Ponomarev (problemas resueltos).\\
+Cierre con perspectiva & Moore (2006); Roitman (1984); Tall (2011); Gauld (2014).\\ \bottomrule
+\end{tabularx}
+\end{center}
+
+% ============================================================
+\section{Libros de texto básicos}
+
+\begin{fuente}{Munkres, J. R. (2000). \emph{Topology} (2.ª ed.). Prentice Hall.}
+  \item \textbf{Qué leer:} §30 «The Countability Axioms» (definiciones de 1AN, 2AN, separable y Lindelöf; Teorema 30.3: 2AN implica Lindelöf y separable; ejemplos de $\R_\ell$ y $\R_\ell^2$); §31--32 (separación, normalidad; regular + base numerable $\Rightarrow$ normal); §41 (paracompacidad; regular + Lindelöf $\Rightarrow$ paracompacto).
+  \item \textbf{Para qué:} es el texto más usado en cursos de pregrado; su notación es la referencia natural para la revista.
+  \item \textbf{Traducción:} \emph{Topología} (2.ª ed.), Pearson Educación, Madrid (c.~2002).
+  \item \textbf{Nivel:} básico–intermedio. \hfill \parc{} (números de teorema y año de la traducción)
+\end{fuente}
+
+\begin{fuente}{Willard, S. (2004). \emph{General Topology}. Dover. (Original: Addison-Wesley, 1970.)}
+  \item \textbf{Qué leer:} capítulos sobre axiomas de numerabilidad (espacios 1AN y 2AN, separables y de Lindelöf) y sobre compacidad; las notas y problemas al final de cada sección.
+  \item \textbf{Para qué:} definiciones muy cuidadas y gran colección de ejercicios con contraejemplos.
+  \item \textbf{Nivel:} intermedio. \hfill \mem
+\end{fuente}
+
+\begin{fuente}{Casarrubias Segura, F. y Tamariz Mascarúa, Á. (2015). \emph{Elementos de Topología General}. Sociedad Matemática Mexicana.}
+  \item \textbf{Qué leer:} capítulos de axiomas de numerabilidad y de compacidad (incluye espacios de Lindelöf).
+  \item \textbf{Para qué:} fuente rigurosa \textbf{en español}, útil para fijar la terminología de la revista. Los catálogos de la UNAM registran ediciones de 2012, 2015 y 2019 (ISBN de la de 2015: 9786070266775, según el catálogo SIIA-UNAM).
+  \item \textbf{Nivel:} básico–intermedio. \hfill \parc{} (la editorial está confirmada para la ed.~2015)
+\end{fuente}
+
+\begin{fuente}{García Máynez, A. y Tamariz Mascarúa, Á. (1988). \emph{Topología General}. Porrúa.}
+  \item \textbf{Para qué:} texto clásico en español que figura en programas de posgrado de la UNAM.
+  \item \textbf{Nivel:} intermedio. \hfill \parc
+\end{fuente}
+
+\begin{fuente}{Kelley, J. L. (1955). \emph{General Topology}. Van Nostrand. (Reimpr.: Springer, GTM 27, 1975.)}
+  \item \textbf{Para qué:} clásico; útil para la formulación con cerrados y para la visión desde redes y filtros.
+  \item \textbf{Nivel:} intermedio–avanzado. \hfill \mem
+\end{fuente}
+
+\begin{fuente}{Dugundji, J. (1966). \emph{Topology}. Allyn and Bacon.}
+  \item \textbf{Para qué:} tratamiento sólido de compacidad, Lindelöf y paracompacidad.
+  \item \textbf{Nivel:} intermedio. \hfill \mem
+\end{fuente}
+
+\begin{fuente}{Lipschutz, S. (1965). \emph{Schaum's Outline of General Topology}. McGraw-Hill. (Traducción: \emph{Topología general}, Serie Schaum, McGraw-Hill.)}
+  \item \textbf{Para qué:} ejercicios resueltos en español para practicar las definiciones básicas. No trata a fondo la propiedad de Lindelöf.
+  \item \textbf{Nivel:} básico. \hfill \mem
+\end{fuente}
+
+% ============================================================
+\section{Contraejemplos y bases de datos}
+
+\begin{fuente}{Steen, L. A. y Seebach, J. A. (1995). \emph{Counterexamples in Topology}. Dover. (2.ª ed.: Springer, 1978.)}
+  \item \textbf{Qué leer:} los ejemplos por nombre (la numeración puede variar entre ediciones): topología co-numerable, del punto particular, del punto excluido, cofinita, intervalo semiabierto (Sorgenfrey), discos tangentes de Niemytzki, espacios ordinales, recta larga. Al final del libro hay tablas que indican qué propiedades tiene cada ejemplo.
+  \item \textbf{Para qué:} es \emph{la} fuente de contraejemplos; ideal para verificar que un ejemplo es (o no) separable o Lindelöf.
+  \item \textbf{Nivel:} intermedio. \hfill \mem
+\end{fuente}
+
+\begin{fuente}{$\pi$-Base: base de datos comunitaria de espacios topológicos. \url{https://topology.pi-base.org}}
+  \item \textbf{Para qué:} permite buscar espacios por propiedades (por ejemplo, «separable y no Lindelöf») y muestra las demostraciones de cada afirmación con referencias. Muy útil para contrastar ejemplos.
+  \item \textbf{Nivel:} todos. Úsenla para verificar y citen la fuente primaria que indique. \hfill \mem
+\end{fuente}
+
+% ============================================================
+\section{Textos avanzados y obras de referencia}
+
+\begin{fuente}{Engelking, R. (1989). \emph{General Topology} (ed. revisada y completada). Heldermann Verlag (Sigma Series in Pure Mathematics 6).}
+  \item \textbf{Qué leer:} §1.3 (densidad y separabilidad), §2.3 (productos; teorema de Hewitt–Marczewski–Pondiczery), §3.8 «Lindelöf spaces», §5.1 (paracompacidad) y las \emph{notas históricas} al final de cada sección.
+  \item \textbf{Para qué:} la referencia enciclopédica de la topología general; la más precisa para enunciados y atribuciones.
+  \item \textbf{Nivel:} avanzado. \hfill \mem
+\end{fuente}
+
+\begin{fuente}{Arhangel'skii, A. V. y Ponomarev, V. I. (1984). \emph{Fundamentals of General Topology: Problems and Exercises}. D. Reidel.}
+  \item \textbf{Para qué:} problemas con soluciones; buena fuente para el desafío.
+  \item \textbf{Nivel:} intermedio–avanzado. \hfill \mem
+\end{fuente}
+
+\begin{fuente}{Kunen, K. y Vaughan, J. E. (eds.) (1984). \emph{Handbook of Set-Theoretic Topology}. North-Holland.}
+  \item \textbf{Qué leer:} Hodel, R., «Cardinal functions I» (funciones cardinales y cotas de cardinalidad); Roitman, J., «Basic S and L» (panorama del problema S y L antes de Moore).
+  \item \textbf{Nivel:} avanzado. \hfill \mem{} (páginas de cada capítulo)
+\end{fuente}
+
+\begin{fuente}{Juhász, I. (1980). \emph{Cardinal Functions in Topology — Ten Years Later}. Mathematical Centre Tracts 123, Mathematisch Centrum, Ámsterdam.}
+  \item \textbf{Para qué:} referencia estándar sobre funciones cardinales ($d$, $L$, $w$, $hd$, $hL$, \dots).
+  \item \textbf{Nivel:} avanzado. \hfill \mem
+\end{fuente}
+
+\begin{fuente}{Hart, K. P., Nagata, J. y Vaughan, J. E. (eds.) (2004). \emph{Encyclopedia of General Topology}. Elsevier.}
+  \item \textbf{Para qué:} artículos breves y actualizados sobre cada noción; buena puerta de entrada a la literatura.
+  \item \textbf{Nivel:} intermedio–avanzado. \hfill \mem
+\end{fuente}
+
+\begin{fuente}{Todorčević, S. (1989). \emph{Partition Problems in Topology}. Contemporary Mathematics 84, American Mathematical Society.}
+  \item \textbf{Para qué:} exposición de los métodos de Todorčević, incluido el problema S y L.
+  \item \textbf{Nivel:} investigación. \hfill \mem
+\end{fuente}
+
+\begin{fuente}{van Mill, J. y Reed, G. M. (eds.) (1990). \emph{Open Problems in Topology}. North-Holland. — Pearl, E. (ed.) (2007). \emph{Open Problems in Topology II}. Elsevier.}
+  \item \textbf{Para qué:} colecciones de problemas abiertos; ahí se puede comprobar el estado de las preguntas sobre espacios de Lindelöf.
+  \item \textbf{Nivel:} investigación. \hfill \mem
+\end{fuente}
+
+\begin{fuente}{Lee, J. M. (2011). \emph{Introduction to Topological Manifolds} (2.ª ed.). Springer (GTM 202).}
+  \item \textbf{Para qué:} explica por qué las variedades se definen con 2AN, y las consecuencias (particiones de la unidad).
+  \item \textbf{Nivel:} intermedio. \hfill \mem
+\end{fuente}
+
+\begin{fuente}{Gauld, D. (2014). \emph{Non-metrisable Manifolds}. Springer.}
+  \item \textbf{Para qué:} equivalencias para variedades (metrizable $\Leftrightarrow$ Lindelöf $\Leftrightarrow$ 2AN, \dots); recta larga y superficie de Prüfer.
+  \item \textbf{Nivel:} avanzado. \hfill \mem
+\end{fuente}
+
+% ============================================================
+\section{Artículos originales e históricos}
+
+\begin{fuente}{Lindelöf, E. (1903). Sur quelques points de la théorie des ensembles. \emph{Comptes Rendus de l'Académie des Sciences de Paris}, 137, 697--700.}
+  \item \textbf{Para qué:} el origen del lema de Lindelöf (para subconjuntos de $\R^n$, en el contexto de los puntos de condensación). Se puede consultar en Gallica (Biblioteca Nacional de Francia), en los volúmenes digitalizados de los \emph{Comptes Rendus}.
+  \item \textbf{Nivel:} histórico (en francés). \hfill \ver{} (volumen y páginas)
+\end{fuente}
+
+\begin{fuente}{Fréchet, M. (1906). Sur quelques points du calcul fonctionnel. \emph{Rendiconti del Circolo Matematico di Palermo}, 22, 1--74.}
+  \item \textbf{Para qué:} tesis en la que se introducen los espacios métricos. Copia digital: \url{https://zenodo.org/records/1428464}.
+  \item \textbf{Nivel:} histórico. \hfill \parc{} (título, año y copia verificados; volumen y páginas de memoria)
+\end{fuente}
+
+\begin{fuente}{Hausdorff, F. (1914). \emph{Grundzüge der Mengenlehre}. Veit, Leipzig.}
+  \item \textbf{Para qué:} primera axiomatización de los espacios topológicos (con entornos) y axiomas de numerabilidad.
+  \item \textbf{Nivel:} histórico. \hfill \mem
+\end{fuente}
+
+\begin{fuente}{Urysohn, P. (1925). Zum Metrisationsproblem. \emph{Mathematische Annalen}, 94, 309--315. — Tychonoff, A. (1926). Über einen Metrisationssatz von P. Urysohn. \emph{Mathematische Annalen}, 95, 139--142.}
+  \item \textbf{Para qué:} teorema de metrización (regular + 2AN $\Rightarrow$ metrizable).
+  \item \textbf{Nivel:} histórico. \hfill \mem
+\end{fuente}
+
+\begin{fuente}{Alexandroff, P. y Urysohn, P. (1929). Mémoire sur les espaces topologiques compacts. \emph{Verhandelingen der Koninklijke Akademie van Wetenschappen te Amsterdam}, Afd. Natuurkunde, Sectie 1, 14(1), 1--96.}
+  \item \textbf{Para qué:} la memoria fundacional de la compacidad con cubiertas abiertas; contiene el problema de cardinalidad resuelto por Arhangel'skii.
+  \item \textbf{Nivel:} histórico. \hfill \parc{} (publicación y volumen verificados; páginas de memoria)
+\end{fuente}
+
+\begin{fuente}{Jones, F. B. (1937). Concerning normal and completely normal spaces. \emph{Bulletin of the American Mathematical Society}, 43(10), 671--677. DOI: 10.1090/S0002-9904-1937-06622-5.}
+  \item \textbf{Para qué:} origen del lema de Jones (separable + normal limita los cerrados discretos) y de la conjetura de los espacios de Moore normales.
+  \item \textbf{Nivel:} intermedio–avanzado. \hfill \ver
+\end{fuente}
+
+\begin{fuente}{Pondiczery, E. S. (1944). Power problems in abstract spaces. \emph{Duke Mathematical Journal}, 11, 835--837. — Hewitt, E. (1946). A remark on density characters. \emph{Bull. Amer. Math. Soc.}, 52, 641--643. — Marczewski, E. (1947). Séparabilité et multiplication cartésienne des espaces topologiques. \emph{Fundamenta Mathematicae}, 34, 127--143.}
+  \item \textbf{Para qué:} teorema de Hewitt–Marczewski–Pondiczery sobre la densidad de los productos.
+  \item \textbf{Nivel:} avanzado. \hfill \parc{} (Pondiczery y Hewitt verificados; Marczewski de memoria)
+\end{fuente}
+
+\begin{fuente}{Sorgenfrey, R. H. (1947). On the topological product of paracompact spaces. \emph{Bulletin of the American Mathematical Society}, 53, 631--632. DOI: 10.1090/S0002-9904-1947-08858-3.}
+  \item \textbf{Para qué:} introduce el plano de Sorgenfrey para mostrar que el producto de paracompactos (en particular, de Lindelöf) puede no serlo.
+  \item \textbf{Nivel:} intermedio. \hfill \ver
+\end{fuente}
+
+\begin{fuente}{Stone, A. H. (1948). Paracompactness and product spaces. \emph{Bulletin of the American Mathematical Society}, 54(10), 977--982.}
+  \item \textbf{Para qué:} demuestra, entre otras cosas, que $\N^{\omega_1}$ no es normal.
+  \item \textbf{Nivel:} avanzado. \hfill \parc{} (título, año y volumen verificados; páginas de memoria)
+\end{fuente}
+
+\begin{fuente}{Michael, E. (1963). The product of a normal space and a metric space need not be normal. \emph{Bulletin of the American Mathematical Society}, 69(3), 375--376.}
+  \item \textbf{Para qué:} la recta de Michael; punto de partida del problema de Michael.
+  \item \textbf{Nivel:} avanzado. \hfill \ver
+\end{fuente}
+
+\begin{fuente}{Arhangel'skii, A. V. (1969). On the cardinality of bicompacta satisfying the first axiom of countability. \emph{Soviet Mathematics Doklady}, 10, 951--955. (Original ruso: \emph{Doklady Akademii Nauk SSSR}, 187, 967--970.)}
+  \item \textbf{Para qué:} $\card X\leq2^{L(X)\chi(X)}$ para Hausdorff; resuelve el problema de Alexandroff–Urysohn (1923).
+  \item \textbf{Nivel:} avanzado. \hfill \ver
+\end{fuente}
+
+\begin{fuente}{Todorčević, S. (1983). Forcing positive partition relations. \emph{Transactions of the American Mathematical Society}, 280(2), 703--720. DOI: 10.1090/S0002-9947-1983-0716846-0.}
+  \item \textbf{Para qué:} relaciones de partición forzadas sobre $\omega_1$, aplicadas a problemas topológicos; se le atribuye el resultado «PFA implica que no hay espacios S», también expuesto en su libro de 1989.
+  \item \textbf{Nivel:} investigación. \hfill \parc{} (datos verificados; que el teorema sobre espacios S esté en este artículo y no en uno posterior, no confirmado)
+\end{fuente}
+
+\begin{fuente}{Dow, A. (1988). An introduction to applications of elementary submodels to topology. \emph{Topology Proceedings}, 13, 17--72.}
+  \item \textbf{Para qué:} demostración moderna del teorema de Arhangel'skii con submodelos elementales.
+  \item \textbf{Nivel:} investigación. \hfill \parc
+\end{fuente}
+
+\begin{fuente}{Moore, J. T. (1999). Some of the combinatorics related to Michael's problem. \emph{Proceedings of the American Mathematical Society}, 127(8), 2459--2467. DOI: 10.1090/S0002-9939-99-04808-X.}
+  \item \textbf{Para qué:} construcción de espacios de Michael bajo $\mathfrak d=\operatorname{cov}(\mathcal M)$.
+  \item \textbf{Nivel:} investigación. \hfill \ver
+\end{fuente}
+
+\begin{fuente}{Moore, J. T. (2006). A solution to the L space problem. \emph{Journal of the American Mathematical Society}, 19(3), 717--736. DOI: 10.1090/S0894-0347-05-00517-5. Preprint: \url{https://arxiv.org/abs/math/0501524}.}
+  \item \textbf{Para qué:} construcción en ZFC de un espacio L (hereditariamente Lindelöf, regular, no separable). La introducción es accesible y sirve para el cierre del artículo.
+  \item \textbf{Nivel:} investigación. \hfill \ver
+\end{fuente}
+
+\begin{fuente}{Tall, F. D. (2011). Set-theoretic problems concerning Lindelöf spaces. \emph{Questions and Answers in General Topology}, 29. Preprint: \url{https://arxiv.org/abs/1104.2796}.}
+  \item \textbf{Para qué:} panorama de problemas abiertos sobre espacios de Lindelöf (incluido el problema de Michael).
+  \item \textbf{Nivel:} investigación. \hfill \parc{} (preprint y título verificados; autoría, revista y número de memoria)
+\end{fuente}
+
+% ============================================================
+\section{Recursos en línea complementarios}
+
+\begin{itemize}
+  \item \textbf{MacTutor History of Mathematics} (Universidad de St Andrews): biografías de Ernst Lindelöf (\url{https://mathshistory.st-andrews.ac.uk/Biographies/Lindelof/}) y de Maurice Fréchet (\url{https://mathshistory.st-andrews.ac.uk/Biographies/Frechet/}). \ver
+  \item \textbf{Encyclopedia of Mathematics} (Springer–EMS), \url{https://encyclopediaofmath.org}: buscar «Lindelöf space» y «Separable space». Entradas breves y rigurosas.
+  \item \textbf{nLab}, \url{https://ncatlab.org}: entradas sobre espacios de Lindelöf y separables con enfoque moderno.
+  \item \textbf{Dan Ma's Topology Blog}, \url{https://dantopology.wordpress.com}: entradas detalladas sobre la recta de Sorgenfrey, la recta de Michael y los espacios de Lindelöf. Es un blog: úsenlo para entender y citen la fuente primaria.
+  \item \textbf{Wikipedia}: útil sólo para orientarse. No es una fuente citable en un trabajo académico.
+\end{itemize}
+
+% ============================================================
+\section{Cómo citar: ejemplos en formato APA 7}
+
+Elijan un formato con todo el grupo para que la revista sea uniforme. En matemáticas también es habitual el estilo AMS; lo importante es la coherencia.
+
+\paragraph{Libro.}
+Munkres, J. R. (2000). \emph{Topology} (2.ª ed.). Prentice Hall.
+
+\paragraph{Libro traducido.}
+Munkres, J. R. (2002). \emph{Topología} (2.ª ed.). Pearson Educación. \hfill\textit{(verificar año en la portada)}
+
+\paragraph{Capítulo en libro editado.}
+Roitman, J. (1984). Basic S and L. En K. Kunen y J. E. Vaughan (Eds.), \emph{Handbook of Set-Theoretic Topology} (pp.~xx--yy). North-Holland. \hfill\textit{(completar páginas)}
+
+\paragraph{Artículo con DOI.}
+Moore, J. T. (2006). A solution to the L space problem. \emph{Journal of the American Mathematical Society, 19}(3), 717--736. \url{https://doi.org/10.1090/S0894-0347-05-00517-5}
+
+\paragraph{Recurso web.}
+O'Connor, J. J. y Robertson, E. F. (s.f.). \emph{Ernst Leonard Lindelöf}. MacTutor History of Mathematics. Universidad de St Andrews. \url{https://mathshistory.st-andrews.ac.uk/Biographies/Lindelof/}
+
+\needspace{12\baselineskip}
+\section{Lista mínima sugerida para el artículo}
+
+Para un artículo breve de revista bastan cinco o seis referencias bien elegidas:
+\begin{enumerate}
+  \item Munkres (2000), o su traducción.
+  \item Willard (2004) o Engelking (1989).
+  \item Steen y Seebach (1995).
+  \item Casarrubias Segura y Tamariz Mascarúa (2015).
+  \item Lindelöf (1903) o la biografía de MacTutor, para la nota histórica.
+  \item Sorgenfrey (1947) si usan el plano de Sorgenfrey; Moore (2006) si mencionan los espacios L en el cierre.
+\end{enumerate}
+
+\end{document}

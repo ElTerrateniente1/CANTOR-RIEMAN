@@ -1,0 +1,215 @@
+% ============================================================ PARTE III
+\part{Espacios de Lindelöf}
+
+\section{Definición y formulaciones equivalentes}
+
+\begin{definicion}\label{def:lindelof}
+Un espacio topológico $X$ es \textbf{de Lindelöf} si toda cubierta abierta de $X$ tiene una subcubierta numerable. El \textbf{número de Lindelöf} $L(X)$ es el menor cardinal $\kappa\geq\aleph_0$ tal que toda cubierta abierta tiene una subcubierta de cardinal $\leq\kappa$. Así, $X$ es Lindelöf si y sólo si $L(X)=\aleph_0$.
+\end{definicion}
+
+\begin{idea}
+La compacidad dice: \emph{cualquier} forma de cubrir el espacio con abiertos se puede reducir a \emph{finitos} abiertos. Lindelöf es la versión debilitada: siempre se puede reducir a una cantidad \emph{numerable}. Por eso se le llama a veces «compacidad numerable» (no confundir con «numerablemente compacto», que es otra cosa: ver Proposición~\ref{prop:comp-lin-numcomp}).
+\end{idea}
+
+\begin{proposicion}[Lindelöf para subconjuntos]\label{prop:lin-relativo}
+Un subconjunto $A\subseteq X$, con la topología de subespacio, es Lindelöf si y sólo si toda familia de abiertos \emph{de $X$} que cubre $A$ tiene una subfamilia numerable que cubre $A$.
+\end{proposicion}
+\begin{proof}[Idea]
+Los abiertos de $A$ son de la forma $U\cap A$ con $U$ abierto en $X$; una familia $\{U_i\}$ cubre $A$ si y sólo si $\{U_i\cap A\}$ es una cubierta abierta de $A$.
+\end{proof}
+
+\begin{proposicion}[Formulación con cerrados]\label{prop:pin}
+Una familia de conjuntos tiene la \emph{propiedad de la intersección numerable} si toda subfamilia numerable tiene intersección no vacía. $X$ es Lindelöf si y sólo si toda familia de cerrados con la propiedad de la intersección numerable tiene intersección no vacía.
+\end{proposicion}
+\begin{proof}[Idea]
+Se pasa a complementos: $\{F_i\}$ cerrados tiene intersección vacía si y sólo si $\{X\setminus F_i\}$ es una cubierta abierta; y una subfamilia numerable de cerrados tiene intersección vacía si y sólo si los complementos correspondientes forman una subcubierta numerable.
+\end{proof}
+
+\begin{historia}[Ernst Lindelöf (1870--1946)]
+Matemático finlandés, profesor en Helsinki desde 1903; también se le recuerda por el teorema de Picard–Lindelöf (existencia y unicidad para ecuaciones diferenciales) y el principio de Phragmén–Lindelöf (análisis complejo). En la nota «Sur quelques points de la théorie des ensembles» (\emph{Comptes Rendus} 137, 1903, pp.~697--700) probó, para subconjuntos de $\R^n$, que de toda familia de abiertos se puede extraer una subfamilia numerable con la misma unión. El contexto era la teoría de Cantor–Bendixson de los puntos de condensación (ver Proposición~\ref{prop:condensacion}). Más tarde el nombre pasó a designar la propiedad general.
+\end{historia}
+
+\begin{matiz}
+Fechas de vida y nota de 1903: verificadas (MacTutor; referencia bibliográfica de la nota en la literatura historiográfica). \emph{No verificado:} quién acuñó la expresión «espacio de Lindelöf». Suele asociarse a la escuela de Alexandroff y Urysohn (década de 1920), pero no encontré la fuente primaria. No lo afirmen sin comprobarlo.
+\end{matiz}
+
+\section{Ejemplos desarrollados}
+
+\begin{ejemplo}[Ejemplos inmediatos]
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Todo espacio numerable es Lindelöf:} dada una cubierta abierta, se elige para cada punto un miembro que lo contenga; resultan a lo sumo numerables miembros.
+  \item \textbf{Todo compacto es Lindelöf} (finito es, en particular, numerable). Así $[0,1]$, el conjunto de Cantor, la esfera $S^2$, $[0,\omega_1]$, y cualquier espacio con la topología cofinita son Lindelöf.
+  \item \textbf{Todo espacio $\sigma$-compacto} (unión numerable de compactos) es Lindelöf: cada compacto requiere finitos miembros de la cubierta, y una unión numerable de familias finitas es numerable. Por ejemplo, $\R=\bigcup_n[-n,n]$ y $\R^n$.
+\end{enumerate}
+\end{ejemplo}
+
+\begin{teorema}[Lema de Lindelöf]\label{teo:lema-lindelof}
+Todo espacio 2AN es Lindelöf. En particular $\R^n$ y todos sus subespacios son Lindelöf.
+\end{teorema}
+\begin{proof}[Demostración paso a paso]
+Sea $\B$ una base numerable y $\U$ una cubierta abierta de $X$.
+\begin{enumerate}
+  \item Sea $\B'=\{B\in\B: B\subseteq U\text{ para algún }U\in\U\}$. Es numerable por ser subfamilia de $\B$.
+  \item Para cada $B\in\B'$ elegimos un $U_B\in\U$ con $B\subseteq U_B$. La familia $\{U_B:B\in\B'\}$ es numerable.
+  \item \emph{Cubre $X$:} si $x\in X$, hay $U\in\U$ con $x\in U$; como $\B$ es base, hay $B\in\B$ con $x\in B\subseteq U$. Entonces $B\in\B'$ y $x\in B\subseteq U_B$.
+\end{enumerate}
+Para subespacios de $\R^n$: 2AN se hereda (Proposición~\ref{prop:1an2an}).
+\end{proof}
+
+\figura[0.88]{f02_lindelof_R}{El mecanismo del lema de Lindelöf en $\R$: los intervalos con extremos racionales «filtran» cualquier cubierta.}
+
+\begin{ejemplo}[Un discreto no numerable no es Lindelöf]
+La cubierta $\{\{x\}:x\in X\}$ es abierta y ningún miembro es prescindible (cada $x$ está sólo en $\{x\}$). Toda subcubierta es la cubierta entera, que es no numerable.
+\end{ejemplo}
+
+\begin{ejemplo}[Topología co-numerable sobre $\R$: Lindelöf, paso a paso]\label{ej:conum-lin}
+Sea $\U$ una cubierta abierta. \textbf{Paso 1:} elegimos $U_0\in\U$ no vacío (existe porque $\U$ cubre $\R\neq\varnothing$). \textbf{Paso 2:} por definición de la topología, $\R\setminus U_0$ es numerable: $\R\setminus U_0=\{x_1,x_2,\dots\}$. \textbf{Paso 3:} para cada $n$ elegimos $U_n\in\U$ con $x_n\in U_n$. \textbf{Conclusión:} $\{U_0,U_1,U_2,\dots\}$ es una subcubierta numerable. Junto con el ejemplo correspondiente de la Parte II: \emph{es Lindelöf y no es separable}.
+\end{ejemplo}
+
+\begin{figure}[H]\centering\includegraphics[width=0.95\linewidth]{f09_conumerable}\caption{Topología co-numerable: Lindelöf (izquierda) pero no separable (derecha).}\label{fig:conumerable}\end{figure}
+
+\begin{ejemplo}[Topología del punto excluido: compacta y no separable]
+Sea $X$ no numerable con la topología del punto excluido $p$. El único abierto que contiene a $p$ es $X$, así que toda cubierta abierta contiene a $X$: $\{X\}$ es subcubierta finita y $X$ es compacto (luego Lindelöf). Los cerrados no vacíos son los que contienen a $p$; si $A$ es numerable y no vacío, $\cl A=A\cup\{p\}$, que es numerable, así que $X$ no es separable.
+\end{ejemplo}
+
+\begin{ejemplo}[Topología del punto particular: no Lindelöf]\label{ej:pp-lin}
+Con $X$ no numerable y punto particular $p$, la cubierta $\U=\{\{p,x\}:x\in X\}$ es abierta, y cada $x\neq p$ pertenece a un único miembro. Toda subcubierta debe ser $\U$ completa, que es no numerable. Con el Ejemplo~\ref{ej:pp-sep}: \emph{es separable y no es Lindelöf}.
+\end{ejemplo}
+
+\figura[0.82]{f08_punto_particular}{Topología del punto particular: el contraejemplo más sencillo de «separable $\not\Rightarrow$ Lindelöf».}
+
+\begin{ejemplo}[{$[0,\omega_1)$ no es Lindelöf}]
+$\U=\{[0,\alpha):\alpha<\omega_1\}$ es una cubierta abierta (cada $\beta<\omega_1$ está en $[0,\beta+1)$). Si $\{[0,\alpha_n)\}_n$ fuera una subcubierta numerable, $\beta=\sup_n\alpha_n<\omega_1$ (\S1.3), y $\beta$ no estaría en ningún $[0,\alpha_n)$. En cambio $[0,\omega_1]$ es compacto: \emph{un subespacio de un Lindelöf no tiene por qué ser Lindelöf}.
+\end{ejemplo}
+
+\figura[0.88]{f10_ordinal_omega1}{La cubierta de $[0,\omega_1)$ por segmentos iniciales no admite subcubierta numerable.}
+
+\begin{ejemplo}[La recta de Sorgenfrey es Lindelöf]\label{ej:sorg-lin}
+Es el ejemplo técnicamente más interesante del tema, porque $\Rl$ no es 2AN y hay que argumentar directamente.
+
+\textbf{Reducción.} Basta probar que toda cubierta de $\R$ por intervalos $[a_i,b_i)$, $i\in I$, tiene subcubierta numerable. (Dada una cubierta abierta arbitraria, para cada $x$ se elige un básico que contenga a $x$ dentro de algún miembro; si de esa cubierta básica se extrae una numerable, reemplazando cada básico por el miembro que lo contiene se obtiene una subcubierta numerable de la original.)
+
+\textbf{Paso 1.} Sea $C=\bigcup_i(a_i,b_i)$, abierto en la topología \emph{usual}.
+
+\textbf{Paso 2: $\R\setminus C$ es numerable.} Si $x\notin C$, como $x$ está en algún $[a_i,b_i)$ pero en ningún $(a_i,b_i)$, se tiene $x=a_{i(x)}$ para algún $i(x)$. Elegimos un racional $q_x\in(x,b_{i(x)})$. Si $x<y$ están ambos fuera de $C$, entonces $y\notin(x,b_{i(x)})$, luego $y\geq b_{i(x)}>q_x$; así $q_x<y<q_y$. La función $x\mapsto q_x$ es inyectiva de $\R\setminus C$ en $\Q$.
+
+\textbf{Paso 3.} $C$, como subespacio de $\R$ usual, es 2AN, luego Lindelöf (Teorema~\ref{teo:lema-lindelof}): numerables intervalos $(a_{i_n},b_{i_n})$ cubren $C$.
+
+\textbf{Conclusión.} Los $[a_{i_n},b_{i_n})$ cubren $C$ y los $[a_{i(x)},b_{i(x)})$, $x\in\R\setminus C$, cubren el resto. Son numerables en total.
+\end{ejemplo}
+
+\begin{ejemplo}[La recta de Sorgenfrey no es 2AN]\label{ej:sorg-no2an}
+Sea $\B$ una base cualquiera de $\Rl$. Para cada $x$, $[x,x+1)$ es un abierto que contiene a $x$, así que hay $B_x\in\B$ con $x\in B_x\subseteq[x,x+1)$. Entonces $x=\min B_x$. Si $x\neq y$, $B_x\neq B_y$ (tienen mínimos distintos). Luego $\card\B\geq\card\R=\cont$.
+\end{ejemplo}
+
+\figura[0.88]{f06_recta_sorgenfrey}{Recta de Sorgenfrey: separable y Lindelöf, pero sin base numerable.}
+
+\begin{ejemplo}[El plano de Sorgenfrey no es Lindelöf]\label{ej:sorg-plano}
+Sea $\Rl^2=\Rl\times\Rl$, con base $[a,b)\times[c,d)$, y sea $L=\{(x,-x):x\in\R\}$.
+\begin{enumerate}
+  \item \emph{$L$ es cerrado:} es cerrado en la topología usual de $\R^2$, que es más gruesa que la de $\Rl^2$.
+  \item \emph{$L$ es discreto:} $S_x=[x,x+1)\times[-x,-x+1)$ corta a $L$ sólo en $(x,-x)$, porque si $(t,-t)\in S_x$ entonces $t\geq x$ y $-t\geq-x$, es decir, $t=x$.
+  \item \emph{Cubierta sin subcubierta numerable:} $\U=\{\R^2\setminus L\}\cup\{S_x:x\in\R\}$ es abierta y cubre el plano. Cada $(x,-x)$ sólo está en $S_x$. Una subcubierta debe contener todos los $S_x$, que son $\cont$.
+\end{enumerate}
+Además, $\Q\times\Q$ es denso, así que $\Rl^2$ es \emph{separable y no Lindelöf}. Y como $\Rl$ es Lindelöf, \textbf{el producto de dos espacios de Lindelöf puede no ser Lindelöf}.
+\end{ejemplo}
+
+\figura[0.85]{f07_plano_sorgenfrey}{Plano de Sorgenfrey: la antidiagonal es cerrada, discreta y no numerable.}
+
+\begin{ejemplo}[Plano de Niemytzki]
+Sea $\Gamma=\{(x,y):y\geq0\}$. Los puntos con $y>0$ tienen sus discos usuales como entornos básicos; un punto $(x,0)$ tiene como entornos básicos $\{(x,0)\}\cup D$, con $D$ un disco abierto tangente al eje en $(x,0)$. Es Tychonoff y separable ($\Q\times\Q^{+}$ es denso). El eje $x$ es cerrado y discreto, con $\cont$ puntos, así que no es Lindelöf; por el lema de Jones tampoco es normal.
+\end{ejemplo}
+
+\figura[0.82]{f11_plano_niemytzki}{Plano de Niemytzki (también llamado plano de Moore).}
+
+\begin{ejemplo}[Compactación de un punto de un discreto no numerable]
+Sea $D$ discreto no numerable y $A(D)=D\cup\{\infty\}$, donde los entornos de $\infty$ son los complementos de los subconjuntos finitos de $D$. $A(D)$ es compacto y Hausdorff (luego Lindelöf y normal), no es separable (los puntos de $D$ son aislados), y su subespacio \emph{abierto} $D$ no es Lindelöf. Moraleja: \textbf{la propiedad de Lindelöf no pasa a subespacios abiertos}, al contrario que la separabilidad.
+\end{ejemplo}
+
+\figura[0.8]{f21_compactacion_un_punto}{La compactación de Alexandroff de un discreto no numerable.}
+
+\section{Propiedades de los espacios de Lindelöf}
+
+\begin{proposicion}[Subespacios cerrados]\label{prop:lin-cerrado}
+Todo subespacio cerrado de un espacio de Lindelöf es Lindelöf.
+\end{proposicion}
+\begin{proof}
+Sea $F$ cerrado y $\{U_i\}$ abiertos de $X$ que cubren $F$. Entonces $\{U_i\}\cup\{X\setminus F\}$ es una cubierta abierta de $X$; tiene una subcubierta numerable, y quitándole $X\setminus F$ queda una subfamilia numerable de los $U_i$ que cubre $F$ (Proposición~\ref{prop:lin-relativo}).
+\end{proof}
+
+\begin{proposicion}[Lindelöf hereditario]
+$X$ es \emph{hereditariamente Lindelöf} (todos sus subespacios son Lindelöf) si y sólo si todos sus subespacios abiertos son Lindelöf. Todo espacio 2AN es hereditariamente Lindelöf, y también lo es la recta de Sorgenfrey.
+\end{proposicion}
+\begin{proof}[Idea]
+Si $Y\subseteq X$ está cubierto por abiertos $U_i$ de $X$, la unión $W=\bigcup_iU_i$ es un abierto, luego Lindelöf, y numerables $U_i$ cubren $W\supseteq Y$. Para $\Rl$, el argumento del Ejemplo~\ref{ej:sorg-lin} se adapta a cualquier subespacio.
+\end{proof}
+
+\begin{proposicion}[Imágenes continuas]\label{prop:lin-imagen}
+Si $X$ es Lindelöf y $f:X\to Y$ es continua y sobreyectiva, $Y$ es Lindelöf.
+\end{proposicion}
+\begin{proof}
+Si $\V$ es una cubierta abierta de $Y$, $\{f^{-1}(V):V\in\V\}$ es una cubierta abierta de $X$. Tomamos una subcubierta numerable $\{f^{-1}(V_n)\}$. Como $f$ es sobreyectiva, $Y=f(X)=\bigcup_n f(f^{-1}(V_n))\subseteq\bigcup_nV_n$.
+\end{proof}
+
+\begin{proposicion}[Uniones numerables]
+Si $X=\bigcup_nA_n$ y cada subespacio $A_n$ es Lindelöf, $X$ es Lindelöf.
+\end{proposicion}
+\begin{proof}
+Dada una cubierta abierta, cada $A_n$ queda cubierto por una subfamilia numerable $\U_n$; $\bigcup_n\U_n$ es numerable y cubre $X$.
+\end{proof}
+
+\begin{proposicion}[Lindelöf por compacto]\label{prop:lin-x-comp}
+Si $X$ es Lindelöf y $K$ es compacto, $X\times K$ es Lindelöf. En consecuencia, Lindelöf $\times$ $\sigma$-compacto es Lindelöf.
+\end{proposicion}
+\begin{proof}
+Sea $\U$ una cubierta abierta de $X\times K$; podemos suponer que está formada por rectángulos $U\times V$. Para cada $x\in X$, $\{x\}\times K$ es compacto (homeomorfo a $K$), así que lo cubren finitos rectángulos $U_1\times V_1,\dots,U_m\times V_m$ de $\U$, con $x\in U_j$ para todo $j$. Sea $W_x=U_1\cap\dots\cap U_m$, abierto que contiene a $x$; entonces el «tubo» $W_x\times K$ está cubierto por esos finitos rectángulos. Los $W_x$ cubren $X$, que es Lindelöf: bastan numerables $W_{x_n}$. Los finitos rectángulos asociados a cada $x_n$ forman, en total, una subcubierta numerable. La segunda afirmación sigue de que $X\times\bigcup_nK_n=\bigcup_n(X\times K_n)$ y de la proposición anterior.
+\end{proof}
+
+\figura[0.82]{f14_lindelof_por_compacto}{El lema del tubo en la demostración de que Lindelöf $\times$ compacto es Lindelöf.}
+
+\begin{observacion}[Productos en general]
+\begin{itemize}
+  \item Lindelöf $\times$ Lindelöf puede no ser Lindelöf (Ejemplo~\ref{ej:sorg-plano}).
+  \item A.\,H.~Stone (1948) probó que $\N^{\omega_1}$ no es normal; como es regular, por el Teorema~\ref{teo:reg-lin-normal} no es Lindelöf. Un producto no numerable de copias de $\N$ (o de $\R$) no es Lindelöf.
+  \item Lindelöf $\times$ métrico separable puede fallar: es el problema de Michael (\S\ref{sec:michael}).
+\end{itemize}
+\end{observacion}
+
+\begin{teorema}[Regular + Lindelöf $\Rightarrow$ normal]\label{teo:reg-lin-normal}
+Todo espacio regular y de Lindelöf es normal. (De hecho es paracompacto.)
+\end{teorema}
+\begin{proof}
+Sean $A,B$ cerrados disjuntos. Por regularidad, cada $a\in A$ tiene un entorno abierto $U_a$ con $\cl{U_a}\cap B=\varnothing$. Como $A$ es cerrado, es Lindelöf (Proposición~\ref{prop:lin-cerrado}), así que numerables $U_1,U_2,\dots$ de esos entornos cubren $A$. Del mismo modo obtenemos abiertos $V_1,V_2,\dots$ que cubren $B$ con $\cl{V_n}\cap A=\varnothing$. Definimos
+\[
+U_n^{*}=U_n\setminus\bigcup_{k\leq n}\cl{V_k},\qquad V_n^{*}=V_n\setminus\bigcup_{k\leq n}\cl{U_k},
+\]
+que son abiertos (abierto menos cerrado). $U^{*}=\bigcup_nU_n^{*}$ contiene a $A$: cada $a\in A$ está en algún $U_n$ y en ningún $\cl{V_k}$. Análogamente $V^{*}\supseteq B$. Son disjuntos: si $x\in U_n^{*}\cap V_m^{*}$ y $m\leq n$, entonces $x\notin\cl{V_m}$ (por estar en $U_n^{*}$), pero $x\in V_m$, absurdo; si $n\leq m$, el argumento es simétrico.
+\end{proof}
+
+\figura[0.82]{f15_regular_lindelof_normal}{La construcción de los abiertos disjuntos $U^{*}$ y $V^{*}$.}
+
+\begin{proposicion}[Cerrados discretos y puntos de condensación]\label{prop:condensacion}
+Sea $X$ Lindelöf.
+\begin{enumerate}[label=(\alph*)]
+  \item Todo subconjunto cerrado y discreto de $X$ es numerable.
+  \item Todo subconjunto no numerable $A\subseteq X$ tiene un \emph{punto de condensación}: un punto cuyo entorno contiene siempre una cantidad no numerable de puntos de $A$.
+\end{enumerate}
+\end{proposicion}
+\begin{proof}
+(a) Un cerrado discreto $F$ es Lindelöf (cerrado en un Lindelöf) y discreto, luego numerable. (b) Si ningún punto fuera de condensación, cada $x\in X$ tendría un entorno $U_x$ con $U_x\cap A$ numerable. Numerables $U_{x_n}$ cubren $X$, y $A=\bigcup_n(U_{x_n}\cap A)$ sería numerable.
+\end{proof}
+
+La parte (b) es, en esencia, lo que Lindelöf probó en 1903 para $\R^n$ dentro de la teoría de Cantor–Bendixson.
+
+\begin{proposicion}[Compacto = Lindelöf + numerablemente compacto]\label{prop:comp-lin-numcomp}
+Un espacio es \emph{numerablemente compacto} si toda cubierta abierta numerable tiene una subcubierta finita. $X$ es compacto si y sólo si es Lindelöf y numerablemente compacto.
+\end{proposicion}
+\begin{proof}
+($\Rightarrow$) es inmediato. ($\Leftarrow$) Dada una cubierta abierta, Lindelöf la reduce a una numerable, y la compacidad numerable la reduce a una finita.
+\end{proof}
+
+\figura[0.75]{f20_compacto_lindelof}{Lindelöf y numerablemente compacto son las dos «mitades» de la compacidad.}
+
+\begin{revista}
+Selección recomendada para «Propiedades o teoremas» sobre Lindelöf: (1) el lema de Lindelöf (2AN $\Rightarrow$ Lindelöf), con la demostración en tres pasos y la Figura~\ref{fig:baseR2} o la del mecanismo; (2) «cerrado en Lindelöf es Lindelöf» contrastado con el fracaso para subespacios abiertos y productos. El teorema «regular + Lindelöf $\Rightarrow$ normal» es la conexión más elegante con los axiomas de separación.
+\end{revista}

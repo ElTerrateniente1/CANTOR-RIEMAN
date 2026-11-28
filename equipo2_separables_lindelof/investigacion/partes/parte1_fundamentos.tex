@@ -1,0 +1,237 @@
+% ============================================================ PARTE I
+\part{Fundamentos}
+
+\section{Lo numerable y lo no numerable}
+
+Las dos propiedades de este trabajo se definen con la palabra \emph{numerable}. Separable: existe un subconjunto denso \emph{numerable}. Lindelöf: toda cubierta abierta tiene una subcubierta \emph{numerable}. Por eso conviene empezar por la cardinalidad.
+
+\subsection{Conjuntos numerables}
+
+\begin{definicion}
+Un conjunto $A$ es \textbf{numerable} si existe una función inyectiva $A\to\N$; equivalentemente, si $A=\varnothing$ o existe una función sobreyectiva $\N\to A$. Si $A$ es numerable e infinito, existe una biyección $\N\to A$ y escribimos $\card{A}=\aleph_0$.
+\end{definicion}
+
+\begin{matiz}[Convención de vocabulario]
+Algunos textos en español usan «numerable» sólo para los infinitos numerables y «a lo sumo numerable» para incluir los finitos. En topología lo habitual es la convención de esta guía (finito o infinito numerable). Indiquen en su artículo cuál usan.
+\end{matiz}
+
+\begin{proposicion}\label{prop:numerables}
+\begin{enumerate}[label=(\alph*)]
+  \item Todo subconjunto de un conjunto numerable es numerable.
+  \item $\N\times\N$ es numerable: la función de Cantor $\pi(m,n)=\frac{(m+n)(m+n+1)}{2}+n$ es una biyección $\N\times\N\to\N$.
+  \item $\Z$ y $\Q$ son numerables; también $\Q^n$ para todo $n$.
+  \item El conjunto de las sucesiones finitas de elementos de un conjunto numerable es numerable.
+  \item Una unión numerable de conjuntos numerables es numerable.
+\end{enumerate}
+\end{proposicion}
+
+\figura[0.62]{f00_enumeracion_Q}{El recorrido diagonal de Cantor enumera $\Q^{+}$. Es la idea detrás de (b) y (c).}
+
+\begin{matiz}[El axioma de elección escondido en (e)]
+Para probar (e) hay que \emph{elegir} simultáneamente una enumeración de cada conjunto $A_n$. Eso usa el axioma de elección numerable. Sin ningún axioma de elección, (e) puede fallar: hay modelos de ZF en los que $\R$ es unión numerable de conjuntos numerables. En un curso de Topología General se trabaja en ZFC y esto no es un problema. Lo mencionamos porque varias demostraciones de esta guía (por ejemplo, que $[0,\omega_1)$ no es Lindelöf) usan (e).
+\end{matiz}
+
+\subsection{Lo no numerable: el teorema de Cantor}
+
+\begin{teorema}[Cantor]
+\begin{enumerate}[label=(\alph*)]
+  \item $\R$ no es numerable (Cantor, 1874; el argumento diagonal es de 1891).
+  \item Para todo conjunto $A$ no existe una sobreyección $A\to\mathcal{P}(A)$; en particular $\card{A}<\card{\mathcal{P}(A)}=2^{\card{A}}$.
+  \item $\card{\R}=\card{\mathcal{P}(\N)}=2^{\aleph_0}$. Este cardinal se denota $\cont$ (el \emph{continuo}).
+\end{enumerate}
+\end{teorema}
+
+Dos hechos de aritmética cardinal que usaremos: $\cont^{\aleph_0}=(2^{\aleph_0})^{\aleph_0}=2^{\aleph_0\cdot\aleph_0}=\cont$, es decir, hay exactamente $\cont$ sucesiones de números reales; y $2^{\cont}>\cont$.
+
+\subsection{Ordinales: lo mínimo indispensable}
+
+Algunos contraejemplos clásicos usan el \emph{primer ordinal no numerable} $\omega_1$. Basta con esta descripción intuitiva:
+
+\begin{itemize}
+  \item Los ordinales extienden la sucesión de los naturales «más allá del infinito»: $0,1,2,\dots,\omega,\omega+1,\dots,\omega\cdot2,\dots,\omega^2,\dots,\omega^\omega,\dots$ Cada ordinal es el conjunto de los ordinales menores que él, y cualquier conjunto de ordinales tiene un mínimo (están \emph{bien ordenados}).
+  \item $\omega_1$ es el menor ordinal con una cantidad no numerable de predecesores. Así, $[0,\omega_1)=\{\alpha:\alpha<\omega_1\}$ es no numerable, pero cada $\alpha<\omega_1$ tiene sólo una cantidad numerable de predecesores.
+  \item \textbf{Propiedad clave:} todo subconjunto numerable $\{\alpha_n\}$ de $[0,\omega_1)$ está acotado en $[0,\omega_1)$: su supremo $\beta=\sup_n\alpha_n=\bigcup_n\alpha_n$ es una unión numerable de conjuntos numerables, luego es numerable, luego $\beta<\omega_1$.
+  \item En $[0,\omega_1)$ y en $[0,\omega_1]$ se usa la \emph{topología del orden}, con base formada por los intervalos $(\alpha,\beta]$ y el conjunto $\{0\}$.
+\end{itemize}
+
+\begin{matiz}[La hipótesis del continuo]
+Como cardinal, $\omega_1=\aleph_1$ es el menor cardinal no numerable. Siempre se cumple $\aleph_1\leq\cont$. La \textbf{hipótesis del continuo} (CH) afirma $\aleph_1=\cont$. Gödel (1940) y Cohen (1963) probaron que CH no se puede demostrar ni refutar en ZFC. Algunos resultados de la Parte V dependen de hipótesis de este tipo; los marcaremos.
+\end{matiz}
+
+% ------------------------------------------------------------
+\section{Espacios topológicos}
+
+\subsection{Los axiomas}
+
+\begin{definicion}
+Una \textbf{topología} sobre un conjunto $X$ es una familia $\T$ de subconjuntos de $X$ (los \textbf{abiertos}) tal que
+\begin{enumerate}[label=(A\arabic*)]
+  \item $\varnothing\in\T$ y $X\in\T$;
+  \item la unión de cualquier familia de elementos de $\T$ pertenece a $\T$;
+  \item la intersección de dos (luego, de finitos) elementos de $\T$ pertenece a $\T$.
+\end{enumerate}
+El par $(X,\T)$ es un \textbf{espacio topológico}.
+\end{definicion}
+
+\begin{idea}
+Una topología dice qué subconjuntos cuentan como «abiertos», es decir, cuáles permiten moverse un poco alrededor de cada punto sin salir de ellos. Los axiomas exigen poco: que la unión de abiertos (aunque sean infinitos) sea abierta y que la intersección de \emph{finitos} abiertos sea abierta. Toda la teoría sale de esas tres reglas.
+\end{idea}
+
+\paragraph{Catálogo de topologías que usaremos.} Sea $X$ un conjunto.
+\begin{enumerate}[label=\textbf{T\arabic*.}]
+  \item \textbf{Discreta:} $\T=\mathcal{P}(X)$. \textbf{Indiscreta:} $\T=\{\varnothing,X\}$.
+  \item \textbf{Usual de $\R$:} $U$ es abierto si para cada $x\in U$ hay $\varepsilon>0$ con $(x-\varepsilon,x+\varepsilon)\subseteq U$. En $\R^n$ se usan bolas. En general, todo espacio métrico $(X,d)$ tiene la topología inducida por sus bolas $B(x,r)=\{y:d(x,y)<r\}$.
+  \item \textbf{Cofinita:} $\T=\{\varnothing\}\cup\{U\subseteq X: X\setminus U \text{ es finito}\}$.
+  \item \textbf{Co-numerable:} $\T=\{\varnothing\}\cup\{U\subseteq X: X\setminus U \text{ es numerable}\}$.
+  \item \textbf{Punto particular} (fijado $p\in X$): $\T=\{\varnothing\}\cup\{A\subseteq X: p\in A\}$.
+  \item \textbf{Punto excluido} (fijado $p\in X$): $\T=\{X\}\cup\{A\subseteq X: p\notin A\}$.
+  \item \textbf{Recta de Sorgenfrey} $\Rl$: $\R$ con la topología generada por los intervalos $[a,b)$, $a<b$.
+\end{enumerate}
+
+\begin{ejemplo}[Verificar los axiomas: la topología co-numerable]
+Sea $\T$ la topología co-numerable sobre $X$. Comprobamos (A1)–(A3).
+\begin{itemize}
+  \item (A1) $\varnothing\in\T$ por definición; $X\in\T$ porque $X\setminus X=\varnothing$ es numerable.
+  \item (A2) Sea $\{U_i\}_{i\in I}\subseteq\T$. Si todos son vacíos, la unión es $\varnothing\in\T$. Si algún $U_{i_0}\neq\varnothing$, por De Morgan $X\setminus\bigcup_i U_i=\bigcap_i(X\setminus U_i)\subseteq X\setminus U_{i_0}$, que es numerable; un subconjunto de un numerable es numerable.
+  \item (A3) Si $U,V\in\T$ y alguno es vacío, $U\cap V=\varnothing\in\T$. Si no, $X\setminus(U\cap V)=(X\setminus U)\cup(X\setminus V)$ es unión de dos numerables, luego numerable.
+\end{itemize}
+\emph{Por qué importa:} esta topología será un contraejemplo central (Lindelöf pero no separable). Verificar los axiomas con cuidado es un buen primer ejemplo «paso a paso» para el artículo.
+\end{ejemplo}
+
+\subsection{Cerrados, interior, clausura y densidad}
+
+\begin{definicion}
+Sea $(X,\T)$ un espacio y $A\subseteq X$.
+\begin{itemize}
+  \item $A$ es \textbf{cerrado} si $X\setminus A$ es abierto.
+  \item Un \textbf{entorno abierto} de $x$ es un abierto que contiene a $x$.
+  \item El \textbf{interior} $\interior A$ es la unión de los abiertos contenidos en $A$. La \textbf{clausura} $\cl{A}$ es la intersección de los cerrados que contienen a $A$.
+  \item $A$ es \textbf{denso} en $X$ si $\cl{A}=X$.
+\end{itemize}
+\end{definicion}
+
+\begin{proposicion}[Caracterizaciones prácticas]\label{prop:denso}
+\begin{enumerate}[label=(\alph*)]
+  \item $x\in\cl{A}$ si y sólo si todo entorno abierto de $x$ corta a $A$.
+  \item $D$ es denso en $X$ si y sólo si $D$ corta a todo abierto no vacío de $X$.
+  \item Si $\B$ es una base (ver \S\ref{sec:bases}), $D$ es denso si y sólo si corta a todo elemento no vacío de $\B$.
+\end{enumerate}
+\end{proposicion}
+
+\begin{idea}
+Un conjunto denso está «en todas partes»: por pequeño que sea un abierto, siempre contiene puntos del denso. $\Q$ es denso en $\R$ aunque es «escaso» en cantidad (numerable) y en medida (medida cero).
+\end{idea}
+
+\subsection{Bases, subbases y bases locales}\label{sec:bases}
+
+\begin{definicion}
+Una familia $\B\subseteq\T$ es una \textbf{base} de $\T$ si todo abierto es unión de elementos de $\B$; equivalentemente, si para cada abierto $U$ y cada $x\in U$ existe $B\in\B$ con $x\in B\subseteq U$. Una familia $\B_x$ de entornos abiertos de $x$ es una \textbf{base local en $x$} si todo entorno abierto de $x$ contiene algún elemento de $\B_x$.
+\end{definicion}
+
+\begin{proposicion}[Criterio para generar una topología]
+Sea $\B$ una familia de subconjuntos de $X$ tal que (B1) $\bigcup\B=X$, y (B2) si $x\in B_1\cap B_2$ con $B_1,B_2\in\B$, existe $B_3\in\B$ con $x\in B_3\subseteq B_1\cap B_2$. Entonces las uniones de elementos de $\B$ forman una topología, de la cual $\B$ es base.
+\end{proposicion}
+
+\begin{ejemplo}[{Bases numerables de $\R$ y de $\R^2$}]
+$\B=\{(p,q):p<q,\ p,q\in\Q\}$ es una base de la topología usual de $\R$: dado $x\in U$ abierto, hay $\varepsilon>0$ con $(x-\varepsilon,x+\varepsilon)\subseteq U$, y por densidad de $\Q$ existen racionales $p\in(x-\varepsilon,x)$ y $q\in(x,x+\varepsilon)$; entonces $x\in(p,q)\subseteq U$. Además $\B$ es numerable porque se inyecta en $\Q\times\Q$. Análogamente, las bolas $B(q,r)$ con $q\in\Q^2$ y $r\in\Q^{+}$ forman una base numerable de $\R^2$ (Figura~\ref{fig:baseR2}).
+\end{ejemplo}
+
+\begin{figure}[H]\centering\includegraphics[width=0.5\linewidth]{f03_base_numerable_R2}\caption{Base numerable de $\R^2$: bolas con centro racional y radio racional.}\label{fig:baseR2}\end{figure}
+
+\subsection{Continuidad}
+
+\begin{definicion}
+$f:X\to Y$ es \textbf{continua} si $f^{-1}(V)$ es abierto en $X$ para todo abierto $V$ de $Y$. Es un \textbf{homeomorfismo} si es biyectiva, continua y con inversa continua.
+\end{definicion}
+
+\begin{proposicion}
+$f$ es continua si y sólo si $f(\cl{A})\subseteq\cl{f(A)}$ para todo $A\subseteq X$.
+\end{proposicion}
+
+Las propiedades \emph{topológicas} (separable, Lindelöf, compacto, conexo, \dots) son las que se conservan por homeomorfismos. Varias se conservan incluso por funciones continuas sobreyectivas; lo estudiaremos en cada caso.
+
+\subsection{Subespacios, productos y cocientes}
+
+Estos temas son del Equipo 5; aquí sólo fijamos lo que necesitamos.
+
+\begin{itemize}
+  \item \textbf{Subespacio.} Si $Y\subseteq X$, la topología de subespacio es $\T_Y=\{U\cap Y:U\in\T\}$.
+  \item \textbf{Producto finito.} En $X\times Y$ la topología producto tiene como base los rectángulos $U\times V$ con $U,V$ abiertos.
+  \item \textbf{Producto arbitrario} $\prod_{i\in I}X_i$ (topología de Tychonoff): base formada por los conjuntos $\prod_i U_i$ donde cada $U_i$ es abierto en $X_i$ y $U_i=X_i$ salvo para finitos índices. Las proyecciones $\pi_i$ son continuas y abiertas.
+  \item \textbf{Cociente.} Si $q:X\to Y$ es sobreyectiva, $V\subseteq Y$ es abierto si y sólo si $q^{-1}(V)$ es abierto en $X$.
+\end{itemize}
+
+\subsection{Cubiertas}
+
+\begin{definicion}
+Una \textbf{cubierta} (o recubrimiento) de $X$ es una familia $\U$ de subconjuntos cuya unión es $X$. Es \textbf{abierta} si sus miembros son abiertos. Una \textbf{subcubierta} es una subfamilia $\V\subseteq\U$ que sigue cubriendo $X$. $X$ es \textbf{compacto} si toda cubierta abierta tiene una subcubierta finita (tema del Equipo 3).
+\end{definicion}
+
+\begin{cuidado}
+«Toda cubierta abierta tiene una subcubierta numerable» \emph{no} es lo mismo que «existe una cubierta abierta numerable». Lo segundo vale en cualquier espacio (basta $\{X\}$). La propiedad de Lindelöf habla de \emph{todas} las cubiertas abiertas.
+\end{cuidado}
+
+% ------------------------------------------------------------
+\section{Axiomas de separación}
+
+Los necesitamos para enunciar con precisión varios teoremas (por ejemplo, «regular + Lindelöf $\Rightarrow$ normal»).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Nombre} & \textbf{Condición} \\ \midrule
+$T_0$ & Dados $x\neq y$, algún abierto contiene a uno y no al otro. \\
+$T_1$ & Dados $x\neq y$, hay un abierto que contiene a $x$ y no a $y$ (equivale a: los puntos son cerrados). \\
+$T_2$ (Hausdorff) & Dados $x\neq y$, hay abiertos disjuntos $U\ni x$, $V\ni y$. \\
+Regular & Dados un cerrado $F$ y $x\notin F$, hay abiertos disjuntos $U\ni x$, $V\supseteq F$. Equivale a: todo entorno de $x$ contiene la clausura de otro entorno de $x$. \\
+Tychonoff ($T_{3\frac12}$) & $T_1$ y, dados $F$ cerrado y $x\notin F$, existe $f:X\to[0,1]$ continua con $f(x)=0$ y $f\equiv1$ en $F$. \\
+Normal & Dos cerrados disjuntos tienen entornos abiertos disjuntos. \\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{matiz}[Las convenciones cambian de un libro a otro]
+Munkres incluye $T_1$ en «regular» y en «normal». Engelking llama $T_3$ a «regular + $T_1$» y $T_4$ a «normal + $T_1$». Steen y Seebach usan otra numeración. Antes de citar un teorema, revisen qué convención usa su fuente y escríbanla en el artículo.
+\end{matiz}
+
+Con la convención de Munkres: métrico $\Rightarrow$ normal $\Rightarrow$ Tychonoff $\Rightarrow$ regular $\Rightarrow$ Hausdorff $\Rightarrow T_1\Rightarrow T_0$. Ninguna flecha se invierte en general.
+
+\begin{teorema}[Lema de Urysohn y teorema de extensión de Tietze]\label{teo:tietze}
+Sea $X$ normal.
+\begin{enumerate}[label=(\alph*)]
+  \item (Urysohn) Si $A,B$ son cerrados disjuntos, existe $f:X\to[0,1]$ continua con $f\equiv0$ en $A$ y $f\equiv1$ en $B$.
+  \item (Tietze) Si $A$ es cerrado y $g:A\to[0,1]$ es continua, existe $f:X\to[0,1]$ continua que extiende a $g$.
+\end{enumerate}
+\end{teorema}
+
+% ------------------------------------------------------------
+\section{Axiomas de numerabilidad (puente con el Equipo 1)}
+
+\begin{definicion}
+Un espacio $X$ satisface:
+\begin{itemize}
+  \item el \textbf{primer axioma de numerabilidad} (1AN) si cada punto tiene una base local numerable;
+  \item el \textbf{segundo axioma de numerabilidad} (2AN) si la topología tiene una base numerable.
+\end{itemize}
+\end{definicion}
+
+\begin{proposicion}\label{prop:1an2an}
+\begin{enumerate}[label=(\alph*)]
+  \item $\dosAN\Rightarrow\unoAN$. Todo espacio métrico es $\unoAN$ (bolas $B(x,1/n)$).
+  \item 1AN y 2AN se heredan a subespacios arbitrarios y se conservan en productos numerables.
+  \item No se conservan por funciones continuas sobreyectivas: $\R/\Z$ (identificar los enteros en un punto) es imagen continua de $\R$ y no es 1AN en el punto que proviene de $\Z$. Sí se conservan por funciones continuas, abiertas y sobreyectivas.
+  \item En un espacio 1AN la clausura se describe con sucesiones: $x\in\cl A$ si y sólo si hay una sucesión en $A$ que converge a $x$.
+\end{enumerate}
+\end{proposicion}
+
+\begin{teorema}[Metrización de Urysohn]\label{teo:urysohn}
+Todo espacio regular, $T_1$ y 2AN es metrizable (de hecho, se sumerge en el cubo de Hilbert $[0,1]^{\N}$).
+\end{teorema}
+
+\begin{historia}
+Urysohn probó el teorema suponiendo normalidad (publicado póstumamente en 1925; murió en 1924). Tychonoff (1926) mostró que todo espacio regular con base numerable es normal, lo que permite suponer sólo regularidad. Hausdorff introdujo los axiomas de numerabilidad en sus \emph{Grundzüge der Mengenlehre} (1914).
+\end{historia}
+
+\begin{revista}
+El Equipo 1 trabaja 1AN y 2AN. Coordinen la notación con ellos y citen su artículo cuando usen que $\dosAN\Rightarrow$ separable y $\dosAN\Rightarrow$ Lindelöf: así la revista se lee como una obra conjunta.
+\end{revista}

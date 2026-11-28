@@ -1,0 +1,95 @@
+% ============================================================ PARTE IV
+\part{La relación entre separabilidad y Lindelöf}
+
+\section{Lo que siempre vale}
+
+\begin{teorema}\label{teo:2an-ambos}
+Todo espacio 2AN es separable y de Lindelöf (Proposición~\ref{prop:2an-sep} y Teorema~\ref{teo:lema-lindelof}).
+\end{teorema}
+
+Las dos propiedades son, por tanto, \emph{consecuencias} del segundo axioma de numerabilidad, pero miden cosas distintas:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Separable} & \textbf{Lindelöf}\\ \midrule
+Habla de \emph{puntos}: hay pocos puntos (numerables) que se acercan a todo. & Habla de \emph{abiertos}: pocas piezas (numerables) de cualquier cubierta bastan. \\
+Pasa a subespacios abiertos, no a cerrados. & Pasa a subespacios cerrados, no a abiertos. \\
+Se conserva en productos de hasta $\cont$ factores. & Puede fallar ya en el producto de dos factores. \\
+Implica ccc (no hay familias no numerables de abiertos disjuntos). & Implica que todo cerrado discreto es numerable. \\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\figura[0.88]{f04_diagrama_implicaciones}{Mapa de implicaciones entre las propiedades del tema.}
+
+\section{En espacios métricos son equivalentes}
+
+\begin{teorema}\label{teo:metricos}
+Para un espacio metrizable $X$ son equivalentes:
+\begin{enumerate}[label=(\alph*)]
+  \item $X$ es 2AN;
+  \item $X$ es separable;
+  \item $X$ es Lindelöf;
+  \item $X$ cumple la ccc (toda familia de abiertos disjuntos no vacíos es numerable);
+  \item todo subconjunto cerrado y discreto de $X$ es numerable.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(a)$\Rightarrow$(c) es el lema de Lindelöf; (b)$\Rightarrow$(a) es la Proposición~\ref{prop:sep-metr-2an}; (b)$\Rightarrow$(d) es la Proposición~\ref{prop:ccc}; (c)$\Rightarrow$(e) es la Proposición~\ref{prop:condensacion}(a).
+
+\textbf{(c)$\Rightarrow$(b): el argumento clave.} Para cada $n\geq1$, $\U_n=\{B(x,\frac1n):x\in X\}$ es una cubierta abierta. Por Lindelöf, existe un conjunto numerable $D_n$ tal que $\{B(d,\frac1n):d\in D_n\}$ cubre $X$. Sea $D=\bigcup_nD_n$, numerable. Dados $y\in X$ y $\varepsilon>0$, tomamos $n$ con $\frac1n<\varepsilon$; como las bolas de $D_n$ cubren, $y\in B(d,\frac1n)$ para algún $d\in D_n$, es decir, $d\in B(y,\frac1n)\subseteq B(y,\varepsilon)$. Así $D$ es denso.
+
+\textbf{(d)$\Rightarrow$(b) y (e)$\Rightarrow$(b).} Para cada $n$, por el lema de Zorn existe un conjunto $M_n$ maximal entre los que cumplen $d(x,y)\geq\frac1n$ para todo par de puntos distintos. Las bolas $B(x,\frac1{2n})$, $x\in M_n$, son disjuntas dos a dos; además $M_n$ es cerrado y discreto. Con (d) o con (e), $M_n$ es numerable. Por maximalidad, todo $y\in X$ está a distancia $<\frac1n$ de algún punto de $M_n$, así que $\bigcup_nM_n$ es numerable y denso.
+\end{proof}
+
+\figura[0.9]{f12_metrico_lindelof_separable}{La prueba de «métrico + Lindelöf $\Rightarrow$ separable».}
+
+\begin{idea}
+En un espacio métrico, «poder cubrir con numerables bolas de cualquier radio» y «tener numerables puntos que se acercan a todo» son lo mismo: los centros de las bolas son los puntos que se acercan a todo. Es el corazón de la relación pedida en la consigna.
+\end{idea}
+
+\begin{revista}
+Este teorema, o al menos (b)$\Leftrightarrow$(c), debería ser el resultado central del artículo: responde exactamente a «propiedades y relación entre ambos conceptos». La demostración de (c)$\Rightarrow$(b) cabe en un párrafo y se explica muy bien con la figura.
+\end{revista}
+
+\section{Fuera de los métricos son independientes}
+
+Las cuatro combinaciones posibles ocurren:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+& \textbf{Lindelöf} & \textbf{No Lindelöf}\\ \midrule
+\textbf{Separable} & $\R^n$, $\Q$, conjunto de Cantor (todos 2AN); recta de Sorgenfrey, $\R$ cofinita, $\beta\N$ (no 2AN) & plano de Sorgenfrey, plano de Niemytzki, punto particular sobre un no numerable \\
+\textbf{No separable} & $[0,\omega_1]$, co-numerable sobre $\R$, $A(D)$ con $D$ no numerable, punto excluido, $[0,1]^{2^{\cont}}$ & discreto no numerable, $[0,\omega_1)$, $\ell^\infty$, recta larga \\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\figura[0.9]{f05_venn_ejemplos}{Ubicación de los ejemplos clásicos.}
+
+\begin{matiz}[Sobre algunos ejemplos de la tabla]
+$\beta\N$ (compactación de Stone–Čech de $\N$) y $[0,1]^{2^{\cont}}$ son ejemplos correctos pero avanzados: el primero es separable porque $\N$ es denso, y no es 2AN porque tiene $2^{\cont}$ puntos, mientras que un Hausdorff 2AN tiene a lo sumo $\cont$; el segundo es compacto por el teorema de Tychonoff y no es separable por la Proposición~\ref{prop:mas-de-c}. Para el artículo basta con los ejemplos elementales (punto particular, co-numerable, Sorgenfrey).
+\end{matiz}
+
+\paragraph{Versiones hereditarias.} En un espacio 2AN todo subespacio es 2AN, luego separable y Lindelöf. La recta de Sorgenfrey es hereditariamente separable y hereditariamente Lindelöf sin ser 2AN. Para espacios regulares, la pregunta «¿hereditariamente separable $\Leftrightarrow$ hereditariamente Lindelöf?» es el famoso problema S y L (\S\ref{sec:SL}).
+
+\section{Tabla de permanencia}
+
+\figura[0.9]{f16_tabla_permanencia}{Comportamiento de cada propiedad frente a las construcciones del Equipo 5.}
+
+\paragraph{Contraejemplos de cada casilla negativa} (ver los ejemplos de las Partes II y III):
+\begin{itemize}
+  \item \emph{Separable, subespacios arbitrarios o cerrados:} punto particular ($X\setminus\{p\}$); antidiagonal del plano de Sorgenfrey (cerrada).
+  \item \emph{Lindelöf, subespacios arbitrarios o abiertos:} $[0,\omega_1)\subseteq[0,\omega_1]$; $D\subseteq A(D)$ (abierto).
+  \item \emph{Lindelöf, productos:} plano de Sorgenfrey.
+  \item \emph{1AN y 2AN, imágenes continuas y uniones:} $\R/\Z$, que es imagen continua de $\R$ y unión de dos subespacios 2AN (la imagen de $\R\setminus\Z$ y un punto).
+  \item \emph{2AN y 1AN, productos no numerables:} $\{0,1\}^{\R}$ no es 1AN.
+  \item \emph{Compacto, subespacios abiertos y uniones numerables:} $(0,1)\subseteq[0,1]$; $\R=\bigcup_n[-n,n]$.
+\end{itemize}
+
+\begin{revista}
+La tabla es un recurso visual muy eficaz para la revista: resume en una página lo que diferencia a las dos propiedades. Si la incluyen, conviene acompañarla de al menos dos de los contraejemplos explicados.
+\end{revista}
