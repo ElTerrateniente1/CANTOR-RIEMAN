@@ -1,0 +1,282 @@
+1
+00:00:00,700 --> 00:00:03,717
+Bienvenidos a «Explorando la Topología».
+
+2
+00:00:03,917 --> 00:00:12,095
+En este video estudiaremos dos propiedades de los espacios
+topológicos: la separabilidad y la propiedad de Lindelöf.
+
+3
+00:00:12,295 --> 00:00:18,565
+Ambas responden a la misma pregunta: ¿cuándo alcanza lo
+numerable para controlar lo infinito?
+
+4
+00:00:20,575 --> 00:00:28,201
+Un conjunto es numerable si sus elementos se pueden poner en
+una lista, uno tras otro, como los números naturales.
+
+5
+00:00:28,401 --> 00:00:35,694
+Georg Cantor mostró que los racionales son numerables: basta
+recorrer la tabla de fracciones por diagonales.
+
+6
+00:00:35,894 --> 00:00:41,559
+En cambio, los números reales no se pueden enumerar: hay más
+reales que naturales.
+
+7
+00:00:41,759 --> 00:00:46,918
+Esta diferencia entre lo numerable y lo no numerable es la
+clave de todo lo que sigue.
+
+8
+00:00:48,825 --> 00:01:00,503
+Una topología es una familia de subconjuntos, los abiertos,
+que contiene al vacío y al total, y es cerrada bajo uniones
+arbitrarias e intersecciones finitas.
+
+9
+00:01:00,703 --> 00:01:06,301
+Un subconjunto es denso si corta a todo abierto no vacío:
+está en todas partes.
+
+10
+00:01:06,501 --> 00:01:14,870
+Una cubierta abierta es una familia de abiertos cuya unión
+es todo el espacio; una subcubierta es una parte de ella que
+todavía cubre.
+
+11
+00:01:16,783 --> 00:01:21,391
+Un espacio es separable si tiene un subconjunto denso y
+numerable.
+
+12
+00:01:21,591 --> 00:01:30,579
+El ejemplo modelo es la recta real: los racionales son
+numerables, y todo intervalo abierto, por pequeño que sea,
+contiene racionales.
+
+13
+00:01:30,779 --> 00:01:38,062
+Por eso ℝ es separable; lo mismo ocurre con ℝⁿ, usando los
+puntos de coordenadas racionales.
+
+14
+00:01:38,262 --> 00:01:46,513
+Atención: «separable» no tiene relación con los axiomas de
+separación. Es una coincidencia de nombres.
+
+15
+00:01:48,533 --> 00:01:54,114
+Un espacio es de Lindelöf si toda cubierta abierta tiene una
+subcubierta numerable.
+
+16
+00:01:54,314 --> 00:02:03,658
+Es una versión debilitada de la compacidad: en lugar de
+reducir cualquier cubierta a finitos abiertos, basta
+reducirla a una cantidad numerable.
+
+17
+00:02:03,858 --> 00:02:11,166
+La recta real es de Lindelöf. La idea es usar los intervalos
+con extremos racionales, que son numerables.
+
+18
+00:02:11,366 --> 00:02:22,456
+Alrededor de cada punto, dentro de un abierto de la
+cubierta, cabe uno de esos intervalos. Elegimos un abierto
+por cada intervalo útil y obtenemos una subcubierta
+numerable.
+
+19
+00:02:22,656 --> 00:02:30,864
+Este argumento es el lema de Lindelöf, por el matemático
+finlandés Ernst Lindelöf, que lo publicó en 1903.
+
+20
+00:02:32,867 --> 00:02:41,570
+El mismo razonamiento funciona en cualquier espacio con una
+base numerable, es decir, que cumple el segundo axioma de
+numerabilidad.
+
+21
+00:02:41,770 --> 00:02:46,829
+Para obtener un denso numerable, se elige un punto en cada
+abierto básico.
+
+22
+00:02:47,029 --> 00:02:56,181
+Para obtener una subcubierta numerable, se usa el lema de
+Lindelöf. Así, una base numerable implica ser separable y de
+Lindelöf.
+
+23
+00:02:58,200 --> 00:03:02,425
+En los espacios métricos las dos propiedades coinciden.
+
+24
+00:03:02,625 --> 00:03:11,895
+Si un espacio métrico es de Lindelöf, para cada n lo
+cubrimos con bolas de radio uno sobre n, y nos quedamos con
+una cantidad numerable de ellas.
+
+25
+00:03:12,095 --> 00:03:20,333
+Los centros de todas esas bolas forman un conjunto numerable
+que se acerca a cualquier punto tanto como queramos: es
+denso.
+
+26
+00:03:20,533 --> 00:03:31,990
+Y si es separable, las bolas de radio racional centradas en
+el denso forman una base numerable. En métricos: separable,
+Lindelöf y base numerable son lo mismo.
+
+27
+00:03:33,992 --> 00:03:38,937
+Fuera de los espacios métricos, las dos propiedades se
+separan.
+
+28
+00:03:39,137 --> 00:03:47,175
+Tomemos un conjunto no numerable con un punto especial p, y
+declaremos abiertos a los conjuntos que contienen a p.
+
+29
+00:03:47,375 --> 00:03:55,075
+p está en todo abierto no vacío, así que {p} es denso: el
+espacio es separable.
+
+30
+00:03:55,275 --> 00:04:04,383
+Pero los abiertos {p, x} cubren el espacio y ninguno sobra:
+no hay subcubierta numerable. No es de Lindelöf.
+
+31
+00:04:04,583 --> 00:04:12,113
+Al revés: en la topología co-numerable de la recta, los
+abiertos son los complementos de conjuntos numerables.
+
+32
+00:04:12,313 --> 00:04:24,047
+Un abierto deja fuera sólo numerables puntos, que se cubren
+uno a uno: es de Lindelöf. Pero todo numerable es cerrado,
+así que ninguno es denso: no es separable.
+
+33
+00:04:26,075 --> 00:04:36,351
+Un ejemplo célebre es la recta de Sorgenfrey: la recta real
+con la topología generada por los intervalos [a, b),
+cerrados a la izquierda y abiertos a la derecha.
+
+34
+00:04:36,551 --> 00:04:46,900
+Es separable, porque los racionales siguen siendo densos, y
+es de Lindelöf, aunque la prueba es más delicada. Sin
+embargo, no tiene base numerable.
+
+35
+00:04:47,100 --> 00:04:56,277
+Su cuadrado, el plano de Sorgenfrey, sigue siendo separable,
+pero la antidiagonal es un conjunto cerrado, discreto y no
+numerable.
+
+36
+00:04:56,477 --> 00:05:03,910
+Cada cuadrado semiabierto apoyado en la antidiagonal la toca
+en un solo punto. Por eso el plano no es de Lindelöf.
+
+37
+00:05:04,110 --> 00:05:09,944
+Conclusión: el producto de dos espacios de Lindelöf puede no
+ser de Lindelöf.
+
+38
+00:05:11,950 --> 00:05:17,885
+Las dos propiedades se comportan casi al revés frente a las
+construcciones habituales.
+
+39
+00:05:18,085 --> 00:05:26,596
+La separabilidad pasa a los subespacios abiertos y a los
+productos de hasta |ℝ| factores, pero no a los cerrados.
+
+40
+00:05:26,796 --> 00:05:33,770
+La propiedad de Lindelöf pasa a los subespacios cerrados,
+pero no a los abiertos ni a los productos.
+
+41
+00:05:33,970 --> 00:05:39,875
+Ambas se conservan por funciones continuas sobreyectivas y
+por uniones numerables.
+
+42
+00:05:41,908 --> 00:05:46,766
+La propiedad de Lindelöf se relaciona con otras nociones de
+la topología.
+
+43
+00:05:46,966 --> 00:05:56,348
+Un espacio es compacto si y sólo si es de Lindelöf y
+numerablemente compacto: primero se reduce la cubierta a
+numerable, después a finita.
+
+44
+00:05:56,548 --> 00:06:03,763
+Y todo espacio regular de Lindelöf es normal: dos cerrados
+disjuntos se separan con abiertos disjuntos.
+
+45
+00:06:05,783 --> 00:06:07,974
+La historia no termina aquí.
+
+46
+00:06:08,174 --> 00:06:15,417
+Para espacios regulares se preguntó si ser hereditariamente
+separable equivale a ser hereditariamente Lindelöf.
+
+47
+00:06:15,617 --> 00:06:26,985
+La existencia de los llamados espacios S no se puede decidir
+con los axiomas usuales; en cambio, Justin Moore demostró en
+2006 que los espacios L sí existen.
+
+48
+00:06:27,185 --> 00:06:33,795
+Una definición de una línea, formulada hace más de un siglo,
+todavía produce preguntas abiertas.
+
+49
+00:06:35,825 --> 00:06:42,825
+Un desafío: en la recta con la topología co-numerable, ¿el
+espacio es separable? ¿Es de Lindelöf?
+
+50
+00:06:43,025 --> 00:06:45,001
+Piénsenlo un momento.
+
+51
+00:06:48,701 --> 00:06:55,314
+Respuesta: es de Lindelöf, pero no es separable. Es el
+ejemplo que vimos hace un momento.
+
+52
+00:06:57,325 --> 00:07:05,800
+Separable significa que pocos puntos alcanzan para acercarse
+a todo; Lindelöf, que pocas piezas alcanzan para cubrir.
+
+53
+00:07:06,000 --> 00:07:14,011
+Ambas se siguen de tener una base numerable, coinciden en
+los espacios métricos y, en general, son independientes.
+
+54
+00:07:14,211 --> 00:07:18,624
+Gracias por acompañarnos en esta exploración de la
+topología.
