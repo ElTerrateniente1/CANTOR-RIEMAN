@@ -1,8 +1,10 @@
 # Revisión del aporte «Espacios separables en topología»
 
+El aporte original se integró en el artículo completo del Equipo 2, **«Contar para cubrir: espacios separables y espacios de Lindelöf»**, que sigue el plan de artículo de la guía de investigación (Parte VI).
+
 Archivos:
 - `ESPACIO_SEPARABLE_original.pdf`: el aporte original.
-- `Espacios_Separables.tex`, `.pdf` y `.docx`: la versión integrada y corregida (el `.docx` es editable en Word).
+- `Espacios_Separables_y_Lindelof.tex`, `.pdf` y `.docx`: el artículo integrado y corregido, de 14 páginas (el `.docx` es editable en Word).
 
 ## Errores matemáticos corregidos
 
@@ -31,7 +33,16 @@ Archivos:
 - **De memoria, por confirmar:** Marczewski 1947 y los datos editoriales de los libros.
 - El teorema de Hewitt–Marczewski–Pondiczery ahora se cita a sus autores y a Engelking, no a Baekeland y Lowen.
 
-## Qué se agregó (de la guía, el guion y fuentes contrastadas)
+## Qué se agregó sobre espacios de Lindelöf
+
+- Definición, número de Lindelöf, explicación «en nuestras palabras», advertencias (no confundir con «existe una cubierta numerable» ni con «numerablemente compacto») y una nota histórica verificada (Lindelöf, 1903; MacTutor).
+- Ejemplos paso a paso: lema de Lindelöf en ℝ, topología co-numerable (Lindelöf y no separable), recta de Sorgenfrey (con la prueba de que es Lindelöf), plano de Sorgenfrey, plano de Niemytzki y $[0,\omega_1)$.
+- Propiedades: subespacios cerrados, imágenes continuas, uniones numerables, Lindelöf × compacto, compacto = Lindelöf + numerablemente compacto, regular + Lindelöf ⇒ normal y cerrados discretos numerables.
+- Teoremas que unen las dos propiedades: base numerable ⇒ ambas, y equivalencia en métricos.
+- Sección «La relación entre ambos conceptos», con la tabla de las cuatro combinaciones y la tabla de permanencia.
+- «Para ir más allá»: espacios S y L (Todorčević, Moore), problema de Michael (Tall) y variedades.
+
+## Qué se agregó sobre separabilidad (de la guía, el guion y fuentes contrastadas)
 
 - Introducción y explicación de la definición «en nuestras palabras», con la advertencia de vocabulario.
 - Seis ejemplos desarrollados paso a paso.

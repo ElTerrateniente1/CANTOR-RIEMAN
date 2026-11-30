@@ -1,0 +1,444 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=2.5cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs,tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../ilustraciones/png/}}
+
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\theoremstyle{plain}
+\newtheorem{proposicion}{Propiedad}
+\newtheorem{teorema}{Teorema}
+\newtheorem*{teoremasn}{Teorema}
+\theoremstyle{remark}
+\newtheorem*{observacion}{Observación}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\cont}{\mathfrak{c}}
+\newcommand{\cl}[1]{\overline{#1}}
+
+\title{\textbf{Contar para cubrir}\\[4pt]
+\large Espacios separables y espacios de Lindelöf}
+\author{Equipo 2 · Revista «Explorando la Topología»\\ Topología General · Universidad de Panamá}
+\date{Noviembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Introducción}
+
+Una de las primeras sorpresas de la topología es que el tamaño de un espacio no depende solo de cuántos puntos tiene. La recta real tiene una cantidad no numerable de puntos y, sin embargo, para muchas cosas se comporta como un espacio «pequeño». Con los números racionales, que caben en una lista, podemos acercarnos tanto como queramos a cualquier número real. Y si cubrimos la recta con una familia de abiertos, por grande que sea, siempre podemos quedarnos con una cantidad numerable de ellos que la sigue cubriendo. La primera observación da lugar a los \textbf{espacios separables}; la segunda, a los \textbf{espacios de Lindelöf}.
+
+Las dos propiedades responden, en el fondo, a la misma pregunta: ¿cuándo alcanza lo numerable para controlar lo infinito? Nos interesan por dos motivos. El primero es práctico: buena parte del análisis (aproximación de funciones, espacios de Banach, teoría de la medida) se apoya en que ciertos espacios pueden manejarse con listas numerables de puntos o de abiertos. El segundo es conceptual: comparar estas dos propiedades entre sí, y con el segundo axioma de numerabilidad, obliga a entender qué mide exactamente cada una. Veremos que en los espacios métricos son la misma cosa y que, fuera de ellos, cada una sigue su propio camino.
+
+\section{Desarrollo teórico}
+
+\subsection{Tres herramientas previas}
+
+\begin{itemize}
+  \item Un conjunto es \textbf{numerable} si sus elementos se pueden poner en una lista $a_1,a_2,a_3,\dots$ (incluimos aquí a los conjuntos finitos). $\N$, $\Z$ y $\Q$ son numerables; $\R$ no lo es (Cantor, 1874).
+  \item Un subconjunto $D\subseteq X$ es \textbf{denso} si $\cl{D}=X$, lo cual equivale a que $D$ corte a todo abierto no vacío. Si tenemos una base de la topología, basta revisar los abiertos básicos.
+  \item Una \textbf{cubierta abierta} de $X$ es una familia $\U$ de abiertos cuya unión es $X$. Una \textbf{subcubierta} es una subfamilia de $\U$ que todavía cubre $X$.
+\end{itemize}
+
+\subsection{Espacios separables}
+
+\begin{definicion}
+Un espacio topológico $(X,\tau)$ es \textbf{separable} si contiene un subconjunto denso y numerable; es decir, si existe $D\subseteq X$ tal que
+\[
+\lvert D\rvert\leq\aleph_0 \qquad\text{y}\qquad \cl{D}=X .
+\]
+\end{definicion}
+
+Si llamamos \textbf{densidad} de $X$ al menor cardinal de un subconjunto denso,
+\[
+d(X)=\min\{\lvert D\rvert : D\subseteq X,\ \cl{D}=X\},
+\]
+entonces $X$ es separable si y solo si $d(X)\leq\aleph_0$.
+
+\paragraph{En nuestras palabras.} Un espacio es separable cuando existe una lista de puntos $d_1,d_2,d_3,\dots$ que «está en todas partes»: por pequeña que sea la región abierta que miremos, ahí aparece alguno de ellos. En un espacio métrico esto se lee de forma muy concreta: para cada punto $x$ y cada $\varepsilon>0$ hay algún $d_n$ a distancia menor que $\varepsilon$ de $x$.
+
+\begin{observacion}
+\begin{enumerate}[label=(\alph*),nosep]
+  \item La condición $\lvert D\rvert\leq\aleph_0$ incluye a los conjuntos finitos. Hay espacios con un denso de un solo punto, como veremos en el desafío.
+  \item El nombre confunde: «separable» no tiene relación con los axiomas de \emph{separación} ($T_0$, $T_1$, Hausdorff\dots). Un espacio puede ser separable sin separar puntos en absoluto; la topología indiscreta, por ejemplo, es separable.
+\end{enumerate}
+\end{observacion}
+
+\subsection{Espacios de Lindelöf}
+
+\begin{definicion}
+Un espacio topológico $X$ es \textbf{de Lindelöf} si toda cubierta abierta de $X$ tiene una subcubierta numerable.
+\end{definicion}
+
+Igual que con la densidad, se define el \textbf{número de Lindelöf} $L(X)$ como el menor cardinal infinito $\kappa$ tal que toda cubierta abierta tiene una subcubierta de cardinal a lo sumo $\kappa$. Así, $X$ es de Lindelöf si y solo si $L(X)=\aleph_0$.
+
+\paragraph{En nuestras palabras.} Recordemos la compacidad: cualquier forma de cubrir el espacio con abiertos se puede reducir a \emph{finitos} abiertos. La propiedad de Lindelöf pide menos: basta poder reducirla a una cantidad \emph{numerable}. Por eso a veces se dice que es una «compacidad numerable». Si la separabilidad trata de cuántos \emph{puntos} hacen falta para acercarse a todo, la propiedad de Lindelöf trata de cuántos \emph{abiertos} hacen falta para cubrirlo todo.
+
+\begin{observacion}
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Hay que leer bien la definición: dice que \emph{toda} cubierta abierta se puede reducir a una numerable. Que \emph{exista} una cubierta numerable no dice nada, porque $\{X\}$ ya lo es en cualquier espacio.
+  \item Para un subconjunto $A\subseteq X$, ser de Lindelöf como subespacio equivale a que toda familia de abiertos de $X$ que cubra $A$ tenga una subfamilia numerable que también lo cubra.
+  \item Pasando a complementos se obtiene una formulación con cerrados: $X$ es de Lindelöf si y solo si toda familia de cerrados en la que cada subfamilia numerable tiene intersección no vacía tiene, ella misma, intersección no vacía.
+  \item No confundir con «numerablemente compacto», que significa que toda cubierta abierta \emph{numerable} tiene una subcubierta finita. Como veremos, las dos nociones son las dos mitades de la compacidad.
+\end{enumerate}
+\end{observacion}
+
+\paragraph{Un poco de historia.} El nombre recuerda al matemático finlandés Ernst Lindelöf (1870--1946), profesor en Helsinki y conocido también por el teorema de Picard--Lindelöf de ecuaciones diferenciales. En una nota de 1903 en los \emph{Comptes Rendus} de la Academia de Ciencias de París probó que, en $\R^n$, de cualquier familia de abiertos se puede extraer una subfamilia numerable con la misma unión \cite{lindelof,mactutor}. Más tarde ese resultado dio nombre a la propiedad general.
+
+\section{Ejemplos desarrollados}
+
+\begin{ejemplo}[La recta real es separable]
+Queremos un conjunto numerable que corte a todo abierto no vacío de $\R$. El candidato natural es $\Q$. Como los intervalos abiertos forman una base, basta ver que todo intervalo $(a,b)$ con $a<b$ contiene un racional.
+
+\begin{enumerate}[nosep]
+  \item Como $b-a>0$, por la propiedad arquimediana existe $n\in\N$ con $\frac1n<b-a$.
+  \item Sea $m$ el menor entero que cumple $m>na$. Entonces $m-1\leq na<m$, y dividiendo por $n$:
+  \[ a<\frac mn\leq a+\frac1n<b. \]
+  \item Así $\frac mn\in\Q\cap(a,b)$.
+\end{enumerate}
+Lo que hicimos fue avanzar por la recta en pasos de tamaño $\frac1n$, más cortos que el intervalo; algún paso tiene que caer dentro. Concluimos que $\Q$ es denso y que $\R$ es separable.
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{f01_densidad_Q}
+\caption{En cualquier ventana de la recta, por pequeña que sea, aparecen infinitos racionales.}
+\end{figure}
+
+\begin{ejemplo}[La recta real es de Lindelöf: el lema de Lindelöf]
+Sea $\U$ una cubierta abierta cualquiera de $\R$; puede tener una cantidad no numerable de abiertos. La idea es usar la familia
+\[
+\B=\{(p,q): p<q,\ p,q\in\Q\}
+\]
+de los intervalos con extremos racionales, que es numerable porque cada intervalo queda determinado por un par de racionales.
+
+\begin{enumerate}[nosep]
+  \item Tomamos solo los intervalos de $\B$ que caben dentro de algún miembro de $\U$; forman una familia $\B'$, que sigue siendo numerable.
+  \item Para cada $B\in\B'$ elegimos \emph{un} miembro $U_B\in\U$ que lo contenga. La familia $\{U_B: B\in\B'\}$ es numerable.
+  \item Comprobemos que cubre $\R$. Dado $x\in\R$, hay algún $U\in\U$ con $x\in U$. Como $U$ es abierto, existe $\varepsilon>0$ con $(x-\varepsilon,x+\varepsilon)\subseteq U$, y por la densidad de $\Q$ hay racionales $p\in(x-\varepsilon,x)$ y $q\in(x,x+\varepsilon)$. Entonces $B=(p,q)$ está en $\B'$ y $x\in B\subseteq U_B$.
+\end{enumerate}
+El mismo argumento funciona en cualquier espacio que tenga una base numerable: es el \textbf{lema de Lindelöf}. En particular $\R^n$, y todos sus subconjuntos, son de Lindelöf.
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{f02_lindelof_R}
+\caption{El mecanismo del lema de Lindelöf: los intervalos con extremos racionales «filtran» cualquier cubierta.}
+\end{figure}
+
+\begin{ejemplo}[Otros espacios separables y su denso]
+La misma idea de la separabilidad de $\R$ funciona en muchos espacios conocidos, pero hay que elegir bien el conjunto denso en cada caso:
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Espacio} & \textbf{Subconjunto denso numerable}\\ \midrule
+$\R^n$ & $\Q^n$, los puntos de coordenadas racionales\\
+$\C$ & $\Q+i\Q$\\
+Espacio de Cantor $2^{\N}$ & las sucesiones de ceros y unos que a partir de algún lugar son todas cero\\
+$\ell^p$ ($1\leq p<\infty$) y $c_0$ & las sucesiones con finitos términos no nulos, todos racionales\\
+$C[0,1]$ con la norma del supremo & los polinomios con coeficientes racionales (por el teorema de aproximación de Weierstrass)\\
+Recta de Sorgenfrey & $\Q$ (ver el Ejemplo 7)\\ \bottomrule
+\end{tabularx}
+\end{center}
+Todos estos espacios, salvo la recta de Sorgenfrey, son métricos; por el Teorema 2 más adelante, también son de Lindelöf.
+\end{ejemplo}
+
+\begin{ejemplo}[Un discreto no numerable no es ni separable ni de Lindelöf]
+En un espacio discreto cada conjunto $\{x\}$ es abierto.
+\begin{itemize}[nosep]
+  \item Un denso tiene que cortar a todos esos abiertos, así que tiene que contener todos los puntos: un discreto es separable solo si es numerable. Los puntos aislados siempre están en cualquier denso.
+  \item La cubierta $\{\{x\}:x\in X\}$ no tiene ningún miembro prescindible, porque cada punto está en uno solo. Si $X$ es no numerable, no hay subcubierta numerable.
+\end{itemize}
+Como un discreto es metrizable, el ejemplo muestra además que ser métrico no basta para ninguna de las dos propiedades.
+\end{ejemplo}
+
+\begin{ejemplo}[El espacio $\ell^\infty$ no es separable]
+$\ell^\infty$ es el espacio de las sucesiones acotadas con la norma $\lVert x\rVert_\infty=\sup_n\lvert x_n\rvert$.
+
+\begin{enumerate}[nosep]
+  \item A cada subconjunto $A\subseteq\N$ le asociamos su sucesión característica $\chi_A$: vale $1$ en los índices de $A$ y $0$ en los demás.
+  \item Si $A\neq B$, hay un índice que está en uno y no en el otro, y ahí las sucesiones difieren en $1$. Luego $\lVert\chi_A-\chi_B\rVert_\infty=1$.
+  \item Las bolas $B(\chi_A,\tfrac12)$ son disjuntas dos a dos: si una sucesión estuviera en dos de ellas, por la desigualdad triangular tendríamos $1<\tfrac12+\tfrac12$.
+  \item Hay tantas bolas como subconjuntos de $\N$, es decir $2^{\aleph_0}=\cont$. Un conjunto denso necesita un punto en cada una, así que no puede ser numerable.
+\end{enumerate}
+Como $\ell^\infty$ es métrico, el Teorema 2 dirá que tampoco es de Lindelöf.
+\end{ejemplo}
+
+\begin{ejemplo}[La topología co-numerable: de Lindelöf pero no separable]
+En $\R$ declaramos abiertos al conjunto vacío y a todos los subconjuntos cuyo complemento es numerable. (Es una topología: la unión de abiertos no vacíos tiene complemento contenido en el de cualquiera de ellos, y la intersección de dos tiene por complemento una unión de dos numerables.)
+
+\textbf{Es de Lindelöf.} Sea $\U$ una cubierta abierta.
+\begin{enumerate}[nosep]
+  \item Elegimos un miembro no vacío $U_0\in\U$.
+  \item Por definición, $\R\setminus U_0$ es numerable: $\R\setminus U_0=\{x_1,x_2,x_3,\dots\}$.
+  \item Para cada $x_n$ elegimos un $U_n\in\U$ que lo contenga.
+\end{enumerate}
+Entonces $\{U_0,U_1,U_2,\dots\}$ es una subcubierta numerable.
+
+\textbf{No es separable.} Si $A\subseteq\R$ es numerable, su complemento es abierto, así que $A$ es cerrado y $\cl{A}=A\neq\R$. Ningún conjunto numerable es denso.
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{f09_conumerable}
+\caption{Topología co-numerable: toda cubierta se reduce a una numerable, pero ningún conjunto numerable es denso.}
+\end{figure}
+
+\begin{ejemplo}[La recta y el plano de Sorgenfrey]
+La recta de Sorgenfrey $S$ es $\R$ con la topología que tiene por base los intervalos $[a,b)$. Es Hausdorff, regular y normal \cite{st-arnaud,munkres}.
+
+\textbf{Es separable:} cada $[a,b)$ contiene al intervalo $(a,b)$, que tiene racionales; luego $\Q$ es denso.
+
+\textbf{Es de Lindelöf.} Basta probarlo para cubiertas formadas por intervalos $[a_i,b_i)$, porque cualquier cubierta abierta se puede refinar por una de ese tipo.
+\begin{enumerate}[nosep]
+  \item Sea $C=\bigcup_i(a_i,b_i)$, que es abierto en la topología usual. Como subespacio de $\R$ usual, $C$ es de Lindelöf (Ejemplo 2), así que numerables intervalos $(a_i,b_i)$ lo cubren.
+  \item Los puntos que quedan fuera de $C$ son pocos: si $x\notin C$, entonces $x$ es el extremo izquierdo $a_{i(x)}$ de algún intervalo. Elegimos un racional $q_x$ entre $x$ y $b_{i(x)}$. Si $x<y$ están ambos fuera de $C$, entonces $y$ no está en $(x,b_{i(x)})$, así que $y\geq b_{i(x)}>q_x$. La asignación $x\mapsto q_x$ es inyectiva, y $\R\setminus C$ es numerable.
+  \item Juntando los numerables intervalos del paso 1 con un intervalo $[a_{i(x)},b_{i(x)})$ por cada $x\notin C$, obtenemos una subcubierta numerable.
+\end{enumerate}
+
+\textbf{No tiene base numerable.} Si $\B$ fuera una base, para cada $x$ habría un $B_x\in\B$ con $x\in B_x\subseteq[x,x+1)$; entonces $x=\min B_x$, y puntos distintos dan básicos distintos. Necesitaríamos al menos $\cont$ básicos.
+
+\textbf{El plano $S^2$ no es de Lindelöf.} En el producto $S\times S$, la antidiagonal $L=\{(x,-x):x\in\R\}$ es cerrada (lo es en la topología usual del plano, que es más gruesa) y discreta: cada cuadrado $[x,x+1)\times[-x,-x+1)$ la toca solamente en $(x,-x)$. La cubierta formada por $S^2\setminus L$ y esos cuadrados no admite una subcubierta numerable, porque cada punto de $L$ está en un solo cuadrado \cite{sorgenfrey,st-arnaud}. Sin embargo, $S^2$ sí es separable, porque $\Q\times\Q$ es denso.
+
+El ejemplo deja tres lecciones: ser separable y de Lindelöf no implica tener base numerable; ser separable no implica ser de Lindelöf; y \textbf{el producto de dos espacios de Lindelöf puede no ser de Lindelöf}.
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{f07_plano_sorgenfrey}
+\caption{La antidiagonal del plano de Sorgenfrey es cerrada, discreta y no numerable.}
+\end{figure}
+
+\begin{ejemplo}[El plano de Niemytzki]
+Es el semiplano $\{(x,y):y\geq0\}$, donde los puntos con $y>0$ tienen sus discos usuales como entornos, y cada punto $(x,0)$ del eje tiene como entornos básicos un disco abierto tangente al eje en ese punto, junto con el propio punto. El conjunto $\{(p,q)\in\Q^2:q>0\}$ es denso, así que el espacio es separable. En cambio, el eje $\{(x,0):x\in\R\}$ es cerrado, discreto y no numerable; por eso el espacio no es de Lindelöf, y ese eje, como subespacio, tampoco es separable \cite{steen}.
+\end{ejemplo}
+
+\begin{ejemplo}[El espacio ordinal {$[0,\omega_1)$}]
+Sea $\omega_1$ el primer ordinal no numerable. La familia de los segmentos $[0,\alpha)$ con $\alpha<\omega_1$ cubre $[0,\omega_1)$. Si tomáramos solo una cantidad numerable de ellos, $[0,\alpha_n)$, el supremo $\beta=\sup_n\alpha_n$ sería un ordinal numerable (una unión numerable de conjuntos numerables), y $\beta$ no estaría cubierto. Por lo tanto $[0,\omega_1)$ no es de Lindelöf. En cambio $[0,\omega_1]$ es compacto, y por eso de Lindelöf: \emph{un subespacio de un espacio de Lindelöf puede no serlo}.
+\end{ejemplo}
+
+\section{Propiedades y teoremas}
+
+\subsection{Propiedades de la separabilidad}
+
+\begin{proposicion}[Imágenes continuas]
+Si $X$ es separable y $f:X\to Y$ es continua y sobreyectiva, entonces $Y$ es separable.
+\end{proposicion}
+\begin{proof}
+Sea $D$ denso numerable en $X$. Por continuidad, $f(\cl{D})\subseteq\cl{f(D)}$, así que $Y=f(X)=f(\cl{D})\subseteq\cl{f(D)}$. Entonces $f(D)$ es denso en $Y$, y es numerable por ser imagen de un numerable.
+\end{proof}
+
+\begin{proposicion}[Subespacios]
+Todo subespacio \emph{abierto} de un espacio separable es separable. En cambio, un subespacio cerrado puede no serlo (la antidiagonal del plano de Sorgenfrey, el eje del plano de Niemytzki).
+\end{proposicion}
+\begin{proof}
+Si $D$ es denso y $U$ es abierto, todo abierto no vacío de $U$ es también abierto en $X$, luego corta a $D$; así $D\cap U$ es denso en $U$.
+\end{proof}
+
+\begin{proposicion}[Separable implica ccc]
+Si $X$ es separable, toda familia de abiertos no vacíos disjuntos dos a dos es numerable (condición de cadena numerable, \emph{ccc}). El recíproco es falso: la topología co-numerable es ccc, porque dos abiertos no vacíos siempre se cortan, pero no es separable.
+\end{proposicion}
+\begin{proof}
+Si $D$ es denso numerable y $\{W_i\}$ son abiertos disjuntos no vacíos, cada $W_i$ contiene un punto de $D$, distinto para cada $i$; así la familia es numerable.
+\end{proof}
+
+\begin{teoremasn}[Hewitt--Marczewski--Pondiczery]
+Un producto de a lo sumo $2^{\aleph_0}=\cont$ espacios separables es separable \cite{hewitt,marczewski,pondiczery,engelking}. En particular, los productos finitos y numerables de separables son separables, y también lo son $[0,1]^{\R}$ y $\{0,1\}^{\R}$.
+\end{teoremasn}
+
+El resultado sorprende, porque $[0,1]^{\R}$ es un espacio enorme: ni siquiera cumple el primer axioma de numerabilidad. El límite $\cont$ es exacto si los factores no son triviales: cuando cada factor tiene dos abiertos no vacíos disjuntos y hay más de $\cont$ factores, el producto no es separable. Así, $[0,1]^{\cont}$ es separable, pero $[0,1]^{2^{\cont}}$ no lo es.
+
+\subsection{Propiedades de los espacios de Lindelöf}
+
+\begin{proposicion}[Subespacios cerrados]
+Todo subespacio cerrado de un espacio de Lindelöf es de Lindelöf. Con subespacios abiertos o arbitrarios puede fallar.
+\end{proposicion}
+\begin{proof}
+Sea $F$ cerrado y sean $\{U_i\}$ abiertos de $X$ que cubren $F$. Agregando el abierto $X\setminus F$ obtenemos una cubierta abierta de $X$, que tiene una subcubierta numerable. Quitándole $X\setminus F$, queda una cantidad numerable de los $U_i$ que cubre $F$. Para ver que con abiertos falla, tomemos un discreto no numerable $D$ y agreguémosle un punto $\infty$ cuyos entornos son los complementos de los subconjuntos finitos de $D$. El espacio resultante es compacto, pero su subespacio abierto $D$ no es de Lindelöf; y $[0,\omega_1)$ dentro de $[0,\omega_1]$ muestra lo mismo para subespacios en general.
+\end{proof}
+
+Es justo al revés que para la separabilidad, que pasa a los abiertos pero no a los cerrados.
+
+\begin{proposicion}[Imágenes continuas y uniones numerables]
+Si $X$ es de Lindelöf y $f:X\to Y$ es continua y sobreyectiva, entonces $Y$ es de Lindelöf. Además, una unión numerable de subespacios de Lindelöf es de Lindelöf.
+\end{proposicion}
+\begin{proof}
+Si $\mathcal V$ es una cubierta abierta de $Y$, los conjuntos $f^{-1}(V)$, $V\in\mathcal V$, forman una cubierta abierta de $X$; tomamos una subcubierta numerable $\{f^{-1}(V_n)\}$. Como $f$ es sobreyectiva, $Y=\bigcup_n f(f^{-1}(V_n))\subseteq\bigcup_n V_n$. Para la unión: cada pieza queda cubierta por una subfamilia numerable, y una unión numerable de familias numerables es numerable.
+\end{proof}
+
+\begin{proposicion}[Productos]
+El producto de un espacio de Lindelöf por un compacto es de Lindelöf. Pero el producto de dos espacios de Lindelöf puede no serlo (plano de Sorgenfrey).
+\end{proposicion}
+
+La prueba usa el lema del tubo: para cada $x$, la fibra $\{x\}\times K$ es compacta, se cubre con finitos abiertos básicos, y estos cubren todo un «tubo» $W_x\times K$; los $W_x$ cubren el factor de Lindelöf y bastan numerables de ellos.
+
+\begin{proposicion}[Compacidad y normalidad]
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Un espacio es compacto si y solo si es de Lindelöf y numerablemente compacto.
+  \item Todo espacio regular y de Lindelöf es normal.
+  \item En un espacio de Lindelöf, todo subconjunto cerrado y discreto es numerable.
+\end{enumerate}
+\end{proposicion}
+\begin{proof}[Idea de la prueba]
+(a) Dada una cubierta abierta, la propiedad de Lindelöf la reduce a una numerable y la compacidad numerable la reduce a una finita. (b) Para dos cerrados disjuntos $A$ y $B$, la regularidad da entornos de los puntos de $A$ cuyas clausuras no tocan $B$, y viceversa; la propiedad de Lindelöf permite quedarse con numerables entornos $U_n$ y $V_n$. Los abiertos $U_n\setminus\bigcup_{k\leq n}\cl{V_k}$ y $V_n\setminus\bigcup_{k\leq n}\cl{U_k}$ dan, al unirlos, dos abiertos disjuntos que contienen a $A$ y a $B$. (c) Un cerrado discreto es de Lindelöf por ser cerrado, y un discreto de Lindelöf es numerable.
+\end{proof}
+
+La parte (c) explica de golpe por qué los planos de Sorgenfrey y de Niemytzki no son de Lindelöf: los dos tienen un cerrado discreto no numerable.
+
+\subsection{Teoremas que unen las dos propiedades}
+
+\begin{teorema}[Una base numerable implica ambas]
+Todo espacio que cumple el segundo axioma de numerabilidad es separable y de Lindelöf.
+\end{teorema}
+\begin{proof}
+Si $\{B_n\}$ es una base numerable, elegimos un punto $d_n$ en cada $B_n$ no vacío; el conjunto $\{d_n\}$ corta a todo abierto básico, luego es denso. La propiedad de Lindelöf es el lema de Lindelöf, con la misma demostración del Ejemplo 2 cambiando los intervalos racionales por los $B_n$.
+\end{proof}
+
+Ninguno de los recíprocos vale: la recta de Sorgenfrey es separable y de Lindelöf, y no tiene base numerable.
+
+\begin{teorema}[En los espacios métricos todo coincide]
+Para un espacio métrico $X$ son equivalentes: (i) $X$ es separable; (ii) $X$ tiene una base numerable; (iii) $X$ es de Lindelöf.
+\end{teorema}
+\begin{proof}
+(i)$\Rightarrow$(ii): si $D$ es denso numerable, las bolas $B(d,\frac1n)$ con $d\in D$ y $n\geq1$ forman una base numerable. Dado $x$ en un abierto $U$, tomamos $B(x,\varepsilon)\subseteq U$, elegimos $n$ con $\frac2n<\varepsilon$ y un $d\in D$ con $d(x,d)<\frac1n$; entonces $x\in B(d,\frac1n)\subseteq B(x,\varepsilon)\subseteq U$.
+
+(ii)$\Rightarrow$(iii) es el Teorema 1.
+
+(iii)$\Rightarrow$(i): para cada $n$, las bolas de radio $\frac1n$ cubren $X$; por ser de Lindelöf, bastan numerables, con centros en un conjunto $D_n$. La unión $D=\bigcup_n D_n$ es numerable, y es densa: dados $y$ y $\varepsilon>0$, tomamos $\frac1n<\varepsilon$; el punto $y$ está en alguna bola $B(d,\frac1n)$ con $d\in D_n$, es decir, $d$ está a menos de $\varepsilon$ de $y$.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{f12_metrico_lindelof_separable}
+\caption{En un métrico de Lindelöf, los centros de numerables bolas de radio $\frac1n$ forman un denso numerable.}
+\end{figure}
+
+Este teorema es, para nosotros, el corazón del tema: muestra que «pocos puntos que se acercan a todo» y «pocas piezas que lo cubren todo» son la misma idea cuando hay una distancia de por medio. Como consecuencia, en un espacio métrico la separabilidad sí pasa a todos los subespacios, porque la base numerable se hereda.
+
+\begin{proposicion}[Lema de Jones, 1937]
+Si $X$ es separable y normal, todo subconjunto cerrado y discreto de $X$ tiene cardinal menor que $\cont$ \cite{jones}.
+\end{proposicion}
+
+La idea es contar funciones. En un separable, una función continua con valores reales queda determinada por sus valores en el denso numerable, así que hay a lo sumo $\cont$ funciones continuas. Si $X$ fuera normal y tuviera un cerrado discreto $F$, por el teorema de Tietze cada subconjunto de $F$ daría una función continua distinta, y habría $2^{\lvert F\rvert}$ de ellas. Por eso $2^{\lvert F\rvert}\leq\cont$. Como aplicación, los planos de Sorgenfrey y de Niemytzki, separables y con cerrados discretos de cardinal $\cont$, no pueden ser normales.
+
+\section{La relación entre ambos conceptos}
+
+Resumimos lo que vimos. Las dos propiedades son consecuencia de tener una base numerable y coinciden en los espacios métricos. Fuera de ellos son independientes, y las cuatro combinaciones ocurren:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+& \textbf{De Lindelöf} & \textbf{No de Lindelöf}\\ \midrule
+\textbf{Separable} & $\R^n$, $\Q$, recta de Sorgenfrey & plano de Sorgenfrey, plano de Niemytzki, punto particular sobre un conjunto no numerable\\
+\textbf{No separable} & $[0,\omega_1]$, topología co-numerable sobre $\R$ & discreto no numerable, $\ell^\infty$, $[0,\omega_1)$\\ \bottomrule
+\end{tabularx}
+\end{center}
+
+Frente a las construcciones habituales se comportan casi al revés:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{f16_tabla_permanencia}
+\caption{Qué operaciones conservan cada propiedad. Separable pasa a los abiertos y a productos de hasta $\cont$ factores; Lindelöf pasa a los cerrados y puede perderse ya en el producto de dos espacios.}
+\end{figure}
+
+\section{Para ir más allá}
+
+Lo que sigue no forma parte del curso; lo incluimos para mostrar que estas dos propiedades siguen dando trabajo a los investigadores.
+
+\begin{itemize}
+  \item \textbf{Espacios S y L.} Si se piden las versiones hereditarias (que todos los subespacios sean separables, o todos de Lindelöf), cabe preguntarse si, para espacios regulares, son equivalentes. La respuesta resultó asimétrica. Un \emph{espacio S} (hereditariamente separable y no hereditariamente de Lindelöf) existe en algunos modelos de la teoría de conjuntos y no en otros: Todorčević probó que bajo el axioma de forzamiento propio no hay ninguno \cite{todorcevic}. En cambio, Justin Moore demostró en 2006 que los \emph{espacios L} (hereditariamente de Lindelöf y no hereditariamente separables) existen sin hipótesis adicionales \cite{moore}.
+  \item \textbf{El problema de Michael.} ¿Existe, sin hipótesis adicionales, un espacio de Lindelöf regular cuyo producto con los números irracionales no sea de Lindelöf? Con la hipótesis del continuo la respuesta es sí; en ZFC sola, la pregunta figuraba como abierta en el panorama de Tall de 2011 \cite{tall}. No sabemos si se ha resuelto después.
+  \item \textbf{Variedades.} En una variedad topológica, ser de Lindelöf equivale a tener base numerable. Por eso los textos de geometría exigen el segundo axioma de numerabilidad en la definición de variedad; la «recta larga» es una variedad de dimensión uno que no es de Lindelöf.
+  \item \textbf{Espacios ordenados.} Una \emph{recta de Souslin} sería un espacio linealmente ordenado que cumple la ccc sin ser separable; su existencia no se puede decidir en ZFC. Bennett, Lutzer y Matveev relacionaron este problema con la propiedad de Lindelöf monótona en los espacios generalizados ordenados \cite{blm}.
+  \item \textbf{Análisis funcional.} Todo espacio de Banach con base de Schauder es separable; la pregunta inversa la respondió negativamente Per Enflo en 1973. Lohman y Stiles construyeron un espacio vectorial topológico separable con un subespacio lineal cerrado no separable, y probaron que todo subespacio metrizable de un espacio vectorial topológico separable es separable \cite{lohman}. Otras variantes, como la separabilidad secuencial \cite{osipov}, la selectiva \cite{caserta} o la versión para locales \cite{dube}, extienden la noción en direcciones distintas.
+\end{itemize}
+
+\section{Desafío para el lector}
+
+Sea $X=\R$ con la \emph{topología del punto particular} $0$: los abiertos son el conjunto vacío y todos los subconjuntos de $\R$ que contienen al $0$.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item ¿Es $X$ separable?
+  \item ¿Es separable el subespacio $X\setminus\{0\}$?
+  \item ¿Es $X$ de Lindelöf?
+\end{enumerate}
+¿Qué nos enseña este ejemplo sobre la relación entre las dos propiedades? (La solución está al final.)
+
+\section{Cierre}
+
+Lo que más nos llamó la atención al preparar este trabajo es lo poco que dice el número de puntos sobre el «tamaño» topológico de un espacio. $\R$ tiene tantos puntos como $\ell^\infty$ y, sin embargo, el primero es separable y de Lindelöf y el segundo no es ninguna de las dos cosas. Lo que cuenta es cómo están distribuidos los abiertos.
+
+También aprendimos a desconfiar de las implicaciones que «parecen obvias». En los espacios métricos, separable, base numerable y Lindelöf son la misma cosa, y es fácil quedarse con esa imagen. Los ejemplos de Sorgenfrey, Niemytzki, la topología co-numerable o la del punto particular muestran que, fuera de ese mundo, cada propiedad sigue su propio camino. Nos quedamos con esta idea: la separabilidad mide cuántos puntos hacen falta para acercarse a todo, la propiedad de Lindelöf mide cuántos abiertos hacen falta para cubrirlo todo, y aunque muchas veces coinciden, no son lo mismo.
+
+\section{Síntesis}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Afirmación} & \textbf{¿Es cierta?} & \textbf{Ejemplo o razón}\\ \midrule
+Base numerable $\Rightarrow$ separable y Lindelöf & Sí & Teorema 1\\
+Separable y Lindelöf $\Rightarrow$ base numerable & No & recta de Sorgenfrey\\
+Separable $\Rightarrow$ Lindelöf & No & plano de Sorgenfrey, punto particular\\
+Lindelöf $\Rightarrow$ separable & No & topología co-numerable, $[0,\omega_1]$\\
+Compacto $\Rightarrow$ Lindelöf & Sí & finito es numerable\\
+Separable $\Rightarrow$ ccc & Sí & Propiedad 3\\
+En métricos: separable $\Leftrightarrow$ Lindelöf $\Leftrightarrow$ base numerable & Sí & Teorema 2\\
+Lindelöf $\times$ Lindelöf es Lindelöf & No & plano de Sorgenfrey\\
+Separable $\times$ separable es separable & Sí & Hewitt--Marczewski--Pondiczery\\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{Solución del desafío}
+
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Sí.} Todo abierto no vacío contiene al $0$, así que el conjunto $\{0\}$ corta a todos los abiertos no vacíos: es denso. $X$ es separable con un denso de un solo punto.
+  \item \textbf{No.} Los abiertos de $X\setminus\{0\}$ son las intersecciones $U\setminus\{0\}$ con $U$ abierto en $X$. Tomando $U=\{0,x\}$ obtenemos que cada $\{x\}$ es abierto en el subespacio, es decir, $X\setminus\{0\}$ es discreto. Como es no numerable, no es separable (Ejemplo 4).
+  \item \textbf{No.} La familia $\{\{0,x\}:x\in\R\}$ es una cubierta abierta de $X$, y cada $x\neq0$ aparece en un único miembro. Ninguna subfamilia propia sigue cubriendo, y la familia completa es no numerable.
+\end{enumerate}
+El ejemplo enseña dos cosas. La primera es que un subespacio \emph{cerrado} de un espacio separable puede no ser separable: $X\setminus\{0\}$ es cerrado, porque su complemento $\{0\}$ es abierto. La segunda es que la separabilidad no implica la propiedad de Lindelöf, ni siquiera en un espacio tan simple como este. Es el caso opuesto al de la topología co-numerable del Ejemplo 6.
+
+\begin{thebibliography}{99}
+\bibitem{munkres} J.~R. Munkres, \emph{Topology}, 2.ª ed., Prentice Hall, 2000, §30--32 y §41. Traducción: \emph{Topología}, Pearson.
+\bibitem{willard} S. Willard, \emph{General Topology}, Addison-Wesley, 1970; reimpr. Dover, 2004.
+\bibitem{engelking} R. Engelking, \emph{General Topology}, ed. revisada, Heldermann, 1989 (§1.3, §2.3 y §3.8).
+\bibitem{steen} L.~A. Steen y J.~A. Seebach, \emph{Counterexamples in Topology}, 2.ª ed., Springer, 1978; reimpr. Dover, 1995.
+\bibitem{casarrubias} F. Casarrubias Segura y Á. Tamariz Mascarúa, \emph{Elementos de Topología General}, Sociedad Matemática Mexicana, 2015.
+\bibitem{lindelof} E. Lindelöf, «Sur quelques points de la théorie des ensembles», \emph{C. R. Acad. Sci. Paris} 137 (1903), 697--700.
+\bibitem{mactutor} J.~J. O'Connor y E.~F. Robertson, «Ernst Leonard Lindelöf», \emph{MacTutor History of Mathematics}, Universidad de St Andrews. \url{https://mathshistory.st-andrews.ac.uk/Biographies/Lindelof/}
+\bibitem{st-arnaud} A. St. Arnaud y P. Rudnicki, «Some properties of the Sorgenfrey line and the Sorgenfrey plane», \emph{Formalized Mathematics} 21(2) (2013), 83--85. DOI: 10.2478/forma-2013-0009.
+\bibitem{sorgenfrey} R.~H. Sorgenfrey, «On the topological product of paracompact spaces», \emph{Bull. Amer. Math. Soc.} 53 (1947), 631--632. DOI: 10.1090/S0002-9904-1947-08858-3.
+\bibitem{jones} F.~B. Jones, «Concerning normal and completely normal spaces», \emph{Bull. Amer. Math. Soc.} 43 (1937), 671--677. DOI: 10.1090/S0002-9904-1937-06622-5.
+\bibitem{pondiczery} E.~S. Pondiczery, «Power problems in abstract spaces», \emph{Duke Math. J.} 11 (1944), 835--837.
+\bibitem{hewitt} E. Hewitt, «A remark on density characters», \emph{Bull. Amer. Math. Soc.} 52 (1946), 641--643.
+\bibitem{marczewski} E. Marczewski, «Séparabilité et multiplication cartésienne des espaces topologiques», \emph{Fund. Math.} 34 (1947), 127--143.
+\bibitem{todorcevic} S. Todorčević, «Forcing positive partition relations», \emph{Trans. Amer. Math. Soc.} 280 (1983), 703--720. DOI: 10.1090/S0002-9947-1983-0716846-0.
+\bibitem{moore} J.~T. Moore, «A solution to the L space problem», \emph{J. Amer. Math. Soc.} 19 (2006), 717--736. DOI: 10.1090/S0894-0347-05-00517-5.
+\bibitem{tall} F.~D. Tall, «Set-theoretic problems concerning Lindelöf spaces», preprint arXiv:1104.2796 (2011).
+\bibitem{blm} H. Bennett, D. Lutzer y M. Matveev, «The monotone Lindelöf property and separability in ordered spaces», \emph{Topology Appl.} 151 (2005), 180--186. DOI: 10.1016/j.topol.2004.05.015.
+\bibitem{lohman} R.~H. Lohman y W.~J. Stiles, «On separability in linear topological spaces», \emph{Proc. Amer. Math. Soc.} 42 (1974), 236--237.
+\bibitem{osipov} A.~V. Osipov y E.~G. Pytkeev, «On sequential separability of functional spaces», \emph{Topology Appl.} 221 (2017), 270--274. DOI: 10.1016/j.topol.2017.02.059.
+\bibitem{caserta} A. Caserta y G. Di Maio, «Variations on selective separability in non-regular spaces», \emph{Topology Appl.} 160(18) (2013), 2379--2385. DOI: 10.1016/j.topol.2013.07.032.
+\bibitem{dube} T. Dube, «Separability in locales», \emph{Quaestiones Mathematicae} 17(3) (1994), 333--338. DOI: 10.1080/16073606.1994.9631768.
+\end{thebibliography}
+
+\end{document}
