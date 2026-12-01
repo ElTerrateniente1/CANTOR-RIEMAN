@@ -1,0 +1,42 @@
+% Listado impreso del código fuente tema2.tex
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[letterpaper,margin=0.8in,headheight=14pt]{geometry}
+\usepackage{xcolor,listings,fancyhdr}
+\definecolor{azul}{HTML}{1F5FBF}
+\definecolor{gris}{HTML}{777777}
+\definecolor{verde}{HTML}{2E7D32}
+\definecolor{fondo}{HTML}{F7F6F2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Código fuente: \texttt{tema2.tex}}
+\fancyhead[R]{\small\thepage}
+\lstset{
+  language=[LaTeX]TeX,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{azul},
+  texcsstyle=*\color{azul},
+  commentstyle=\color{verde}\itshape,
+  numbers=left, numberstyle=\tiny\color{gris}, numbersep=6pt,
+  backgroundcolor=\color{fondo},
+  frame=leftline, framerule=1.5pt, rulecolor=\color{azul},
+  breaklines=true, breakatwhitespace=false,
+  postbreak=\mbox{\textcolor{gris}{$\hookrightarrow$}\space},
+  columns=fullflexible, keepspaces=true, showstringspaces=false,
+  tabsize=2, upquote=true, extendedchars=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'\i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+           {Í}{{\'I}}1 {ñ}{{\~n}}1 {Ü}{{\"U}}1 {è}{{\`e}}1 {ª}{{\textordfeminine}}1
+           {—}{{---}}1
+}
+\begin{document}
+\begin{center}
+  {\Large\bfseries Código fuente \LaTeX{} del Tema 2}\\[0.4em]
+  {\small Propagación de ondas electromagnéticas en medios disipativos y el teorema de los residuos}\\[0.2em]
+  {\small Archivo \texttt{tema2.tex} --- compilar con \texttt{pdflatex} (dos pasadas)}
+\end{center}
+\vspace{0.5em}
+\lstinputlisting{tema2.tex}
+\end{document}
