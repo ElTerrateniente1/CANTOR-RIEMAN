@@ -456,7 +456,8 @@ class Cap02Dinamica(LeccionPro):
             X(r"A partir de fotografías publicadas de la primera explosión nuclear, con el radio $R$ de la bola de "
               r"fuego, el tiempo $t$ y la densidad del aire $\rho$, el único grupo adimensional posible da", size=26, ancho=10.0),
             M(r"E\sim\frac{\rho R^5}{t^2}", size=40, color=CIAN),
-            X(r"Taylor dedujo así la energía liberada, entonces clasificada, con un error de pocas unidades por ciento.",
+            X(r"Taylor obtuvo $\approx17$ kt, frente a las 21 kt publicadas entonces y las $\approx25$ kt que se "
+              r"estiman hoy: un $20$–$30$~\% de error \emph{sin conocer la constante} y con fotos de prensa.",
               size=26, ancho=10.0),
         ).arrange(DOWN, buff=0.2), color=CIAN)
         tay.move_to([0, -1.6, 0])
@@ -464,7 +465,10 @@ class Cap02Dinamica(LeccionPro):
                    "tomó fotografías publicadas de la primera explosión nuclear, con el radio de la bola de fuego y "
                    "los tiempos. Con sólo el radio, el tiempo y la densidad del aire, el único grupo adimensional "
                    "posible da la energía como ro erre a la quinta sobre te cuadrado. Así dedujo la energía liberada, "
-                   "que era información clasificada, con un error de unas pocas unidades por ciento.", FadeIn(tay), run_time=4)
+                   "que era información clasificada: unas diecisiete kilotoneladas, frente a las veintiuna que se "
+                   "publicaron entonces y las veinticinco que se estiman hoy. Un error del veinte al treinta por "
+                   "ciento, sin conocer la constante numérica y a partir de fotografías de prensa.",
+                   FadeIn(tay), run_time=4)
         self.fin_complemento()
         self.limpiar()
 

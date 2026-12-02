@@ -689,10 +689,10 @@ class Cap03Conservacion(LeccionPro):
                  (r"v=u\ln\frac{m_0}{m}",
                   "E integramos desde la masa inicial hasta la final: la fórmula de Tsiolkovski."),
                  (r"\frac{m_0}{m}=\ee^{v/u}",
-                  "Escrita al revés, es demoledora. Como la dependencia es exponencial, alcanzar una velocidad igual a "
-                  "dos veces la de los gases exige que el setenta y tres por ciento de la masa inicial sea "
-                  "combustible; tres veces, el noventa y cinco por ciento. Por eso los cohetes son, casi todo, "
-                  "depósito, y por eso se construyen por etapas.")]
+                  "Escrita al revés, es demoledora. Como la dependencia es exponencial, alcanzar una velocidad igual "
+                  "a la de los gases ya exige que el sesenta y tres por ciento de la masa inicial sea combustible; el "
+                  "doble, el ochenta y seis por ciento; el triple, el noventa y cinco. Por eso los cohetes son, casi "
+                  "todo, depósito, y por eso se construyen por etapas.")]
         self.cadena(pasos, size=38, centro_y=0.0)
         self.fin_complemento()
         self.limpiar()
