@@ -8,7 +8,7 @@ Cada video tiene subtítulos en un `.srt` con el mismo nombre.
 |---|---|---|---|
 | [`Cap01Cinematica.mp4`](Cap01Cinematica.mp4) | I. Cinemática | § 1 – § 5 | 22:35 |
 | [`Cap02Dinamica.mp4`](Cap02Dinamica.mp4) | II. Dinámica de un punto material | § 6 – § 17 | 27:03 |
-| [`Cap03Conservacion.mp4`](Cap03Conservacion.mp4) | III. Principios de conservación | § 18 – § 31 | DUR03 |
+| [`Cap03Conservacion.mp4`](Cap03Conservacion.mp4) | III. Principios de conservación | § 18 – § 31 | 27:42 |
 | [`Cap04NoInerciales.mp4`](Cap04NoInerciales.mp4) | IV. Sistemas no inerciales | § 32 – § 35 | DUR04 |
 | [`Cap05Solido.mp4`](Cap05Solido.mp4) | V. Mecánica del sólido | § 36 – § 44 | DUR05 |
 | [`Cap06Gravitacion.mp4`](Cap06Gravitacion.mp4) | VI. Gravitación universal | § 45 – § 48 | DUR06 |

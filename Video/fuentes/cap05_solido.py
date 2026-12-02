@@ -720,13 +720,17 @@ class Cap05Solido(LeccionPro):
                 "Las aplicaciones van del girocompás a la navegación inercial, pasando por la estabilización de "
                 "proyectiles y satélites. Hoy llevas varios giróscopos miniaturizados en el bolsillo, dentro del "
                 "teléfono."),
-               (r"\emph{Mito frecuente}: «la bicicleta se mantiene en pie por el efecto giroscópico». Los experimentos "
-                r"con ruedas contragiratorias muestran que la estabilidad se debe sobre todo a la \textbf{geometría de "
-                r"la dirección} (avance del eje delantero) y a la corrección del ciclista.",
-                "Y un mito que conviene desmontar: se repite mucho que una bicicleta se mantiene en pie por el efecto "
-                "giroscópico de las ruedas. Se han construido bicicletas con ruedas contragiratorias que cancelan ese "
-                "efecto, y siguen siendo estables. La estabilidad se debe sobre todo a la geometría de la dirección y "
-                "a las correcciones del ciclista.")]
+               (r"\emph{Mito frecuente}: «la bicicleta se mantiene en pie por el efecto giroscópico». Kooijman y "
+                r"colaboradores (\emph{Science}, 2011) construyeron una bicicleta con ruedas \textbf{contragiratorias} "
+                r"y avance \textbf{negativo} que es autoestable: ni el efecto giroscópico ni el avance son "
+                r"\emph{necesarios}. La autoestabilidad surge de la combinación de geometría y distribución de masas, "
+                r"y ningún factor aislado la explica.",
+                "Y un mito que conviene desmontar con cuidado: se repite mucho que una bicicleta se mantiene en pie "
+                "por el efecto giroscópico de las ruedas. En dos mil once, Kooijman y sus colaboradores publicaron en "
+                "Science una bicicleta con ruedas contragiratorias, que cancelan el efecto giroscópico, y con avance "
+                "negativo, y resultó ser autoestable. La conclusión correcta no es que el efecto giroscópico sea "
+                "irrelevante, sino que no es necesario: la autoestabilidad surge de la combinación de la geometría y "
+                "la distribución de masas, y ningún factor por separado la explica.")]
         self.puntos(pts, size=27, ancho=11.5, buff=0.35)
         self.limpiar()
 
