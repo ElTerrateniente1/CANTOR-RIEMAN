@@ -205,8 +205,9 @@ class Cap06Gravitacion(LeccionPro):
                    "la fuerza, y de ella gamma.",
                    FadeIn(grandes), Create(rayo), FadeIn(txt[1]), ang.animate.set_value(0.13), run_time=3)
         self.decir("El valor es seis coma seis siete por diez a la menos once, en unidades del sistema internacional. "
-                   "Es tan pequeño que la atracción entre dos personas a un metro es del orden de una millonésima de "
-                   "millonésima de newton. Y con gamma conocida, la fórmula de ge permite despejar la masa de la "
+                   "Es tan pequeño que la atracción entre dos personas de setenta kilos separadas un metro vale unas "
+                   "tres diezmillonésimas de newton: el peso de una mota de polvo. Y con gamma conocida, la fórmula "
+                   "de ge permite despejar la masa de la "
                    "Tierra: seis por diez a la veinticuatro kilogramos. Por eso el experimento se conoce como pesar la "
                    "Tierra.", FadeIn(txt[2:]), run_time=4)
         b.clear_updaters()
