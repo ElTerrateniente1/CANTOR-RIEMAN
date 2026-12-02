@@ -747,13 +747,17 @@ class Cap07Vibraciones(LeccionPro):
         der = VGroup(T("Se evita", size=26, color=ROJO, bold=True),
                      vineta(X(r"Ejes y rotores: hay que atravesar deprisa las velocidades críticas.", size=25, ancho=4.2), color=ROJO),
                      vineta(X(r"Edificios en terremotos: amortiguadores de masa sintonizada.", size=25, ancho=4.2), color=ROJO),
-                     vineta(X(r"Puentes peatonales (Millennium, Londres, 2000).", size=25, ancho=4.2), color=ROJO),
+                     vineta(X(r"Puentes peatonales: el \emph{Millennium} (Londres, 2000) osciló porque la multitud "
+                               r"\textbf{realimenta} el modo lateral y el amortiguamiento efectivo se vuelve negativo "
+                               r"(el mecanismo fino se sigue discutiendo). Se arregló con 91 amortiguadores.",
+                               size=25, ancho=4.2), color=ROJO),
                      vineta(X(r"Estrategia: \emph{alejar} las frecuencias o \emph{aumentar} el amortiguamiento.", size=25, ancho=4.2), color=ROJO))
         der.arrange(DOWN, aligned_edge=LEFT, buff=0.18)
         cols = self.dos_columnas(izq, der, ("", ""), (VERDE, ROJO),
                           narr="La resonancia se busca cuando queremos amplificar algo: instrumentos musicales, "
                                "sintonía de radio, resonancia magnética, relojes de cuarzo. Y se evita cuando puede "
-                               "destruir: ejes que giran, edificios en un terremoto, puentes peatonales. La estrategia "
+                               "destruir: ejes que giran, edificios en un terremoto, puentes peatonales como el Millennium "
+                               "de Londres, donde la propia multitud realimentaba la oscilación. La estrategia "
                                "es siempre la misma: alejar las frecuencias o aumentar el amortiguamiento.")
         err = error_frecuente(r"El colapso del puente de Tacoma (1940) se cita casi siempre como «resonancia». Los "
                               r"estudios posteriores lo atribuyen a una \textbf{inestabilidad aeroelástica} "
