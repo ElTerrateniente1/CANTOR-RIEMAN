@@ -645,15 +645,16 @@ class Cap08Relatividad(LeccionPro):
             T("El Sol, en cifras", size=28, color=ORO, bold=True),
             X(r"Potencia radiada: $3{,}8\cdot10^{26}$ W $\Rightarrow$ pierde $\dfrac{P}{c^2}\approx4{,}2\cdot10^9$ kg "
               r"de masa \textbf{cada segundo}.", size=28, ancho=10.0),
-            X(r"En $4{,}6\cdot10^9$ años ha convertido en energía alrededor de $10^{27}$ kg: una diezmilésima de su "
-              r"masa. Le queda combustible para unos $5\cdot10^9$ años más.", size=28, ancho=10.0),
+            X(r"En $4{,}6\cdot10^9$ años ha convertido en energía unos $6\cdot10^{26}$ kg: tres diezmilésimas de "
+              r"su masa, el $0{,}03$~\% (algo menos, porque antes brillaba menos). Le queda combustible para unos "
+              r"$5\cdot10^9$ años más.", size=28, ancho=10.0),
             X(r"Toda la luz que ves, y toda la vida en la Tierra, viene de ese defecto de masa.", size=28, ancho=10.0, color=CIAN),
         ).arrange(DOWN, buff=0.22), color=ORO)
         sol.move_to([0, 0.3, 0])
         self.decir("Pongamos un ejemplo que da la escala. El Sol radia tres coma ocho por diez a la veintiséis "
                    "vatios, lo que equivale a perder más de cuatro millones de toneladas de masa cada segundo. En sus "
-                   "cuatro mil seiscientos millones de años de vida ha convertido en energía una diezmilésima de su "
-                   "masa. Toda la luz que ves y toda la vida de la Tierra vienen de ese defecto de masa.",
+                   "cuatro mil seiscientos millones de años de vida ha convertido en energía unos seis por diez a la "
+                   "veintiséis kilogramos: tres diezmilésimas de su masa, un cero coma cero tres por ciento. Toda la luz que ves y toda la vida de la Tierra vienen de ese defecto de masa.",
                    FadeIn(sol), run_time=4.5)
         self.limpiar()
 
