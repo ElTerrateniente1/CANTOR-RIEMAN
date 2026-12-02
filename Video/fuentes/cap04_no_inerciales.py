@@ -340,12 +340,13 @@ class Cap04NoInerciales(LeccionPro):
                (r"\textbf{Caída libre}: un cuerpo que cae se desvía hacia el \textbf{este}.",
                 "Un cuerpo que cae libremente no llega exactamente al pie de la vertical: se desvía hacia el este. "
                 "Ahora lo calcularemos."),
-               (r"\emph{Matiz honesto}: en un lavabo el efecto es $\sim10^{7}$ veces menor que las perturbaciones "
-                r"residuales del agua. El sentido del remolino \textbf{no} lo decide Coriolis.",
-                "Y un matiz que conviene decir en voz alta, porque es un mito muy extendido: en un lavabo o en un "
-                "inodoro, el efecto Coriolis es millones de veces menor que las corrientes residuales del agua y la "
-                "forma del recipiente. El sentido del remolino no lo decide la rotación terrestre. Sólo en "
-                "experimentos muy cuidados, con agua en reposo durante horas, se ha conseguido observar.")]
+               (r"\emph{Matiz honesto}: en un lavabo el número de Rossby $U/(fL)$ vale $\sim10^2$–$10^4$; la inercia "
+                r"residual domina sobre Coriolis en ese factor. El sentido del remolino \textbf{no} lo decide Coriolis.",
+                "Y un matiz que conviene decir en voz alta, porque es un mito muy extendido. En un lavabo, el número "
+                "de Rossby —el cociente entre la inercia del agua y la fuerza de Coriolis— vale entre cien y diez mil: "
+                "las corrientes residuales y la forma del recipiente dominan por varios órdenes de magnitud. El "
+                "sentido del remolino no lo decide la rotación terrestre. Sólo en experimentos muy cuidados, con "
+                "recipientes simétricos y el agua en reposo durante un día entero, se ha conseguido observar.")]
         self.puntos(pts, size=28, ancho=11.5, buff=0.4)
         self.limpiar()
         self.problema(
@@ -390,7 +391,8 @@ class Cap04NoInerciales(LeccionPro):
             X(r"Pero el suelo gira debajo. Para el observador terrestre, es el \textbf{plano} el que gira, y lo hace "
               r"en sentido horario (hemisferio norte).", size=27, ancho=5.0),
             M(r"\Omega_{\text{prec}}=\omega\sin\varphi", size=38, color=ORO),
-            X(r"Polo: una vuelta en 24 h. \ Latitud $45^\circ$: 33,9 h. \ Ecuador: \textbf{no gira}.", size=27, ancho=5.0),
+            X(r"Polo: una vuelta en 24 h. \ Latitud $45^\circ$: 33,9 h. \ París ($48{,}9^\circ$): 31,8 h. \ "
+              r"Ecuador: \textbf{no gira}.", size=27, ancho=5.0),
         ).arrange(DOWN, buff=0.28, aligned_edge=LEFT).move_to([3.9, 0.2, 0])
         self.decir("Y el experimento más elegante: el péndulo que Foucault colgó del Panteón de París en mil "
                    "ochocientos cincuenta y uno. Visto desde arriba en el polo norte, el plano de oscilación se "
@@ -400,7 +402,8 @@ class Cap04NoInerciales(LeccionPro):
         with self.voz("Lo que gira es el suelo, debajo. Para el observador terrestre, en cambio, es el plano del "
                       "péndulo el que gira lentamente, y desde el sistema terrestre quien lo hace girar es la fuerza "
                       "de Coriolis. La velocidad de precesión es omega por el seno de la latitud: una vuelta al día en "
-                      "el polo, casi treinta y cuatro horas en París, y en el ecuador no gira en absoluto.") as d:
+                      "el polo, casi treinta y cuatro horas a cuarenta y cinco grados de latitud, unas treinta y dos "
+                      "en París, y en el ecuador no gira en absoluto.") as d:
             self.play(FadeIn(texto[1:]), run_time=1.5)
             self.play(t.animate.set_value(max(d - 2, 6)), run_time=max(d - 2, 6), rate_func=linear)
         b.clear_updaters()
