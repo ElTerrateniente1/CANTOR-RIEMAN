@@ -147,7 +147,7 @@ class Cap09Hidrodinamica(LeccionPro):
         def h(x):
             return 1.35 - 0.72 * np.exp(-((x - 0.5) / 1.3) ** 2)
         xs = np.linspace(-6.8, 6.8, 200)
-        yc = -1.0
+        yc = -1.5
         sup = VMobject(color=TEXTO, stroke_width=4).set_points_smoothly([np.array([x, yc + h(x), 0]) for x in xs])
         inf = VMobject(color=TEXTO, stroke_width=4).set_points_smoothly([np.array([x, yc - h(x), 0]) for x in xs])
         lineas = VGroup(*[VMobject(color=AZUL, stroke_width=1.5).set_points_smoothly(
@@ -177,7 +177,8 @@ class Cap09Hidrodinamica(LeccionPro):
               r"se acumularía fluido entre ambas.", size=27, ancho=11.0),
             M(r"\rho_1S_1v_1\,\dd t=\rho_2S_2v_2\,\dd t\ \Longrightarrow\ \rho Sv=\text{const}", size=34),
             M(r"\rho=\text{const}\ \Longrightarrow\ S_1v_1=S_2v_2", size=38, color=ORO),
-        ).arrange(DOWN, buff=0.25).move_to([0, 2.1, 0])
+        ).arrange(DOWN, buff=0.25)
+        ajustar(pasos, ancho=ANCHO, alto=1.95, centro=np.array([0, 1.45, 0]))
         self.decir("Tomemos un tubo de corriente que se estrecha. En régimen estacionario, la masa que entra por una "
                    "sección en un tiempo d te tiene que salir por la otra: si no, se iría acumulando fluido entre "
                    "ambas, y la densidad cambiaría.",
@@ -225,7 +226,7 @@ class Cap09Hidrodinamica(LeccionPro):
         hip = hipotesis([r"líquido \textbf{ideal} (sin viscosidad)", r"régimen \textbf{estacionario}",
                          r"líquido \textbf{incompresible}", r"a lo largo de \emph{una misma} línea de corriente"],
                         ancho=4.3)
-        hip.move_to([3.9, 2.0, 0])
+        ajustar(hip, ancho=4.8, alto=1.9, centro=np.array([3.9, 1.45, 0]))
         self.decir("Ahora apliquemos la conservación de la energía a una porción de líquido entre dos secciones. En "
                    "un intervalo pequeño, la porción avanza: por la izquierda entra un volumen delta uve, y por la "
                    "derecha sale el mismo volumen, porque el líquido es incompresible.",
@@ -392,7 +393,8 @@ class Cap09Hidrodinamica(LeccionPro):
             M(r"F=\eta\left|\frac{\dd v}{\dd z}\right|S", size=40, color=ORO),
             X(r"$\eta$: \textbf{viscosidad} (Pa$\cdot$s). La fuerza depende del \emph{gradiente} de velocidad, no de "
               r"la velocidad.", size=27, ancho=4.9),
-        ).arrange(DOWN, buff=0.28, aligned_edge=LEFT).move_to([3.9, 1.2, 0])
+        ).arrange(DOWN, buff=0.28, aligned_edge=LEFT)
+        ajustar(eqs, ancho=5.0, alto=2.5, centro=np.array([3.9, 1.15, 0]))
         self.decir("Pasemos al líquido real. Entre dos placas, una fija y otra que se mueve, el fluido se adhiere a "
                    "ambas: la capa pegada a cada placa se mueve con ella. Las capas intermedias se deslizan unas "
                    "sobre otras con velocidades que varían linealmente.",
@@ -406,7 +408,7 @@ class Cap09Hidrodinamica(LeccionPro):
                    [r"Agua (80 °C)", r"$3{,}6\cdot10^{-4}$"], [r"Aceite de oliva", r"$\sim8\cdot10^{-2}$"],
                    [r"Glicerina (20 °C)", r"$\sim1{,}5$"], [r"Miel", r"$\sim10$"]],
                   cabeceras=["Fluido", r"$\eta$ (Pa$\cdot$s)"], colores=[TEXTO, ORO], size=25)
-        ajustar(t, ancho=5.0, alto=3.0, centro=np.array([3.9, -1.9, 0]))
+        ajustar(t, ancho=5.0, alto=2.9, centro=np.array([3.9, -1.92, 0]))
         self.decir("Los órdenes de magnitud abarcan seis décadas: del aire a la miel. Y observa el agua a veinte y a "
                    "ochenta grados.", FadeIn(t), run_time=2.5)
         self.limpiar()
@@ -554,9 +556,10 @@ class Cap09Hidrodinamica(LeccionPro):
         lineas = VGroup()
         for y0 in np.concatenate([np.arange(-3.0, -0.08, 0.42), np.arange(0.12, 3.1, 0.42)]):
             pts = linea_corriente(y0, G=0.0)
-            if len(pts) > 3:
-                lineas.add(VMobject(color=AZUL, stroke_width=2).set_points_smoothly(
-                    [C + esc * np.array([p[0], p[1], 0]) for p in pts[::4]]))
+            qs = [C + esc * np.array([p[0], p[1], 0]) for p in pts[::4]]
+            qs = [q for q in qs if q[0] <= 1.05]
+            if len(qs) > 3:
+                lineas.add(VMobject(color=AZUL, stroke_width=2).set_points_smoothly(qs))
         txt = VGroup(
             X(r"Flujo de un líquido \emph{ideal} alrededor de un cilindro: las líneas de corriente son "
               r"\textbf{simétricas} delante y detrás.", size=27, ancho=4.9),
@@ -631,9 +634,10 @@ class Cap09Hidrodinamica(LeccionPro):
         lineas = VGroup()
         for y0 in np.concatenate([np.arange(-3.0, -0.3, 0.45), np.arange(0.25, 3.1, 0.38)]):
             pts = linea_corriente(y0, G=G)
-            if len(pts) > 3:
-                lineas.add(VMobject(color=AZUL, stroke_width=2).set_points_smoothly(
-                    [C + esc * np.array([p[0], p[1], 0]) for p in pts[::4]]))
+            qs = [C + esc * np.array([p[0], p[1], 0]) for p in pts[::4]]
+            qs = [q for q in qs if q[0] <= 1.05]
+            if len(qs) > 3:
+                lineas.add(VMobject(color=AZUL, stroke_width=2).set_points_smoothly(qs))
         giro = CurvedArrow(C + 1.35 * esc * np.array([0.7, 0.7, 0]), C + 1.35 * esc * np.array([-0.7, 0.7, 0]),
                            color=ORO, angle=PI / 2.2)
         lift = flecha(C, C + UP * 1.9, color=VERDE, grosor=6)
