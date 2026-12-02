@@ -535,270 +535,270 @@ La ley de Hooke vale hasta el límite de proporcionalidad, a.
 Hasta el límite de elasticidad, be, la deformación todavía desaparece al descargar.
 
 135
-00:11:57,816 --> 00:12:03,026
+00:11:57,841 --> 00:12:03,050
 Después el material fluye, ce, se deforma plásticamente, y finalmente se rompe, de.
 
 136
-00:12:03,026 --> 00:12:12,316
+00:12:03,050 --> 00:12:12,340
 Al estirar una barra, además, se adelgaza: la relación entre el estrechamiento relativo y el alargamiento relativo es el coeficiente de Poisson, mu.
 
 137
-00:12:13,683 --> 00:12:14,659
+00:12:13,707 --> 00:12:14,683
 Parágrafo 15.
 
 138
-00:12:14,659 --> 00:12:16,310
+00:12:14,683 --> 00:12:16,335
 Fuerzas de rozamiento.
 
 139
-00:12:17,583 --> 00:12:19,011
+00:12:17,635 --> 00:12:19,063
 Tipos de rozamiento.
 
 140
-00:12:19,483 --> 00:12:24,636
+00:12:19,535 --> 00:12:24,688
 El rozamiento aparece cuando un cuerpo se mueve, o intenta moverse, en contacto con otro.
 
 141
-00:12:24,636 --> 00:12:27,936
+00:12:24,688 --> 00:12:27,988
 Entre superficies sólidas hablamos de rozamiento externo,
 
 142
-00:12:28,416 --> 00:12:34,240
+00:12:28,468 --> 00:12:34,292
 y entre capas de un fluido, o entre un sólido y un fluido, de rozamiento interno o viscoso.
 
 143
-00:12:34,716 --> 00:12:41,195
+00:12:34,768 --> 00:12:41,247
 Entre superficies secas existe el rozamiento estático: una fuerza que impide que el movimiento empiece.
 
 144
-00:12:42,283 --> 00:12:45,925
+00:12:42,335 --> 00:12:45,977
 Empujemos un bloque sobre una mesa con una fuerza creciente.
 
 145
-00:12:45,925 --> 00:12:52,846
+00:12:45,977 --> 00:12:52,898
 Mientras el bloque no se mueve, la fuerza de rozamiento estático iguala exactamente a la aplicada: se ajusta sola.
 
 146
-00:12:53,316 --> 00:12:56,508
+00:12:53,368 --> 00:12:56,560
 Pero tiene un máximo: ka cero por la fuerza normal.
 
 147
-00:12:56,508 --> 00:13:06,209
+00:12:56,560 --> 00:13:06,261
 Al superarlo, el bloque empieza a deslizar y el rozamiento cae a un valor algo menor, ka por la fuerza normal, prácticamente independiente de la velocidad.
 
 148
-00:13:06,683 --> 00:13:13,259
+00:13:06,735 --> 00:13:13,311
 Un hecho notable: dentro de amplios límites, la fuerza de rozamiento no depende del área de contacto aparente.
 
 149
-00:13:13,259 --> 00:13:20,612
+00:13:13,311 --> 00:13:20,664
 La razón es que el contacto real se produce sólo en pequeñas asperezas, cuya área total es proporcional a la fuerza normal.
 
 150
-00:13:21,683 --> 00:13:27,226
+00:13:21,735 --> 00:13:27,278
 En un líquido o un gas no hay rozamiento estático: la fuerza tiende a cero con la velocidad.
 
 151
-00:13:27,226 --> 00:13:30,540
+00:13:27,278 --> 00:13:30,592
 Por eso un barco puede moverse empujándolo con la mano.
 
 152
-00:13:31,016 --> 00:13:34,813
+00:13:31,068 --> 00:13:34,865
 A velocidades pequeñas la fuerza es proporcional a la velocidad;
 
 153
-00:13:34,813 --> 00:13:38,372
+00:13:34,865 --> 00:13:38,424
 a velocidades grandes crece aproximadamente con su cuadrado.
 
 154
-00:13:38,372 --> 00:13:45,431
+00:13:38,424 --> 00:13:45,483
 Los coeficientes dependen de la forma, el tamaño y el estado de la superficie del cuerpo, y de la viscosidad del medio.
 
 155
-00:13:46,916 --> 00:13:51,944
+00:13:46,968 --> 00:13:51,996
 Como complemento, un cuerpo que cae en un medio viscoso con rozamiento lineal.
 
 156
-00:13:51,944 --> 00:13:56,778
+00:13:51,996 --> 00:13:56,830
 La ecuación del movimiento es eme d ve d te igual a eme ge menos ka uno ve.
 
 157
-00:13:57,250 --> 00:14:06,595
+00:13:57,302 --> 00:14:06,647
 Su solución, partiendo del reposo, crece exponencialmente hacia una velocidad límite, eme ge sobre ka uno, a la cual el rozamiento equilibra al peso.
 
 158
-00:14:06,595 --> 00:14:09,668
+00:14:06,647 --> 00:14:09,720
 Así caen las gotas de lluvia y los paracaidistas.
 
 159
-00:14:13,050 --> 00:14:14,052
+00:14:13,102 --> 00:14:14,104
 Parágrafo 16.
 
 160
-00:14:14,052 --> 00:14:16,056
+00:14:14,104 --> 00:14:16,108
 Fuerza de gravedad y peso.
 
 161
-00:14:17,350 --> 00:14:21,995
+00:14:17,408 --> 00:14:22,054
 Saveliev distingue con cuidado dos fuerzas que en el lenguaje común se confunden.
 
 162
-00:14:21,995 --> 00:14:28,534
+00:14:22,054 --> 00:14:28,593
 La fuerza de gravedad, pe igual a eme ge, es la fuerza con que la Tierra atrae al cuerpo, y actúa sobre el cuerpo.
 
 163
-00:14:29,016 --> 00:14:36,587
+00:14:29,075 --> 00:14:36,646
 El peso, ge mayúscula, es la fuerza con que el cuerpo presiona sobre su apoyo o tira de su suspensión: actúa sobre el apoyo.
 
 164
-00:14:36,587 --> 00:14:41,289
+00:14:36,646 --> 00:14:41,347
 Sólo coinciden en módulo si el apoyo está en reposo o en movimiento uniforme.
 
 165
-00:14:41,783 --> 00:14:44,630
+00:14:41,841 --> 00:14:44,688
 Veámoslo en un ascensor con una balanza.
 
 166
-00:14:44,630 --> 00:14:48,544
+00:14:44,688 --> 00:14:48,603
 Si el ascensor está en reposo, la balanza marca eme ge.
 
 167
-00:14:49,016 --> 00:14:58,216
+00:14:49,075 --> 00:14:58,274
 Si acelera hacia arriba con aceleración doble ve, la normal debe ser mayor que eme ge para acelerar el cuerpo, y la balanza marca más.
 
 168
-00:14:58,216 --> 00:15:01,580
+00:14:58,274 --> 00:15:01,638
 En general, el peso es eme por ge menos doble ve.
 
 169
-00:15:02,050 --> 00:15:04,411
+00:15:02,108 --> 00:15:04,469
 Si acelera hacia abajo, marca menos.
 
 170
-00:15:04,411 --> 00:15:12,544
+00:15:04,469 --> 00:15:12,603
 Y si el cable se rompe y el ascensor cae libremente, doble ve es igual a ge, y el peso se anula: es el estado de ingravidez.
 
 171
-00:15:12,544 --> 00:15:17,595
+00:15:12,603 --> 00:15:17,653
 La fuerza de gravedad, en cambio, sigue actuando: es la que produce la caída.
 
 172
-00:15:19,083 --> 00:15:26,257
+00:15:19,141 --> 00:15:26,315
 Un detalle: ge es la aceleración de caída libre medida respecto de la Tierra, que incluye el efecto de su rotación.
 
 173
-00:15:26,257 --> 00:15:29,126
+00:15:26,315 --> 00:15:29,184
 Lo aclararemos en el parágrafo treinta y tres.
 
 174
-00:15:30,816 --> 00:15:31,816
+00:15:30,875 --> 00:15:31,874
 Parágrafo 17.
 
 175
-00:15:31,816 --> 00:15:35,123
+00:15:31,874 --> 00:15:35,182
 Aplicación práctica de las leyes de Newton.
 
 176
-00:15:36,416 --> 00:15:38,506
+00:15:36,482 --> 00:15:38,572
 ¿Cómo aplicar las leyes de Newton?
 
 177
-00:15:38,983 --> 00:15:41,298
+00:15:39,049 --> 00:15:41,364
 El método práctico tiene cuatro pasos.
 
 178
-00:15:41,298 --> 00:15:49,157
+00:15:41,364 --> 00:15:49,222
 Primero, identificar las fuerzas que actúan sobre cada cuerpo, y sólo las reales: cada fuerza debe tener un cuerpo que la ejerza.
 
 179
-00:15:49,157 --> 00:15:54,152
+00:15:49,222 --> 00:15:54,218
 La fuerza centrípeta, por ejemplo, no es una fuerza adicional, sino la resultante.
 
 180
-00:15:54,650 --> 00:16:00,877
+00:15:54,715 --> 00:16:00,942
 Segundo, elegir un sistema inercial y ejes cómodos, por ejemplo uno a lo largo de la aceleración.
 
 181
-00:16:01,350 --> 00:16:05,320
+00:16:01,415 --> 00:16:05,386
 Tercero, escribir la segunda ley y proyectarla sobre los ejes.
 
 182
-00:16:05,816 --> 00:16:10,850
+00:16:05,882 --> 00:16:10,915
 Y cuarto, agregar las ligaduras, como hilos inextensibles, y resolver el sistema.
 
 183
-00:16:11,950 --> 00:16:17,515
+00:16:12,015 --> 00:16:17,581
 Un bloque baja por un plano inclinado un ángulo alfa, con coeficiente de rozamiento ka.
 
 184
-00:16:17,515 --> 00:16:25,191
+00:16:17,581 --> 00:16:25,257
 Sobre él actúan tres fuerzas reales: la de gravedad, la normal del plano y el rozamiento, que se opone al deslizamiento.
 
 185
-00:16:25,683 --> 00:16:31,287
+00:16:25,749 --> 00:16:31,352
 Tomamos el eje equis a lo largo del plano, hacia abajo, y el eje i griega perpendicular.
 
 186
-00:16:31,287 --> 00:16:36,636
+00:16:31,352 --> 00:16:36,701
 Proyectando: en equis, eme doble ve igual a eme ge seno de alfa menos el rozamiento;
 
 187
-00:16:36,636 --> 00:16:41,412
+00:16:36,701 --> 00:16:41,478
 en i griega no hay aceleración, así que la normal es eme ge coseno de alfa.
 
 188
-00:16:41,883 --> 00:16:46,138
+00:16:41,949 --> 00:16:46,204
 Resulta doble ve igual a ge por seno de alfa menos ka coseno de alfa.
 
 189
-00:16:46,138 --> 00:16:52,552
+00:16:46,204 --> 00:16:52,618
 Y el bloque sólo empieza a deslizar si la tangente de alfa supera al coeficiente de rozamiento estático.
 
 190
-00:16:53,650 --> 00:16:59,306
+00:16:53,715 --> 00:16:59,371
 Otro clásico: dos masas unidas por un hilo inextensible que pasa por una polea ligera.
 
 191
-00:16:59,306 --> 00:17:03,910
+00:16:59,371 --> 00:17:03,975
 El hilo impone la ligadura: las dos aceleraciones tienen igual módulo.
 
 192
-00:17:03,910 --> 00:17:06,606
+00:17:03,975 --> 00:17:06,672
 Escribimos la segunda ley para cada masa.
 
 193
-00:17:07,083 --> 00:17:15,272
+00:17:07,149 --> 00:17:15,337
 Sumando las dos ecuaciones se elimina la tensión, y obtenemos la aceleración, más pequeña que ge cuanto más parecidas son las masas.
 
 194
-00:17:15,272 --> 00:17:18,312
+00:17:15,337 --> 00:17:18,377
 Así Atwood podía medir ge con movimientos lentos.
 
 195
-00:17:19,383 --> 00:17:21,275
+00:17:19,449 --> 00:17:21,341
 Resumamos el capítulo dos.
 
 196
-00:17:21,750 --> 00:17:25,555
+00:17:21,815 --> 00:17:25,620
 La mecánica clásica vale para cuerpos macroscópicos y lentos.
 
 197
-00:17:25,555 --> 00:17:32,915
+00:17:25,620 --> 00:17:32,981
 La primera ley garantiza los sistemas inerciales, y la masa se define por los cambios de velocidad en una interacción.
 
 198
-00:17:33,383 --> 00:17:40,918
+00:17:33,449 --> 00:17:40,983
 La segunda ley dice que la derivada de la cantidad de movimiento es la fuerza, y la tercera que las interacciones son recíprocas.
 
 199
-00:17:41,416 --> 00:17:49,696
+00:17:41,482 --> 00:17:49,761
 Las transformaciones de Galileo dejan invariante la aceleración, y por eso la mecánica es la misma en todos los sistemas inerciales.
 
 200
-00:17:50,183 --> 00:17:56,619
+00:17:50,249 --> 00:17:56,685
 Y las fuerzas concretas: elásticas, de rozamiento y de gravedad, distinguiendo el peso de la fuerza de gravedad.
 
 201
-00:17:58,716 --> 00:18:08,023
+00:17:58,782 --> 00:18:08,089
 En el próximo capítulo deduciremos de las leyes de Newton los grandes principios de conservación: de la energía, de la cantidad de movimiento y del momento angular.
 
