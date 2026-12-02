@@ -1,0 +1,764 @@
+1
+00:00:00,150 --> 00:00:03,097
+Capítulo tres: los principios de conservación.
+
+2
+00:00:03,097 --> 00:00:04,955
+Es el corazón de la mecánica.
+
+3
+00:00:05,450 --> 00:00:15,208
+Son catorce parágrafos que se organizan en tres bloques: la energía, la cantidad de movimiento con los choques, y el momento angular con el movimiento en un campo central.
+
+4
+00:00:15,683 --> 00:00:24,302
+Las leyes de conservación permiten resolver problemas sin conocer los detalles de las fuerzas, y siguen valiendo donde la mecánica de Newton deja de valer.
+
+5
+00:00:26,183 --> 00:00:27,199
+Parágrafo 18.
+
+6
+00:00:27,199 --> 00:00:29,388
+Magnitudes que se conservan.
+
+7
+00:00:30,683 --> 00:00:41,535
+Cuando un sistema es cerrado, es decir, sus partículas sólo interactúan entre sí, hay funciones de las posiciones y velocidades que permanecen constantes: las integrales del movimiento.
+
+8
+00:00:41,535 --> 00:00:47,929
+Entre ellas destacan tres que son aditivas: el valor para el sistema es la suma de los valores de sus partes.
+
+9
+00:00:48,416 --> 00:00:52,435
+Son la energía, la cantidad de movimiento y el momento angular.
+
+10
+00:00:52,916 --> 00:00:55,252
+Y cada una está ligada a una simetría.
+
+11
+00:00:55,252 --> 00:01:01,523
+La energía se conserva porque el tiempo es homogéneo: las leyes físicas son las mismas hoy que mañana.
+
+12
+00:01:01,523 --> 00:01:07,426
+La cantidad de movimiento, porque el espacio es homogéneo: da igual dónde coloquemos el sistema.
+
+13
+00:01:07,426 --> 00:01:12,406
+Y el momento angular, porque el espacio es isótropo: da igual cómo lo orientemos.
+
+14
+00:01:13,283 --> 00:01:18,681
+Esta conexión entre simetría y conservación es un teorema general, el teorema de Noether.
+
+15
+00:01:18,681 --> 00:01:24,928
+En el libro, Saveliev deduce las tres leyes directamente de las leyes de Newton, que es lo que haremos.
+
+16
+00:01:26,316 --> 00:01:27,548
+Parágrafo 19.
+
+17
+00:01:27,548 --> 00:01:29,158
+Energía cinética.
+
+18
+00:01:30,450 --> 00:01:33,155
+Partimos de la segunda ley para una partícula.
+
+19
+00:01:33,650 --> 00:01:39,709
+Multiplicamos escalarmente ambos miembros por el desplazamiento elemental, d ese igual a ve d te.
+
+20
+00:01:39,709 --> 00:01:41,771
+A la izquierda queda eme ve d ve.
+
+21
+00:01:42,250 --> 00:01:47,620
+Pero ve d ve es la diferencial de ve cuadrado medios, porque ve cuadrado es ve por ve.
+
+22
+00:01:47,620 --> 00:01:52,053
+Por tanto, la variación de eme ve cuadrado medios es igual a efe d ese.
+
+23
+00:01:52,550 --> 00:01:56,529
+La magnitud eme ve cuadrado medios es la energía cinética, te.
+
+24
+00:01:56,529 --> 00:02:00,123
+También puede escribirse como pe cuadrado sobre dos eme.
+
+25
+00:02:00,616 --> 00:02:06,368
+Para un sistema de partículas, la energía cinética es la suma de las de cada una.
+
+26
+00:02:07,450 --> 00:02:08,529
+Parágrafo 20.
+
+27
+00:02:08,529 --> 00:02:09,193
+Trabajo.
+
+28
+00:02:10,483 --> 00:02:22,545
+El producto escalar efe d ese es el trabajo elemental de la fuerza: efe por d ese por el coseno del ángulo entre ellos, es decir, la proyección de la fuerza sobre el desplazamiento por el desplazamiento.
+
+29
+00:02:23,016 --> 00:02:29,696
+Sumando a lo largo de la trayectoria obtenemos el trabajo entre los puntos uno y dos, una integral de línea.
+
+30
+00:02:30,183 --> 00:02:39,417
+Y el resultado anterior se convierte en el teorema de la energía cinética: el trabajo de la resultante es igual al incremento de la energía cinética.
+
+31
+00:02:40,916 --> 00:02:53,228
+El trabajo es positivo si la fuerza tiene componente a favor del movimiento, negativo si la tiene en contra, y nulo si es perpendicular, como la fuerza centrípeta en un movimiento circular uniforme.
+
+32
+00:02:53,228 --> 00:02:57,146
+El trabajo por unidad de tiempo es la potencia, efe escalar ve.
+
+33
+00:02:57,146 --> 00:02:59,073
+Se miden en julios y en vatios.
+
+34
+00:03:00,150 --> 00:03:07,950
+Gráficamente, si representamos la proyección de la fuerza frente al camino recorrido, el trabajo es el área bajo la curva.
+
+35
+00:03:09,650 --> 00:03:10,729
+Parágrafo 21.
+
+36
+00:03:10,729 --> 00:03:12,555
+Fuerzas conservativas.
+
+37
+00:03:13,850 --> 00:03:20,936
+Si en cada punto del espacio una partícula sufre una fuerza determinada, decimos que está en un campo de fuerzas.
+
+38
+00:03:20,936 --> 00:03:24,259
+Si el campo no cambia con el tiempo, es estacionario.
+
+39
+00:03:24,750 --> 00:03:37,868
+En el campo de gravedad uniforme, el trabajo de la fuerza eme ge para ir del punto uno al dos es eme ge por la diferencia de alturas, sea cual sea el camino: sólo cuenta la componente vertical del desplazamiento.
+
+40
+00:03:38,350 --> 00:03:42,614
+Las fuerzas cuyo trabajo no depende del camino se llaman conservativas.
+
+41
+00:03:42,614 --> 00:03:52,163
+Equivalentemente, su trabajo a lo largo de cualquier camino cerrado es cero: si vamos de uno a dos por un camino y volvemos por otro, los trabajos se cancelan.
+
+42
+00:03:53,250 --> 00:03:57,188
+Veamos ejemplos de fuerzas conservativas y no conservativas.
+
+43
+00:03:57,683 --> 00:04:05,608
+Otro caso importante: las fuerzas centrales, dirigidas siempre hacia un mismo centro y cuyo módulo sólo depende de la distancia.
+
+44
+00:04:05,608 --> 00:04:13,657
+Como la proyección del desplazamiento sobre el versor radial es d erre, el trabajo sólo depende de las distancias inicial y final.
+
+45
+00:04:13,657 --> 00:04:17,063
+La gravitación y la fuerza de Coulomb son de este tipo.
+
+46
+00:04:17,550 --> 00:04:28,159
+En cambio, el rozamiento no es conservativo: siempre se opone al movimiento, su trabajo es negativo, y cuanto más largo es el camino, mayor es en valor absoluto.
+
+47
+00:04:28,159 --> 00:04:29,806
+Es una fuerza disipativa.
+
+48
+00:04:30,283 --> 00:04:38,587
+Como complemento: hay fuerzas que dependen de la velocidad pero son siempre perpendiculares a ella, como la fuerza magnética o la de Coriolis.
+
+49
+00:04:38,587 --> 00:04:41,160
+No realizan trabajo y no alteran la energía.
+
+50
+00:04:42,850 --> 00:04:43,742
+Parágrafo 22.
+
+51
+00:04:43,742 --> 00:04:47,174
+Energía potencial en un campo exterior de fuerzas.
+
+52
+00:04:48,450 --> 00:05:00,476
+Si la fuerza es conservativa, el trabajo para ir de uno a dos depende sólo de los extremos, y puede escribirse como la diferencia de valores de una función de la posición: la energía potencial u.
+
+53
+00:05:00,476 --> 00:05:03,066
+Está definida salvo una constante aditiva.
+
+54
+00:05:03,550 --> 00:05:08,067
+En forma diferencial, el trabajo elemental es menos la diferencial de u.
+
+55
+00:05:08,550 --> 00:05:13,060
+De aquí se deduce que la fuerza es menos el gradiente de la energía potencial.
+
+56
+00:05:13,060 --> 00:05:18,207
+Cada componente de la fuerza es menos la derivada parcial de u respecto a esa coordenada.
+
+57
+00:05:19,283 --> 00:05:20,898
+Visualicemos el gradiente.
+
+58
+00:05:20,898 --> 00:05:26,301
+Las curvas donde la energía potencial es constante son las superficies equipotenciales;
+
+59
+00:05:26,301 --> 00:05:29,034
+aquí, un pozo cuyo mínimo está en el centro.
+
+60
+00:05:29,516 --> 00:05:33,220
+El gradiente apunta en la dirección en que u crece más deprisa.
+
+61
+00:05:33,220 --> 00:05:40,863
+Por eso la fuerza, menos el gradiente, es perpendicular a las equipotenciales y apunta hacia donde la energía potencial disminuye.
+
+62
+00:05:41,950 --> 00:05:42,797
+Ejemplos.
+
+63
+00:05:43,283 --> 00:05:43,936
+Ejemplos.
+
+64
+00:05:43,936 --> 00:05:47,707
+En el campo de gravedad uniforme, u es eme ge hache.
+
+65
+00:05:48,183 --> 00:05:51,259
+Para un resorte, ka equis cuadrado medios.
+
+66
+00:05:51,750 --> 00:05:59,241
+Y para la atracción gravitatoria de una masa eme mayúscula, menos gamma eme eme sobre erre, eligiendo cero en el infinito.
+
+67
+00:05:59,241 --> 00:06:02,680
+Saveliev escribe gamma para la constante de gravitación.
+
+68
+00:06:03,150 --> 00:06:09,777
+Y combinando con el teorema de la energía cinética: si sólo actúan fuerzas conservativas, te más u se conserva.
+
+69
+00:06:09,777 --> 00:06:13,359
+Es la primera forma de la ley de conservación de la energía.
+
+70
+00:06:15,050 --> 00:06:16,028
+Parágrafo 23.
+
+71
+00:06:16,028 --> 00:06:18,513
+Energía potencial de interacción.
+
+72
+00:06:19,783 --> 00:06:23,986
+Ahora consideremos dos partículas que interactúan con fuerzas centrales.
+
+73
+00:06:23,986 --> 00:06:30,173
+Por la tercera ley, el trabajo de las dos fuerzas internas depende sólo del cambio del vector que las une.
+
+74
+00:06:30,650 --> 00:06:39,143
+Si la fuerza sólo depende de la distancia, ese trabajo es menos la variación de una función de la distancia: la energía potencial de interacción.
+
+75
+00:06:39,616 --> 00:06:44,854
+Para ene partículas, la energía de interacción es la suma sobre todos los pares;
+
+76
+00:06:44,854 --> 00:06:48,193
+el factor un medio evita contar cada par dos veces.
+
+77
+00:06:49,283 --> 00:06:50,193
+Parágrafo 24.
+
+78
+00:06:50,193 --> 00:06:52,993
+Principio de conservación de la energía.
+
+79
+00:06:54,283 --> 00:07:03,704
+Para un sistema, el incremento de energía cinética es igual al trabajo de todas las fuerzas: internas, externas conservativas y no conservativas.
+
+80
+00:07:04,183 --> 00:07:08,920
+Las dos primeras se escriben como menos la variación de las energías potenciales.
+
+81
+00:07:09,416 --> 00:07:17,769
+Definiendo la energía mecánica total, e igual a te más u interna más u externa, su variación es el trabajo de las fuerzas no conservativas.
+
+82
+00:07:18,250 --> 00:07:23,038
+Y si no hay fuerzas no conservativas, la energía mecánica se conserva.
+
+83
+00:07:24,116 --> 00:07:25,852
+Un péndulo lo muestra bien.
+
+84
+00:07:25,852 --> 00:07:31,767
+Sin rozamiento, la energía pasa de potencial a cinética y de vuelta, pero la suma no cambia.
+
+85
+00:07:38,250 --> 00:07:41,213
+Con rozamiento, la energía mecánica disminuye.
+
+86
+00:07:41,213 --> 00:07:50,425
+No desaparece: el trabajo de las fuerzas disipativas la convierte en calor, la barra roja, es decir, en energía interna del péndulo y del aire.
+
+87
+00:07:50,425 --> 00:07:57,382
+Así la ley de conservación de la energía mecánica se amplía a una ley general de conservación de la energía.
+
+88
+00:07:59,050 --> 00:08:00,057
+Parágrafo 25.
+
+89
+00:08:00,057 --> 00:08:02,768
+Energía de la deformación elástica.
+
+90
+00:08:04,050 --> 00:08:10,179
+Para estirar un resorte una longitud equis hay que aplicar una fuerza ka equis que crece linealmente.
+
+91
+00:08:10,179 --> 00:08:14,791
+El trabajo es el área del triángulo bajo la recta: ka equis cuadrado medios.
+
+92
+00:08:14,791 --> 00:08:18,493
+Ese trabajo queda almacenado como energía potencial elástica.
+
+93
+00:08:18,983 --> 00:08:29,506
+Para una barra, usando ka igual a e ese sobre ele cero y épsilon igual a delta ele sobre ele cero, la energía resulta proporcional al volumen de la barra, uve.
+
+94
+00:08:29,983 --> 00:08:38,395
+Por eso conviene hablar de la densidad de energía elástica: u minúscula, energía por unidad de volumen, igual a e épsilon cuadrado medios.
+
+95
+00:08:38,395 --> 00:08:41,321
+Y para la cizalladura, ge gamma cuadrado medios.
+
+96
+00:08:43,016 --> 00:08:43,916
+Parágrafo 26.
+
+97
+00:08:43,916 --> 00:08:47,310
+Condiciones de equilibrio de un sistema mecánico.
+
+98
+00:08:48,583 --> 00:08:54,562
+Para un sistema con un solo grado de libertad, la curva de energía potencial lo dice casi todo.
+
+99
+00:08:54,562 --> 00:08:59,157
+La fuerza es menos la pendiente de la curva: empuja siempre cuesta abajo.
+
+100
+00:08:59,650 --> 00:09:04,328
+Donde la pendiente es cero no hay fuerza: son las posiciones de equilibrio.
+
+101
+00:09:04,328 --> 00:09:11,378
+En un mínimo el equilibrio es estable, porque un pequeño desplazamiento genera una fuerza que devuelve al cuerpo.
+
+102
+00:09:11,378 --> 00:09:14,747
+En un máximo es inestable: la fuerza lo aleja aún más.
+
+103
+00:09:15,216 --> 00:09:19,197
+Ahora demos al cuerpo una energía total e, la línea punteada.
+
+104
+00:09:19,197 --> 00:09:25,591
+Como la energía cinética no puede ser negativa, el cuerpo sólo puede estar donde u es menor que e.
+
+105
+00:09:26,083 --> 00:09:34,952
+Queda atrapado entre dos puntos de retorno, donde u es igual a e y la velocidad se anula: es un pozo de potencial, y el movimiento es finito.
+
+106
+00:09:34,952 --> 00:09:39,103
+Si la energía superara las barreras, el movimiento sería infinito.
+
+107
+00:09:40,583 --> 00:09:48,638
+Como complemento: cerca de un mínimo, desarrollando en serie de Taylor, la primera derivada es nula y la curva es una parábola.
+
+108
+00:09:49,116 --> 00:09:54,410
+La fuerza resulta proporcional al desplazamiento, como en un resorte de rigidez u segunda.
+
+109
+00:09:54,410 --> 00:10:01,528
+Por eso las pequeñas oscilaciones en torno a cualquier equilibrio estable son armónicas: lo veremos en el capítulo siete.
+
+110
+00:10:02,916 --> 00:10:03,753
+Parágrafo 27.
+
+111
+00:10:03,753 --> 00:10:07,295
+Principio de conservación de la cantidad de movimiento.
+
+112
+00:10:08,583 --> 00:10:15,457
+Escribimos la segunda ley para cada una de las ene partículas: fuerzas internas de las demás más la fuerza externa.
+
+113
+00:10:15,950 --> 00:10:18,051
+Sumamos todas las ecuaciones.
+
+114
+00:10:18,550 --> 00:10:24,322
+Por la tercera ley, las fuerzas internas se cancelan por pares: efe i ka más efe ka i es cero.
+
+115
+00:10:24,322 --> 00:10:29,972
+Queda que la derivada de la cantidad de movimiento total es la suma de las fuerzas externas.
+
+116
+00:10:30,450 --> 00:10:34,438
+En un sistema cerrado, la cantidad de movimiento total se conserva.
+
+117
+00:10:34,916 --> 00:10:42,423
+Y aunque haya fuerzas externas, si su suma tiene proyección nula sobre un eje, se conserva la componente de pe sobre ese eje.
+
+118
+00:10:43,516 --> 00:10:48,520
+Definimos el centro de masas como el promedio de las posiciones pesado por las masas.
+
+119
+00:10:49,016 --> 00:11:02,206
+Derivando, la cantidad de movimiento del sistema es la masa total por la velocidad del centro de masas, y por tanto el centro de masas se mueve como un punto material de masa eme sometido a la suma de las fuerzas externas.
+
+120
+00:11:02,683 --> 00:11:06,090
+Un ejemplo espectacular: un proyectil explota en el aire.
+
+121
+00:11:06,090 --> 00:11:16,909
+Las fuerzas de la explosión son internas, así que el centro de masas, la cruz amarilla, sigue la misma parábola que habría seguido el proyectil intacto, como si nada hubiera pasado.
+
+122
+00:11:18,416 --> 00:11:21,203
+Como complemento, el movimiento de un cohete.
+
+123
+00:11:21,203 --> 00:11:26,406
+En el espacio libre, la cantidad de movimiento del cohete más los gases se conserva.
+
+124
+00:11:26,406 --> 00:11:33,034
+Si en un instante expulsa una masa d eme con velocidad u respecto del cohete, su velocidad aumenta en d ve.
+
+125
+00:11:33,516 --> 00:11:41,741
+Integrando, se obtiene la fórmula de Tsiolkovski: la velocidad final depende del logaritmo del cociente entre la masa inicial y la final.
+
+126
+00:11:41,741 --> 00:11:44,923
+Por eso los cohetes son mayoritariamente combustible.
+
+127
+00:11:46,316 --> 00:11:47,338
+Parágrafo 28.
+
+128
+00:11:47,338 --> 00:11:49,068
+Choque de dos cuerpos.
+
+129
+00:11:50,350 --> 00:11:52,678
+Apliquemos estas leyes a los choques.
+
+130
+00:11:52,678 --> 00:11:58,592
+En un choque perfectamente inelástico los cuerpos quedan unidos, como dos bolas de plastilina.
+
+131
+00:11:58,592 --> 00:12:01,298
+Sólo se conserva la cantidad de movimiento.
+
+132
+00:12:01,783 --> 00:12:09,135
+Igualando la cantidad de movimiento antes y después, obtenemos la velocidad común, que es la velocidad del centro de masas.
+
+133
+00:12:11,616 --> 00:12:18,393
+Parte de la energía cinética se pierde: se convierte en energía interna, deformando y calentando los cuerpos.
+
+134
+00:12:18,393 --> 00:12:27,843
+Como complemento, esa pérdida puede escribirse con la masa reducida que veremos en el parágrafo treinta y uno, por el cuadrado de la velocidad relativa.
+
+135
+00:12:28,916 --> 00:12:36,829
+En un choque perfectamente elástico no hay pérdida de energía mecánica: se conservan la cantidad de movimiento y la energía cinética.
+
+136
+00:12:36,829 --> 00:12:41,707
+Si el choque es central, las velocidades están sobre la recta que une los centros.
+
+137
+00:12:42,183 --> 00:12:45,770
+Resolviendo el sistema se obtienen las velocidades finales.
+
+138
+00:12:46,250 --> 00:12:51,144
+Un caso notable: si las masas son iguales, los cuerpos intercambian sus velocidades.
+
+139
+00:12:51,144 --> 00:12:56,329
+La bola que llega se detiene, y la que estaba quieta sale con la velocidad de la primera.
+
+140
+00:12:56,816 --> 00:13:05,466
+Y si el segundo cuerpo es mucho más masivo y está en reposo, como una pared, el primero rebota con la misma rapidez y sentido opuesto.
+
+141
+00:13:07,150 --> 00:13:07,946
+Parágrafo 29.
+
+142
+00:13:07,946 --> 00:13:12,051
+Principio de conservación del momento de la cantidad de movimiento.
+
+143
+00:13:13,350 --> 00:13:16,590
+Para el tercer principio necesitamos dos definiciones.
+
+144
+00:13:16,590 --> 00:13:24,572
+El momento angular de una partícula respecto de un punto O es el producto vectorial de su radio vector por su cantidad de movimiento.
+
+145
+00:13:24,572 --> 00:13:25,652
+Es un seudovector.
+
+146
+00:13:26,150 --> 00:13:30,657
+Análogamente, el momento de una fuerza respecto de O es erre vectorial efe.
+
+147
+00:13:30,657 --> 00:13:36,306
+Su módulo es la fuerza por el brazo, ele: la distancia de O a la recta de acción de la fuerza.
+
+148
+00:13:36,783 --> 00:13:39,900
+Derivando el momento angular aparecen dos términos.
+
+149
+00:13:39,900 --> 00:13:42,773
+El primero es ve vectorial eme ve, que es nulo.
+
+150
+00:13:42,773 --> 00:13:44,791
+El segundo es erre vectorial efe.
+
+151
+00:13:44,791 --> 00:13:49,070
+Resultado: la derivada del momento angular es el momento de la fuerza.
+
+152
+00:13:50,150 --> 00:13:53,266
+Para un sistema, sumamos para todas las partículas.
+
+153
+00:13:53,266 --> 00:14:02,433
+Las fuerzas internas entre dos partículas son opuestas y están sobre la misma recta, así que tienen el mismo brazo y sus momentos se anulan por pares.
+
+154
+00:14:02,916 --> 00:14:08,887
+Queda que la derivada del momento angular total es la suma de los momentos de las fuerzas externas.
+
+155
+00:14:08,887 --> 00:14:12,264
+Y en un sistema cerrado, el momento angular se conserva.
+
+156
+00:14:12,750 --> 00:14:17,525
+También se define el momento respecto de un eje como la proyección sobre él;
+
+157
+00:14:17,525 --> 00:14:22,489
+y si el momento externo respecto de un eje es nulo, se conserva esa componente.
+
+158
+00:14:22,489 --> 00:14:24,940
+Lo usaremos mucho con el sólido rígido.
+
+159
+00:14:26,616 --> 00:14:27,521
+Parágrafo 30.
+
+160
+00:14:27,521 --> 00:14:30,445
+Movimiento en un campo central de fuerzas.
+
+161
+00:14:31,716 --> 00:14:41,437
+En un campo central la fuerza está dirigida siempre hacia el centro, así que su momento respecto del centro es nulo, y el momento angular es constante.
+
+162
+00:14:41,916 --> 00:14:49,511
+Como el radio vector es siempre perpendicular al vector constante eme mayúscula, el movimiento transcurre en un plano fijo.
+
+163
+00:14:49,983 --> 00:14:56,264
+Además, el área barrida por el radio vector en un tiempo d te es un medio de erre vectorial ve d te.
+
+164
+00:14:56,264 --> 00:15:02,608
+Por tanto, la velocidad areolar es constante: el radio vector barre áreas iguales en tiempos iguales.
+
+165
+00:15:02,608 --> 00:15:04,366
+Es la segunda ley de Kepler.
+
+166
+00:15:04,850 --> 00:15:14,382
+Cerca del centro el planeta va deprisa, y lejos, despacio, pero los dos sectores, que corresponden a intervalos de tiempo iguales, tienen la misma área.
+
+167
+00:15:15,850 --> 00:15:19,573
+Como complemento, combinemos las dos leyes de conservación.
+
+168
+00:15:19,573 --> 00:15:24,496
+En polares, la energía tiene una parte radial, una transversal y la potencial.
+
+169
+00:15:24,983 --> 00:15:32,629
+Como eme mayúscula es eme erre cuadrado fi punto, la parte transversal es eme cuadrado sobre dos eme erre cuadrado.
+
+170
+00:15:32,629 --> 00:15:38,879
+El movimiento radial equivale a un problema unidimensional con una energía potencial efectiva.
+
+171
+00:15:39,350 --> 00:15:49,343
+Para la gravitación, la barrera centrífuga impide caer al centro, y la energía efectiva tiene un pozo: con energía negativa, la distancia oscila entre dos valores.
+
+172
+00:15:49,343 --> 00:15:52,041
+Son las órbitas elípticas del capítulo seis.
+
+173
+00:15:53,416 --> 00:15:54,416
+Parágrafo 31.
+
+174
+00:15:54,416 --> 00:15:56,568
+Problema de los dos cuerpos.
+
+175
+00:15:57,850 --> 00:16:02,807
+Dos cuerpos interactúan con una fuerza central, y nada más actúa sobre ellos.
+
+176
+00:16:02,807 --> 00:16:05,383
+Escribimos la segunda ley para cada uno.
+
+177
+00:16:05,883 --> 00:16:08,145
+Dividimos por las masas y restamos.
+
+178
+00:16:08,145 --> 00:16:15,127
+A la izquierda aparece la aceleración relativa, la segunda derivada de erre igual a erre uno menos erre dos.
+
+179
+00:16:15,616 --> 00:16:22,935
+Resulta un problema de un solo cuerpo: una partícula de masa reducida mu, en un campo central fijo.
+
+180
+00:16:22,935 --> 00:16:27,888
+Si eme dos es mucho mayor que eme uno, mu es prácticamente eme uno.
+
+181
+00:16:28,883 --> 00:16:34,510
+El centro de masas, la cruz, se mueve con velocidad constante, porque el sistema es cerrado.
+
+182
+00:16:34,510 --> 00:16:41,545
+Y respecto de él, los dos cuerpos describen órbitas semejantes, de tamaños inversamente proporcionales a sus masas.
+
+183
+00:16:41,545 --> 00:16:46,072
+Así se tratan, por ejemplo, las estrellas dobles o el sistema Tierra Luna.
+
+184
+00:16:47,183 --> 00:16:49,110
+Resumamos el capítulo tres.
+
+185
+00:16:49,583 --> 00:16:56,791
+Hay tres magnitudes aditivas que se conservan en un sistema cerrado, ligadas a las simetrías del tiempo y del espacio.
+
+186
+00:16:57,283 --> 00:17:02,307
+Multiplicando la segunda ley por d ese surgen la energía cinética y el trabajo;
+
+187
+00:17:02,307 --> 00:17:08,412
+para fuerzas conservativas, la energía potencial, cuyo gradiente cambiado de signo es la fuerza.
+
+188
+00:17:08,883 --> 00:17:17,370
+La energía mecánica se conserva sin fuerzas no conservativas, y la curva de energía potencial muestra los equilibrios y los pozos.
+
+189
+00:17:17,850 --> 00:17:25,356
+Sumando las ecuaciones de las partículas, las fuerzas internas se cancelan: se conserva pe, y con ella se resuelven los choques.
+
+190
+00:17:25,850 --> 00:17:35,465
+Multiplicando vectorialmente por erre, se conserva el momento angular: de ahí la ley de las áreas y la reducción del problema de dos cuerpos con la masa reducida.
+
+191
+00:17:37,550 --> 00:17:47,354
+En el próximo capítulo veremos qué ocurre cuando describimos el movimiento desde sistemas no inerciales: las fuerzas de inercia, la centrífuga y la de Coriolis.
+

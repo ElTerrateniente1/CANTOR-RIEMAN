@@ -1,0 +1,336 @@
+1
+00:00:00,150 --> 00:00:02,820
+Capítulo seis: la gravitación universal.
+
+2
+00:00:03,316 --> 00:00:15,970
+Veremos cómo Newton dedujo la ley de la gravitación a partir de las leyes de Kepler, el concepto de campo gravitatorio, el principio de equivalencia entre masa inercial y gravitatoria, y las velocidades cósmicas.
+
+3
+00:00:16,450 --> 00:00:21,639
+Usaremos mucho lo aprendido en el capítulo tres sobre el movimiento en un campo central.
+
+4
+00:00:23,516 --> 00:00:24,516
+Parágrafo 45.
+
+5
+00:00:24,516 --> 00:00:26,977
+Ley de la gravitación universal.
+
+6
+00:00:28,250 --> 00:00:33,100
+Kepler, a partir de las observaciones de Tycho Brahe, estableció tres leyes.
+
+7
+00:00:33,100 --> 00:00:37,631
+Primera: los planetas describen elipses con el Sol en uno de los focos.
+
+8
+00:00:38,116 --> 00:00:45,855
+Segunda: el radio vector barre áreas iguales en tiempos iguales, lo que ya explicamos con la conservación del momento angular.
+
+9
+00:00:46,350 --> 00:00:53,634
+Y tercera: el cuadrado del período es proporcional al cubo del semieje mayor, con la misma constante para todos los planetas.
+
+10
+00:00:54,716 --> 00:00:55,876
+Newton razonó así.
+
+11
+00:00:55,876 --> 00:01:04,893
+Para una órbita casi circular, la fuerza sobre el planeta es la centrípeta: eme ve cuadrado sobre erre, con ve igual a dos pi erre sobre te.
+
+12
+00:01:05,383 --> 00:01:14,067
+Usando la tercera ley de Kepler, la fuerza resulta proporcional a la masa del planeta e inversamente proporcional al cuadrado de la distancia.
+
+13
+00:01:14,550 --> 00:01:20,018
+Por la tercera ley de Newton, la fuerza también debe ser proporcional a la masa del Sol.
+
+14
+00:01:20,018 --> 00:01:23,124
+Así llegamos a la ley de la gravitación universal.
+
+15
+00:01:23,124 --> 00:01:25,424
+Gamma es la constante de gravitación.
+
+16
+00:01:25,916 --> 00:01:37,085
+Su valor es seis coma sesenta y siete por diez a la menos once newtons metro cuadrado por kilogramo cuadrado: muy pequeño, por eso la atracción entre objetos cotidianos es imperceptible.
+
+17
+00:01:37,085 --> 00:01:43,030
+La ley vale para partículas, y también para esferas homogéneas midiendo la distancia entre centros.
+
+18
+00:01:44,516 --> 00:01:46,626
+Newton comprobó su ley con la Luna.
+
+19
+00:01:46,626 --> 00:01:54,040
+Su aceleración centrípeta, calculada con su distancia y su período, es unos dos coma siete milímetros por segundo cuadrado.
+
+20
+00:01:54,516 --> 00:01:57,236
+La Luna está a unos sesenta radios terrestres.
+
+21
+00:01:57,236 --> 00:02:04,921
+Si la fuerza decrece con el cuadrado de la distancia, su aceleración debe ser ge dividida por sesenta al cuadrado: el mismo valor.
+
+22
+00:02:04,921 --> 00:02:09,532
+La fuerza que hace caer una manzana es la que mantiene a la Luna en su órbita.
+
+23
+00:02:10,916 --> 00:02:14,049
+Cavendish midió gamma con una balanza de torsión.
+
+24
+00:02:14,049 --> 00:02:18,141
+Una varilla con dos esferas pequeñas cuelga de un hilo muy fino.
+
+25
+00:02:18,616 --> 00:02:27,663
+Al acercar dos esferas grandes, la atracción gira la varilla un ángulo minúsculo, que se amplifica con un rayo de luz reflejado en un espejo.
+
+26
+00:02:27,663 --> 00:02:32,091
+Conociendo la rigidez del hilo se obtiene la fuerza, y de ella gamma.
+
+27
+00:02:32,583 --> 00:02:43,320
+Con gamma conocida se pudo, por primera vez, pesar la Tierra: como ge es gamma eme sobre erre cuadrado, la masa terrestre resulta unos seis por diez a la veinticuatro kilogramos.
+
+28
+00:02:45,016 --> 00:02:46,140
+Parágrafo 46.
+
+29
+00:02:46,140 --> 00:02:47,783
+Campo gravitatorio.
+
+30
+00:02:49,083 --> 00:02:58,469
+Según la concepción de campo, una masa modifica el espacio que la rodea creando un campo gravitatorio, y es el campo el que actúa sobre las demás masas.
+
+31
+00:02:58,950 --> 00:03:09,867
+Lo caracterizamos por su intensidad, la fuerza por unidad de masa, que coincide con la aceleración de caída libre, y por el potencial, la energía potencial por unidad de masa.
+
+32
+00:03:09,867 --> 00:03:12,986
+La intensidad es menos el gradiente del potencial.
+
+33
+00:03:13,483 --> 00:03:18,713
+Los campos de varias masas se suman vectorialmente: es el principio de superposición.
+
+34
+00:03:19,783 --> 00:03:25,435
+Saveliev calcula el campo de una capa esférica homogénea sumando el de todos sus elementos.
+
+35
+00:03:25,435 --> 00:03:30,900
+El resultado: fuera de la capa, el campo es como si toda la masa estuviera en el centro;
+
+36
+00:03:30,900 --> 00:03:33,322
+y dentro, el campo es exactamente cero.
+
+37
+00:03:33,816 --> 00:03:39,304
+Para una esfera maciza, dividida en capas, fuera el campo decrece como uno sobre erre cuadrado;
+
+38
+00:03:39,304 --> 00:03:44,966
+dentro, sólo atraen las capas interiores, y el campo crece linealmente con la distancia al centro.
+
+39
+00:03:45,450 --> 00:03:52,168
+Y a una altura hache pequeña frente al radio, ge disminuye aproximadamente en dos hache sobre erre.
+
+40
+00:03:53,850 --> 00:03:54,832
+Parágrafo 47.
+
+41
+00:03:54,832 --> 00:03:56,796
+Principio de equivalencia.
+
+42
+00:03:58,083 --> 00:04:09,975
+La masa aparece en la física con dos papeles distintos: como medida de la inercia en la segunda ley, la masa inercial, y como fuente y receptora de la gravitación, la masa gravitatoria.
+
+43
+00:04:10,450 --> 00:04:15,643
+En un campo gravitatorio, la aceleración de un cuerpo depende del cociente entre ambas.
+
+44
+00:04:16,116 --> 00:04:20,855
+Pero todos los cuerpos caen con la misma aceleración, como ya sabía Galileo.
+
+45
+00:04:20,855 --> 00:04:25,967
+Por tanto, ambas masas son proporcionales, y eligiendo bien las unidades, iguales.
+
+46
+00:04:26,450 --> 00:04:32,118
+Eötvös lo verificó con balanzas de torsión con una precisión de una parte en cien millones;
+
+47
+00:04:32,118 --> 00:04:40,028
+experimentos posteriores la mejoraron mucho, y el satélite Microscope, en dos mil veintidós, llegó a una parte en mil billones.
+
+48
+00:04:40,028 --> 00:04:43,454
+Esta última cifra es un complemento posterior al libro.
+
+49
+00:04:44,550 --> 00:04:47,184
+Einstein elevó esta igualdad a principio.
+
+50
+00:04:47,184 --> 00:04:57,335
+Imaginemos una cabina cerrada en reposo sobre la Tierra, y otra idéntica en el espacio, lejos de toda masa, empujada por un cohete con aceleración igual a ge.
+
+51
+00:04:57,816 --> 00:05:01,352
+Si en ambas soltamos una pelota, cae exactamente igual.
+
+52
+00:05:01,352 --> 00:05:07,524
+En la segunda, la fuerza de inercia, menos eme doble ve cero, imita perfectamente a la gravedad.
+
+53
+00:05:08,016 --> 00:05:18,017
+Este es el principio de equivalencia: ningún experimento dentro de una región pequeña permite distinguir un campo gravitatorio uniforme de un sistema acelerado.
+
+54
+00:05:18,017 --> 00:05:22,643
+Y al revés: una cabina en caída libre es, localmente, un sistema inercial;
+
+55
+00:05:22,643 --> 00:05:24,580
+por eso los astronautas flotan.
+
+56
+00:05:26,050 --> 00:05:28,293
+Más allá de la mecánica clásica.
+
+57
+00:05:28,783 --> 00:05:31,784
+Un matiz importante: la equivalencia es local.
+
+58
+00:05:31,784 --> 00:05:38,047
+En regiones grandes, el campo real no es uniforme, y las fuerzas de marea permiten distinguirlo.
+
+59
+00:05:38,516 --> 00:05:46,760
+Este principio es la base de la teoría general de la relatividad de Einstein, que describe la gravitación como curvatura del espacio tiempo.
+
+60
+00:05:47,250 --> 00:06:00,503
+Y tiene consecuencias comprobadas: la luz se desvía al pasar cerca del Sol, la frecuencia de la luz cambia al subir en un campo gravitatorio, y los relojes de los satélites de navegación deben corregirse por estos efectos.
+
+61
+00:06:02,483 --> 00:06:03,650
+Parágrafo 48.
+
+62
+00:06:03,650 --> 00:06:05,536
+Velocidades cósmicas.
+
+63
+00:06:06,816 --> 00:06:14,002
+La primera velocidad cósmica es la necesaria para describir una órbita circular rasante alrededor de la Tierra.
+
+64
+00:06:14,002 --> 00:06:22,029
+La fuerza de gravedad hace de fuerza centrípeta: ve uno es la raíz de ge erre, unos siete coma nueve kilómetros por segundo.
+
+65
+00:06:22,029 --> 00:06:25,201
+Una vuelta dura una hora y media aproximadamente.
+
+66
+00:06:25,683 --> 00:06:30,060
+La segunda es la de escape: la mínima para alejarse indefinidamente.
+
+67
+00:06:30,060 --> 00:06:37,399
+La energía total debe ser al menos cero, lo que da raíz de dos ge erre, unos once coma dos kilómetros por segundo.
+
+68
+00:06:37,883 --> 00:06:50,984
+Y la tercera, unos dieciséis coma siete kilómetros por segundo, es la necesaria para escapar del sistema solar lanzando el cuerpo en el sentido del movimiento orbital de la Tierra, que ya aporta casi treinta kilómetros por segundo.
+
+69
+00:06:52,083 --> 00:06:59,116
+Newton imaginó un cañón en lo alto de una montaña, disparando horizontalmente con velocidades cada vez mayores.
+
+70
+00:06:59,583 --> 00:07:02,693
+Con poca velocidad, el proyectil cae a tierra.
+
+71
+00:07:03,183 --> 00:07:11,841
+Con la primera velocidad cósmica, da vueltas en una circunferencia: está en caída libre permanente, pero la Tierra se curva tan deprisa como él cae.
+
+72
+00:07:12,316 --> 00:07:17,443
+Con más velocidad, la órbita es una elipse cada vez más alargada.
+
+73
+00:07:17,916 --> 00:07:23,356
+Con la segunda velocidad cósmica, la trayectoria es una parábola y el cuerpo escapa.
+
+74
+00:07:23,850 --> 00:07:26,827
+Y con más velocidad todavía, una hipérbola.
+
+75
+00:07:27,316 --> 00:07:32,940
+En resumen, el tipo de órbita depende del signo de la energía total: negativa, elipse;
+
+76
+00:07:32,940 --> 00:07:33,920
+nula, parábola;
+
+77
+00:07:33,920 --> 00:07:35,228
+positiva, hipérbola.
+
+78
+00:07:36,916 --> 00:07:38,994
+Resumamos el capítulo seis.
+
+79
+00:07:39,483 --> 00:07:46,026
+De las leyes de Kepler y las de Newton sale la ley de la gravitación universal, cuya constante midió Cavendish.
+
+80
+00:07:46,516 --> 00:07:50,754
+El campo gravitatorio se describe con su intensidad y su potencial;
+
+81
+00:07:50,754 --> 00:07:53,663
+dentro de una capa esférica, el campo es nulo.
+
+82
+00:07:54,150 --> 00:08:01,642
+La masa inercial y la gravitatoria son iguales, y eso hace equivalentes un campo uniforme y un sistema acelerado.
+
+83
+00:08:02,116 --> 00:08:08,773
+Y las velocidades cósmicas fijan si un cuerpo orbita la Tierra, escapa de ella o escapa del sistema solar.
+
+84
+00:08:10,850 --> 00:08:17,264
+En el próximo capítulo estudiaremos uno de los movimientos más importantes de la física: las oscilaciones.
+

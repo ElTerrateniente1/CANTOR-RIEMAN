@@ -1,0 +1,328 @@
+1
+00:00:00,150 --> 00:00:04,033
+Capítulo cuatro: los sistemas no inerciales de referencia.
+
+2
+00:00:04,516 --> 00:00:08,279
+Hasta ahora describimos el movimiento desde sistemas inerciales.
+
+3
+00:00:08,279 --> 00:00:13,982
+Pero a menudo es natural usar un sistema que acelera o gira, como un vehículo o la propia Tierra.
+
+4
+00:00:13,982 --> 00:00:17,392
+Veremos cómo cambian las leyes de Newton en esos sistemas.
+
+5
+00:00:17,883 --> 00:00:25,584
+Son cuatro parágrafos: las fuerzas de inercia en general, la fuerza centrífuga, la fuerza de Coriolis y las leyes de conservación.
+
+6
+00:00:27,483 --> 00:00:28,567
+Parágrafo 32.
+
+7
+00:00:28,567 --> 00:00:30,151
+Fuerzas de inercia.
+
+8
+00:00:31,450 --> 00:00:38,397
+Sea ka un sistema inercial y ka prima un sistema que se traslada respecto de él con aceleración doble ve cero.
+
+9
+00:00:38,397 --> 00:00:44,397
+El radio vector de un punto en ka es el del origen de ka prima más el radio vector en ka prima.
+
+10
+00:00:44,883 --> 00:00:49,947
+Derivando dos veces, la aceleración en ka es la de ka prima más la relativa.
+
+11
+00:00:50,416 --> 00:00:53,937
+En ka vale la segunda ley, eme doble ve igual a efe.
+
+12
+00:00:53,937 --> 00:00:59,151
+Despejando la aceleración relativa, en ka prima aparece un término adicional.
+
+13
+00:00:59,650 --> 00:01:03,530
+Ese término se llama fuerza de inercia: menos eme doble ve cero.
+
+14
+00:01:03,530 --> 00:01:08,683
+Con ella, en el sistema no inercial podemos seguir usando la forma de la segunda ley.
+
+15
+00:01:09,150 --> 00:01:11,497
+Las fuerzas de inercia son peculiares.
+
+16
+00:01:11,497 --> 00:01:17,490
+No se deben a la acción de ningún cuerpo, así que no tienen reacción y no cumplen la tercera ley.
+
+17
+00:01:17,983 --> 00:01:23,699
+Pero para el observador de ka prima son tan reales como las demás: puede medirlas con un dinamómetro.
+
+18
+00:01:23,699 --> 00:01:30,773
+Y son proporcionales a la masa, igual que la gravedad, algo que será la base del principio de equivalencia del capítulo seis.
+
+19
+00:01:31,850 --> 00:01:38,036
+Un vagón acelera hacia la derecha con aceleración doble ve cero, y de su techo cuelga un péndulo.
+
+20
+00:01:38,036 --> 00:01:42,628
+El hilo se inclina hacia atrás, formando un ángulo alfa con la vertical.
+
+21
+00:01:45,616 --> 00:01:54,324
+Desde el andén, sistema inercial, la tensión y la gravedad no se equilibran: su resultante produce la aceleración del péndulo junto con el vagón.
+
+22
+00:01:54,816 --> 00:01:57,371
+Desde el vagón, el péndulo está en reposo;
+
+23
+00:01:57,371 --> 00:02:04,732
+para explicarlo hay que agregar la fuerza de inercia, menos eme doble ve cero, y entonces las tres fuerzas se equilibran.
+
+24
+00:02:04,732 --> 00:02:10,390
+En ambos casos, la tangente de alfa es doble ve cero sobre ge: el péndulo es un acelerómetro.
+
+25
+00:02:12,083 --> 00:02:13,089
+Parágrafo 33.
+
+26
+00:02:13,089 --> 00:02:15,333
+Fuerza centrífuga de inercia.
+
+27
+00:02:16,616 --> 00:02:21,997
+Una bola está atada con un hilo al centro de un disco que gira con velocidad angular omega.
+
+28
+00:02:21,997 --> 00:02:30,098
+Desde un sistema inercial, la bola describe una circunferencia: la tensión del hilo le da la aceleración centrípeta, omega cuadrado erre.
+
+29
+00:02:34,583 --> 00:02:37,785
+Pero desde el sistema del disco, la bola está en reposo.
+
+30
+00:02:37,785 --> 00:02:48,935
+Para que las fuerzas se equilibren hay que agregar una fuerza de inercia dirigida hacia afuera, la fuerza centrífuga de inercia, eme omega cuadrado erre, donde erre va desde el eje hasta la bola.
+
+31
+00:02:49,416 --> 00:02:56,903
+La fuerza centrífuga actúa sobre cualquier cuerpo en un sistema que gira, esté en reposo o en movimiento respecto de él.
+
+32
+00:02:57,983 --> 00:03:02,637
+La Tierra gira, así que un sistema ligado a ella no es exactamente inercial.
+
+33
+00:03:02,637 --> 00:03:11,762
+Sobre un cuerpo en reposo a latitud fi actúan la atracción gravitatoria, dirigida casi hacia el centro, y la fuerza centrífuga, perpendicular al eje.
+
+34
+00:03:12,250 --> 00:03:16,201
+Su resultante es lo que Saveliev llama fuerza de gravedad, eme ge.
+
+35
+00:03:16,201 --> 00:03:21,649
+Por eso ge depende de la latitud y la plomada no apunta exactamente al centro de la Tierra.
+
+36
+00:03:22,116 --> 00:03:28,026
+En el ecuador, la aceleración centrífuga vale unos tres centésimos de metro por segundo cuadrado.
+
+37
+00:03:28,026 --> 00:03:33,753
+Ge vale unos nueve coma ochenta y tres en los polos y nueve coma setenta y ocho en el ecuador;
+
+38
+00:03:33,753 --> 00:03:38,506
+la diferencia se debe a la rotación y, en parte, al achatamiento de la Tierra.
+
+39
+00:03:40,183 --> 00:03:41,338
+Parágrafo 34.
+
+40
+00:03:41,338 --> 00:03:43,027
+Fuerza de Coriolis.
+
+41
+00:03:44,316 --> 00:03:47,953
+Ahora un cuerpo que se mueve respecto del sistema que gira.
+
+42
+00:03:47,953 --> 00:03:53,809
+Lancemos una bola, sin rozamiento, desde el centro de un disco que gira en sentido antihorario.
+
+43
+00:03:54,283 --> 00:03:58,761
+Desde el sistema inercial, la bola no sufre fuerzas y avanza en línea recta.
+
+44
+00:03:58,761 --> 00:04:03,299
+Pero desde el disco, su trayectoria se curva hacia la derecha del movimiento.
+
+45
+00:04:03,299 --> 00:04:11,961
+En el disco hace falta una nueva fuerza de inercia, que sólo existe cuando el cuerpo se mueve respecto del sistema que gira: la fuerza de Coriolis.
+
+46
+00:04:13,083 --> 00:04:24,984
+En general, para un sistema que gira uniformemente, la aceleración en el sistema inercial se relaciona con la relativa así: aparece el término de Coriolis, dos omega vectorial ve prima, y el centrípeto.
+
+47
+00:04:25,483 --> 00:04:31,104
+Despejando eme doble ve prima: además de las fuerzas reales aparecen dos fuerzas de inercia.
+
+48
+00:04:31,583 --> 00:04:37,128
+La fuerza de Coriolis, dos eme ve prima vectorial omega, y la centrífuga ya conocida.
+
+49
+00:04:38,016 --> 00:04:45,141
+Sus propiedades: es perpendicular a la velocidad relativa, así que no realiza trabajo, sólo curva la trayectoria.
+
+50
+00:04:45,141 --> 00:04:48,987
+Y se anula si el cuerpo se mueve paralelo al eje de rotación.
+
+51
+00:04:48,987 --> 00:04:55,607
+La deducción general la señalamos como complemento: Saveliev llega a ella a partir de casos particulares.
+
+52
+00:04:56,983 --> 00:04:59,467
+Efectos de la fuerza de Coriolis en la Tierra.
+
+53
+00:04:59,950 --> 00:05:03,900
+Sobre la Tierra la fuerza de Coriolis tiene efectos observables.
+
+54
+00:05:03,900 --> 00:05:12,790
+Un cuerpo en caída libre se desvía ligeramente hacia el este: del orden de un centímetro y medio en una caída de cien metros a latitudes medias.
+
+55
+00:05:13,283 --> 00:05:25,637
+En el hemisferio norte, los cuerpos que se mueven horizontalmente se desvían a la derecha: los ríos socavan más su orilla derecha, y los vientos que convergen en un ciclón lo hacen girar en sentido antihorario.
+
+56
+00:05:25,637 --> 00:05:26,813
+En el sur, al revés.
+
+57
+00:05:27,283 --> 00:05:35,040
+Y el péndulo de Foucault: su plano de oscilación gira lentamente respecto del suelo, con velocidad angular omega seno de fi.
+
+58
+00:05:35,040 --> 00:05:37,230
+En el polo da una vuelta en un día;
+
+59
+00:05:37,230 --> 00:05:38,606
+en el ecuador no gira.
+
+60
+00:05:39,083 --> 00:05:46,537
+Un matiz honesto: el sentido del remolino de un lavabo no lo decide la fuerza de Coriolis, que a esa escala es demasiado débil;
+
+61
+00:05:46,537 --> 00:05:49,061
+dominan las corrientes residuales del agua.
+
+62
+00:05:50,150 --> 00:05:58,289
+Visto desde arriba en el polo norte, el plano de oscilación se mantiene fijo respecto de las estrellas, mientras la Tierra gira debajo.
+
+63
+00:05:58,289 --> 00:06:06,729
+Para un observador en el suelo, el plano gira en sentido horario: desde el sistema terrestre, es la fuerza de Coriolis la que lo hace girar.
+
+64
+00:06:08,450 --> 00:06:09,367
+Parágrafo 35.
+
+65
+00:06:09,367 --> 00:06:13,105
+Principios de conservación en sistemas no inerciales.
+
+66
+00:06:14,383 --> 00:06:16,949
+¿Qué se conserva en un sistema no inercial?
+
+67
+00:06:17,416 --> 00:06:24,084
+Para las leyes de conservación hay que tratar las fuerzas de inercia como fuerzas exteriores: no tienen reacción.
+
+68
+00:06:24,084 --> 00:06:30,812
+Por eso, en un sistema no inercial, en general no se conservan ni la cantidad de movimiento ni el momento angular.
+
+69
+00:06:31,283 --> 00:06:33,276
+Pero la energía puede salvarse.
+
+70
+00:06:33,276 --> 00:06:42,279
+Si el sistema se traslada con aceleración constante, la fuerza de inercia es uniforme, como un campo de gravedad, y tiene energía potencial.
+
+71
+00:06:42,750 --> 00:06:54,273
+Y si el sistema gira uniformemente, la fuerza centrífuga es conservativa, con energía potencial menos eme omega cuadrado erre cuadrado medios, y la de Coriolis no realiza trabajo.
+
+72
+00:06:54,750 --> 00:07:03,286
+Así, en esos casos, la energía en el sistema no inercial, incluyendo la energía potencial de las fuerzas de inercia, se conserva.
+
+73
+00:07:04,783 --> 00:07:05,985
+Un ejemplo bonito.
+
+74
+00:07:05,985 --> 00:07:08,391
+Un vaso con agua gira uniformemente.
+
+75
+00:07:08,391 --> 00:07:16,943
+En el sistema del vaso el agua está en reposo, y sobre cada gota actúan la gravedad y la fuerza centrífuga, ambas conservativas.
+
+76
+00:07:17,416 --> 00:07:21,063
+En equilibrio, la superficie libre debe ser equipotencial.
+
+77
+00:07:21,063 --> 00:07:30,871
+Igualando la energía potencial total a una constante, la altura crece con el cuadrado de la distancia al eje: la superficie es un paraboloide de revolución.
+
+78
+00:07:32,250 --> 00:07:34,281
+Resumamos el capítulo cuatro.
+
+79
+00:07:34,750 --> 00:07:43,135
+En un sistema que se traslada con aceleración aparece la fuerza de inercia menos eme doble ve cero, que no tiene reacción pero es medible.
+
+80
+00:07:43,616 --> 00:07:53,543
+En un sistema que gira aparecen dos: la centrífuga, que modifica ge con la latitud, y la de Coriolis, que sólo actúa sobre cuerpos en movimiento y explica el péndulo de Foucault.
+
+81
+00:07:54,016 --> 00:08:02,907
+Las leyes de conservación de pe y eme mayúscula se pierden en general, pero la energía se conserva incluyendo las energías potenciales de inercia.
+
+82
+00:08:04,983 --> 00:08:11,485
+En el próximo capítulo aplicaremos todo lo aprendido a los cuerpos extensos: la mecánica del sólido rígido.
+
