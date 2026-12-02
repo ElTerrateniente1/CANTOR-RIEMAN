@@ -381,7 +381,7 @@ class LeccionPro(Leccion):
 
     # -- listas maquetadas de antemano -------------------------------------
     def puntos(self, items, titulo=None, size=30, ancho=12.2, buff=0.3, color=ORO,
-               x=None, anchura_caja=None, narr_titulo=None):
+               x=None, anchura_caja=None, narr_titulo=None, alto=None, centro_y=None):
         """``items`` = [(tex, narración), ...]. Se maqueta todo antes de revelar."""
         objs = VGroup()
         for tex, _ in items:
@@ -394,8 +394,10 @@ class LeccionPro(Leccion):
         grupo = VGroup(*([tit] if tit else []), objs)
         if tit:
             grupo.arrange(DOWN, aligned_edge=LEFT, buff=0.35)
-        _ajustar(grupo, ancho=(anchura_caja or ANCHO), alto=ALTO - 0.1,
-                 centro=np.array([x if x is not None else 0, (Y_TOP + Y_BOT) / 2, 0]))
+        _ajustar(grupo, ancho=(anchura_caja or ANCHO),
+                 alto=(ALTO - 0.1 if alto is None else alto),
+                 centro=np.array([x if x is not None else 0,
+                                  (Y_TOP + Y_BOT) / 2 if centro_y is None else centro_y, 0]))
         if tit:
             with self.voz(narr_titulo or (titulo + ".")):
                 self.play(FadeIn(tit, shift=RIGHT * 0.2), run_time=0.6)
@@ -406,7 +408,7 @@ class LeccionPro(Leccion):
 
     # -- derivación encadenada ---------------------------------------------
     def cadena(self, pasos, size=42, buff=0.42, x=0.0, centro_y=None, ancho=12.6,
-               notas_x=None, color_final=ORO):
+               notas_x=None, color_final=ORO, alto=None):
         """Derivación: [(tex, narración, nota|None), ...]. Todos los pasos quedan
         visibles; el último se resalta."""
         cuerpos = VGroup()
@@ -418,7 +420,8 @@ class LeccionPro(Leccion):
             notas.append(nota)
         cuerpos.arrange(DOWN, buff=buff)
         cy = centro_y if centro_y is not None else (Y_TOP + Y_BOT) / 2
-        _ajustar(cuerpos, ancho=ancho, alto=ALTO - 0.1, centro=np.array([x, cy, 0]))
+        _ajustar(cuerpos, ancho=ancho, alto=(ALTO - 0.1 if alto is None else alto),
+                 centro=np.array([x, cy, 0]))
         nx = notas_x if notas_x is not None else (cuerpos.get_right()[0] + 0.5)
         for i, (p, m) in enumerate(zip(pasos, cuerpos)):
             narr = p[1]

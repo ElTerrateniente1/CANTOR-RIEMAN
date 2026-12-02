@@ -174,7 +174,7 @@ class Cap07Vibraciones(LeccionPro):
                      r"sistemas sean resortes, sino porque \textbf{cualquier} curva suave se parece a una parábola "
                      r"cerca de su mínimo. El límite de validez es «mientras los términos cúbicos sean "
                      r"despreciables».", ancho=11.0)
-        s.move_to([0, -3.0, 0])
+        s.move_to([0, -2.78, 0])
         self.decir("Y aquí está la razón de la universalidad del capítulo: no es que los sistemas sean resortes, es "
                    "que cualquier curva suave se parece a una parábola cerca de su mínimo. El límite de validez está "
                    "claro: mientras los términos cúbicos sean despreciables, es decir, mientras las oscilaciones sean "
@@ -342,7 +342,8 @@ class Cap07Vibraciones(LeccionPro):
         eqs = VGroup(M(r"U=\frac{kx^2}{2}=\frac{ka^2}{2}\cos^2(\omega_0t+\alpha)", size=32),
                      M(r"T=\frac{m\dot x^2}{2}=\frac{m\omega_0^2a^2}{2}\sin^2(\omega_0t+\alpha)=\frac{ka^2}{2}\sin^2(\dots)", size=30),
                      M(r"E=T+U=\frac{ka^2}{2}=\text{const}", size=40, color=ORO))
-        eqs.arrange(DOWN, buff=0.28).move_to([0, 2.0, 0])
+        eqs.arrange(DOWN, buff=0.28)
+        ajustar(eqs, ancho=ANCHO, alto=2.2, centro=np.array([0, 1.35, 0]))
         self.decir("La energía potencial va con el cuadrado del coseno y la cinética con el cuadrado del seno. Y "
                    "como ka es eme omega cero cuadrado, las dos llevan exactamente el mismo coeficiente, así que su "
                    "suma es constante: ka a cuadrado medios.", FadeIn(eqs), run_time=3)
@@ -407,7 +408,8 @@ class Cap07Vibraciones(LeccionPro):
             M(r"T=4\sqrt{\frac lg}\;K\!\left(\sin\frac{\varphi_0}{2}\right)", size=40),
             X(r"Desarrollando en serie:", size=28, ancho=11.0),
             M(r"T=2\pi\sqrt{\frac lg}\left(1+\frac{\varphi_0^2}{16}+\frac{11\,\varphi_0^4}{3072}+\dots\right)", size=36, color=ORO),
-        ).arrange(DOWN, buff=0.28).move_to([0, 1.3, 0])
+        ).arrange(DOWN, buff=0.28)
+        ajustar(eqs, ancho=ANCHO, alto=2.85, centro=np.array([0, 1.0, 0]))
         self.decir("Si no aproximamos el seno, el período exacto se expresa con una integral elíptica completa, que no "
                    "tiene forma elemental. Desarrollada en serie, el primer término es el conocido y el siguiente es "
                    "la primera corrección.", FadeIn(eqs), run_time=3.5)
@@ -488,8 +490,8 @@ class Cap07Vibraciones(LeccionPro):
                   "El período de las pulsaciones es dos pi dividido por la diferencia de frecuencias. Ojo a un detalle: "
                   "como la amplitud es el valor absoluto del coseno, la intensidad sonora pulsa con el doble de esa "
                   "frecuencia.")]
-        self.cadena(pasos, size=34, centro_y=1.3)
-        ax, g = grafica([0, 40, 5], [-2.3, 2.3, 1], "t", "x", 12.0, 2.8, centro=DOWN * 2.0)
+        self.cadena(pasos, size=34, centro_y=1.52, alto=3.0)
+        ax, g = grafica([0, 40, 5], [-2.3, 2.3, 1], "t", "x", 12.0, 2.6, centro=DOWN * 2.05)
         w, dw = 3.0, 0.32
         gr = ax.plot(lambda t: np.cos(w * t) + np.cos((w + dw) * t), x_range=[0, 40, 0.008], color=ORO, stroke_width=2)
         env1 = ax.plot(lambda t: 2 * abs(np.cos(dw * t / 2)), x_range=[0, 40, 0.04], color=ROJO, stroke_width=2.5)
@@ -669,7 +671,10 @@ class Cap07Vibraciones(LeccionPro):
                 "Como complemento, el modelo matemático estándar es la ecuación de van der Pol, en la que el término "
                 "de amortiguamiento es negativo para amplitudes pequeñas, de modo que la oscilación crece sola, y "
                 "positivo para amplitudes grandes, lo que la limita. El equilibrio entre ambos fija el ciclo límite.")]
-        self.puntos(pts, size=26, ancho=11.5, buff=0.3, x=0)
+        esquema = VGroup(caja1, caja2, caja3, f1, f2, f3, lf3)
+        self.play(esquema.animate.shift(UP * 0.8).scale(0.88,
+                  about_point=np.array([0, Y_TOP, 0])), run_time=0.8)
+        self.puntos(pts, size=26, ancho=11.5, buff=0.3, x=0, alto=3.75, centro_y=-1.5)
         self.limpiar()
 
     # ================================================================== § 60
@@ -745,7 +750,7 @@ class Cap07Vibraciones(LeccionPro):
                      vineta(X(r"Puentes peatonales (Millennium, Londres, 2000).", size=25, ancho=4.2), color=ROJO),
                      vineta(X(r"Estrategia: \emph{alejar} las frecuencias o \emph{aumentar} el amortiguamiento.", size=25, ancho=4.2), color=ROJO))
         der.arrange(DOWN, aligned_edge=LEFT, buff=0.18)
-        self.dos_columnas(izq, der, ("", ""), (VERDE, ROJO),
+        cols = self.dos_columnas(izq, der, ("", ""), (VERDE, ROJO),
                           narr="La resonancia se busca cuando queremos amplificar algo: instrumentos musicales, "
                                "sintonía de radio, resonancia magnética, relojes de cuarzo. Y se evita cuando puede "
                                "destruir: ejes que giran, edificios en un terremoto, puentes peatonales. La estrategia "
@@ -755,12 +760,16 @@ class Cap07Vibraciones(LeccionPro):
                               r"(\emph{flameo}): el propio tablero regulaba el aporte de energía del viento, que es "
                               r"constante. Es decir, se parece mucho más a una \emph{autovibración} que a una "
                               r"resonancia forzada.", ancho=11.0)
-        err.move_to([0, -2.5, 0])
+        err.move_to([0, -2.62, 0])
+        tope = err.get_top()[1] + 0.3
+        destino = cols.copy()
+        ajustar(destino, ancho=ANCHO, alto=Y_TOP - tope, centro=np.array([0, (Y_TOP + tope) / 2, 0]))
         self.decir("Y un matiz que conviene decir en voz alta. El colapso del puente de Tacoma, en mil novecientos "
                    "cuarenta, se cita casi siempre como ejemplo de resonancia. Los estudios posteriores lo atribuyen "
                    "a una inestabilidad aeroelástica, el flameo, en la que el propio tablero regulaba el aporte de "
                    "energía de un viento constante. Es decir: se parece mucho más a una autovibración, el parágrafo "
-                   "anterior, que a una resonancia forzada.", FadeIn(err), run_time=4)
+                   "anterior, que a una resonancia forzada.", Transform(cols, destino), FadeIn(err),
+                   run_time=4)
         self.limpiar()
 
     # ================================================================== § 61
@@ -783,7 +792,7 @@ class Cap07Vibraciones(LeccionPro):
             return VGroup(Line(piv, p, color=TENUE), Dot(p, radius=0.15, color=ORO))
         pd = always_redraw(pend)
         techo = Line(piv + LEFT * 0.7, piv + RIGHT * 0.7, color=TENUE, stroke_width=6)
-        ax, g = grafica([0, tmax, 10], [-0.6, 0.6, 0.3], "t", r"\varphi", 6.0, 2.8, centro=RIGHT * 3.6 + DOWN * 1.2)
+        ax, g = grafica([0, tmax, 10], [-0.6, 0.6, 0.3], "t", r"\varphi", 6.0, 2.5, centro=RIGHT * 3.6 + DOWN * 1.72)
         traza = always_redraw(lambda: ax.plot_line_graph(
             datos[::30, 0][datos[::30, 0] <= max(t.get_value(), 0.1)],
             datos[::30, 1][datos[::30, 0] <= max(t.get_value(), 0.1)],
@@ -794,7 +803,8 @@ class Cap07Vibraciones(LeccionPro):
               size=27, ancho=5.0, color=ORO),
             X(r"En cada medio ciclo se hace trabajo \emph{positivo}: la amplitud crece \textbf{exponencialmente}, sin "
               r"necesidad de ninguna fuerza externa periódica.", size=27, ancho=5.0, color=CIAN),
-        ).arrange(DOWN, buff=0.25, aligned_edge=LEFT).move_to([3.6, 2.0, 0])
+        ).arrange(DOWN, buff=0.25, aligned_edge=LEFT)
+        ajustar(txt, ancho=5.4, alto=2.5, centro=np.array([3.6, 1.2, 0]))
         self.decir("Y queda la cuarta manera de excitar un oscilador: variar periódicamente uno de sus parámetros. "
                    "El ejemplo que todos hemos hecho de niños es el columpio.", FadeIn(techo), FadeIn(pd), Create(g))
         self.add(traza)

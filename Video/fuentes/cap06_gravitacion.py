@@ -159,7 +159,7 @@ class Cap06Gravitacion(LeccionPro):
                      M(r"w=\frac{g}{60{,}3^2}=\frac{9{,}81}{3636}", size=30),
                      M(r"w\approx2{,}70\cdot10^{-3}\ \text{m/s}^2", size=30, color=VERDE))
         der.arrange(DOWN, buff=0.2)
-        self.dos_columnas(izq, der, ("Lo que se observa", "Lo que predice la ley"), (ORO, VERDE),
+        cols = self.dos_columnas(izq, der, ("Lo que se observa", "Lo que predice la ley"), (ORO, VERDE),
                           narr="Newton hizo la comprobación con la Luna, y merece la pena rehacerla. Por un lado, su "
                                "aceleración centrípeta medida: con la distancia y el período conocidos, sale dos coma "
                                "siete milímetros por segundo cuadrado. Por otro, la predicción: la Luna está a unos "
@@ -168,10 +168,13 @@ class Cap06Gravitacion(LeccionPro):
         concl = marco(X(r"La fuerza que hace caer una manzana y la que mantiene a la Luna en su órbita son "
                         r"\textbf{la misma}. Por primera vez, el cielo y la Tierra obedecen a una sola ley.",
                         size=29, ancho=10.5), color=ORO)
-        concl.move_to([0, -2.6, 0])
+        concl.move_to([0, -2.80, 0])
+        tope = concl.get_top()[1] + 0.3
+        destino = cols.copy()
+        ajustar(destino, ancho=ANCHO, alto=Y_TOP - tope, centro=np.array([0, (Y_TOP + tope) / 2, 0]))
         self.decir("La conclusión es de las que cambian la historia: la fuerza que hace caer una manzana y la que "
                    "mantiene a la Luna en su órbita son la misma. Por primera vez el cielo y la Tierra obedecían a una "
-                   "sola ley.", FadeIn(concl))
+                   "sola ley.", Transform(cols, destino), FadeIn(concl))
         self.limpiar()
         self.titulo("Cavendish pesa la Tierra (1798)")
         C = LEFT * 3.2 + DOWN * 0.8
@@ -394,11 +397,13 @@ class Cap06Gravitacion(LeccionPro):
                        r"permite distinguir un campo gravitatorio uniforme de un sistema acelerado. Y al revés: una "
                        r"cabina en \textbf{caída libre} es, localmente, un sistema inercial.", size=28, ancho=11.0),
                      color=ORO)
-        prin.move_to([0, 2.0, 0])
+        prin.move_to([0, 2.05, 0])
+        cabinas = VGroup(cab1, cab2, tierra, g1, lg1, w2, lw2, cohete, b1, b2)
         self.decir("Éste es el principio de equivalencia. Y su formulación más útil es la inversa: una cabina en caída "
                    "libre es, localmente, un sistema inercial. Por eso los astronautas flotan: no están lejos de la "
                    "gravedad terrestre, que allí vale casi el noventa por ciento de la de la superficie. Están "
-                   "cayendo.", FadeIn(prin), run_time=3.5)
+                   "cayendo.", FadeOut(l1), FadeOut(l2), cabinas.animate.shift(DOWN * 0.22),
+                   FadeIn(prin), run_time=3.5)
         self.limpiar()
         self.titulo("Por qué «localmente»: las fuerzas de marea")
         C = LEFT * 3.3 + DOWN * 0.4
