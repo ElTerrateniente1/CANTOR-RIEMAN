@@ -1,0 +1,804 @@
+1
+00:00:00,150 --> 00:00:02,821
+Capítulo dos: dinámica de un punto material.
+
+2
+00:00:02,821 --> 00:00:07,982
+Ahora preguntamos por las causas del movimiento: las interacciones entre los cuerpos.
+
+3
+00:00:08,450 --> 00:00:23,505
+Son doce parágrafos: los límites de la mecánica clásica, las tres leyes de Newton, la masa y la cantidad de movimiento, las unidades, el principio de relatividad de Galileo, y las fuerzas concretas: elásticas, de rozamiento y de gravedad.
+
+4
+00:00:23,983 --> 00:00:27,611
+Terminaremos con un método práctico para resolver problemas.
+
+5
+00:00:29,483 --> 00:00:30,419
+Parágrafo 6.
+
+6
+00:00:30,419 --> 00:00:31,746
+Mecánica clásica.
+
+7
+00:00:31,746 --> 00:00:33,697
+Límites de su aplicación.
+
+8
+00:00:34,983 --> 00:00:44,936
+La mecánica creada por Newton, la mecánica clásica, describe con enorme precisión el movimiento de cuerpos macroscópicos que se mueven mucho más despacio que la luz.
+
+9
+00:00:45,416 --> 00:00:49,099
+A comienzos del siglo veinte se vio que falla en dos direcciones.
+
+10
+00:00:49,099 --> 00:00:56,749
+Para velocidades comparables con la de la luz hace falta la teoría de la relatividad de Einstein, que estudiaremos en el capítulo ocho.
+
+11
+00:00:57,216 --> 00:01:03,111
+Y para las micropartículas, como los electrones en el átomo, hace falta la mecánica cuántica.
+
+12
+00:01:03,111 --> 00:01:06,915
+Si además son muy rápidas, la mecánica cuántica relativista.
+
+13
+00:01:07,383 --> 00:01:13,860
+Lo importante es que la mecánica clásica no queda refutada: es el caso límite de las dos teorías más generales.
+
+14
+00:01:13,860 --> 00:01:23,547
+La relatividad se reduce a ella cuando ve sobre ce tiende a cero, y la cuántica cuando la longitud de onda de De Broglie es despreciable frente al tamaño del sistema.
+
+15
+00:01:25,216 --> 00:01:26,145
+Parágrafo 7.
+
+16
+00:01:26,145 --> 00:01:27,848
+Primera ley de Newton.
+
+17
+00:01:27,848 --> 00:01:29,396
+Sistemas inerciales.
+
+18
+00:01:30,683 --> 00:01:40,215
+La primera ley de Newton afirma que todo cuerpo conserva su estado de reposo o de movimiento rectilíneo uniforme mientras otros cuerpos no lo obliguen a cambiarlo.
+
+19
+00:01:40,683 --> 00:01:49,560
+Imaginemos un disco sobre hielo casi sin rozamiento: si lo fotografiamos a intervalos iguales, recorre distancias iguales en tiempos iguales.
+
+20
+00:01:49,560 --> 00:01:52,079
+Sin interacción, la aceleración es cero.
+
+21
+00:01:54,150 --> 00:01:56,437
+Sistemas inerciales de referencia.
+
+22
+00:01:56,916 --> 00:02:01,579
+Pero cuidado: la primera ley no es válida en cualquier sistema de referencia.
+
+23
+00:02:01,579 --> 00:02:07,695
+En un autobús que frena, una pelota en el piso empieza a rodar hacia adelante sin que nada la empuje.
+
+24
+00:02:08,183 --> 00:02:12,365
+Los sistemas en que se cumple la primera ley se llaman inerciales.
+
+25
+00:02:12,365 --> 00:02:18,701
+Por eso el contenido de la primera ley es, en realidad, afirmar que los sistemas inerciales existen.
+
+26
+00:02:19,183 --> 00:02:26,955
+Con gran precisión es inercial el sistema heliocéntrico, o de Copérnico, con origen en el Sol y ejes dirigidos a estrellas lejanas.
+
+27
+00:02:27,450 --> 00:02:35,001
+Y cualquier sistema que se mueva en línea recta y con velocidad constante respecto de un sistema inercial es también inercial.
+
+28
+00:02:35,001 --> 00:02:37,758
+Hay, por tanto, infinitos sistemas inerciales.
+
+29
+00:02:38,650 --> 00:02:39,420
+¿Y la Tierra?
+
+30
+00:02:39,420 --> 00:02:48,898
+Un punto del ecuador tiene, por la rotación diaria, una aceleración de unos tres centésimos de metro por segundo cuadrado, y por la órbita, unas seis milésimas.
+
+31
+00:02:48,898 --> 00:02:56,895
+Frente a ge, son pequeñas: por eso el sistema terrestre suele tratarse como inercial, aunque en el capítulo cuatro veremos sus efectos.
+
+32
+00:02:58,883 --> 00:02:59,764
+Parágrafo 8.
+
+33
+00:02:59,764 --> 00:03:02,920
+Masa y cantidad de movimiento de un cuerpo.
+
+34
+00:03:04,216 --> 00:03:09,362
+La propiedad de los cuerpos de resistirse a cambiar su velocidad se llama inercia.
+
+35
+00:03:09,362 --> 00:03:10,680
+Su medida es la masa.
+
+36
+00:03:10,680 --> 00:03:13,064
+Saveliev la define con un experimento.
+
+37
+00:03:13,550 --> 00:03:21,329
+Dos cuerpos en reposo, sobre una superficie sin rozamiento, se mantienen juntos con un resorte comprimido y un hilo.
+
+38
+00:03:21,329 --> 00:03:24,884
+Forman un sistema cerrado: sólo interactúan entre sí.
+
+39
+00:03:25,383 --> 00:03:26,442
+Quemamos el hilo.
+
+40
+00:03:26,442 --> 00:03:32,176
+Los cuerpos salen despedidos en sentidos opuestos, y el más masivo adquiere menos velocidad.
+
+41
+00:03:32,650 --> 00:03:44,366
+Con cualquier tipo de interacción, el cociente de los cambios de velocidad es siempre el mismo para el mismo par de cuerpos: los cambios son opuestos y su razón inversa define el cociente de las masas.
+
+42
+00:03:44,850 --> 00:03:50,327
+Escrito de otro modo: eme uno delta ve uno es igual a menos eme dos delta ve dos.
+
+43
+00:03:51,416 --> 00:03:56,641
+Esto sugiere definir la cantidad de movimiento, o momento lineal, pe igual a eme ve.
+
+44
+00:03:57,116 --> 00:04:02,840
+Entonces el experimento dice que los cambios de cantidad de movimiento de los dos cuerpos suman cero,
+
+45
+00:04:03,316 --> 00:04:08,636
+es decir, la cantidad de movimiento total de un sistema cerrado de dos cuerpos se conserva.
+
+46
+00:04:08,636 --> 00:04:11,735
+Lo generalizaremos a ene cuerpos en el capítulo tres.
+
+47
+00:04:12,216 --> 00:04:19,525
+Además, en mecánica clásica la masa es aditiva: la masa de un cuerpo es la suma de las masas de sus partes.
+
+48
+00:04:20,616 --> 00:04:21,533
+Parágrafo 9.
+
+49
+00:04:21,533 --> 00:04:23,213
+Segunda ley de Newton.
+
+50
+00:04:24,483 --> 00:04:32,075
+La segunda ley de Newton dice que la rapidez de variación de la cantidad de movimiento es igual a la fuerza que actúa sobre el cuerpo.
+
+51
+00:04:32,075 --> 00:04:35,305
+La fuerza es la medida de la acción de los otros cuerpos.
+
+52
+00:04:35,783 --> 00:04:42,241
+Si la masa es constante, la derivada de eme ve es eme por la aceleración: eme doble ve igual a efe.
+
+53
+00:04:42,241 --> 00:04:47,981
+La aceleración tiene la dirección de la fuerza y es inversamente proporcional a la masa.
+
+54
+00:04:49,450 --> 00:04:55,764
+Si actúan varias fuerzas, el cuerpo se mueve como si actuara una sola, su resultante: la suma vectorial.
+
+55
+00:04:55,764 --> 00:05:00,682
+Es el principio de superposición, o de independencia de la acción de las fuerzas.
+
+56
+00:05:02,150 --> 00:05:10,476
+La segunda ley también puede escribirse así: el cambio de cantidad de movimiento es igual al impulso de la fuerza, la integral de efe d te.
+
+57
+00:05:11,950 --> 00:05:13,505
+Ecuación del movimiento.
+
+58
+00:05:13,983 --> 00:05:17,302
+Observemos qué significa la segunda ley en la práctica.
+
+59
+00:05:17,302 --> 00:05:24,905
+Si conocemos la fuerza en función de la posición, la velocidad y el tiempo, tenemos una ecuación diferencial de segundo orden.
+
+60
+00:05:25,383 --> 00:05:31,867
+Para resolverla hacen falta las condiciones iniciales: la posición y la velocidad en el instante inicial.
+
+61
+00:05:31,867 --> 00:05:39,092
+Por eso el estado mecánico se define con posición y velocidad: conocido en un instante, determina todo el movimiento.
+
+62
+00:05:40,483 --> 00:05:41,334
+Parágrafo 10.
+
+63
+00:05:41,334 --> 00:05:44,541
+Unidades y dimensiones de las magnitudes físicas.
+
+64
+00:05:45,816 --> 00:05:47,453
+Unidades y dimensiones.
+
+65
+00:05:47,950 --> 00:05:50,184
+Para medir hay que elegir unidades.
+
+66
+00:05:50,184 --> 00:05:56,825
+En el Sistema Internacional, la mecánica usa tres unidades básicas: el metro, el kilogramo y el segundo.
+
+67
+00:05:57,316 --> 00:05:59,565
+Las demás se derivan de las fórmulas.
+
+68
+00:05:59,565 --> 00:06:05,279
+El newton es la fuerza que da a un kilogramo una aceleración de un metro por segundo cuadrado.
+
+69
+00:06:05,279 --> 00:06:09,412
+En el sistema cegesimal, la dina vale diez a la menos cinco newtons.
+
+70
+00:06:09,883 --> 00:06:14,803
+La fórmula dimensional de una magnitud indica cómo depende de las unidades básicas.
+
+71
+00:06:14,803 --> 00:06:18,952
+La fuerza tiene dimensión longitud por masa por tiempo a la menos dos.
+
+72
+00:06:19,450 --> 00:06:25,061
+Y una regla de oro: los dos miembros de una ecuación física deben tener la misma dimensión.
+
+73
+00:06:25,061 --> 00:06:28,144
+Es una comprobación rápida de cualquier resultado.
+
+74
+00:06:29,616 --> 00:06:33,666
+Un ejemplo de su poder: ¿de qué depende el período de un péndulo?
+
+75
+00:06:33,666 --> 00:06:37,715
+Supongamos que puede depender de la longitud, de ge y de la masa.
+
+76
+00:06:38,183 --> 00:06:43,684
+Escribimos el período como una constante por potencias desconocidas de ele, ge y eme.
+
+77
+00:06:44,183 --> 00:06:45,739
+Igualamos dimensiones.
+
+78
+00:06:46,216 --> 00:06:51,280
+Comparando exponentes de longitud, tiempo y masa obtenemos un sistema de ecuaciones.
+
+79
+00:06:51,750 --> 00:06:57,065
+Resultado: el período es proporcional a la raíz de ele sobre ge y no depende de la masa.
+
+80
+00:06:57,065 --> 00:07:01,715
+El análisis no da la constante: en el capítulo siete veremos que vale dos pi.
+
+81
+00:07:03,083 --> 00:07:03,978
+Parágrafo 11.
+
+82
+00:07:03,978 --> 00:07:05,492
+Tercera ley de Newton.
+
+83
+00:07:06,783 --> 00:07:15,639
+La tercera ley: las fuerzas con que interactúan dos cuerpos son iguales en módulo, opuestas en sentido, y actúan a lo largo de la recta que une los cuerpos.
+
+84
+00:07:16,116 --> 00:07:24,914
+Por ejemplo, dos cuerpos que se atraen: efe uno dos es la fuerza que el cuerpo dos ejerce sobre el uno, y efe dos uno la que el uno ejerce sobre el dos.
+
+85
+00:07:25,383 --> 00:07:29,121
+Atención: actúan sobre cuerpos distintos, por eso no se anulan.
+
+86
+00:07:29,121 --> 00:07:36,953
+Se anulan sólo al sumar las fuerzas de todo el sistema, lo que usaremos para demostrar la conservación de la cantidad de movimiento.
+
+87
+00:07:38,050 --> 00:07:40,139
+¿Se cumple siempre la tercera ley?
+
+88
+00:07:40,616 --> 00:07:42,061
+Hay un matiz importante.
+
+89
+00:07:42,061 --> 00:07:49,224
+Las interacciones a distancia se transmiten mediante campos, y lo hacen con velocidad finita, como máximo la de la luz.
+
+90
+00:07:49,716 --> 00:07:59,875
+Si los cuerpos se mueven mucho más despacio que la luz, el retraso es despreciable, la interacción puede tratarse como instantánea, y la tercera ley se cumple.
+
+91
+00:07:59,875 --> 00:08:02,431
+Este es su dominio: la mecánica clásica.
+
+92
+00:08:02,916 --> 00:08:08,776
+Como complemento: entre cargas eléctricas rápidas, las fuerzas magnéticas pueden no ser opuestas.
+
+93
+00:08:08,776 --> 00:08:15,784
+La conservación de la cantidad de movimiento se salva incluyendo la que transporta el propio campo electromagnético.
+
+94
+00:08:16,883 --> 00:08:17,737
+Parágrafo 12.
+
+95
+00:08:17,737 --> 00:08:20,104
+Principio de relatividad de Galileo.
+
+96
+00:08:21,383 --> 00:08:29,620
+Tomemos dos sistemas: ka, inercial, y ka prima, que se mueve respecto de él con velocidad constante ve mayúscula a lo largo del eje equis.
+
+97
+00:08:29,620 --> 00:08:32,186
+En el instante cero sus orígenes coinciden.
+
+98
+00:08:32,683 --> 00:08:42,991
+Las coordenadas de un mismo punto en los dos sistemas se relacionan por las transformaciones de Galileo: equis igual a equis prima más ve te, y las otras coordenadas iguales.
+
+99
+00:08:42,991 --> 00:08:47,848
+Además, la mecánica clásica supone que el tiempo es absoluto: te igual a te prima.
+
+100
+00:08:48,316 --> 00:08:51,708
+En forma vectorial, erre igual a erre prima más ve te.
+
+101
+00:08:51,708 --> 00:08:58,242
+Derivando respecto al tiempo, las velocidades se suman: es la ley clásica de composición de velocidades.
+
+102
+00:08:58,716 --> 00:09:07,316
+Derivando otra vez, como ve mayúscula es constante, las aceleraciones son iguales en ambos sistemas: la aceleración es invariante.
+
+103
+00:09:09,383 --> 00:09:16,906
+Como la fuerza y la masa tampoco dependen del sistema, la segunda ley tiene la misma forma en todos los sistemas inerciales.
+
+104
+00:09:16,906 --> 00:09:20,364
+Veámoslo con un vagón que avanza con velocidad constante.
+
+105
+00:09:20,850 --> 00:09:23,129
+Dentro del vagón soltamos una pelota.
+
+106
+00:09:23,129 --> 00:09:26,086
+Desde el andén, la pelota describe una parábola;
+
+107
+00:09:26,086 --> 00:09:30,829
+desde el vagón, cae en línea recta y llega justo debajo del punto de partida.
+
+108
+00:09:30,829 --> 00:09:35,758
+El experimento transcurre exactamente igual que si el vagón estuviera en reposo.
+
+109
+00:09:36,283 --> 00:09:47,257
+Este es el principio de relatividad de Galileo: ningún experimento mecánico realizado dentro de un sistema inercial permite distinguir el reposo del movimiento rectilíneo uniforme.
+
+110
+00:09:47,257 --> 00:09:51,586
+Galileo lo ilustraba con el camarote de un barco que navega suavemente.
+
+111
+00:09:53,283 --> 00:09:54,483
+Parágrafo 13.
+
+112
+00:09:54,483 --> 00:09:55,222
+Fuerzas.
+
+113
+00:09:56,516 --> 00:10:04,375
+Todas las interacciones conocidas se reducen a cuatro tipos fundamentales: gravitatoria, electromagnética, fuerte y débil.
+
+114
+00:10:04,375 --> 00:10:07,660
+Las dos últimas actúan sólo a distancias nucleares.
+
+115
+00:10:08,150 --> 00:10:14,328
+En mecánica nos ocupan tres clases de fuerzas: las gravitatorias, las elásticas y las de rozamiento.
+
+116
+00:10:14,328 --> 00:10:22,731
+Las elásticas y las de rozamiento son, en el fondo, electromagnéticas: resultan de las interacciones entre las moléculas de los cuerpos.
+
+117
+00:10:24,416 --> 00:10:25,575
+Parágrafo 14.
+
+118
+00:10:25,575 --> 00:10:27,178
+Fuerzas elásticas.
+
+119
+00:10:28,450 --> 00:10:34,135
+Un cuerpo deformado ejerce fuerzas que tienden a devolverlo a su forma: las fuerzas elásticas.
+
+120
+00:10:34,135 --> 00:10:37,764
+Si la deformación desaparece al cesar la carga, es elástica;
+
+121
+00:10:37,764 --> 00:10:38,732
+si no, plástica.
+
+122
+00:10:39,216 --> 00:10:46,495
+Para deformaciones pequeñas de un resorte vale la ley de Hooke: la fuerza es proporcional al alargamiento y opuesta a él.
+
+123
+00:10:46,495 --> 00:10:48,240
+Ka es la rigidez del resorte.
+
+124
+00:10:49,316 --> 00:10:55,333
+Para una barra, Saveliev generaliza la ley de Hooke usando magnitudes que no dependen del tamaño.
+
+125
+00:10:55,333 --> 00:10:59,675
+La tensión normal sigma es la fuerza por unidad de área de la sección;
+
+126
+00:10:59,675 --> 00:11:03,583
+el alargamiento relativo, épsilon, es delta ele sobre ele cero.
+
+127
+00:11:04,083 --> 00:11:11,321
+La ley de Hooke se escribe entonces sigma igual a e por épsilon, donde e es el módulo de Young, una propiedad del material.
+
+128
+00:11:11,321 --> 00:11:16,146
+Comparando con la ley del resorte, la rigidez de la barra es e ese sobre ele cero.
+
+129
+00:11:17,216 --> 00:11:26,730
+Si la fuerza es tangente a la superficie, el cuerpo se cizalla: las capas se desplazan unas respecto de otras y el cubo se convierte en un paralelepípedo oblicuo.
+
+130
+00:11:28,716 --> 00:11:35,783
+La tensión tangencial, tau, es la fuerza tangencial por unidad de área, y el ángulo de cizalladura es gamma.
+
+131
+00:11:35,783 --> 00:11:41,671
+Para deformaciones pequeñas, tau es igual a ge por gamma, con ge el módulo de cizalladura.
+
+132
+00:11:43,150 --> 00:11:48,281
+Como complemento, el diagrama de tensión y deformación típico de un metal dúctil.
+
+133
+00:11:48,281 --> 00:11:52,082
+La ley de Hooke vale hasta el límite de proporcionalidad, a.
+
+134
+00:11:52,082 --> 00:11:57,341
+Hasta el límite de elasticidad, be, la deformación todavía desaparece al descargar.
+
+135
+00:11:57,816 --> 00:12:03,026
+Después el material fluye, ce, se deforma plásticamente, y finalmente se rompe, de.
+
+136
+00:12:03,026 --> 00:12:12,316
+Al estirar una barra, además, se adelgaza: la relación entre el estrechamiento relativo y el alargamiento relativo es el coeficiente de Poisson, mu.
+
+137
+00:12:13,683 --> 00:12:14,659
+Parágrafo 15.
+
+138
+00:12:14,659 --> 00:12:16,310
+Fuerzas de rozamiento.
+
+139
+00:12:17,583 --> 00:12:19,011
+Tipos de rozamiento.
+
+140
+00:12:19,483 --> 00:12:24,636
+El rozamiento aparece cuando un cuerpo se mueve, o intenta moverse, en contacto con otro.
+
+141
+00:12:24,636 --> 00:12:27,936
+Entre superficies sólidas hablamos de rozamiento externo,
+
+142
+00:12:28,416 --> 00:12:34,240
+y entre capas de un fluido, o entre un sólido y un fluido, de rozamiento interno o viscoso.
+
+143
+00:12:34,716 --> 00:12:41,195
+Entre superficies secas existe el rozamiento estático: una fuerza que impide que el movimiento empiece.
+
+144
+00:12:42,283 --> 00:12:45,925
+Empujemos un bloque sobre una mesa con una fuerza creciente.
+
+145
+00:12:45,925 --> 00:12:52,846
+Mientras el bloque no se mueve, la fuerza de rozamiento estático iguala exactamente a la aplicada: se ajusta sola.
+
+146
+00:12:53,316 --> 00:12:56,508
+Pero tiene un máximo: ka cero por la fuerza normal.
+
+147
+00:12:56,508 --> 00:13:06,209
+Al superarlo, el bloque empieza a deslizar y el rozamiento cae a un valor algo menor, ka por la fuerza normal, prácticamente independiente de la velocidad.
+
+148
+00:13:06,683 --> 00:13:13,259
+Un hecho notable: dentro de amplios límites, la fuerza de rozamiento no depende del área de contacto aparente.
+
+149
+00:13:13,259 --> 00:13:20,612
+La razón es que el contacto real se produce sólo en pequeñas asperezas, cuya área total es proporcional a la fuerza normal.
+
+150
+00:13:21,683 --> 00:13:27,226
+En un líquido o un gas no hay rozamiento estático: la fuerza tiende a cero con la velocidad.
+
+151
+00:13:27,226 --> 00:13:30,540
+Por eso un barco puede moverse empujándolo con la mano.
+
+152
+00:13:31,016 --> 00:13:34,813
+A velocidades pequeñas la fuerza es proporcional a la velocidad;
+
+153
+00:13:34,813 --> 00:13:38,372
+a velocidades grandes crece aproximadamente con su cuadrado.
+
+154
+00:13:38,372 --> 00:13:45,431
+Los coeficientes dependen de la forma, el tamaño y el estado de la superficie del cuerpo, y de la viscosidad del medio.
+
+155
+00:13:46,916 --> 00:13:51,944
+Como complemento, un cuerpo que cae en un medio viscoso con rozamiento lineal.
+
+156
+00:13:51,944 --> 00:13:56,778
+La ecuación del movimiento es eme d ve d te igual a eme ge menos ka uno ve.
+
+157
+00:13:57,250 --> 00:14:06,595
+Su solución, partiendo del reposo, crece exponencialmente hacia una velocidad límite, eme ge sobre ka uno, a la cual el rozamiento equilibra al peso.
+
+158
+00:14:06,595 --> 00:14:09,668
+Así caen las gotas de lluvia y los paracaidistas.
+
+159
+00:14:13,050 --> 00:14:14,052
+Parágrafo 16.
+
+160
+00:14:14,052 --> 00:14:16,056
+Fuerza de gravedad y peso.
+
+161
+00:14:17,350 --> 00:14:21,995
+Saveliev distingue con cuidado dos fuerzas que en el lenguaje común se confunden.
+
+162
+00:14:21,995 --> 00:14:28,534
+La fuerza de gravedad, pe igual a eme ge, es la fuerza con que la Tierra atrae al cuerpo, y actúa sobre el cuerpo.
+
+163
+00:14:29,016 --> 00:14:36,587
+El peso, ge mayúscula, es la fuerza con que el cuerpo presiona sobre su apoyo o tira de su suspensión: actúa sobre el apoyo.
+
+164
+00:14:36,587 --> 00:14:41,289
+Sólo coinciden en módulo si el apoyo está en reposo o en movimiento uniforme.
+
+165
+00:14:41,783 --> 00:14:44,630
+Veámoslo en un ascensor con una balanza.
+
+166
+00:14:44,630 --> 00:14:48,544
+Si el ascensor está en reposo, la balanza marca eme ge.
+
+167
+00:14:49,016 --> 00:14:58,216
+Si acelera hacia arriba con aceleración doble ve, la normal debe ser mayor que eme ge para acelerar el cuerpo, y la balanza marca más.
+
+168
+00:14:58,216 --> 00:15:01,580
+En general, el peso es eme por ge menos doble ve.
+
+169
+00:15:02,050 --> 00:15:04,411
+Si acelera hacia abajo, marca menos.
+
+170
+00:15:04,411 --> 00:15:12,544
+Y si el cable se rompe y el ascensor cae libremente, doble ve es igual a ge, y el peso se anula: es el estado de ingravidez.
+
+171
+00:15:12,544 --> 00:15:17,595
+La fuerza de gravedad, en cambio, sigue actuando: es la que produce la caída.
+
+172
+00:15:19,083 --> 00:15:26,257
+Un detalle: ge es la aceleración de caída libre medida respecto de la Tierra, que incluye el efecto de su rotación.
+
+173
+00:15:26,257 --> 00:15:29,126
+Lo aclararemos en el parágrafo treinta y tres.
+
+174
+00:15:30,816 --> 00:15:31,816
+Parágrafo 17.
+
+175
+00:15:31,816 --> 00:15:35,123
+Aplicación práctica de las leyes de Newton.
+
+176
+00:15:36,416 --> 00:15:38,506
+¿Cómo aplicar las leyes de Newton?
+
+177
+00:15:38,983 --> 00:15:41,298
+El método práctico tiene cuatro pasos.
+
+178
+00:15:41,298 --> 00:15:49,157
+Primero, identificar las fuerzas que actúan sobre cada cuerpo, y sólo las reales: cada fuerza debe tener un cuerpo que la ejerza.
+
+179
+00:15:49,157 --> 00:15:54,152
+La fuerza centrípeta, por ejemplo, no es una fuerza adicional, sino la resultante.
+
+180
+00:15:54,650 --> 00:16:00,877
+Segundo, elegir un sistema inercial y ejes cómodos, por ejemplo uno a lo largo de la aceleración.
+
+181
+00:16:01,350 --> 00:16:05,320
+Tercero, escribir la segunda ley y proyectarla sobre los ejes.
+
+182
+00:16:05,816 --> 00:16:10,850
+Y cuarto, agregar las ligaduras, como hilos inextensibles, y resolver el sistema.
+
+183
+00:16:11,950 --> 00:16:17,515
+Un bloque baja por un plano inclinado un ángulo alfa, con coeficiente de rozamiento ka.
+
+184
+00:16:17,515 --> 00:16:25,191
+Sobre él actúan tres fuerzas reales: la de gravedad, la normal del plano y el rozamiento, que se opone al deslizamiento.
+
+185
+00:16:25,683 --> 00:16:31,287
+Tomamos el eje equis a lo largo del plano, hacia abajo, y el eje i griega perpendicular.
+
+186
+00:16:31,287 --> 00:16:36,636
+Proyectando: en equis, eme doble ve igual a eme ge seno de alfa menos el rozamiento;
+
+187
+00:16:36,636 --> 00:16:41,412
+en i griega no hay aceleración, así que la normal es eme ge coseno de alfa.
+
+188
+00:16:41,883 --> 00:16:46,138
+Resulta doble ve igual a ge por seno de alfa menos ka coseno de alfa.
+
+189
+00:16:46,138 --> 00:16:52,552
+Y el bloque sólo empieza a deslizar si la tangente de alfa supera al coeficiente de rozamiento estático.
+
+190
+00:16:53,650 --> 00:16:59,306
+Otro clásico: dos masas unidas por un hilo inextensible que pasa por una polea ligera.
+
+191
+00:16:59,306 --> 00:17:03,910
+El hilo impone la ligadura: las dos aceleraciones tienen igual módulo.
+
+192
+00:17:03,910 --> 00:17:06,606
+Escribimos la segunda ley para cada masa.
+
+193
+00:17:07,083 --> 00:17:15,272
+Sumando las dos ecuaciones se elimina la tensión, y obtenemos la aceleración, más pequeña que ge cuanto más parecidas son las masas.
+
+194
+00:17:15,272 --> 00:17:18,312
+Así Atwood podía medir ge con movimientos lentos.
+
+195
+00:17:19,383 --> 00:17:21,275
+Resumamos el capítulo dos.
+
+196
+00:17:21,750 --> 00:17:25,555
+La mecánica clásica vale para cuerpos macroscópicos y lentos.
+
+197
+00:17:25,555 --> 00:17:32,915
+La primera ley garantiza los sistemas inerciales, y la masa se define por los cambios de velocidad en una interacción.
+
+198
+00:17:33,383 --> 00:17:40,918
+La segunda ley dice que la derivada de la cantidad de movimiento es la fuerza, y la tercera que las interacciones son recíprocas.
+
+199
+00:17:41,416 --> 00:17:49,696
+Las transformaciones de Galileo dejan invariante la aceleración, y por eso la mecánica es la misma en todos los sistemas inerciales.
+
+200
+00:17:50,183 --> 00:17:56,619
+Y las fuerzas concretas: elásticas, de rozamiento y de gravedad, distinguiendo el peso de la fuerza de gravedad.
+
+201
+00:17:58,716 --> 00:18:08,023
+En el próximo capítulo deduciremos de las leyes de Newton los grandes principios de conservación: de la energía, de la cantidad de movimiento y del momento angular.
+

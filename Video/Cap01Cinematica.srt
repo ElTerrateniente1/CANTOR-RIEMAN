@@ -1,0 +1,636 @@
+1
+00:00:00,150 --> 00:00:00,917
+Bienvenidos.
+
+2
+00:00:00,917 --> 00:00:10,960
+Este es el capítulo uno del Curso de Física General de Saveliev: la cinemática, es decir, la descripción del movimiento sin preguntar todavía por sus causas.
+
+3
+00:00:11,450 --> 00:00:21,424
+Recorreremos los cinco parágrafos del capítulo: el movimiento mecánico, las herramientas vectoriales, la velocidad, la aceleración y la cinemática de la rotación.
+
+4
+00:00:21,916 --> 00:00:29,986
+Cuando agreguemos material que no está en el libro, pero que ayuda a entenderlo, aparecerá la etiqueta Complemento en la esquina superior derecha.
+
+5
+00:00:31,883 --> 00:00:32,837
+Parágrafo 1.
+
+6
+00:00:32,837 --> 00:00:34,427
+Movimiento mecánico.
+
+7
+00:00:35,716 --> 00:00:43,806
+El movimiento mecánico es la variación de la posición de los cuerpos, o de sus partes, unos respecto de otros, con el transcurso del tiempo.
+
+8
+00:00:44,283 --> 00:00:50,903
+Para describirlo hablamos del estado mecánico: la posición y la velocidad de cada cuerpo en cada instante.
+
+9
+00:00:51,383 --> 00:00:53,634
+La mecánica se divide en tres partes.
+
+10
+00:00:53,634 --> 00:00:56,494
+La cinemática describe cómo se mueve un cuerpo;
+
+11
+00:00:56,494 --> 00:01:00,450
+la dinámica explica por qué se mueve así, estudiando las fuerzas;
+
+12
+00:01:00,450 --> 00:01:02,580
+y la estática trata del equilibrio.
+
+13
+00:01:02,580 --> 00:01:05,075
+En este capítulo solo hacemos cinemática.
+
+14
+00:01:06,150 --> 00:01:09,168
+Ningún problema físico es absolutamente exacto.
+
+15
+00:01:09,168 --> 00:01:14,947
+Para poder resolverlo, abstraemos los rasgos que no importan a la escala que nos interesa.
+
+16
+00:01:15,416 --> 00:01:20,696
+El primer modelo es el punto material: un cuerpo cuyas dimensiones pueden despreciarse.
+
+17
+00:01:20,696 --> 00:01:33,988
+Al estudiar la órbita de la Tierra alrededor del Sol, el radio terrestre es unas cuarenta mil veces menor que la distancia al Sol, así que tratamos a la Tierra como un punto y no nos preocupa su rotación sobre sí misma.
+
+18
+00:01:34,483 --> 00:01:42,658
+Pero el mismo cuerpo deja de ser un punto si la pregunta cambia: para estudiar el día y la noche necesitamos su tamaño y su rotación.
+
+19
+00:01:42,658 --> 00:01:45,485
+El modelo depende del problema, no del cuerpo.
+
+20
+00:01:46,583 --> 00:01:55,535
+El segundo modelo es el sólido rígido: un cuerpo cuyas deformaciones despreciamos, de modo que la distancia entre dos cualesquiera de sus puntos no cambia.
+
+21
+00:01:56,016 --> 00:02:01,036
+En la traslación, cualquier recta trazada en el cuerpo permanece paralela a sí misma.
+
+22
+00:02:01,036 --> 00:02:07,768
+Todos los puntos se desplazan igual y describen trayectorias idénticas, como se ve con los puntos amarillo y rojo.
+
+23
+00:02:08,283 --> 00:02:14,287
+En la rotación alrededor de un eje, todos los puntos describen circunferencias con centro en ese eje.
+
+24
+00:02:14,287 --> 00:02:21,242
+Saveliev muestra que cualquier movimiento de un sólido puede descomponerse en estos dos tipos: traslación y rotación.
+
+25
+00:02:22,350 --> 00:02:36,133
+Para describir el movimiento necesitamos un sistema de referencia: un cuerpo de referencia, un sistema de coordenadas ligado a él, y relojes sincronizados distribuidos por todo el espacio, para saber cuándo está cada punto en cada lugar.
+
+26
+00:02:36,616 --> 00:02:44,970
+La posición de un punto se fija con sus tres coordenadas equis, i griega, zeta, o con el radio vector erre, que va del origen al punto.
+
+27
+00:02:46,050 --> 00:02:49,943
+La línea que describe el punto al moverse es su trayectoria.
+
+28
+00:02:49,943 --> 00:02:53,642
+Según su forma, el movimiento es rectilíneo o curvilíneo.
+
+29
+00:02:54,116 --> 00:03:00,687
+El camino recorrido, delta ese, es la longitud del tramo de trayectoria: un escalar que nunca disminuye.
+
+30
+00:03:00,687 --> 00:03:06,057
+El desplazamiento, delta erre, es el vector que une la posición inicial con la final.
+
+31
+00:03:06,550 --> 00:03:11,027
+En general, el módulo del desplazamiento es menor o igual que el camino.
+
+32
+00:03:11,027 --> 00:03:19,424
+Coinciden en el movimiento rectilíneo sin retroceso y, muy importante para lo que sigue, en el límite de tramos infinitamente pequeños.
+
+33
+00:03:20,916 --> 00:03:28,537
+Un concepto útil para todo el curso es el de grados de libertad: el número de coordenadas independientes que fijan la posición.
+
+34
+00:03:28,537 --> 00:03:30,098
+Un punto libre tiene tres;
+
+35
+00:03:30,098 --> 00:03:34,178
+un sólido rígido libre, seis: tres de traslación y tres de rotación.
+
+36
+00:03:34,178 --> 00:03:36,879
+Saveliev lo retoma en la mecánica del sólido.
+
+37
+00:03:38,250 --> 00:03:39,089
+Parágrafo 2.
+
+38
+00:03:39,089 --> 00:03:42,027
+Cierta información acerca de los vectores.
+
+39
+00:03:43,316 --> 00:03:49,817
+Las magnitudes escalares quedan determinadas por un solo número: la masa, el tiempo, la energía.
+
+40
+00:03:50,316 --> 00:03:59,231
+Un vector tiene módulo y dirección, pero la definición de Saveliev añade algo esencial: los vectores se suman según la regla del paralelogramo.
+
+41
+00:03:59,716 --> 00:04:06,335
+Colocamos los dos vectores con origen común, completamos el paralelogramo, y la diagonal es la suma.
+
+42
+00:04:06,335 --> 00:04:09,710
+Equivale a poner un vector a continuación del otro.
+
+43
+00:04:09,710 --> 00:04:13,218
+La suma es conmutativa: a más be es igual a be más a.
+
+44
+00:04:17,016 --> 00:04:20,397
+Esta definición tiene una consecuencia sorprendente.
+
+45
+00:04:20,397 --> 00:04:24,559
+Un giro finito tiene módulo, el ángulo, y dirección, la del eje.
+
+46
+00:04:24,559 --> 00:04:30,606
+Sin embargo, no es un vector, porque dos giros sucesivos no se componen de forma conmutativa.
+
+47
+00:04:31,083 --> 00:04:33,966
+Tomemos dos cubos idénticos con caras de colores.
+
+48
+00:04:33,966 --> 00:04:40,731
+Al de la izquierda lo giramos noventa grados alrededor del eje equis y luego noventa grados alrededor del eje zeta.
+
+49
+00:04:40,731 --> 00:04:44,849
+Al de la derecha le aplicamos los mismos giros, pero en orden inverso.
+
+50
+00:04:45,316 --> 00:04:49,289
+Observen el resultado: las orientaciones finales son distintas.
+
+51
+00:04:49,289 --> 00:04:53,198
+Si los giros fueran vectores, su suma no dependería del orden.
+
+52
+00:04:53,198 --> 00:04:55,910
+Por eso, los giros finitos no son vectores.
+
+53
+00:04:56,383 --> 00:05:02,728
+En cambio, veremos en el parágrafo cinco que los giros infinitamente pequeños sí se suman como vectores.
+
+54
+00:05:03,816 --> 00:05:06,463
+Repasemos las operaciones con vectores.
+
+55
+00:05:06,950 --> 00:05:17,764
+La resta se define como la suma del opuesto, y el producto por un escalar lambda multiplica el módulo por el valor absoluto de lambda, invirtiendo el sentido si lambda es negativo.
+
+56
+00:05:18,250 --> 00:05:20,547
+Un versor es un vector de módulo uno.
+
+57
+00:05:20,547 --> 00:05:23,962
+Todo vector es su módulo por el versor de su dirección.
+
+58
+00:05:24,450 --> 00:05:31,704
+Con los versores de los ejes descomponemos cualquier vector en componentes, y el módulo se obtiene por el teorema de Pitágoras.
+
+59
+00:05:32,183 --> 00:05:38,814
+El producto escalar, que Saveliev escribe a be entre paréntesis, vale a por be por el coseno del ángulo entre ellos;
+
+60
+00:05:38,814 --> 00:05:40,930
+en componentes, la suma de productos.
+
+61
+00:05:40,930 --> 00:05:46,246
+Es nulo si los vectores son perpendiculares, y mide la proyección de un vector sobre el otro.
+
+62
+00:05:47,316 --> 00:05:54,887
+El producto vectorial, que Saveliev escribe entre corchetes, a be, es un vector perpendicular al plano de los dos factores.
+
+63
+00:05:54,887 --> 00:05:59,195
+Su módulo, a be seno de alfa, es el área del paralelogramo que forman.
+
+64
+00:05:59,683 --> 00:06:09,535
+Su sentido lo da la regla del sacacorchos: si giramos el primer factor hacia el segundo por el camino más corto, el producto avanza como un tornillo de rosca derecha.
+
+65
+00:06:09,535 --> 00:06:11,849
+Por eso el producto es anticonmutativo.
+
+66
+00:06:12,316 --> 00:06:15,253
+En componentes se calcula como un determinante.
+
+67
+00:06:16,350 --> 00:06:18,579
+Vectores polares y seudovectores.
+
+68
+00:06:19,050 --> 00:06:21,407
+Hay que distinguir dos clases de vectores.
+
+69
+00:06:21,407 --> 00:06:29,099
+Los vectores polares, como el desplazamiento o la fuerza, cambian el signo de sus componentes si invertimos los tres ejes de coordenadas.
+
+70
+00:06:29,583 --> 00:06:40,958
+Los seudovectores, o vectores axiales, como el producto vectorial de dos vectores polares, dependen del convenio de la mano derecha: al invertir los ejes sus componentes no cambian de signo.
+
+71
+00:06:40,958 --> 00:06:44,071
+Así serán la velocidad angular y el momento angular.
+
+72
+00:06:44,550 --> 00:06:50,756
+Dos identidades útiles: el doble producto vectorial, que se recuerda como be por a ce, menos ce por a be,
+
+73
+00:06:51,250 --> 00:06:56,445
+y el producto mixto, igual al volumen del paralelepípedo que forman los tres vectores.
+
+74
+00:06:57,516 --> 00:07:00,221
+Derivada de un vector respecto al tiempo.
+
+75
+00:07:00,716 --> 00:07:08,420
+Si un vector cambia con el tiempo, su derivada se define como el límite del incremento del vector dividido por el incremento del tiempo.
+
+76
+00:07:08,916 --> 00:07:12,451
+Se cumplen las reglas habituales de derivación de productos;
+
+77
+00:07:12,451 --> 00:07:16,398
+en el producto vectorial hay que respetar el orden de los factores.
+
+78
+00:07:16,398 --> 00:07:19,933
+El punto sobre una letra indica derivada respecto al tiempo.
+
+79
+00:07:21,016 --> 00:07:26,214
+Ahora, un resultado clave que usaremos una y otra vez: la derivada de un versor.
+
+80
+00:07:26,214 --> 00:07:30,957
+Como su módulo es siempre uno, el versor sólo puede cambiar de dirección.
+
+81
+00:07:31,450 --> 00:07:34,798
+En un intervalo delta te, gira un ángulo delta fi.
+
+82
+00:07:34,798 --> 00:07:44,909
+El versor inicial, el final y su diferencia forman un triángulo isósceles de lados unitarios, así que el módulo de delta e es aproximadamente delta fi.
+
+83
+00:07:45,383 --> 00:07:50,992
+Al hacer tender delta te a cero, el ángulo se anula y delta e se vuelve perpendicular al versor.
+
+84
+00:07:50,992 --> 00:07:57,537
+Dividiendo por delta te: la derivada del versor es fi punto por el versor perpendicular, en el sentido del giro.
+
+85
+00:07:59,016 --> 00:08:10,022
+Con este resultado, cualquier vector a igual a a por e a tiene derivada a punto por e a, que describe el cambio de módulo, más a fi punto por e perpendicular, que describe el cambio de dirección.
+
+86
+00:08:11,116 --> 00:08:12,180
+Parágrafo 3.
+
+87
+00:08:12,180 --> 00:08:13,067
+Velocidad.
+
+88
+00:08:14,350 --> 00:08:18,734
+La posición del punto en cada instante la da el radio vector erre de te.
+
+89
+00:08:18,734 --> 00:08:22,875
+Cuando el punto se mueve, el extremo de erre recorre la trayectoria.
+
+90
+00:08:25,350 --> 00:08:31,881
+En un intervalo delta te, el punto pasa de P a P prima, y el radio vector se incrementa en delta erre.
+
+91
+00:08:31,881 --> 00:08:35,723
+El cociente delta erre entre delta te es la velocidad media.
+
+92
+00:08:36,216 --> 00:08:42,070
+Si hacemos tender delta te a cero, la cuerda gira hasta coincidir con la tangente a la trayectoria.
+
+93
+00:08:42,070 --> 00:08:49,283
+El límite es la velocidad instantánea: la derivada del radio vector respecto al tiempo, siempre tangente a la trayectoria.
+
+94
+00:08:49,783 --> 00:08:51,710
+Este es el vector velocidad.
+
+95
+00:08:52,183 --> 00:08:57,226
+Además, en el límite el módulo del desplazamiento y el camino recorrido coinciden.
+
+96
+00:08:57,226 --> 00:09:04,113
+Por eso el módulo de la velocidad, la rapidez, es la derivada del camino respecto al tiempo: de ese sobre de te.
+
+97
+00:09:05,183 --> 00:09:13,983
+Al revés, conociendo la rapidez en función del tiempo, el camino recorrido es la integral de ve de te: el área bajo la gráfica de la rapidez.
+
+98
+00:09:15,450 --> 00:09:21,289
+En coordenadas cartesianas, las componentes de la velocidad son las derivadas de las coordenadas.
+
+99
+00:09:22,383 --> 00:09:25,851
+En el plano conviene a menudo usar coordenadas polares.
+
+100
+00:09:25,851 --> 00:09:29,508
+Escribimos el radio vector como erre por el versor radial.
+
+101
+00:09:29,983 --> 00:09:36,933
+Al derivar, aparece la derivada del versor radial, que ya sabemos calcular: es fi punto por el versor transversal.
+
+102
+00:09:37,416 --> 00:09:48,867
+Resulta que la velocidad es la suma de una componente radial, erre punto, debida al cambio de distancia, y otra transversal o angular, erre por fi punto, debida al giro del radio vector.
+
+103
+00:09:49,950 --> 00:09:51,064
+Parágrafo 4.
+
+104
+00:09:51,064 --> 00:09:52,179
+Aceleración.
+
+105
+00:09:53,450 --> 00:10:03,194
+La aceleración, que Saveliev denota con la letra doble ve, es la derivada de la velocidad respecto al tiempo, es decir, la segunda derivada del radio vector.
+
+106
+00:10:03,683 --> 00:10:10,401
+En componentes cartesianas, cada componente de la aceleración es la segunda derivada de la coordenada correspondiente.
+
+107
+00:10:10,883 --> 00:10:13,788
+Pero la descomposición más reveladora es otra.
+
+108
+00:10:13,788 --> 00:10:18,020
+Escribimos la velocidad como su módulo por el versor tangente, tau.
+
+109
+00:10:18,516 --> 00:10:25,288
+Derivando el producto obtenemos dos términos: uno con la derivada del módulo, y otro con la derivada del versor tangente.
+
+110
+00:10:25,783 --> 00:10:33,988
+Por el resultado del parágrafo dos, tau punto es fi punto por la normal ene, donde fi es el ángulo que gira la tangente.
+
+111
+00:10:33,988 --> 00:10:38,022
+Como d fi es d ese entre erre, fi punto vale ve entre erre.
+
+112
+00:10:38,516 --> 00:10:51,613
+Así llegamos a la descomposición intrínseca: una aceleración tangencial, ve punto por tau, que cambia la rapidez, y una aceleración normal, ve cuadrado sobre erre por ene, que cambia la dirección.
+
+113
+00:10:52,683 --> 00:10:58,166
+En cada punto, la curva se aproxima por una circunferencia, la circunferencia osculatriz.
+
+114
+00:10:58,166 --> 00:11:06,114
+Su radio es el radio de curvatura erre, igual a d ese sobre d fi, y su centro está del lado hacia el que se curva la trayectoria.
+
+115
+00:11:06,583 --> 00:11:13,370
+Cuando la curva se cierra, el radio es pequeño y la aceleración normal, ve cuadrado sobre erre, es grande.
+
+116
+00:11:13,370 --> 00:11:18,941
+En los tramos casi rectos, el radio tiende a infinito y la aceleración normal se anula.
+
+117
+00:11:20,016 --> 00:11:22,292
+Veamos los casos particulares.
+
+118
+00:11:22,783 --> 00:11:27,647
+El módulo de la aceleración total se obtiene por Pitágoras con sus dos componentes.
+
+119
+00:11:28,116 --> 00:11:34,192
+Si el movimiento es rectilíneo, el radio de curvatura es infinito y no hay aceleración normal.
+
+120
+00:11:34,683 --> 00:11:44,624
+Si la rapidez es constante, no hay aceleración tangencial: en el movimiento circular uniforme toda la aceleración apunta al centro y vale ve cuadrado sobre erre.
+
+121
+00:11:46,116 --> 00:11:54,461
+Un ejemplo, como complemento: un cuerpo lanzado cerca de la superficie terrestre, despreciando el aire, tiene aceleración constante ge.
+
+122
+00:11:54,461 --> 00:12:00,147
+Integrando dos veces obtenemos la velocidad y la posición, y la trayectoria es una parábola.
+
+123
+00:12:00,616 --> 00:12:07,492
+La aceleración es siempre la misma, pero su reparto cambia: al subir, la componente tangencial frena al cuerpo;
+
+124
+00:12:07,492 --> 00:12:10,961
+en el punto más alto la aceleración es puramente normal;
+
+125
+00:12:10,961 --> 00:12:13,811
+al bajar, la componente tangencial lo acelera.
+
+126
+00:12:14,883 --> 00:12:19,719
+Y una fórmula que usaremos más adelante: la aceleración en coordenadas polares.
+
+127
+00:12:20,216 --> 00:12:25,690
+Derivando una vez más la velocidad en polares se obtienen las componentes de la aceleración.
+
+128
+00:12:25,690 --> 00:12:32,234
+La radial es erre dos puntos menos erre fi punto al cuadrado: el segundo término es la aceleración centrípeta.
+
+129
+00:12:32,716 --> 00:12:36,856
+La transversal es erre fi dos puntos más dos erre punto fi punto.
+
+130
+00:12:36,856 --> 00:12:42,842
+Ese término doble reaparecerá en la fuerza de Coriolis y en el movimiento en un campo central.
+
+131
+00:12:44,216 --> 00:12:45,044
+Parágrafo 5.
+
+132
+00:12:45,044 --> 00:12:47,667
+Cinemática del movimiento de rotación.
+
+133
+00:12:48,950 --> 00:12:50,295
+Volvamos a los giros.
+
+134
+00:12:50,295 --> 00:13:00,931
+Los giros finitos no conmutan, pero los infinitamente pequeños sí: la diferencia entre aplicarlos en un orden o en otro es de segundo orden y desaparece en el límite.
+
+135
+00:13:00,931 --> 00:13:04,711
+Por eso un giro elemental d fi se representa con un vector.
+
+136
+00:13:05,183 --> 00:13:11,710
+Ese vector va a lo largo del eje de giro, con el sentido que da la regla del sacacorchos: es un seudovector.
+
+137
+00:13:11,710 --> 00:13:17,996
+Dividiendo por d te obtenemos la velocidad angular omega, y su derivada es la aceleración angular, beta.
+
+138
+00:13:19,083 --> 00:13:20,720
+Algunas definiciones.
+
+139
+00:13:21,216 --> 00:13:30,375
+Si la rotación es uniforme, el período te es el tiempo de una vuelta, dos pi sobre omega, y la frecuencia ni es el número de vueltas por unidad de tiempo.
+
+140
+00:13:30,850 --> 00:13:34,145
+La velocidad angular se mide en radianes por segundo.
+
+141
+00:13:34,145 --> 00:13:40,674
+Si el eje es fijo, beta apunta como omega cuando el giro se acelera y en sentido opuesto cuando se frena.
+
+142
+00:13:41,750 --> 00:13:45,262
+Conectemos la rotación con las magnitudes lineales.
+
+143
+00:13:45,262 --> 00:13:50,360
+Un punto a distancia erre del eje recorre un arco d ese igual a erre d fi.
+
+144
+00:13:50,360 --> 00:13:53,528
+Dividiendo por d te: ve es igual a omega erre.
+
+145
+00:13:54,016 --> 00:14:04,066
+Derivando otra vez, la aceleración tangencial es beta erre, y la normal, ve cuadrado sobre erre, se convierte en omega cuadrado erre, dirigida hacia el eje.
+
+146
+00:14:05,150 --> 00:14:08,593
+Estas relaciones admiten una forma vectorial compacta.
+
+147
+00:14:08,593 --> 00:14:12,482
+Tomamos el radio vector erre desde cualquier punto O del eje.
+
+148
+00:14:12,482 --> 00:14:20,134
+El producto vectorial omega erre tiene módulo omega erre seno de theta, que es justamente omega por la distancia al eje.
+
+149
+00:14:20,616 --> 00:14:24,230
+Y su dirección es tangente a la circunferencia del punto.
+
+150
+00:14:24,230 --> 00:14:28,478
+Por tanto, la velocidad es el producto vectorial de omega por erre.
+
+151
+00:14:28,478 --> 00:14:40,841
+Análogamente, la aceleración tangencial es beta por erre, y la normal es menos omega cuadrado por el vector erre mayúscula, que va del eje al punto: el signo menos indica que apunta hacia el eje.
+
+152
+00:14:41,916 --> 00:14:44,064
+Resumamos el capítulo uno.
+
+153
+00:14:44,550 --> 00:14:48,719
+Elegimos modelos según la escala y fijamos un sistema de referencia.
+
+154
+00:14:48,719 --> 00:14:54,728
+Los vectores se suman por la regla del paralelogramo, y por eso los giros finitos no son vectores.
+
+155
+00:14:55,216 --> 00:15:01,817
+La derivada de un versor es fi punto por el versor perpendicular: de ahí salen todas las fórmulas del capítulo.
+
+156
+00:15:02,316 --> 00:15:04,909
+La velocidad es tangente a la trayectoria;
+
+157
+00:15:04,909 --> 00:15:11,144
+la aceleración tiene una parte tangencial que cambia la rapidez y una normal que cambia la dirección.
+
+158
+00:15:11,616 --> 00:15:20,558
+Y en la rotación, omega y beta son seudovectores que se relacionan con las magnitudes lineales mediante el radio y el producto vectorial.
+
+159
+00:15:22,650 --> 00:15:30,063
+En el próximo capítulo pasaremos de la descripción a las causas: la dinámica del punto material y las leyes de Newton.
+
