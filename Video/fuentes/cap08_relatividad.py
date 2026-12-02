@@ -85,7 +85,7 @@ class Cap08Relatividad(LeccionPro):
         e2 = VGroup(Line(M2 + LEFT * 0.45, M2 + RIGHT * 0.45, color=TEXTO, stroke_width=7),
                     T("espejo", size=20, color=TENUE).next_to(M2, UP, buff=0.12))
         det = VGroup(Square(side_length=0.45, color=VERDE, fill_opacity=0.5).move_to(D),
-                     T("detector", size=20, color=TENUE).next_to(D, DOWN, buff=0.12))
+                     T("detector", size=20, color=TENUE).next_to(D, DOWN, buff=0.4))
         rayos = VGroup(Line(S, B, color=ORO), Line(B, M1, color=ORO),
                        Line(M1, B, color=ROJO).shift(DOWN * 0.09), Line(B, M2, color=ORO),
                        Line(M2, B, color=ROJO).shift(RIGHT * 0.09), Line(B, D, color=ROJO))
