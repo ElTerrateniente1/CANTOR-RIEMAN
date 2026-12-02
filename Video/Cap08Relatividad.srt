@@ -1,0 +1,524 @@
+1
+00:00:00,150 --> 00:00:03,129
+Capítulo ocho: la mecánica relativista.
+
+2
+00:00:03,616 --> 00:00:22,867
+Veremos por qué la mecánica de Newton falla a velocidades comparables con la de la luz, los postulados de Einstein, las transformaciones de Lorentz y sus consecuencias, el intervalo, la composición de velocidades, y las nuevas expresiones de la cantidad de movimiento y de la energía, incluida la famosa e igual a eme ce cuadrado.
+
+3
+00:00:23,350 --> 00:00:28,899
+La mecánica clásica reaparecerá siempre como el caso límite de velocidades pequeñas.
+
+4
+00:00:30,783 --> 00:00:31,740
+Parágrafo 62.
+
+5
+00:00:31,740 --> 00:00:34,243
+Teoría especial de la relatividad.
+
+6
+00:00:35,516 --> 00:00:38,036
+El problema a finales del siglo diecinueve.
+
+7
+00:00:38,516 --> 00:00:46,437
+Según la ley clásica de composición de velocidades, la luz debería moverse con distinta velocidad en distintos sistemas inerciales.
+
+8
+00:00:46,916 --> 00:00:56,027
+Pero las ecuaciones del electromagnetismo de Maxwell dan para la luz una velocidad fija, ce, y no conservan su forma bajo las transformaciones de Galileo.
+
+9
+00:00:56,027 --> 00:01:02,002
+Parecía existir un sistema privilegiado, el del supuesto éter, en el que la luz tendría velocidad ce.
+
+10
+00:01:03,083 --> 00:01:08,023
+Michelson y Morley intentaron detectar el movimiento de la Tierra respecto del éter.
+
+11
+00:01:08,023 --> 00:01:16,317
+Un rayo de luz se divide en dos, que recorren dos brazos perpendiculares, se reflejan y vuelven a juntarse en un detector, donde interfieren.
+
+12
+00:01:16,816 --> 00:01:26,325
+Si la Tierra se moviera respecto del éter, la luz tardaría tiempos distintos en los dos brazos, y al girar el aparato las franjas de interferencia se desplazarían.
+
+13
+00:01:26,325 --> 00:01:29,767
+No se observó ningún desplazamiento: no hay viento de éter.
+
+14
+00:01:30,850 --> 00:01:35,466
+Einstein, en mil novecientos cinco, resolvió el problema con dos postulados.
+
+15
+00:01:35,466 --> 00:01:40,568
+Primero: el principio de relatividad se extiende a todas las leyes de la naturaleza.
+
+16
+00:01:41,050 --> 00:01:48,937
+Segundo: la velocidad de la luz en el vacío es la misma en todos los sistemas inerciales, sin importar cómo se mueva la fuente.
+
+17
+00:01:49,416 --> 00:01:54,130
+Ambos postulados son incompatibles con la ley clásica de suma de velocidades.
+
+18
+00:01:54,130 --> 00:01:57,313
+El precio es abandonar el tiempo absoluto de Newton.
+
+19
+00:01:58,383 --> 00:02:00,007
+Una consecuencia inmediata.
+
+20
+00:02:00,007 --> 00:02:03,736
+En el centro de un vagón que se mueve se enciende una lámpara.
+
+21
+00:02:03,736 --> 00:02:10,654
+Para un pasajero, la luz recorre la misma distancia hacia los dos extremos, con la misma velocidad: llega a la vez.
+
+22
+00:02:11,150 --> 00:02:20,713
+Pero visto desde el andén, la luz también va con velocidad ce en los dos sentidos, mientras la pared trasera avanza hacia ella y la delantera se aleja.
+
+23
+00:02:20,713 --> 00:02:22,297
+La luz llega antes atrás.
+
+24
+00:02:22,297 --> 00:02:25,844
+Dos sucesos simultáneos en un sistema no lo son en otro.
+
+25
+00:02:27,516 --> 00:02:28,525
+Parágrafo 63.
+
+26
+00:02:28,525 --> 00:02:30,697
+Transformaciones de Lorentz.
+
+27
+00:02:31,983 --> 00:02:35,857
+Busquemos las transformaciones compatibles con los postulados.
+
+28
+00:02:35,857 --> 00:02:43,417
+Deben ser lineales, por la homogeneidad del espacio y del tiempo, y reducirse a las de Galileo para velocidades pequeñas.
+
+29
+00:02:43,417 --> 00:02:48,604
+Por el principio de relatividad, el mismo coeficiente gamma vale en ambos sentidos.
+
+30
+00:02:49,083 --> 00:02:52,716
+Ahora un destello sale del origen común en el instante cero.
+
+31
+00:02:52,716 --> 00:02:59,741
+Por el segundo postulado, su frente cumple equis igual a ce te en ka, y equis prima igual a ce te prima en ka prima.
+
+32
+00:02:59,741 --> 00:03:02,648
+Sustituyendo y multiplicando las dos ecuaciones,
+
+33
+00:03:03,116 --> 00:03:09,600
+obtenemos el factor de Lorentz, gamma, igual a uno sobre la raíz de uno menos ve cuadrado sobre ce cuadrado.
+
+34
+00:03:10,083 --> 00:03:14,221
+Despejando también el tiempo, resultan las transformaciones de Lorentz.
+
+35
+00:03:14,221 --> 00:03:22,673
+Lo nuevo es que el tiempo en ka prima depende también de la posición: te prima igual a te menos ve equis sobre ce cuadrado, dividido por la raíz.
+
+36
+00:03:24,150 --> 00:03:28,746
+Si ve es mucho menor que ce, gamma tiende a uno y recuperamos a Galileo.
+
+37
+00:03:28,746 --> 00:03:36,343
+Y si ve superara a ce, las transformaciones darían valores imaginarios: la velocidad de la luz es una velocidad límite.
+
+38
+00:03:37,816 --> 00:03:40,171
+Como complemento, la gráfica de gamma.
+
+39
+00:03:40,171 --> 00:03:48,040
+Hasta un décimo de la velocidad de la luz, gamma difiere de uno en medio por ciento: por eso la física cotidiana es newtoniana.
+
+40
+00:03:48,040 --> 00:03:50,580
+Pero cerca de ce, gamma crece sin límite.
+
+41
+00:03:52,550 --> 00:03:53,476
+Parágrafo 64.
+
+42
+00:03:53,476 --> 00:03:56,755
+Corolarios de las transformaciones de Lorentz.
+
+43
+00:03:58,050 --> 00:04:01,010
+Tres consecuencias de las transformaciones de Lorentz.
+
+44
+00:04:01,483 --> 00:04:05,151
+Primera consecuencia: la relatividad de la simultaneidad.
+
+45
+00:04:05,151 --> 00:04:10,879
+Dos sucesos simultáneos en ka, pero en lugares distintos, no son simultáneos en ka prima.
+
+46
+00:04:11,350 --> 00:04:13,927
+Segunda: la contracción de las longitudes.
+
+47
+00:04:13,927 --> 00:04:21,413
+Una barra que se mueve a lo largo de su longitud mide menos que en reposo, al medir sus dos extremos en el mismo instante.
+
+48
+00:04:21,413 --> 00:04:23,929
+Las dimensiones transversales no cambian.
+
+49
+00:04:24,416 --> 00:04:26,607
+Y tercera: la dilatación del tiempo.
+
+50
+00:04:26,607 --> 00:04:32,145
+Un proceso dura el mínimo, el tiempo propio, en el sistema en que ocurre en un mismo lugar;
+
+51
+00:04:32,145 --> 00:04:34,275
+en cualquier otro sistema dura más.
+
+52
+00:04:35,350 --> 00:04:39,972
+Un reloj de luz lo hace evidente: un destello rebota entre dos espejos.
+
+53
+00:04:39,972 --> 00:04:43,684
+En reposo, cada tic es un viaje de ida y vuelta vertical.
+
+54
+00:04:44,183 --> 00:04:53,209
+Visto desde un sistema en el que el reloj se mueve, la luz recorre un camino en zigzag, más largo, con la misma velocidad ce: cada tic dura más.
+
+55
+00:04:53,209 --> 00:04:57,032
+Por el teorema de Pitágoras sale exactamente el factor gamma.
+
+56
+00:05:00,150 --> 00:05:01,427
+Un ejemplo real.
+
+57
+00:05:01,916 --> 00:05:04,569
+Una confirmación experimental: los muones.
+
+58
+00:05:04,569 --> 00:05:12,400
+Se producen en la alta atmósfera, a unos diez o quince kilómetros, y en reposo viven en promedio dos coma dos microsegundos.
+
+59
+00:05:12,883 --> 00:05:21,895
+Sin dilatación del tiempo, aun moviéndose casi a la velocidad de la luz recorrerían unos seiscientos sesenta metros, y casi ninguno llegaría al suelo.
+
+60
+00:05:22,383 --> 00:05:35,999
+Pero a cero coma novecientos noventa y ocho ce, gamma vale unos dieciséis, y su vida media en el sistema terrestre se alarga a unos treinta y cinco microsegundos: recorren unos diez kilómetros y llegan al suelo, como se observa.
+
+61
+00:05:35,999 --> 00:05:40,477
+Desde el sistema del muón, lo que se contrae es el espesor de la atmósfera.
+
+62
+00:05:42,150 --> 00:05:43,560
+Parágrafo 65.
+
+63
+00:05:43,560 --> 00:05:44,644
+Intervalo.
+
+64
+00:05:45,916 --> 00:05:56,077
+Entre dos sucesos, separados un tiempo te uno dos y una distancia ele uno dos, definimos el intervalo: ese cuadrado igual a ce cuadrado te cuadrado menos ele cuadrado.
+
+65
+00:05:56,550 --> 00:06:07,587
+Usando las transformaciones de Lorentz se comprueba que el intervalo es invariante: tiene el mismo valor en todos los sistemas inerciales, aunque tiempos y distancias por separado cambien.
+
+66
+00:06:08,083 --> 00:06:15,547
+En un diagrama con ce te en vertical y equis en horizontal, la luz que sale del origen describe las diagonales: el cono de luz.
+
+67
+00:06:15,547 --> 00:06:19,837
+La historia de una partícula, su línea de universo, siempre queda dentro.
+
+68
+00:06:20,316 --> 00:06:27,962
+Si el intervalo al cuadrado es positivo, es de tipo temporal: el suceso está dentro del cono, y puede ser efecto del origen.
+
+69
+00:06:27,962 --> 00:06:34,252
+Si es negativo, es espacial: ninguna señal puede conectarlos, y su orden temporal depende del sistema.
+
+70
+00:06:34,252 --> 00:06:36,410
+Si es nulo, los une un rayo de luz.
+
+71
+00:06:36,883 --> 00:06:45,647
+Además, el intervalo a lo largo de la línea de universo, dividido por ce, es el tiempo propio que marca un reloj que viaja con la partícula.
+
+72
+00:06:47,316 --> 00:06:48,280
+Parágrafo 66.
+
+73
+00:06:48,280 --> 00:06:51,542
+Transformación y composición de velocidades.
+
+74
+00:06:52,816 --> 00:06:58,266
+Diferenciamos las transformaciones inversas de Lorentz y dividimos dx entre dt.
+
+75
+00:06:58,750 --> 00:07:02,300
+Resulta la ley relativista de composición de velocidades.
+
+76
+00:07:02,300 --> 00:07:07,718
+Para velocidades pequeñas, el denominador es casi uno y recuperamos la suma de Galileo.
+
+77
+00:07:08,216 --> 00:07:16,272
+Ejemplo: dos velocidades de cero coma nueve ce se componen en cero coma novecientos noventa y cuatro ce, no en uno coma ocho ce.
+
+78
+00:07:16,750 --> 00:07:23,433
+Y si lo que se mueve es la luz, el resultado es ce para cualquier ve: la ley es coherente con el segundo postulado.
+
+79
+00:07:23,433 --> 00:07:28,083
+Ninguna composición de velocidades menores que ce da una velocidad mayor que ce.
+
+80
+00:07:29,783 --> 00:07:30,711
+Parágrafo 67.
+
+81
+00:07:30,711 --> 00:07:34,496
+Expresión relativista para la cantidad de movimiento.
+
+82
+00:07:35,783 --> 00:07:48,949
+Para que la cantidad de movimiento de un sistema cerrado se conserve en todos los sistemas inerciales, la expresión eme ve debe modificarse: pe es eme ve dividido por la raíz de uno menos ve cuadrado sobre ce cuadrado.
+
+83
+00:07:48,949 --> 00:07:51,184
+Para ve pequeña, vuelve a ser eme ve.
+
+84
+00:07:51,683 --> 00:07:56,899
+La ecuación del movimiento conserva la forma de Newton, la derivada de pe es efe;
+
+85
+00:07:56,899 --> 00:07:59,926
+pero ya no equivale a eme doble ve igual a efe.
+
+86
+00:08:00,416 --> 00:08:05,700
+Un aviso sobre notación: aquí eme es la masa en reposo, que no depende de la velocidad.
+
+87
+00:08:05,700 --> 00:08:11,227
+Algunos libros, sobre todo antiguos, llaman masa relativista al cociente eme sobre la raíz;
+
+88
+00:08:11,227 --> 00:08:18,333
+no estoy seguro de qué convenio sigue exactamente esta edición de Saveliev, así que conviene comprobarlo en el texto.
+
+89
+00:08:18,333 --> 00:08:19,669
+La física es la misma.
+
+90
+00:08:21,150 --> 00:08:26,665
+Consecuencia: con una fuerza constante, según Newton la velocidad crecería sin límite.
+
+91
+00:08:26,665 --> 00:08:34,296
+Relativísticamente, la cantidad de movimiento crece linealmente, pero la velocidad se acerca a ce sin alcanzarla nunca.
+
+92
+00:08:35,383 --> 00:08:36,382
+Parágrafo 68.
+
+93
+00:08:36,382 --> 00:08:39,301
+Expresión relativista para la energía.
+
+94
+00:08:40,583 --> 00:08:46,681
+Como antes, el incremento de energía cinética es el trabajo: efe d ese, que es ve d pe.
+
+95
+00:08:47,150 --> 00:08:53,430
+Integrando con la nueva expresión de pe, la energía cinética resulta la diferencia entre dos términos.
+
+96
+00:08:53,916 --> 00:09:04,646
+Einstein interpretó el primero como la energía total de la partícula, y el segundo, eme ce cuadrado, como su energía en reposo: un cuerpo tiene energía por el solo hecho de tener masa.
+
+97
+00:09:05,116 --> 00:09:12,872
+Desarrollando en serie para velocidades pequeñas, el primer término es eme ve cuadrado medios: la energía cinética clásica.
+
+98
+00:09:13,350 --> 00:09:24,961
+En la gráfica, las dos expresiones coinciden a velocidades pequeñas, pero la relativista crece sin límite al acercarse a ce: para alcanzar la velocidad de la luz haría falta una energía infinita.
+
+99
+00:09:26,650 --> 00:09:27,514
+Parágrafo 69.
+
+100
+00:09:27,514 --> 00:09:31,640
+Transformaciones de la cantidad de movimiento y de la energía.
+
+101
+00:09:32,916 --> 00:09:44,141
+La cantidad de movimiento y la energía también se transforman al cambiar de sistema inercial, y lo hacen exactamente como las coordenadas y el tiempo: pe equis con equis, y e sobre ce con ce te.
+
+102
+00:09:44,616 --> 00:09:54,368
+Por eso, igual que el intervalo, la combinación e cuadrado menos pe cuadrado ce cuadrado es un invariante: vale eme cuadrado ce a la cuarta en todos los sistemas.
+
+103
+00:09:54,850 --> 00:10:01,962
+De aquí, la energía en función de la cantidad de movimiento, y una relación muy útil: pe es e ve sobre ce cuadrado.
+
+104
+00:10:02,450 --> 00:10:10,176
+En el lenguaje de Minkowski, la energía sobre ce y las tres componentes de pe forman un cuadrivector, el cuadrimomento.
+
+105
+00:10:11,850 --> 00:10:12,842
+Parágrafo 70.
+
+106
+00:10:12,842 --> 00:10:15,360
+Interacción entre masa y energía.
+
+107
+00:10:16,650 --> 00:10:22,179
+Si un cuerpo en reposo gana o pierde energía, su masa cambia en delta e sobre ce cuadrado.
+
+108
+00:10:22,179 --> 00:10:26,787
+La masa de un sistema no es simplemente la suma de las masas de sus partes.
+
+109
+00:10:27,283 --> 00:10:34,608
+En un sistema ligado, como un núcleo atómico, la masa es menor que la suma de las masas de sus componentes libres.
+
+110
+00:10:34,608 --> 00:10:39,491
+La diferencia, el defecto de masa, por ce cuadrado, es la energía de enlace.
+
+111
+00:10:40,583 --> 00:10:41,157
+Ejemplos.
+
+112
+00:10:41,157 --> 00:10:52,137
+En el deuterón, un protón y un neutrón unidos, el defecto de masa es de unas dos milésimas de unidad de masa atómica, lo que corresponde a dos coma dos megaelectronvoltios.
+
+113
+00:10:52,616 --> 00:11:03,070
+En la fisión de un núcleo de uranio doscientos treinta y cinco se liberan unos doscientos megaelectronvoltios, aproximadamente una milésima de su energía en reposo.
+
+114
+00:11:03,550 --> 00:11:15,392
+En cambio, en los procesos químicos y térmicos el cambio de masa es inmedible: calentar un kilogramo de agua cien grados aumenta su masa en unos cinco billonésimos de kilogramo.
+
+115
+00:11:15,883 --> 00:11:24,105
+Y el Sol, que radia unos tres coma ocho por diez a la veintiséis vatios, pierde unos cuatro millones de toneladas de masa cada segundo.
+
+116
+00:11:25,783 --> 00:11:26,833
+Parágrafo 71.
+
+117
+00:11:26,833 --> 00:11:29,660
+Partículas con masa en reposo nula.
+
+118
+00:11:30,950 --> 00:11:38,183
+La relación entre energía y cantidad de movimiento admite partículas con masa en reposo nula: para ellas, e igual a pe ce.
+
+119
+00:11:38,650 --> 00:11:44,788
+Y como pe es e ve sobre ce cuadrado, su velocidad es siempre ce, en todos los sistemas inerciales.
+
+120
+00:11:44,788 --> 00:11:47,168
+No pueden estar en reposo ni frenarse.
+
+121
+00:11:47,650 --> 00:11:56,177
+El ejemplo es el fotón, el cuanto de luz, con energía hache ni y cantidad de movimiento hache sobre lambda, donde hache es la constante de Planck.
+
+122
+00:11:57,050 --> 00:12:03,495
+Una actualización respecto de la época del libro: entonces se discutía si los neutrinos tenían masa nula.
+
+123
+00:12:03,495 --> 00:12:11,905
+Las oscilaciones de neutrinos, observadas desde mil novecientos noventa y ocho, demuestran que tienen una masa muy pequeña, pero no nula.
+
+124
+00:12:11,905 --> 00:12:15,465
+Las partículas sin masa conocidas son el fotón y el gluón.
+
+125
+00:12:16,850 --> 00:12:18,939
+Resumamos el capítulo ocho.
+
+126
+00:12:19,416 --> 00:12:26,472
+Los postulados de Einstein llevan a las transformaciones de Lorentz, que se reducen a las de Galileo para velocidades pequeñas.
+
+127
+00:12:26,950 --> 00:12:33,746
+De ellas salen la relatividad de la simultaneidad, la contracción de las longitudes y la dilatación del tiempo;
+
+128
+00:12:33,746 --> 00:12:35,767
+lo que no cambia es el intervalo.
+
+129
+00:12:36,250 --> 00:12:43,720
+Las velocidades se componen sin superar nunca a ce, y la cantidad de movimiento y la energía adoptan nuevas expresiones.
+
+130
+00:12:44,216 --> 00:12:52,922
+La energía en reposo, eme ce cuadrado, explica la energía nuclear, y las partículas sin masa viajan siempre a la velocidad de la luz.
+
+131
+00:12:55,016 --> 00:13:00,896
+En el último capítulo del bloque de mecánica estudiaremos el movimiento de los líquidos: la hidrodinámica.
+

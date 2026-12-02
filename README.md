@@ -13,6 +13,7 @@ topología, con una transición para enlazarlo con los aportes de Cauchy y Weier
 | `documento/generar_pdf_temas_2_3.py` | Genera el PDF de los puntos 2 y 3 y `referencias_temas_2_3.json`. |
 | `presentacion/generar_pptx.js`, `presentacion/generar_toro.py` | Generan el .pptx (pptxgenjs) y la ilustración del toro. |
 | `documento/preparar_fuentes.sh` | Descarga EB Garamond e IBM Plex Sans (SIL OFL 1.1) y crea las instancias estáticas. |
+| [`Video/`](Video/README.md) | Nueve videos narrados (1080p, con subtítulos) sobre los capítulos I–IX de Saveliev, *Curso de Física General*, t. 1, y sus fuentes en Manim. |
 
 La presentación (3 diapositivas sobre el tema más 1 de transición, con notas del
 orador) está publicada como Artifact de claude.ai y se descarga desde allí como .pptx o PDF.

@@ -1,0 +1,464 @@
+1
+00:00:00,150 --> 00:00:04,037
+Capítulo nueve: la hidrodinámica, el movimiento de los líquidos.
+
+2
+00:00:04,516 --> 00:00:10,040
+Empezaremos repasando la presión y la hidrostática, que hacen falta para entender el resto.
+
+3
+00:00:10,040 --> 00:00:19,995
+Luego, la continuidad del flujo, la ecuación de Bernoulli, la salida por un orificio, la viscosidad, los regímenes laminar y turbulento, y la corriente por un tubo.
+
+4
+00:00:20,483 --> 00:00:24,446
+El índice que compartiste termina en el parágrafo setenta y siete;
+
+5
+00:00:24,446 --> 00:00:29,369
+al final añadimos, como complemento, el movimiento de cuerpos dentro de un fluido.
+
+6
+00:00:31,250 --> 00:00:34,658
+Antes de empezar: fluidos, presión e hidrostática.
+
+7
+00:00:36,350 --> 00:00:37,615
+Un repaso breve.
+
+8
+00:00:38,083 --> 00:00:40,829
+Llamamos fluidos a los líquidos y los gases.
+
+9
+00:00:40,829 --> 00:00:46,760
+Los tratamos como medios continuos, descritos en cada punto por su densidad ro y su presión pe.
+
+10
+00:00:47,250 --> 00:00:50,531
+La presión es la fuerza normal por unidad de área.
+
+11
+00:00:50,531 --> 00:00:58,014
+En un fluido en reposo no hay fuerzas tangenciales, y la presión en un punto es la misma en todas las direcciones.
+
+12
+00:00:58,014 --> 00:00:59,327
+Se mide en pascales.
+
+13
+00:00:59,816 --> 00:01:05,966
+En un líquido en reposo, la presión crece linealmente con la profundidad: pe cero más ro ge hache.
+
+14
+00:01:05,966 --> 00:01:11,552
+De ahí sale el principio de Arquímedes: el empuje es igual al peso del fluido desalojado.
+
+15
+00:01:12,050 --> 00:01:17,131
+Y un modelo básico: el líquido ideal, incompresible y sin rozamiento interno.
+
+16
+00:01:17,131 --> 00:01:25,380
+Para los líquidos y para gases a velocidades mucho menores que la del sonido, la incompresibilidad es una buena aproximación.
+
+17
+00:01:27,350 --> 00:01:28,343
+Parágrafo 72.
+
+18
+00:01:28,343 --> 00:01:30,484
+Líneas y tubos de corriente.
+
+19
+00:01:30,484 --> 00:01:32,165
+Continuidad del flujo.
+
+20
+00:01:33,450 --> 00:01:35,853
+Descripción de un fluido en movimiento.
+
+21
+00:01:36,350 --> 00:01:44,614
+Para describir un fluido en movimiento no seguimos a cada partícula: damos la velocidad en cada punto del espacio, el campo de velocidades.
+
+22
+00:01:45,083 --> 00:01:52,173
+Las líneas de corriente son tangentes en cada punto a la velocidad, y se trazan más juntas donde la velocidad es mayor.
+
+23
+00:01:52,650 --> 00:02:01,283
+Si el campo de velocidades no cambia con el tiempo, la corriente es estacionaria, y las líneas de corriente son las trayectorias de las partículas.
+
+24
+00:02:01,750 --> 00:02:07,901
+Un haz de líneas de corriente forma un tubo de corriente: el fluido no atraviesa sus paredes laterales.
+
+25
+00:02:08,983 --> 00:02:12,085
+Consideremos un tubo de corriente que se estrecha.
+
+26
+00:02:12,085 --> 00:02:22,570
+En una corriente estacionaria, la masa de fluido que atraviesa cualquier sección por unidad de tiempo debe ser la misma: si no, se acumularía fluido entre dos secciones.
+
+27
+00:02:23,083 --> 00:02:31,591
+Para un líquido incompresible, la densidad es constante y el producto de la sección por la velocidad se conserva: es la ecuación de continuidad.
+
+28
+00:02:31,591 --> 00:02:37,145
+Donde el tubo se estrecha, el líquido va más deprisa, como al apretar la boca de una manguera.
+
+29
+00:02:40,850 --> 00:02:41,837
+Parágrafo 73.
+
+30
+00:02:41,837 --> 00:02:43,509
+Ecuación de Bernoulli.
+
+31
+00:02:44,783 --> 00:02:51,504
+Tomemos una porción de líquido ideal en un tubo de corriente estrecho, entre las secciones uno y dos.
+
+32
+00:02:51,504 --> 00:03:00,021
+En un pequeño intervalo, la porción avanza: por la izquierda entra un volumen delta uve, y por la derecha sale el mismo volumen.
+
+33
+00:03:00,516 --> 00:03:07,572
+Las fuerzas de presión de las porciones vecinas realizan trabajo: positivo a la izquierda, negativo a la derecha.
+
+34
+00:03:07,572 --> 00:03:10,382
+En total, pe uno menos pe dos, por delta uve.
+
+35
+00:03:11,450 --> 00:03:20,997
+Ese trabajo es igual al incremento de la energía cinética y potencial del volumen trasladado, ya que el líquido es incompresible y no hay rozamiento.
+
+36
+00:03:21,483 --> 00:03:33,599
+Dividiendo por delta uve y separando los términos de cada sección, llegamos a la ecuación de Bernoulli: a lo largo de una línea de corriente, ro ve cuadrado medios más ro ge hache más pe es constante.
+
+37
+00:03:34,083 --> 00:03:39,791
+Los tres términos tienen dimensiones de presión: la presión dinámica, la de peso, y la estática.
+
+38
+00:03:39,791 --> 00:03:43,478
+Es la ley de conservación de la energía por unidad de volumen.
+
+39
+00:03:44,550 --> 00:03:46,347
+Una consecuencia sorprendente.
+
+40
+00:03:46,347 --> 00:03:53,718
+En un tubo horizontal con un estrechamiento, el líquido va más rápido en la parte estrecha, por la ecuación de continuidad.
+
+41
+00:03:53,718 --> 00:03:59,651
+Por Bernoulli, allí la presión es menor: los tubos manométricos lo muestran con columnas más bajas.
+
+42
+00:04:00,150 --> 00:04:09,621
+En este principio se basan el medidor de Venturi, los pulverizadores y el tubo de Pitot, que mide la velocidad de un avión comparando la presión total con la estática.
+
+43
+00:04:11,316 --> 00:04:12,308
+Parágrafo 74.
+
+44
+00:04:12,308 --> 00:04:15,130
+Salida de un líquido por un orificio.
+
+45
+00:04:16,416 --> 00:04:22,525
+Un recipiente ancho tiene un orificio pequeño a una profundidad hache bajo la superficie libre.
+
+46
+00:04:22,525 --> 00:04:28,184
+Aplicamos Bernoulli entre la superficie, donde la velocidad es casi nula, y el orificio.
+
+47
+00:04:28,184 --> 00:04:31,078
+En ambos puntos la presión es la atmosférica.
+
+48
+00:04:31,550 --> 00:04:33,649
+Resultado: la fórmula de Torricelli.
+
+49
+00:04:33,649 --> 00:04:39,771
+El líquido sale con la misma velocidad que adquiriría un cuerpo cayendo libremente desde la altura hache.
+
+50
+00:04:40,250 --> 00:04:43,989
+Cuanto más profundo el orificio, más rápido sale el chorro;
+
+51
+00:04:43,989 --> 00:04:46,398
+pero también está más cerca del suelo.
+
+52
+00:04:46,398 --> 00:04:53,814
+Por eso el chorro que llega más lejos es el del medio, con alcance dos raíz de hache por hache mayúscula menos hache.
+
+53
+00:04:53,814 --> 00:04:56,222
+Esta última fórmula es un complemento.
+
+54
+00:04:57,316 --> 00:05:01,670
+El chorro también ejerce una fuerza de reacción sobre el recipiente.
+
+55
+00:05:01,670 --> 00:05:12,810
+En un tiempo d te sale una masa ro ese ve d te con cantidad de movimiento ro ese ve cuadrado d te: la fuerza de reacción es ro ve cuadrado ese, es decir, dos ro ge hache ese.
+
+56
+00:05:13,283 --> 00:05:19,310
+Saveliev destaca un detalle: es el doble de la fuerza hidrostática sobre un tapón en el orificio.
+
+57
+00:05:19,310 --> 00:05:25,337
+La razón es que, al fluir el líquido, la presión baja en la zona de la pared cercana al orificio.
+
+58
+00:05:25,337 --> 00:05:28,693
+Este empuje es el principio de la propulsión a chorro.
+
+59
+00:05:30,383 --> 00:05:31,428
+Parágrafo 75.
+
+60
+00:05:31,428 --> 00:05:33,838
+Fuerzas de rozamiento interno.
+
+61
+00:05:35,116 --> 00:05:38,550
+Un líquido real tiene rozamiento interno, o viscosidad.
+
+62
+00:05:38,550 --> 00:05:42,919
+Pongamos una capa de líquido entre una placa fija y otra que se mueve.
+
+63
+00:05:42,919 --> 00:05:50,847
+El líquido se adhiere a las placas, y las capas intermedias se mueven con velocidades que varían linealmente de cero a ve cero.
+
+64
+00:05:51,316 --> 00:05:55,024
+Cada capa frena a la más rápida y arrastra a la más lenta.
+
+65
+00:05:55,024 --> 00:06:01,863
+Newton propuso que la fuerza entre capas es proporcional al área y al gradiente de velocidad, de ve d zeta.
+
+66
+00:06:01,863 --> 00:06:04,164
+El coeficiente eta es la viscosidad.
+
+67
+00:06:04,650 --> 00:06:08,271
+Algunos valores: el agua, una milésima de pascal segundo;
+
+68
+00:06:08,271 --> 00:06:10,559
+el aire, unas cincuenta veces menos;
+
+69
+00:06:10,559 --> 00:06:13,799
+la glicerina, mil quinientas veces más que el agua.
+
+70
+00:06:13,799 --> 00:06:20,153
+Como complemento: la viscosidad de los líquidos disminuye al calentarlos, y la de los gases aumenta.
+
+71
+00:06:21,850 --> 00:06:22,844
+Parágrafo 76.
+
+72
+00:06:22,844 --> 00:06:25,293
+Corrientes laminar y turbulenta.
+
+73
+00:06:26,583 --> 00:06:28,415
+Hay dos regímenes de corriente.
+
+74
+00:06:28,415 --> 00:06:34,385
+En la corriente laminar, el líquido se mueve en capas que se deslizan unas sobre otras sin mezclarse.
+
+75
+00:06:34,883 --> 00:06:42,408
+En la turbulenta, la velocidad fluctúa de forma desordenada, aparecen remolinos y el líquido se mezcla intensamente.
+
+76
+00:06:43,483 --> 00:06:52,876
+El régimen depende de un número adimensional, el número de Reynolds: ro ve ele sobre eta, donde ele es una longitud característica, por ejemplo el diámetro del tubo.
+
+77
+00:06:52,876 --> 00:06:55,893
+Compara las fuerzas de inercia con las de viscosidad.
+
+78
+00:06:56,983 --> 00:07:01,972
+Con números de Reynolds pequeños domina la viscosidad y la corriente es laminar;
+
+79
+00:07:01,972 --> 00:07:04,592
+con números grandes, se vuelve turbulenta.
+
+80
+00:07:05,083 --> 00:07:12,488
+En un tubo, usando el diámetro, la transición suele ocurrir hacia un número de Reynolds de dos mil a dos mil trescientos.
+
+81
+00:07:12,488 --> 00:07:18,670
+Ojo: el valor depende de la longitud elegida, radio o diámetro, y de las perturbaciones a la entrada.
+
+82
+00:07:19,150 --> 00:07:27,479
+Y el principio de semejanza: dos corrientes alrededor de cuerpos geométricamente semejantes, con el mismo número de Reynolds, son semejantes.
+
+83
+00:07:27,479 --> 00:07:30,610
+Por eso se ensayan maquetas en túneles aerodinámicos.
+
+84
+00:07:32,283 --> 00:07:33,218
+Parágrafo 77.
+
+85
+00:07:33,218 --> 00:07:36,383
+Corriente de un líquido por un tubo redondo.
+
+86
+00:07:37,650 --> 00:07:46,243
+Un líquido viscoso fluye en régimen laminar por un tubo de radio erre y longitud ele, impulsado por una diferencia de presiones delta pe.
+
+87
+00:07:46,243 --> 00:07:51,324
+Consideremos un cilindro de líquido de radio erre minúscula, coaxial con el tubo.
+
+88
+00:07:51,816 --> 00:07:59,544
+En régimen estacionario, la fuerza de presión sobre sus bases se equilibra con la fuerza de viscosidad sobre su superficie lateral.
+
+89
+00:08:00,016 --> 00:08:08,611
+Integrando, y con velocidad nula junto a la pared, el perfil de velocidades es una parábola: máxima en el eje y nula en las paredes.
+
+90
+00:08:09,083 --> 00:08:18,483
+El caudal, el volumen que pasa por segundo, se obtiene sumando sobre anillos: es la fórmula de Poiseuille, pi erre a la cuarta delta pe sobre ocho eta ele.
+
+91
+00:08:18,950 --> 00:08:25,878
+Lo notable es la cuarta potencia del radio: si el radio se reduce a la mitad, el caudal se divide por dieciséis.
+
+92
+00:08:25,878 --> 00:08:30,270
+Por eso un pequeño estrechamiento de una arteria tiene efectos grandes.
+
+93
+00:08:30,270 --> 00:08:33,363
+La fórmula sirve también para medir la viscosidad.
+
+94
+00:08:35,050 --> 00:08:38,023
+Complemento: cuerpos que se mueven en un fluido.
+
+95
+00:08:39,716 --> 00:08:43,590
+Como complemento, el movimiento de un cuerpo dentro de un fluido.
+
+96
+00:08:43,590 --> 00:08:50,264
+Para un líquido ideal, las líneas de corriente alrededor de un cilindro son simétricas por delante y por detrás.
+
+97
+00:08:50,750 --> 00:08:58,515
+Por la simetría, las presiones por delante y por detrás se compensan, y la resistencia sale cero: es la paradoja de d'Alembert.
+
+98
+00:08:58,515 --> 00:09:01,205
+La resistencia real se debe a la viscosidad.
+
+99
+00:09:02,283 --> 00:09:04,164
+Resistencia y sustentación.
+
+100
+00:09:04,650 --> 00:09:08,157
+A números de Reynolds pequeños, la resistencia es viscosa.
+
+101
+00:09:08,157 --> 00:09:11,725
+Para una esfera vale la ley de Stokes: seis pi eta erre ve.
+
+102
+00:09:11,725 --> 00:09:17,289
+Midiendo la velocidad límite de una bolita que cae en un líquido se determina la viscosidad.
+
+103
+00:09:17,783 --> 00:09:24,882
+A números de Reynolds grandes, la capa de fluido pegada al cuerpo se desprende y deja detrás una estela de remolinos;
+
+104
+00:09:24,882 --> 00:09:31,131
+la presión detrás es menor que delante y aparece la resistencia de presión, proporcional a ve cuadrado.
+
+105
+00:09:31,131 --> 00:09:34,347
+Las formas aerodinámicas retrasan el desprendimiento.
+
+106
+00:09:34,816 --> 00:09:45,301
+Y la sustentación: en un ala, el flujo es más rápido por encima que por debajo, y por Bernoulli la presión es menor arriba: aparece una fuerza perpendicular a la corriente.
+
+107
+00:09:45,301 --> 00:09:50,361
+La teoría de Zhukovski la relaciona con la circulación del flujo alrededor del ala.
+
+108
+00:09:50,361 --> 00:09:55,116
+El mismo efecto curva la trayectoria de una pelota que gira: el efecto Magnus.
+
+109
+00:09:56,483 --> 00:09:58,491
+Resumamos el capítulo nueve.
+
+110
+00:09:58,983 --> 00:10:05,761
+La presión en un fluido en reposo crece con la profundidad, y en un fluido en movimiento se conserva el caudal.
+
+111
+00:10:06,250 --> 00:10:14,043
+La ecuación de Bernoulli es la conservación de la energía para un líquido ideal: donde la velocidad aumenta, la presión disminuye.
+
+112
+00:10:14,516 --> 00:10:16,827
+De ella sale la fórmula de Torricelli.
+
+113
+00:10:16,827 --> 00:10:23,518
+Los líquidos reales tienen viscosidad, y el número de Reynolds decide si la corriente es laminar o turbulenta.
+
+114
+00:10:24,016 --> 00:10:29,219
+En un tubo, el perfil es parabólico y el caudal crece con la cuarta potencia del radio.
+
+115
+00:10:31,316 --> 00:10:36,428
+Con este capítulo terminamos el recorrido por la mecánica del primer tomo de Saveliev.
+
+116
+00:10:36,428 --> 00:10:37,260
+¡Buen estudio!
+

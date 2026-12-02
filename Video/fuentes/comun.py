@@ -367,16 +367,20 @@ class Leccion(Scene):
 
     def seccion(self, num, titulo, texto=None):
         self.limpiar(cabecera=True)
-        n = T(f"§ {num}", size=72, color=ORO, bold=True)
         t = T(titulo, size=46, bold=True)
-        g = VGroup(n, t).arrange(DOWN, buff=0.35)
+        if num is None:
+            g = VGroup(t)
+            nueva = T(titulo, size=22, color=ORO).to_corner(UL, buff=0.3)
+        else:
+            n = T(f"§ {num}", size=72, color=ORO, bold=True)
+            g = VGroup(n, t).arrange(DOWN, buff=0.35)
+            nueva = T(f"§ {num}  ·  {titulo}", size=22, color=ORO).to_corner(UL, buff=0.3)
         if g.width > 12.5:
             g.scale_to_fit_width(12.5)
-        nueva = T(f"§ {num}  ·  {titulo}", size=22, color=ORO).to_corner(UL, buff=0.3)
         if nueva.width > 9.5:
             nueva.scale_to_fit_width(9.5).to_corner(UL, buff=0.3)
         with self.voz(texto or f"Parágrafo {num}. {titulo}.") as d:
-            self.play(FadeIn(n, scale=1.3), FadeIn(t, shift=UP * 0.2), run_time=1.0)
+            self.play(*[FadeIn(m, scale=1.2) for m in g], run_time=1.0)
         self.play(ReplacementTransform(g, nueva), run_time=0.8)
         self.cabecera = nueva
 

@@ -1,0 +1,568 @@
+1
+00:00:00,150 --> 00:00:02,782
+Capítulo siete: el movimiento vibratorio.
+
+2
+00:00:03,250 --> 00:00:09,883
+Las oscilaciones aparecen en toda la física: péndulos, resortes, circuitos eléctricos, moléculas, ondas.
+
+3
+00:00:09,883 --> 00:00:24,107
+Son trece parágrafos: las vibraciones libres, las herramientas matemáticas para describirlas, su composición, el amortiguamiento, las autovibraciones, las vibraciones forzadas con la resonancia, y la resonancia paramétrica.
+
+4
+00:00:24,583 --> 00:00:29,430
+Las ecuaciones que veremos aquí reaparecen idénticas en electricidad y en óptica.
+
+5
+00:00:31,316 --> 00:00:32,325
+Parágrafo 49.
+
+6
+00:00:32,325 --> 00:00:35,118
+Generalidades sobre las vibraciones.
+
+7
+00:00:36,416 --> 00:00:42,652
+Las vibraciones son movimientos que se repiten, exacta o aproximadamente, a intervalos regulares.
+
+8
+00:00:42,652 --> 00:00:48,373
+Según cómo se excitan, se clasifican en libres, forzadas, autovibraciones y paramétricas.
+
+9
+00:00:48,850 --> 00:00:57,995
+Las más simples son las vibraciones armónicas, en las que la magnitud que oscila varía según un coseno: equis igual a a coseno de omega te más alfa.
+
+10
+00:00:58,483 --> 00:00:59,833
+A se llama amplitud;
+
+11
+00:00:59,833 --> 00:01:03,815
+el argumento del coseno es la fase, y alfa la fase inicial.
+
+12
+00:01:03,815 --> 00:01:08,540
+El período te es dos pi sobre omega, y la frecuencia ni es su inversa.
+
+13
+00:01:08,540 --> 00:01:11,375
+Omega es la frecuencia cíclica, o angular.
+
+14
+00:01:13,050 --> 00:01:14,144
+Parágrafo 50.
+
+15
+00:01:14,144 --> 00:01:15,911
+Vibraciones pequeñas.
+
+16
+00:01:17,183 --> 00:01:24,972
+Consideremos un sistema con un grado de libertad, cerca de una posición de equilibrio estable, en el mínimo de la energía potencial.
+
+17
+00:01:24,972 --> 00:01:30,932
+Para desplazamientos pequeños, la curva se confunde con una parábola, como vimos en el capítulo tres.
+
+18
+00:01:31,416 --> 00:01:38,218
+Entonces la fuerza es cuasielástica, proporcional al desplazamiento y opuesta a él, aunque no venga de un resorte.
+
+19
+00:01:38,716 --> 00:01:42,958
+La segunda ley da eme equis dos puntos más ka equis igual a cero.
+
+20
+00:01:42,958 --> 00:01:52,746
+Dividiendo por eme, obtenemos la ecuación de las vibraciones armónicas, con omega cero igual a raíz de ka sobre eme, la frecuencia propia del sistema.
+
+21
+00:01:52,746 --> 00:01:57,640
+Así, toda vibración pequeña alrededor de un equilibrio estable es armónica.
+
+22
+00:01:59,316 --> 00:02:00,592
+Parágrafo 51.
+
+23
+00:02:00,592 --> 00:02:02,358
+Números complejos.
+
+24
+00:02:03,650 --> 00:02:07,726
+Para manejar las vibraciones conviene usar números complejos.
+
+25
+00:02:07,726 --> 00:02:15,946
+Un número complejo zeta es equis más i i griega, con i cuadrado igual a menos uno, y se representa como un punto del plano.
+
+26
+00:02:16,416 --> 00:02:22,309
+Su módulo, ro, es la distancia al origen, y su argumento, fi, el ángulo con el eje real.
+
+27
+00:02:22,783 --> 00:02:29,551
+La fórmula de Euler une la exponencial con la trigonometría: e a la i fi es coseno de fi más i seno de fi.
+
+28
+00:02:29,551 --> 00:02:38,810
+Por eso todo complejo puede escribirse como ro por e a la i fi, y al multiplicar complejos, los módulos se multiplican y los argumentos se suman.
+
+29
+00:02:39,883 --> 00:02:47,797
+La idea clave: una vibración armónica es la proyección de un vector que gira uniformemente con velocidad angular omega.
+
+30
+00:02:47,797 --> 00:02:53,383
+En el lenguaje complejo, equis es la parte real de a por e a la i omega te más alfa.
+
+31
+00:02:53,850 --> 00:03:01,293
+Aquí proyectamos sobre el eje vertical para dibujar la gráfica: el resultado es el mismo tipo de función sinusoidal.
+
+32
+00:03:01,293 --> 00:03:08,544
+Operar con exponenciales es mucho más cómodo que con senos y cosenos: derivar equivale a multiplicar por i omega.
+
+33
+00:03:10,216 --> 00:03:11,275
+Parágrafo 52.
+
+34
+00:03:11,275 --> 00:03:14,046
+Ecuaciones diferenciales lineales.
+
+35
+00:03:15,316 --> 00:03:25,982
+Las ecuaciones del movimiento vibratorio son ecuaciones diferenciales lineales de segundo orden con coeficientes constantes: la incógnita y sus derivadas aparecen a la primera potencia.
+
+36
+00:03:26,450 --> 00:03:29,928
+Si el segundo miembro es nulo, la ecuación es homogénea.
+
+37
+00:03:29,928 --> 00:03:38,437
+Su propiedad clave es el principio de superposición: si equis uno y equis dos son soluciones, cualquier combinación lineal también lo es.
+
+38
+00:03:38,916 --> 00:03:41,900
+Buscamos soluciones de la forma e a la lambda te.
+
+39
+00:03:41,900 --> 00:03:48,354
+Al sustituir, la ecuación diferencial se convierte en una ecuación algebraica: la ecuación característica.
+
+40
+00:03:48,850 --> 00:03:55,038
+Sus dos raíces dan la solución general, con dos constantes que se fijan con las condiciones iniciales.
+
+41
+00:03:55,038 --> 00:03:57,951
+Si las raíces son complejas, la solución oscila.
+
+42
+00:03:58,450 --> 00:04:06,416
+Y si la ecuación no es homogénea, su solución general es la de la homogénea más una solución particular cualquiera de la completa.
+
+43
+00:04:06,416 --> 00:04:08,867
+Lo usaremos en las vibraciones forzadas.
+
+44
+00:04:10,550 --> 00:04:11,735
+Parágrafo 53.
+
+45
+00:04:11,735 --> 00:04:13,742
+Vibraciones armónicas.
+
+46
+00:04:15,016 --> 00:04:20,912
+Para la ecuación sin amortiguamiento, las raíces características son más y menos i omega cero.
+
+47
+00:04:21,383 --> 00:04:28,126
+Tomando la parte real de la solución general obtenemos equis igual a a coseno de omega cero te más alfa.
+
+48
+00:04:28,126 --> 00:04:32,729
+La amplitud y la fase inicial dependen de cómo se inicia el movimiento.
+
+49
+00:04:33,216 --> 00:04:36,838
+Concretamente, de la posición y la velocidad iniciales.
+
+50
+00:04:36,838 --> 00:04:40,130
+En cambio, la frecuencia depende sólo del sistema.
+
+51
+00:04:40,616 --> 00:04:42,777
+Veámoslo en un bloque con resorte.
+
+52
+00:04:42,777 --> 00:04:46,336
+Mientras oscila, la gráfica de la posición es un coseno.
+
+53
+00:04:46,816 --> 00:04:55,228
+La velocidad va adelantada un cuarto de período respecto del desplazamiento: es máxima al pasar por el equilibrio y nula en los extremos.
+
+54
+00:04:55,228 --> 00:04:59,096
+La aceleración está en oposición de fase con el desplazamiento.
+
+55
+00:05:00,183 --> 00:05:09,662
+La energía potencial es proporcional al cuadrado del coseno, y la cinética al cuadrado del seno, con el mismo coeficiente, porque ka es eme omega cero cuadrado.
+
+56
+00:05:09,662 --> 00:05:12,209
+Su suma es constante: ka a cuadrado medios.
+
+57
+00:05:12,683 --> 00:05:21,868
+Ambas oscilan con frecuencia doble, dos omega cero, y sus valores medios son iguales: cada una vale, en promedio, la mitad de la energía total.
+
+58
+00:05:23,550 --> 00:05:24,825
+Parágrafo 54.
+
+59
+00:05:24,825 --> 00:05:25,904
+El péndulo.
+
+60
+00:05:27,183 --> 00:05:32,879
+El péndulo matemático es una masa puntual colgada de un hilo inextensible y sin masa.
+
+61
+00:05:32,879 --> 00:05:41,457
+La ecuación de rotación alrededor del punto de suspensión es eme ele cuadrado fi dos puntos igual a menos eme ge ele seno de fi.
+
+62
+00:05:41,950 --> 00:05:51,509
+Para ángulos pequeños, el seno es aproximadamente el ángulo, y la ecuación es la de un oscilador armónico con omega cero cuadrado igual a ge sobre ele.
+
+63
+00:05:51,509 --> 00:05:59,549
+El período, dos pi raíz de ele sobre ge, no depende de la masa ni, para amplitudes pequeñas, de la amplitud: es el isocronismo.
+
+64
+00:06:00,016 --> 00:06:07,306
+Para un péndulo físico, un sólido que oscila alrededor de un eje, el momento de inercia sustituye a eme ele cuadrado.
+
+65
+00:06:07,306 --> 00:06:12,540
+El período es el de un péndulo matemático con la longitud reducida, i sobre eme ele.
+
+66
+00:06:14,016 --> 00:06:18,677
+Como complemento: si la amplitud no es pequeña, el período crece ligeramente.
+
+67
+00:06:18,677 --> 00:06:27,030
+A primer orden, se multiplica por uno más fi cero cuadrado sobre dieciséis: para veinte grados, la corrección es menor del uno por ciento.
+
+68
+00:06:29,016 --> 00:06:30,251
+Parágrafo 55.
+
+69
+00:06:30,251 --> 00:06:32,056
+Diagrama vectorial.
+
+70
+00:06:33,350 --> 00:06:43,089
+El diagrama vectorial traduce la idea a geometría: cada vibración armónica es un vector de longitud igual a la amplitud, que gira con velocidad angular omega;
+
+71
+00:06:43,089 --> 00:06:45,739
+la vibración es su proyección sobre un eje.
+
+72
+00:06:46,216 --> 00:06:51,374
+Para sumar dos vibraciones de la misma dirección y frecuencia, sumamos los vectores.
+
+73
+00:06:51,374 --> 00:07:00,830
+Como giran juntos, el paralelogramo no se deforma: la suma es otra vibración armónica de la misma frecuencia, con amplitud dada por el teorema del coseno.
+
+74
+00:07:01,316 --> 00:07:05,087
+Si las vibraciones están en fase, las amplitudes se suman;
+
+75
+00:07:05,087 --> 00:07:07,232
+si están en oposición, se restan.
+
+76
+00:07:08,916 --> 00:07:10,226
+Parágrafo 56.
+
+77
+00:07:10,226 --> 00:07:11,436
+Pulsaciones.
+
+78
+00:07:12,716 --> 00:07:22,484
+Sumemos ahora dos vibraciones de la misma dirección y frecuencias ligeramente distintas, omega y omega más delta omega, con delta omega mucho menor que omega.
+
+79
+00:07:22,983 --> 00:07:31,421
+Usando la fórmula de la suma de cosenos: el resultado es una vibración rápida, de frecuencia omega, cuya amplitud varía lentamente.
+
+80
+00:07:31,916 --> 00:07:36,198
+Estas variaciones periódicas de la amplitud son las pulsaciones o batidos.
+
+81
+00:07:36,198 --> 00:07:42,101
+La amplitud pasa de dos a a cero con una frecuencia igual a la diferencia de frecuencias, delta omega.
+
+82
+00:07:42,583 --> 00:07:51,948
+Así se afinan los instrumentos musicales: al acercar dos notas casi iguales se oyen batidos cada vez más lentos, que desaparecen cuando las frecuencias coinciden.
+
+83
+00:07:53,616 --> 00:07:54,541
+Parágrafo 57.
+
+84
+00:07:54,541 --> 00:07:58,242
+Composición de vibraciones perpendiculares entre sí.
+
+85
+00:07:59,516 --> 00:08:04,003
+Un punto puede vibrar a la vez a lo largo de dos direcciones perpendiculares.
+
+86
+00:08:04,003 --> 00:08:08,838
+Con la misma frecuencia, eliminando el tiempo se obtiene la ecuación de una elipse.
+
+87
+00:08:09,316 --> 00:08:20,448
+Según la diferencia de fase, la elipse degenera en una recta si las vibraciones están en fase o en oposición, y tiene sus ejes sobre los ejes de coordenadas si el desfase es pi medios.
+
+88
+00:08:21,516 --> 00:08:30,229
+Si las frecuencias son distintas pero su cociente es un número racional, el punto describe curvas cerradas más complejas: las figuras de Lissajous.
+
+89
+00:08:30,229 --> 00:08:34,438
+Su forma permite comparar frecuencias, por ejemplo con un osciloscopio.
+
+90
+00:08:36,116 --> 00:08:37,196
+Parágrafo 58.
+
+91
+00:08:37,196 --> 00:08:39,274
+Vibraciones amortiguadas.
+
+92
+00:08:40,550 --> 00:08:42,805
+En un sistema real hay rozamiento.
+
+93
+00:08:42,805 --> 00:08:50,301
+Si la fuerza de resistencia es proporcional a la velocidad, menos erre equis punto, la ecuación del movimiento es
+
+94
+00:08:50,783 --> 00:09:00,837
+equis dos puntos más dos beta equis punto más omega cero cuadrado equis igual a cero, con beta, el coeficiente de amortiguamiento, igual a erre sobre dos eme.
+
+95
+00:09:01,316 --> 00:09:10,565
+Si beta es menor que omega cero, la solución es una oscilación cuya amplitud decrece exponencialmente, con una frecuencia algo menor que la propia.
+
+96
+00:09:11,050 --> 00:09:15,170
+La amplitud es a cero por e a la menos beta te, la envolvente roja.
+
+97
+00:09:15,650 --> 00:09:24,386
+El amortiguamiento se caracteriza por el decremento logarítmico, el logaritmo del cociente de dos amplitudes separadas un período, que vale beta te;
+
+98
+00:09:24,386 --> 00:09:27,632
+y por el factor de calidad, cu igual a pi sobre lambda.
+
+99
+00:09:27,632 --> 00:09:31,882
+Cuanto mayor es cu, más oscilaciones hace el sistema antes de detenerse.
+
+100
+00:09:32,350 --> 00:09:41,266
+Y si el amortiguamiento es grande, con beta mayor o igual que omega cero, ya no hay oscilación: el sistema vuelve al equilibrio sin pasar de largo.
+
+101
+00:09:41,266 --> 00:09:44,542
+Es el movimiento aperiódico, en verde el caso crítico.
+
+102
+00:09:44,542 --> 00:09:47,454
+Así se diseñan los amortiguadores de los coches.
+
+103
+00:09:49,150 --> 00:09:50,363
+Parágrafo 59.
+
+104
+00:09:50,363 --> 00:09:51,857
+Autovibraciones.
+
+105
+00:09:53,150 --> 00:09:56,279
+En las vibraciones amortiguadas la energía se pierde.
+
+106
+00:09:56,279 --> 00:10:03,011
+Pero hay sistemas que mantienen sus oscilaciones tomando energía de una fuente constante: son las autovibraciones.
+
+107
+00:10:03,483 --> 00:10:11,905
+La clave es una válvula controlada por el propio sistema oscilante, que deja entrar energía en el momento oportuno de cada ciclo.
+
+108
+00:10:11,905 --> 00:10:20,327
+En un reloj de péndulo, la fuente es una pesa o un resorte, y el escape entrega un pequeño impulso al péndulo en cada oscilación.
+
+109
+00:10:20,816 --> 00:10:28,638
+A diferencia de las vibraciones libres, la amplitud de régimen no depende de las condiciones iniciales, sino del propio sistema.
+
+110
+00:10:28,638 --> 00:10:34,137
+Otros ejemplos: la cuerda de un violín frotada por el arco o los generadores electrónicos.
+
+111
+00:10:35,816 --> 00:10:36,905
+Parágrafo 60.
+
+112
+00:10:36,905 --> 00:10:38,663
+Vibraciones forzadas.
+
+113
+00:10:39,950 --> 00:10:44,869
+Ahora actúa una fuerza exterior periódica, efe cero por eme coseno de omega te.
+
+114
+00:10:44,869 --> 00:10:46,613
+La ecuación es no homogénea.
+
+115
+00:10:47,083 --> 00:10:55,322
+Pasado el transitorio, que se amortigua, el sistema oscila con la frecuencia de la fuerza, no con la suya propia, y con cierto retraso de fase fi.
+
+116
+00:10:55,816 --> 00:10:59,620
+Sustituyendo en forma compleja se obtienen la amplitud y la fase.
+
+117
+00:10:59,620 --> 00:11:03,248
+La amplitud depende fuertemente de la frecuencia de la fuerza.
+
+118
+00:11:03,716 --> 00:11:08,065
+Estas son las curvas de resonancia para varios valores del amortiguamiento.
+
+119
+00:11:08,065 --> 00:11:13,805
+Cuando la frecuencia de la fuerza se acerca a la propia, la amplitud crece mucho: es la resonancia.
+
+120
+00:11:14,283 --> 00:11:22,701
+El máximo está en raíz de omega cero cuadrado menos dos beta cuadrado, y es tanto más alto y estrecho cuanto menor es el amortiguamiento.
+
+121
+00:11:22,701 --> 00:11:27,494
+Para amortiguamiento débil, la amplitud de resonancia es cu veces la estática.
+
+122
+00:11:27,983 --> 00:11:36,834
+En cuanto a la fase, el desplazamiento se retrasa respecto de la fuerza: un cuarto de período en resonancia y casi medio período a frecuencias muy altas.
+
+123
+00:11:37,916 --> 00:11:40,261
+La resonancia, útil y peligrosa.
+
+124
+00:11:40,750 --> 00:11:55,589
+La resonancia se aprovecha en los instrumentos musicales, en la sintonía de la radio o en la resonancia magnética, pero también es peligrosa en máquinas y estructuras: hay que alejar las frecuencias de excitación de las propias, o aumentar el amortiguamiento.
+
+125
+00:11:56,083 --> 00:12:13,207
+Un matiz honesto: el famoso colapso del puente de Tacoma, en mil novecientos cuarenta, suele citarse como ejemplo de resonancia, pero los estudios lo atribuyen sobre todo a una inestabilidad aeroelástica, el flameo, más parecida a una autovibración que a una resonancia forzada.
+
+126
+00:12:14,883 --> 00:12:16,002
+Parágrafo 61.
+
+127
+00:12:16,002 --> 00:12:17,983
+Resonancia paramétrica.
+
+128
+00:12:19,250 --> 00:12:21,539
+Por último, la resonancia paramétrica.
+
+129
+00:12:21,539 --> 00:12:29,371
+Las oscilaciones también pueden excitarse variando periódicamente un parámetro del sistema, por ejemplo la longitud de un péndulo.
+
+130
+00:12:29,850 --> 00:12:40,234
+Si acortamos el hilo cada vez que el péndulo pasa por la vertical, y lo alargamos en los extremos, hacemos trabajo positivo en cada medio ciclo, y la amplitud crece.
+
+131
+00:12:40,234 --> 00:12:43,759
+El parámetro varía con el doble de la frecuencia propia.
+
+132
+00:12:43,759 --> 00:12:47,913
+Así se impulsa un niño en un columpio, agachándose y levantándose.
+
+133
+00:12:48,983 --> 00:12:51,107
+Resumamos el capítulo siete.
+
+134
+00:12:51,583 --> 00:12:59,627
+Toda vibración pequeña alrededor de un equilibrio estable es armónica, y los números complejos simplifican su tratamiento.
+
+135
+00:13:00,116 --> 00:13:05,397
+La energía de una vibración armónica es proporcional al cuadrado de la amplitud;
+
+136
+00:13:05,397 --> 00:13:07,575
+el péndulo es el ejemplo clásico.
+
+137
+00:13:08,050 --> 00:13:11,037
+Las vibraciones se suman como vectores giratorios;
+
+138
+00:13:11,037 --> 00:13:17,728
+con frecuencias próximas aparecen pulsaciones, y en direcciones perpendiculares, elipses y figuras de Lissajous.
+
+139
+00:13:18,216 --> 00:13:21,626
+El amortiguamiento reduce la amplitud exponencialmente;
+
+140
+00:13:21,626 --> 00:13:25,531
+una fuerza periódica produce vibraciones forzadas y resonancia;
+
+141
+00:13:25,531 --> 00:13:30,676
+y la energía también puede entrar mediante autovibraciones o variando un parámetro.
+
+142
+00:13:32,750 --> 00:13:39,498
+En el próximo capítulo veremos qué ocurre cuando las velocidades se acercan a la de la luz: la mecánica relativista.
+
