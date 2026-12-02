@@ -1,0 +1,2362 @@
+1
+00:00:00,350 --> 00:00:00,897
+Hola.
+
+2
+00:00:01,117 --> 00:00:06,940
+En este video resolvemos los seis problemas de la práctica
+semestral y de la práctica de método gráfico.
+
+3
+00:00:07,160 --> 00:00:13,454
+Cada problema se resuelve con el método gráfico, y con los
+métodos algebraicos: Simplex, Gran M y dos fases.
+
+4
+00:00:13,674 --> 00:00:16,618
+Al final verás un resumen con todas las respuestas.
+
+5
+00:00:17,888 --> 00:00:19,552
+¿Qué método conviene usar?
+
+6
+00:00:19,772 --> 00:00:22,865
+El método gráfico sirve solo cuando hay dos variables.
+
+7
+00:00:23,085 --> 00:00:29,859
+El Simplex básico se usa cuando todas las restricciones son
+menor o igual, con lado derecho positivo: así el origen es
+
+8
+00:00:29,859 --> 00:00:32,557
+factible y las holguras forman la base inicial.
+
+9
+00:00:32,777 --> 00:00:39,694
+Cuando aparecen restricciones mayor o igual, o igualdades,
+necesitamos variables artificiales: para eso están la Gran M
+
+10
+00:00:39,694 --> 00:00:43,124
+y las dos fases, que son el mismo Simplex con artificiales.
+
+11
+00:00:43,344 --> 00:00:46,501
+Bien aplicados, todos los métodos llegan al mismo óptimo.
+
+12
+00:00:47,771 --> 00:00:50,097
+Los pasos del método gráfico son cinco.
+
+13
+00:00:50,317 --> 00:00:53,218
+Primero, definir las variables y escribir el modelo.
+
+14
+00:00:53,438 --> 00:00:58,280
+Segundo, graficar cada restricción como una recta, usando
+sus cortes con los ejes.
+
+15
+00:00:58,501 --> 00:01:03,301
+Tercero, sombrear el lado que cumple la desigualdad; un
+truco es probar con el origen.
+
+16
+00:01:03,521 --> 00:01:08,939
+Cuarto, la región factible es la zona común a todas las
+restricciones, y ubicamos sus vértices.
+
+17
+00:01:09,159 --> 00:01:12,615
+Quinto, evaluamos zeta en cada vértice y elegimos el mejor.
+
+18
+00:01:12,835 --> 00:01:17,038
+Esto funciona porque, si un problema lineal tiene óptimo,
+hay uno en un vértice.
+
+19
+00:01:18,308 --> 00:01:20,334
+Repasemos las reglas del Simplex.
+
+20
+00:01:20,554 --> 00:01:26,656
+En la forma estándar sumamos una holgura a cada restricción
+menor o igual, y las holguras forman la base inicial.
+
+21
+00:01:26,876 --> 00:01:30,609
+Entra la variable con el coeficiente más negativo de la fila
+zeta.
+
+22
+00:01:30,829 --> 00:01:37,293
+Sale la variable con la menor razón entre el lado derecho y
+la columna pivote, usando solo coeficientes positivos.
+
+23
+00:01:37,513 --> 00:01:43,167
+Luego pivoteamos: dividimos la fila pivote entre el pivote y
+hacemos ceros en el resto de la columna.
+
+24
+00:01:43,387 --> 00:01:49,061
+El tablero es óptimo cuando todos los coeficientes de la
+fila zeta son mayores o iguales que cero.
+
+25
+00:01:49,281 --> 00:01:54,273
+Para minimizar, maximizamos zeta prima igual a menos zeta, y
+al final cambiamos el signo.
+
+26
+00:01:55,543 --> 00:02:01,470
+Cuando hay restricciones mayor o igual, restamos una
+variable de exceso y sumamos una artificial; en las
+
+27
+00:02:01,470 --> 00:02:03,692
+igualdades sumamos solo una artificial.
+
+28
+00:02:03,913 --> 00:02:10,630
+En la Gran M, cada artificial se penaliza con menos eme en
+la función que maximizamos; primero limpiamos la fila zeta
+
+29
+00:02:10,630 --> 00:02:13,214
+de artificiales y luego iteramos con Simplex.
+
+30
+00:02:13,434 --> 00:02:19,706
+En las dos fases, la Fase 1 minimiza la suma de las
+artificiales: si llega a cero, el problema es factible.
+
+31
+00:02:19,926 --> 00:02:24,982
+En la Fase 2 borramos las artificiales, recalculamos la fila
+zeta original y seguimos.
+
+32
+00:02:25,202 --> 00:02:29,106
+Si una artificial queda positiva al final, el problema es
+infactible.
+
+33
+00:02:30,376 --> 00:02:32,061
+Estos son los seis problemas.
+
+34
+00:02:32,281 --> 00:02:38,857
+Los dos de la práctica semestral, arreglos florales y mesas
+y sillas, y los cuatro de la práctica de método gráfico:
+
+35
+00:02:38,857 --> 00:02:42,372
+bicicletas, jugos y batidos, dieta, y otra vez mesas y
+sillas.
+
+36
+00:02:42,592 --> 00:02:43,488
+Empecemos.
+
+37
+00:02:44,758 --> 00:02:46,870
+Problema E uno: arreglos florales.
+
+38
+00:02:47,090 --> 00:02:49,821
+Una empresa elabora dos tipos de arreglos, A y B.
+
+39
+00:02:50,041 --> 00:02:53,603
+Cada arreglo A cuesta 10 dólares y cada arreglo B, 3
+dólares.
+
+40
+00:02:53,823 --> 00:02:56,447
+Se pueden hacer como máximo 3 arreglos A.
+
+41
+00:02:56,667 --> 00:03:01,361
+Hay un máximo de 8 horas de elaboración: 2 horas por cada A
+y 1 por cada B.
+
+42
+00:03:01,581 --> 00:03:07,127
+Se deben usar al menos 6 unidades de flores decorativas: 3
+por cada A y 1 por cada B.
+
+43
+00:03:07,347 --> 00:03:10,654
+Y se pueden almacenar como máximo 4 arreglos en total.
+
+44
+00:03:10,874 --> 00:03:12,623
+Queremos minimizar el costo.
+
+45
+00:03:13,893 --> 00:03:17,392
+Definimos equis uno como arreglos A y equis dos como
+arreglos B.
+
+46
+00:03:17,612 --> 00:03:20,940
+Minimizamos zeta igual a 10 equis uno más 3 equis dos.
+
+47
+00:03:21,160 --> 00:03:28,341
+Las restricciones son: flores importadas, equis uno menor o
+igual que 3; horas de elaboración, 2 equis uno más equis dos
+
+48
+00:03:28,341 --> 00:03:35,343
+menor o igual que 8; flores decorativas, 3 equis uno más
+equis dos mayor o igual que 6; almacenamiento, equis uno más
+
+49
+00:03:35,343 --> 00:03:37,139
+equis dos menor o igual que 4.
+
+50
+00:03:37,359 --> 00:03:39,449
+Y ambas variables son no negativas.
+
+51
+00:03:40,719 --> 00:03:42,469
+Pasamos al método gráfico.
+
+52
+00:03:42,689 --> 00:03:48,214
+Flores importadas: equis uno menor o igual que 3 es una
+recta vertical; sirve el lado izquierdo.
+
+53
+00:03:48,434 --> 00:03:55,777
+La recta de horas de elaboración, 2 equis uno más equis dos
+igual a 8, corta los ejes en el punto 4, 0 y en el punto 0,
+
+54
+00:03:55,777 --> 00:03:55,901
+8.
+
+55
+00:03:56,121 --> 00:03:58,723
+Como es menor o igual, sirve el lado del origen.
+
+56
+00:03:58,943 --> 00:04:06,263
+La recta de flores decorativas, 3 equis uno más equis dos
+igual a 6, corta los ejes en el punto 2, 0 y en el punto 0,
+
+57
+00:04:06,263 --> 00:04:06,389
+6.
+
+58
+00:04:06,609 --> 00:04:09,808
+Como es mayor o igual, sirve el lado contrario al origen.
+
+59
+00:04:10,029 --> 00:04:17,325
+La recta de almacenamiento, equis uno más equis dos igual a
+4, corta los ejes en el punto 4, 0 y en el punto 0, 4.
+
+60
+00:04:17,545 --> 00:04:20,147
+Como es menor o igual, sirve el lado del origen.
+
+61
+00:04:20,367 --> 00:04:25,765
+La región factible es la zona que cumple todas las
+restricciones a la vez, en el primer cuadrante.
+
+62
+00:04:27,035 --> 00:04:35,195
+Ahora ubicamos los vértices de la región y evaluamos zeta en
+cada uno: en el punto 2, 0, zeta vale 20; en el punto 3, 0,
+
+63
+00:04:35,195 --> 00:04:40,432
+zeta vale 30; en el punto 3, 1, zeta vale 33; en el punto 1,
+3, zeta vale 19.
+
+64
+00:04:40,652 --> 00:04:42,999
+Como minimizamos, el menor es 19.
+
+65
+00:04:43,218 --> 00:04:48,125
+La recta objetivo punteada, al bajar, toca la región por
+última vez en el punto 1, 3.
+
+66
+00:04:48,345 --> 00:04:51,993
+Fíjate que la restricción de horas no toca la región: es
+redundante.
+
+67
+00:04:53,263 --> 00:04:56,570
+Para los métodos algebraicos escribimos la forma estándar.
+
+68
+00:04:56,790 --> 00:04:59,649
+A la restricción 1 le sumamos la holgura ese uno.
+
+69
+00:04:59,868 --> 00:05:02,791
+A la restricción 2 le sumamos la holgura ese dos.
+
+70
+00:05:03,011 --> 00:05:09,219
+A la restricción 3, que es mayor o igual, le restamos el
+exceso ese tres y le sumamos la artificial a tres.
+
+71
+00:05:09,439 --> 00:05:12,596
+A la restricción 4 le sumamos la holgura ese cuatro.
+
+72
+00:05:12,816 --> 00:05:16,272
+Como minimizamos, maximizamos zeta prima igual a menos zeta.
+
+73
+00:05:16,492 --> 00:05:19,799
+En la Gran M, cada artificial se penaliza con menos eme.
+
+74
+00:05:20,019 --> 00:05:24,627
+En la Fase 1 de las dos fases, minimizamos doble ve, la suma
+de las artificiales.
+
+75
+00:05:24,847 --> 00:05:28,132
+La base inicial es: ese uno, ese dos, a tres, ese cuatro.
+
+76
+00:05:29,403 --> 00:05:31,259
+Tablero inicial de la Gran M.
+
+77
+00:05:31,478 --> 00:05:38,045
+La fila zeta prima ya está limpia de artificiales: por
+ejemplo, el coeficiente de equis uno es menos 3 eme más 10,
+
+78
+00:05:38,045 --> 00:05:41,270
+porque se suma eme veces cada fila que tiene artificial.
+
+79
+00:05:41,490 --> 00:05:48,104
+El coeficiente más negativo de la fila zeta prima es menos 3
+eme más 10, en la columna de equis uno: entra equis uno.
+
+80
+00:05:48,324 --> 00:05:51,225
+Como eme es muy grande, manda el término que tiene eme.
+
+81
+00:05:51,445 --> 00:05:58,982
+Razones: en la fila de ese uno, 3 entre 1 da 3; en la fila
+de ese dos, 8 entre 2 da 4; en la fila de a tres, 6 entre 3
+
+82
+00:05:58,982 --> 00:06:01,984
+da 2; en la fila de ese cuatro, 4 entre 1 da 4.
+
+83
+00:06:02,204 --> 00:06:06,449
+La menor razón es 2, en la fila de a tres: sale a tres y el
+pivote es 3.
+
+84
+00:06:06,669 --> 00:06:11,128
+Dividimos la fila pivote entre el pivote y hacemos ceros en
+el resto de su columna.
+
+85
+00:06:12,398 --> 00:06:13,465
+Iteración 1.
+
+86
+00:06:13,685 --> 00:06:19,786
+El coeficiente más negativo de la fila zeta prima es menos
+un tercio, en la columna de equis dos: entra equis dos.
+
+87
+00:06:20,006 --> 00:06:26,995
+Razones: en la fila de ese dos, 4 entre un tercio da 12; en
+la fila de equis uno, 2 entre un tercio da 6; en la fila de
+
+88
+00:06:26,995 --> 00:06:29,051
+ese cuatro, 2 entre 2 tercios da 3.
+
+89
+00:06:29,271 --> 00:06:32,791
+Las filas con coeficiente cero o negativo no se consideran.
+
+90
+00:06:33,011 --> 00:06:38,323
+La menor razón es 3, en la fila de ese cuatro: sale ese
+cuatro y el pivote es 2 tercios.
+
+91
+00:06:39,593 --> 00:06:40,703
+Iteración 2.
+
+92
+00:06:40,923 --> 00:06:46,427
+Todos los coeficientes de la fila zeta prima son mayores o
+iguales que cero: el tablero es óptimo.
+
+93
+00:06:46,646 --> 00:06:48,993
+Equis uno vale 1, equis dos vale 3.
+
+94
+00:06:49,213 --> 00:06:53,224
+Zeta prima vale menos 19, así que el costo mínimo es 19.
+
+95
+00:06:54,494 --> 00:06:56,435
+Tablero inicial de la Fase 1.
+
+96
+00:06:56,655 --> 00:07:03,102
+La fila doble ve se obtiene restando las filas de las
+artificiales: por ejemplo, el coeficiente de equis uno es
+
+97
+00:07:03,102 --> 00:07:03,567
+menos 3.
+
+98
+00:07:03,787 --> 00:07:09,377
+El coeficiente más negativo de la fila doble ve es menos 3,
+en la columna de equis uno: entra equis uno.
+
+99
+00:07:09,597 --> 00:07:17,133
+Razones: en la fila de ese uno, 3 entre 1 da 3; en la fila
+de ese dos, 8 entre 2 da 4; en la fila de a tres, 6 entre 3
+
+100
+00:07:17,133 --> 00:07:20,135
+da 2; en la fila de ese cuatro, 4 entre 1 da 4.
+
+101
+00:07:20,355 --> 00:07:24,601
+La menor razón es 2, en la fila de a tres: sale a tres y el
+pivote es 3.
+
+102
+00:07:25,871 --> 00:07:26,937
+Iteración 1.
+
+103
+00:07:27,157 --> 00:07:33,294
+Todos los coeficientes de la fila doble ve son mayores o
+iguales que cero, y doble ve vale cero: el problema es
+
+104
+00:07:33,294 --> 00:07:33,792
+factible.
+
+105
+00:07:34,012 --> 00:07:35,569
+Pasamos a la Fase 2.
+
+106
+00:07:36,839 --> 00:07:38,802
+Tablero inicial de la Fase 2.
+
+107
+00:07:39,022 --> 00:07:44,910
+Quitamos las columnas artificiales y recalculamos la fila
+zeta prima con la función objetivo original.
+
+108
+00:07:45,130 --> 00:07:51,231
+El coeficiente más negativo de la fila zeta prima es menos
+un tercio, en la columna de equis dos: entra equis dos.
+
+109
+00:07:51,451 --> 00:07:58,441
+Razones: en la fila de ese dos, 4 entre un tercio da 12; en
+la fila de equis uno, 2 entre un tercio da 6; en la fila de
+
+110
+00:07:58,441 --> 00:08:00,497
+ese cuatro, 2 entre 2 tercios da 3.
+
+111
+00:08:00,716 --> 00:08:04,236
+Las filas con coeficiente cero o negativo no se consideran.
+
+112
+00:08:04,456 --> 00:08:09,769
+La menor razón es 3, en la fila de ese cuatro: sale ese
+cuatro y el pivote es 2 tercios.
+
+113
+00:08:11,039 --> 00:08:12,105
+Iteración 1.
+
+114
+00:08:12,325 --> 00:08:17,829
+Todos los coeficientes de la fila zeta prima son mayores o
+iguales que cero: el tablero es óptimo.
+
+115
+00:08:18,049 --> 00:08:20,396
+Equis uno vale 1, equis dos vale 3.
+
+116
+00:08:20,616 --> 00:08:24,627
+Zeta prima vale menos 19, así que el costo mínimo es 19.
+
+117
+00:08:25,897 --> 00:08:27,219
+¿Y el Simplex directo?
+
+118
+00:08:27,439 --> 00:08:31,130
+El Simplex básico empieza en el origen, con las holguras
+como base.
+
+119
+00:08:31,350 --> 00:08:35,297
+Pero aquí el origen no es factible, porque no cumple flores
+decorativas.
+
+120
+00:08:35,517 --> 00:08:38,141
+Por eso hacen falta variables artificiales.
+
+121
+00:08:38,360 --> 00:08:44,749
+En realidad, la Gran M y las dos fases son el Simplex con
+artificiales: cada tablero que vimos es una iteración
+
+122
+00:08:44,749 --> 00:08:49,411
+Simplex, con la misma regla de entrada, la misma razón
+mínima y el mismo pivoteo.
+
+123
+00:08:50,681 --> 00:08:57,465
+Conclusión del problema E 1: conviene elaborar 1 arreglo A y
+3 arreglos B, con un costo mínimo de 19 dólares.
+
+124
+00:08:57,685 --> 00:09:05,019
+Verificamos en las restricciones originales: flores
+importadas, 1, menor o igual que 3; horas de elaboración, 5,
+
+125
+00:09:05,019 --> 00:09:11,829
+menor o igual que 8; flores decorativas, 6, mayor o igual
+que 6; almacenamiento, 4, menor o igual que 4.
+
+126
+00:09:12,049 --> 00:09:15,335
+Todo se cumple, y todos los métodos dan el mismo resultado.
+
+127
+00:09:16,605 --> 00:09:19,207
+Problema E dos: mesas y sillas, plan diario.
+
+128
+00:09:19,427 --> 00:09:23,033
+La ganancia es de 60 dólares por mesa y 40 por silla.
+
+129
+00:09:23,253 --> 00:09:27,925
+Se deben usar al menos 18 unidades de madera: 3 por mesa y 2
+por silla.
+
+130
+00:09:28,144 --> 00:09:32,944
+El ensamblaje debe usar exactamente 14 horas: 2 por mesa y 1
+por silla.
+
+131
+00:09:33,164 --> 00:09:37,581
+Pintura tiene como máximo 14 horas, también 2 por mesa y 1
+por silla.
+
+132
+00:09:37,801 --> 00:09:40,702
+Y el almacén admite como máximo 10 productos.
+
+133
+00:09:40,922 --> 00:09:42,799
+Queremos maximizar la ganancia.
+
+134
+00:09:44,069 --> 00:09:47,290
+Definimos equis uno como mesas y equis dos como sillas.
+
+135
+00:09:47,510 --> 00:09:51,265
+Maximizamos zeta igual a 60 equis uno más 40 equis dos.
+
+136
+00:09:51,485 --> 00:09:58,722
+Las restricciones son: madera, 3 equis uno más 2 equis dos
+mayor o igual que 18; ensamblaje, 2 equis uno más equis dos
+
+137
+00:09:58,722 --> 00:10:06,021
+igual a 14; pintura, 2 equis uno más equis dos menor o igual
+que 14; almacén, equis uno más equis dos menor o igual que
+
+138
+00:10:06,021 --> 00:10:06,205
+10.
+
+139
+00:10:06,425 --> 00:10:08,516
+Y ambas variables son no negativas.
+
+140
+00:10:09,786 --> 00:10:11,535
+Pasamos al método gráfico.
+
+141
+00:10:11,755 --> 00:10:18,966
+La recta de madera, 3 equis uno más 2 equis dos igual a 18,
+corta los ejes en el punto 6, 0 y en el punto 0, 9.
+
+142
+00:10:19,186 --> 00:10:22,386
+Como es mayor o igual, sirve el lado contrario al origen.
+
+143
+00:10:22,606 --> 00:10:29,966
+La recta de ensamblaje, 2 equis uno más equis dos igual a
+14, corta los ejes en el punto 7, 0 y en el punto 0, 14.
+
+144
+00:10:30,186 --> 00:10:33,386
+Como es una igualdad, solo sirven los puntos sobre la recta.
+
+145
+00:10:33,606 --> 00:10:40,774
+La recta de pintura, 2 equis uno más equis dos igual a 14,
+corta los ejes en el punto 7, 0 y en el punto 0, 14.
+
+146
+00:10:40,994 --> 00:10:43,596
+Como es menor o igual, sirve el lado del origen.
+
+147
+00:10:43,817 --> 00:10:50,280
+La recta de almacén, equis uno más equis dos igual a 10,
+corta los ejes en el punto 10, 0 y en el punto 0, 10.
+
+148
+00:10:50,500 --> 00:10:53,103
+Como es menor o igual, sirve el lado del origen.
+
+149
+00:10:53,323 --> 00:10:58,721
+La región factible es la zona que cumple todas las
+restricciones a la vez, en el primer cuadrante.
+
+150
+00:10:59,990 --> 00:11:09,360
+Ahora ubicamos los vértices de la región y evaluamos zeta en
+cada uno: en el punto 7, 0, zeta vale 420; en el punto 4, 6,
+
+151
+00:11:09,360 --> 00:11:10,444
+zeta vale 480.
+
+152
+00:11:10,664 --> 00:11:13,608
+Como maximizamos, el mayor es 480.
+
+153
+00:11:13,828 --> 00:11:17,604
+Las rectas de ensamblaje y de pintura coinciden: son la
+misma recta.
+
+154
+00:11:17,824 --> 00:11:24,501
+Por eso la región factible es solo el segmento entre el
+punto 4, 6 y el punto 7, 0, y la pintura es redundante.
+
+155
+00:11:25,771 --> 00:11:29,078
+Para los métodos algebraicos escribimos la forma estándar.
+
+156
+00:11:29,298 --> 00:11:35,271
+A la restricción 1, que es mayor o igual, le restamos el
+exceso ese uno y le sumamos la artificial a uno.
+
+157
+00:11:35,491 --> 00:11:39,566
+La restricción 2 es una igualdad: solo le sumamos la
+artificial a dos.
+
+158
+00:11:39,786 --> 00:11:42,836
+A la restricción 3 le sumamos la holgura ese tres.
+
+159
+00:11:43,057 --> 00:11:46,214
+A la restricción 4 le sumamos la holgura ese cuatro.
+
+160
+00:11:46,434 --> 00:11:49,740
+En la Gran M, cada artificial se penaliza con menos eme.
+
+161
+00:11:49,961 --> 00:11:54,568
+En la Fase 1 de las dos fases, minimizamos doble ve, la suma
+de las artificiales.
+
+162
+00:11:54,788 --> 00:11:57,924
+La base inicial es: a uno, a dos, ese tres, ese cuatro.
+
+163
+00:11:59,194 --> 00:12:01,050
+Tablero inicial de la Gran M.
+
+164
+00:12:01,270 --> 00:12:08,519
+La fila zeta ya está limpia de artificiales: por ejemplo, el
+coeficiente de equis uno es menos 5 eme menos 60, porque se
+
+165
+00:12:08,519 --> 00:12:11,297
+suma eme veces cada fila que tiene artificial.
+
+166
+00:12:11,517 --> 00:12:18,280
+El coeficiente más negativo de la fila zeta es menos 5 eme
+menos 60, en la columna de equis uno: entra equis uno.
+
+167
+00:12:18,500 --> 00:12:21,401
+Como eme es muy grande, manda el término que tiene eme.
+
+168
+00:12:21,621 --> 00:12:29,585
+Razones: en la fila de a uno, 18 entre 3 da 6; en la fila de
+a dos, 14 entre 2 da 7; en la fila de ese tres, 14 entre 2
+
+169
+00:12:29,585 --> 00:12:32,864
+da 7; en la fila de ese cuatro, 10 entre 1 da 10.
+
+170
+00:12:33,084 --> 00:12:37,180
+La menor razón es 6, en la fila de a uno: sale a uno y el
+pivote es 3.
+
+171
+00:12:37,400 --> 00:12:41,858
+Dividimos la fila pivote entre el pivote y hacemos ceros en
+el resto de su columna.
+
+172
+00:12:43,128 --> 00:12:44,195
+Iteración 1.
+
+173
+00:12:44,415 --> 00:12:50,924
+El coeficiente más negativo de la fila zeta es menos 2
+tercios eme menos 20, en la columna de ese uno: entra ese
+
+174
+00:12:50,924 --> 00:12:51,156
+uno.
+
+175
+00:12:51,376 --> 00:12:58,471
+Razones: en la fila de a dos, 2 entre 2 tercios da 3; en la
+fila de ese tres, 2 entre 2 tercios da 3; en la fila de ese
+
+176
+00:12:58,471 --> 00:13:00,379
+cuatro, 4 entre un tercio da 12.
+
+177
+00:13:00,599 --> 00:13:04,119
+Las filas con coeficiente cero o negativo no se consideran.
+
+178
+00:13:04,339 --> 00:13:08,990
+La menor razón es 3, en la fila de a dos: sale a dos y el
+pivote es 2 tercios.
+
+179
+00:13:09,210 --> 00:13:14,031
+Hay empate en la razón mínima: eso produce degeneración, y
+tomamos la primera fila.
+
+180
+00:13:15,301 --> 00:13:16,410
+Iteración 2.
+
+181
+00:13:16,630 --> 00:13:22,049
+El coeficiente más negativo de la fila zeta es menos 10, en
+la columna de equis dos: entra equis dos.
+
+182
+00:13:22,269 --> 00:13:28,669
+Razones: en la fila de equis uno, 7 entre un medio da 14; en
+la fila de ese cuatro, 3 entre un medio da 6.
+
+183
+00:13:28,889 --> 00:13:32,409
+Las filas con coeficiente cero o negativo no se consideran.
+
+184
+00:13:32,629 --> 00:13:37,621
+La menor razón es 6, en la fila de ese cuatro: sale ese
+cuatro y el pivote es un medio.
+
+185
+00:13:38,891 --> 00:13:39,979
+Iteración 3.
+
+186
+00:13:40,199 --> 00:13:45,426
+Todos los coeficientes de la fila zeta son mayores o iguales
+que cero: el tablero es óptimo.
+
+187
+00:13:45,646 --> 00:13:48,163
+Equis uno vale 4, equis dos vale 6.
+
+188
+00:13:48,383 --> 00:13:50,367
+Zeta vale 480.
+
+189
+00:13:51,637 --> 00:13:53,578
+Tablero inicial de la Fase 1.
+
+190
+00:13:53,798 --> 00:14:00,306
+La fila doble ve se obtiene restando las filas de las
+artificiales: por ejemplo, el coeficiente de equis uno es
+
+191
+00:14:00,306 --> 00:14:00,774
+menos 5.
+
+192
+00:14:00,994 --> 00:14:06,690
+El coeficiente más negativo de la fila doble ve es menos 5,
+en la columna de equis uno: entra equis uno.
+
+193
+00:14:06,910 --> 00:14:14,874
+Razones: en la fila de a uno, 18 entre 3 da 6; en la fila de
+a dos, 14 entre 2 da 7; en la fila de ese tres, 14 entre 2
+
+194
+00:14:14,874 --> 00:14:18,153
+da 7; en la fila de ese cuatro, 10 entre 1 da 10.
+
+195
+00:14:18,373 --> 00:14:22,469
+La menor razón es 6, en la fila de a uno: sale a uno y el
+pivote es 3.
+
+196
+00:14:23,739 --> 00:14:24,806
+Iteración 1.
+
+197
+00:14:25,026 --> 00:14:31,020
+El coeficiente más negativo de la fila doble ve es menos 2
+tercios, en la columna de ese uno: entra ese uno.
+
+198
+00:14:31,240 --> 00:14:38,335
+Razones: en la fila de a dos, 2 entre 2 tercios da 3; en la
+fila de ese tres, 2 entre 2 tercios da 3; en la fila de ese
+
+199
+00:14:38,335 --> 00:14:40,243
+cuatro, 4 entre un tercio da 12.
+
+200
+00:14:40,463 --> 00:14:43,983
+Las filas con coeficiente cero o negativo no se consideran.
+
+201
+00:14:44,203 --> 00:14:48,854
+La menor razón es 3, en la fila de a dos: sale a dos y el
+pivote es 2 tercios.
+
+202
+00:14:49,074 --> 00:14:53,895
+Hay empate en la razón mínima: eso produce degeneración, y
+tomamos la primera fila.
+
+203
+00:14:55,165 --> 00:14:56,274
+Iteración 2.
+
+204
+00:14:56,495 --> 00:15:02,632
+Todos los coeficientes de la fila doble ve son mayores o
+iguales que cero, y doble ve vale cero: el problema es
+
+205
+00:15:02,632 --> 00:15:03,129
+factible.
+
+206
+00:15:03,349 --> 00:15:04,906
+Pasamos a la Fase 2.
+
+207
+00:15:06,177 --> 00:15:08,139
+Tablero inicial de la Fase 2.
+
+208
+00:15:08,359 --> 00:15:13,884
+Quitamos las columnas artificiales y recalculamos la fila
+zeta con la función objetivo original.
+
+209
+00:15:14,105 --> 00:15:19,523
+El coeficiente más negativo de la fila zeta es menos 10, en
+la columna de equis dos: entra equis dos.
+
+210
+00:15:19,743 --> 00:15:26,143
+Razones: en la fila de equis uno, 7 entre un medio da 14; en
+la fila de ese cuatro, 3 entre un medio da 6.
+
+211
+00:15:26,363 --> 00:15:29,883
+Las filas con coeficiente cero o negativo no se consideran.
+
+212
+00:15:30,103 --> 00:15:35,095
+La menor razón es 6, en la fila de ese cuatro: sale ese
+cuatro y el pivote es un medio.
+
+213
+00:15:36,365 --> 00:15:37,432
+Iteración 1.
+
+214
+00:15:37,652 --> 00:15:42,879
+Todos los coeficientes de la fila zeta son mayores o iguales
+que cero: el tablero es óptimo.
+
+215
+00:15:43,099 --> 00:15:45,616
+Equis uno vale 4, equis dos vale 6.
+
+216
+00:15:45,836 --> 00:15:47,820
+Zeta vale 480.
+
+217
+00:15:49,090 --> 00:15:50,413
+¿Y el Simplex directo?
+
+218
+00:15:50,632 --> 00:15:54,323
+El Simplex básico empieza en el origen, con las holguras
+como base.
+
+219
+00:15:54,543 --> 00:15:58,596
+Pero aquí el origen no es factible, porque no cumple madera
+ni ensamblaje.
+
+220
+00:15:58,817 --> 00:16:01,441
+Por eso hacen falta variables artificiales.
+
+221
+00:16:01,660 --> 00:16:08,049
+En realidad, la Gran M y las dos fases son el Simplex con
+artificiales: cada tablero que vimos es una iteración
+
+222
+00:16:08,049 --> 00:16:12,711
+Simplex, con la misma regla de entrada, la misma razón
+mínima y el mismo pivoteo.
+
+223
+00:16:13,981 --> 00:16:21,555
+Conclusión del problema E 2: hay que fabricar 4 mesas y 6
+sillas, con una ganancia máxima de 480 dólares.
+
+224
+00:16:21,774 --> 00:16:30,116
+Verificamos en las restricciones originales: madera, 24,
+mayor o igual que 18; ensamblaje, 14, igual a 14; pintura,
+
+225
+00:16:30,116 --> 00:16:34,468
+14, menor o igual que 14; almacén, 10, menor o igual que 10.
+
+226
+00:16:34,688 --> 00:16:37,973
+Todo se cumple, y todos los métodos dan el mismo resultado.
+
+227
+00:16:39,243 --> 00:16:41,739
+Problema E tres: las bicicletas del herrero.
+
+228
+00:16:41,959 --> 00:16:45,031
+Tiene 80 kilos de acero y 120 de aluminio.
+
+229
+00:16:45,251 --> 00:16:49,880
+La bicicleta de paseo se vende en 1000 balboas y usa 1 kilo
+de acero y 3 de aluminio.
+
+230
+00:16:50,100 --> 00:16:55,007
+La de montaña se vende en 850 balboas y usa 2 kilos de cada
+material.
+
+231
+00:16:55,227 --> 00:16:56,955
+Queremos el mayor beneficio.
+
+232
+00:16:58,225 --> 00:17:03,110
+Definimos equis uno como bicicletas de paseo y equis dos
+como bicicletas de montaña.
+
+233
+00:17:03,330 --> 00:17:07,469
+Maximizamos zeta igual a 1000 equis uno más 850 equis dos.
+
+234
+00:17:07,689 --> 00:17:15,175
+Las restricciones son: acero, equis uno más 2 equis dos
+menor o igual que 80; aluminio, 3 equis uno más 2 equis dos
+
+235
+00:17:15,175 --> 00:17:16,606
+menor o igual que 120.
+
+236
+00:17:16,826 --> 00:17:18,917
+Y ambas variables son no negativas.
+
+237
+00:17:20,187 --> 00:17:21,936
+Pasamos al método gráfico.
+
+238
+00:17:22,156 --> 00:17:29,367
+La recta de acero, equis uno más 2 equis dos igual a 80,
+corta los ejes en el punto 80, 0 y en el punto 0, 40.
+
+239
+00:17:29,587 --> 00:17:32,190
+Como es menor o igual, sirve el lado del origen.
+
+240
+00:17:32,410 --> 00:17:40,388
+La recta de aluminio, 3 equis uno más 2 equis dos igual a
+120, corta los ejes en el punto 40, 0 y en el punto 0, 60.
+
+241
+00:17:40,608 --> 00:17:43,211
+Como es menor o igual, sirve el lado del origen.
+
+242
+00:17:43,431 --> 00:17:48,828
+La región factible es la zona que cumple todas las
+restricciones a la vez, en el primer cuadrante.
+
+243
+00:17:50,098 --> 00:17:59,065
+Ahora ubicamos los vértices de la región y evaluamos zeta en
+cada uno: en el punto 0, 0, zeta vale 0; en el punto 40, 0,
+
+244
+00:17:59,065 --> 00:18:05,714
+zeta vale 40000; en el punto 20, 30, zeta vale 45500; en el
+punto 0, 40, zeta vale 34000.
+
+245
+00:18:05,934 --> 00:18:09,262
+Como maximizamos, el mayor es 45500.
+
+246
+00:18:09,482 --> 00:18:16,595
+La recta objetivo punteada se aleja del origen hasta tocar
+por última vez el vértice 20, 30, donde se cruzan el acero y
+
+247
+00:18:16,595 --> 00:18:17,312
+el aluminio.
+
+248
+00:18:18,582 --> 00:18:21,888
+Para los métodos algebraicos escribimos la forma estándar.
+
+249
+00:18:22,108 --> 00:18:24,967
+A la restricción 1 le sumamos la holgura ese uno.
+
+250
+00:18:25,187 --> 00:18:28,110
+A la restricción 2 le sumamos la holgura ese dos.
+
+251
+00:18:28,330 --> 00:18:32,831
+No hay artificiales: las holguras forman la base inicial,
+que corresponde al origen.
+
+252
+00:18:33,051 --> 00:18:35,355
+La base inicial es: ese uno, ese dos.
+
+253
+00:18:36,625 --> 00:18:41,724
+Tablero inicial: la base está formada por las holguras y las
+variables de decisión valen cero.
+
+254
+00:18:41,944 --> 00:18:47,426
+El coeficiente más negativo de la fila zeta es menos 1000,
+en la columna de equis uno: entra equis uno.
+
+255
+00:18:47,646 --> 00:18:54,366
+Razones: en la fila de ese uno, 80 entre 1 da 80; en la fila
+de ese dos, 120 entre 3 da 40.
+
+256
+00:18:54,586 --> 00:18:59,344
+La menor razón es 40, en la fila de ese dos: sale ese dos y
+el pivote es 3.
+
+257
+00:18:59,564 --> 00:19:04,022
+Dividimos la fila pivote entre el pivote y hacemos ceros en
+el resto de su columna.
+
+258
+00:19:05,292 --> 00:19:06,359
+Iteración 1.
+
+259
+00:19:06,579 --> 00:19:13,320
+El coeficiente más negativo de la fila zeta es menos 550
+tercios, en la columna de equis dos: entra equis dos.
+
+260
+00:19:13,540 --> 00:19:21,071
+Razones: en la fila de ese uno, 40 entre 4 tercios da 30; en
+la fila de equis uno, 40 entre 2 tercios da 60.
+
+261
+00:19:21,291 --> 00:19:26,646
+La menor razón es 30, en la fila de ese uno: sale ese uno y
+el pivote es 4 tercios.
+
+262
+00:19:27,916 --> 00:19:29,025
+Iteración 2.
+
+263
+00:19:29,245 --> 00:19:34,472
+Todos los coeficientes de la fila zeta son mayores o iguales
+que cero: el tablero es óptimo.
+
+264
+00:19:34,692 --> 00:19:37,252
+Equis dos vale 30, equis uno vale 20.
+
+265
+00:19:37,472 --> 00:19:39,840
+Zeta vale 45500.
+
+266
+00:19:41,110 --> 00:19:44,267
+¿Qué pasa con la Gran M y las dos fases en este problema?
+
+267
+00:19:44,487 --> 00:19:49,287
+Como no hay restricciones mayor o igual ni igualdades, no se
+necesitan artificiales.
+
+268
+00:19:49,507 --> 00:19:55,459
+La Gran M no agrega ningún término con eme, y la Fase 1
+termina de inmediato con doble ve igual a cero.
+
+269
+00:19:55,679 --> 00:19:59,263
+Los tableros son exactamente los del Simplex, y la respuesta
+también.
+
+270
+00:20:00,533 --> 00:20:08,646
+Conclusión del problema E 3: el herrero debe hacer 20
+bicicletas de paseo y 30 de montaña, con un beneficio máximo
+
+271
+00:20:08,646 --> 00:20:09,856
+de 45500 balboas.
+
+272
+00:20:10,076 --> 00:20:18,396
+Verificamos en las restricciones originales: acero, 80,
+menor o igual que 80; aluminio, 120, menor o igual que 120.
+
+273
+00:20:18,616 --> 00:20:21,901
+Todo se cumple, y todos los métodos dan el mismo resultado.
+
+274
+00:20:23,171 --> 00:20:25,304
+Problema E cuatro: jugos y batidos.
+
+275
+00:20:25,524 --> 00:20:28,404
+Cada jugo deja 3 dólares y cada batido 2.
+
+276
+00:20:28,624 --> 00:20:36,225
+No se pueden producir más de 4 jugos, la demanda máxima de
+batidos es de 12, y la preparación toma 3 minutos por jugo y
+
+277
+00:20:36,225 --> 00:20:38,843
+2 por batido, con 18 minutos disponibles.
+
+278
+00:20:39,063 --> 00:20:40,962
+Queremos maximizar la utilidad.
+
+279
+00:20:42,232 --> 00:20:45,474
+Definimos equis uno como jugos y equis dos como batidos.
+
+280
+00:20:45,694 --> 00:20:49,044
+Maximizamos zeta igual a 3 equis uno más 2 equis dos.
+
+281
+00:20:49,264 --> 00:20:56,237
+Las restricciones son: refrigeración, equis uno menor o
+igual que 4; demanda de batidos, equis dos menor o igual que
+
+282
+00:20:56,237 --> 00:21:00,805
+12; tiempo de preparación, 3 equis uno más 2 equis dos menor
+o igual que 18.
+
+283
+00:21:01,025 --> 00:21:03,116
+Y ambas variables son no negativas.
+
+284
+00:21:04,386 --> 00:21:06,135
+Pasamos al método gráfico.
+
+285
+00:21:06,355 --> 00:21:11,646
+Refrigeración: equis uno menor o igual que 4 es una recta
+vertical; sirve el lado izquierdo.
+
+286
+00:21:11,866 --> 00:21:17,519
+Demanda de batidos: equis dos menor o igual que 12 es una
+recta horizontal; sirve el lado de abajo.
+
+287
+00:21:17,739 --> 00:21:25,074
+La recta de tiempo de preparación, 3 equis uno más 2 equis
+dos igual a 18, corta los ejes en el punto 6, 0 y en el
+
+288
+00:21:25,074 --> 00:21:25,782
+punto 0, 9.
+
+289
+00:21:26,002 --> 00:21:28,604
+Como es menor o igual, sirve el lado del origen.
+
+290
+00:21:28,824 --> 00:21:34,222
+La región factible es la zona que cumple todas las
+restricciones a la vez, en el primer cuadrante.
+
+291
+00:21:35,492 --> 00:21:43,704
+Ahora ubicamos los vértices de la región y evaluamos zeta en
+cada uno: en el punto 0, 0, zeta vale 0; en el punto 4, 0,
+
+292
+00:21:43,704 --> 00:21:49,017
+zeta vale 12; en el punto 4, 3, zeta vale 18; en el punto 0,
+9, zeta vale 18.
+
+293
+00:21:49,237 --> 00:21:51,669
+Como maximizamos, el mayor es 18.
+
+294
+00:21:51,889 --> 00:21:56,369
+Aquí hay algo especial: la recta objetivo es paralela a la
+restricción de tiempo.
+
+295
+00:21:56,589 --> 00:22:04,304
+Por eso el punto 4, 3 y el punto 0, 9 dan el mismo valor,
+18, y también todos los puntos del segmento entre ellos: hay
+
+296
+00:22:04,304 --> 00:22:05,677
+óptimos alternativos.
+
+297
+00:22:05,897 --> 00:22:07,988
+La demanda de batidos es redundante.
+
+298
+00:22:09,258 --> 00:22:12,564
+Para los métodos algebraicos escribimos la forma estándar.
+
+299
+00:22:12,785 --> 00:22:15,643
+A la restricción 1 le sumamos la holgura ese uno.
+
+300
+00:22:15,863 --> 00:22:18,786
+A la restricción 2 le sumamos la holgura ese dos.
+
+301
+00:22:19,006 --> 00:22:22,057
+A la restricción 3 le sumamos la holgura ese tres.
+
+302
+00:22:22,277 --> 00:22:26,778
+No hay artificiales: las holguras forman la base inicial,
+que corresponde al origen.
+
+303
+00:22:26,998 --> 00:22:29,878
+La base inicial es: ese uno, ese dos, ese tres.
+
+304
+00:22:31,148 --> 00:22:36,247
+Tablero inicial: la base está formada por las holguras y las
+variables de decisión valen cero.
+
+305
+00:22:36,467 --> 00:22:41,992
+El coeficiente más negativo de la fila zeta es menos 3, en
+la columna de equis uno: entra equis uno.
+
+306
+00:22:42,212 --> 00:22:48,335
+Razones: en la fila de ese uno, 4 entre 1 da 4; en la fila
+de ese tres, 18 entre 3 da 6.
+
+307
+00:22:48,555 --> 00:22:52,075
+Las filas con coeficiente cero o negativo no se consideran.
+
+308
+00:22:52,295 --> 00:22:56,839
+La menor razón es 4, en la fila de ese uno: sale ese uno y
+el pivote es 1.
+
+309
+00:22:57,058 --> 00:23:01,517
+Dividimos la fila pivote entre el pivote y hacemos ceros en
+el resto de su columna.
+
+310
+00:23:02,787 --> 00:23:03,854
+Iteración 1.
+
+311
+00:23:04,074 --> 00:23:09,386
+El coeficiente más negativo de la fila zeta es menos 2, en
+la columna de equis dos: entra equis dos.
+
+312
+00:23:09,606 --> 00:23:15,217
+Razones: en la fila de ese dos, 12 entre 1 da 12; en la fila
+de ese tres, 6 entre 2 da 3.
+
+313
+00:23:15,437 --> 00:23:18,957
+Las filas con coeficiente cero o negativo no se consideran.
+
+314
+00:23:19,177 --> 00:23:23,827
+La menor razón es 3, en la fila de ese tres: sale ese tres y
+el pivote es 2.
+
+315
+00:23:25,097 --> 00:23:26,206
+Iteración 2.
+
+316
+00:23:26,426 --> 00:23:31,653
+Todos los coeficientes de la fila zeta son mayores o iguales
+que cero: el tablero es óptimo.
+
+317
+00:23:31,873 --> 00:23:34,454
+Equis uno vale 4, equis dos vale 3.
+
+318
+00:23:34,674 --> 00:23:36,040
+Zeta vale 18.
+
+319
+00:23:36,260 --> 00:23:42,191
+Además, ese uno no es básica y su coeficiente es cero: hay
+óptimos alternativos, como vimos en el gráfico.
+
+320
+00:23:43,460 --> 00:23:46,618
+¿Qué pasa con la Gran M y las dos fases en este problema?
+
+321
+00:23:46,838 --> 00:23:51,638
+Como no hay restricciones mayor o igual ni igualdades, no se
+necesitan artificiales.
+
+322
+00:23:51,858 --> 00:23:57,810
+La Gran M no agrega ningún término con eme, y la Fase 1
+termina de inmediato con doble ve igual a cero.
+
+323
+00:23:58,030 --> 00:24:01,614
+Los tableros son exactamente los del Simplex, y la respuesta
+también.
+
+324
+00:24:02,884 --> 00:24:11,486
+Conclusión del problema E 4: una solución óptima es 4 jugos
+y 3 batidos, con 18 dólares; pero 2 jugos y 6 batidos, o 0
+
+325
+00:24:11,486 --> 00:24:14,767
+jugos y 9 batidos, dan los mismos 18 dólares.
+
+326
+00:24:14,986 --> 00:24:22,972
+Verificamos en las restricciones originales: refrigeración,
+4, menor o igual que 4; demanda de batidos, 3, menor o igual
+
+327
+00:24:22,972 --> 00:24:26,698
+que 12; tiempo de preparación, 18, menor o igual que 18.
+
+328
+00:24:26,918 --> 00:24:30,204
+Todo se cumple, y todos los métodos dan el mismo resultado.
+
+329
+00:24:31,474 --> 00:24:33,138
+Problema E cinco: la dieta.
+
+330
+00:24:33,358 --> 00:24:37,923
+Debe contener al menos 16 unidades de carbohidratos y 20 de
+proteínas.
+
+331
+00:24:38,143 --> 00:24:44,116
+El alimento A aporta 2 de carbohidratos y 4 de proteínas, y
+cuesta 1 balboa con 20 centésimos.
+
+332
+00:24:44,336 --> 00:24:49,371
+El alimento B aporta 2 de carbohidratos y 1 de proteínas, y
+cuesta 80 centésimos.
+
+333
+00:24:49,591 --> 00:24:51,127
+Queremos el costo mínimo.
+
+334
+00:24:52,397 --> 00:24:56,173
+Definimos equis uno como unidades de A y equis dos como
+unidades de B.
+
+335
+00:24:56,393 --> 00:25:00,894
+Minimizamos zeta igual a 1 coma 20 equis uno más 0 coma 80
+equis dos.
+
+336
+00:25:01,115 --> 00:25:08,192
+Las restricciones son: carbohidratos, 2 equis uno más 2
+equis dos mayor o igual que 16; proteínas, 4 equis uno más
+
+337
+00:25:08,192 --> 00:25:10,117
+equis dos mayor o igual que 20.
+
+338
+00:25:10,337 --> 00:25:12,428
+Y ambas variables son no negativas.
+
+339
+00:25:13,698 --> 00:25:15,447
+Pasamos al método gráfico.
+
+340
+00:25:15,667 --> 00:25:23,219
+La recta de carbohidratos, 2 equis uno más 2 equis dos igual
+a 16, corta los ejes en el punto 8, 0 y en el punto 0, 8.
+
+341
+00:25:23,439 --> 00:25:26,639
+Como es mayor o igual, sirve el lado contrario al origen.
+
+342
+00:25:26,859 --> 00:25:33,963
+La recta de proteínas, 4 equis uno más equis dos igual a 20,
+corta los ejes en el punto 5, 0 y en el punto 0, 20.
+
+343
+00:25:34,183 --> 00:25:37,383
+Como es mayor o igual, sirve el lado contrario al origen.
+
+344
+00:25:37,603 --> 00:25:43,000
+La región factible es la zona que cumple todas las
+restricciones a la vez, en el primer cuadrante.
+
+345
+00:25:44,270 --> 00:25:52,639
+Ahora ubicamos los vértices de la región y evaluamos zeta en
+cada uno: en el punto 4, 4, zeta vale 8; en el punto 8, 0,
+
+346
+00:25:52,639 --> 00:25:56,366
+zeta vale 9 coma 60; en el punto 0, 20, zeta vale 16.
+
+347
+00:25:56,586 --> 00:25:58,741
+Como minimizamos, el menor es 8.
+
+348
+00:25:58,961 --> 00:26:05,938
+La región es no acotada hacia arriba, pero como minimizamos
+y los costos son positivos, el mínimo existe: está en el
+
+349
+00:26:05,938 --> 00:26:08,945
+punto 4, 4, donde se cruzan las dos restricciones.
+
+350
+00:26:10,215 --> 00:26:13,522
+Para los métodos algebraicos escribimos la forma estándar.
+
+351
+00:26:13,742 --> 00:26:19,715
+A la restricción 1, que es mayor o igual, le restamos el
+exceso ese uno y le sumamos la artificial a uno.
+
+352
+00:26:19,935 --> 00:26:25,951
+A la restricción 2, que es mayor o igual, le restamos el
+exceso ese dos y le sumamos la artificial a dos.
+
+353
+00:26:26,171 --> 00:26:29,627
+Como minimizamos, maximizamos zeta prima igual a menos zeta.
+
+354
+00:26:29,847 --> 00:26:33,154
+En la Gran M, cada artificial se penaliza con menos eme.
+
+355
+00:26:33,374 --> 00:26:37,982
+En la Fase 1 de las dos fases, minimizamos doble ve, la suma
+de las artificiales.
+
+356
+00:26:38,202 --> 00:26:40,229
+La base inicial es: a uno, a dos.
+
+357
+00:26:41,499 --> 00:26:43,355
+Tablero inicial de la Gran M.
+
+358
+00:26:43,575 --> 00:26:50,095
+La fila zeta prima ya está limpia de artificiales: por
+ejemplo, el coeficiente de equis uno es menos 6 eme más 6
+
+359
+00:26:50,095 --> 00:26:53,879
+quintos, porque se suma eme veces cada fila que tiene
+artificial.
+
+360
+00:26:54,099 --> 00:27:00,930
+El coeficiente más negativo de la fila zeta prima es menos 6
+eme más 6 quintos, en la columna de equis uno: entra equis
+
+361
+00:27:00,930 --> 00:27:01,160
+uno.
+
+362
+00:27:01,380 --> 00:27:04,281
+Como eme es muy grande, manda el término que tiene eme.
+
+363
+00:27:04,501 --> 00:27:10,411
+Razones: en la fila de a uno, 16 entre 2 da 8; en la fila de
+a dos, 20 entre 4 da 5.
+
+364
+00:27:10,631 --> 00:27:14,940
+La menor razón es 5, en la fila de a dos: sale a dos y el
+pivote es 4.
+
+365
+00:27:15,160 --> 00:27:19,619
+Dividimos la fila pivote entre el pivote y hacemos ceros en
+el resto de su columna.
+
+366
+00:27:20,889 --> 00:27:21,955
+Iteración 1.
+
+367
+00:27:22,175 --> 00:27:28,748
+El coeficiente más negativo de la fila zeta prima es menos 3
+medios eme más un medio, en la columna de equis dos: entra
+
+368
+00:27:28,748 --> 00:27:29,301
+equis dos.
+
+369
+00:27:29,521 --> 00:27:36,006
+Razones: en la fila de a uno, 6 entre 3 medios da 4; en la
+fila de equis uno, 5 entre un cuarto da 20.
+
+370
+00:27:36,226 --> 00:27:40,962
+La menor razón es 4, en la fila de a uno: sale a uno y el
+pivote es 3 medios.
+
+371
+00:27:42,232 --> 00:27:43,341
+Iteración 2.
+
+372
+00:27:43,561 --> 00:27:49,065
+Todos los coeficientes de la fila zeta prima son mayores o
+iguales que cero: el tablero es óptimo.
+
+373
+00:27:49,285 --> 00:27:51,888
+Equis dos vale 4, equis uno vale 4.
+
+374
+00:27:52,108 --> 00:27:55,479
+Zeta prima vale menos 8, así que el costo mínimo es 8.
+
+375
+00:27:56,749 --> 00:27:58,690
+Tablero inicial de la Fase 1.
+
+376
+00:27:58,910 --> 00:28:05,297
+La fila doble ve se obtiene restando las filas de las
+artificiales: por ejemplo, el coeficiente de equis uno es
+
+377
+00:28:05,297 --> 00:28:05,758
+menos 6.
+
+378
+00:28:05,978 --> 00:28:11,610
+El coeficiente más negativo de la fila doble ve es menos 6,
+en la columna de equis uno: entra equis uno.
+
+379
+00:28:11,830 --> 00:28:17,739
+Razones: en la fila de a uno, 16 entre 2 da 8; en la fila de
+a dos, 20 entre 4 da 5.
+
+380
+00:28:17,959 --> 00:28:22,269
+La menor razón es 5, en la fila de a dos: sale a dos y el
+pivote es 4.
+
+381
+00:28:23,538 --> 00:28:24,605
+Iteración 1.
+
+382
+00:28:24,825 --> 00:28:30,756
+El coeficiente más negativo de la fila doble ve es menos 3
+medios, en la columna de equis dos: entra equis dos.
+
+383
+00:28:30,976 --> 00:28:37,461
+Razones: en la fila de a uno, 6 entre 3 medios da 4; en la
+fila de equis uno, 5 entre un cuarto da 20.
+
+384
+00:28:37,681 --> 00:28:42,417
+La menor razón es 4, en la fila de a uno: sale a uno y el
+pivote es 3 medios.
+
+385
+00:28:43,687 --> 00:28:44,797
+Iteración 2.
+
+386
+00:28:45,017 --> 00:28:51,154
+Todos los coeficientes de la fila doble ve son mayores o
+iguales que cero, y doble ve vale cero: el problema es
+
+387
+00:28:51,154 --> 00:28:51,651
+factible.
+
+388
+00:28:51,871 --> 00:28:53,429
+Pasamos a la Fase 2.
+
+389
+00:28:54,699 --> 00:28:56,661
+Tablero inicial de la Fase 2.
+
+390
+00:28:56,881 --> 00:29:02,769
+Quitamos las columnas artificiales y recalculamos la fila
+zeta prima con la función objetivo original.
+
+391
+00:29:02,989 --> 00:29:08,493
+Todos los coeficientes de la fila zeta prima son mayores o
+iguales que cero: el tablero es óptimo.
+
+392
+00:29:08,713 --> 00:29:11,316
+Equis dos vale 4, equis uno vale 4.
+
+393
+00:29:11,536 --> 00:29:14,907
+Zeta prima vale menos 8, así que el costo mínimo es 8.
+
+394
+00:29:16,177 --> 00:29:17,499
+¿Y el Simplex directo?
+
+395
+00:29:17,719 --> 00:29:21,410
+El Simplex básico empieza en el origen, con las holguras
+como base.
+
+396
+00:29:21,630 --> 00:29:25,961
+Pero aquí el origen no es factible, porque no cumple
+carbohidratos ni proteínas.
+
+397
+00:29:26,181 --> 00:29:28,805
+Por eso hacen falta variables artificiales.
+
+398
+00:29:29,025 --> 00:29:35,413
+En realidad, la Gran M y las dos fases son el Simplex con
+artificiales: cada tablero que vimos es una iteración
+
+399
+00:29:35,413 --> 00:29:40,075
+Simplex, con la misma regla de entrada, la misma razón
+mínima y el mismo pivoteo.
+
+400
+00:29:41,345 --> 00:29:47,809
+Conclusión del problema E 5: hay que comprar 4 unidades de A
+y 4 de B, con un costo mínimo de 8 balboas.
+
+401
+00:29:48,029 --> 00:29:56,018
+Verificamos en las restricciones originales: carbohidratos,
+16, mayor o igual que 16; proteínas, 20, mayor o igual que
+
+402
+00:29:56,018 --> 00:29:56,221
+20.
+
+403
+00:29:56,441 --> 00:29:59,727
+Todo se cumple, y todos los métodos dan el mismo resultado.
+
+404
+00:30:00,997 --> 00:30:04,367
+Problema E seis: mesas y sillas, con material y mano de
+obra.
+
+405
+00:30:04,587 --> 00:30:07,851
+Hay 96 unidades de material y 72 horas.
+
+406
+00:30:08,071 --> 00:30:13,212
+Cada mesa usa 12 de material y 6 horas; cada silla, 8 de
+material y 12 horas.
+
+407
+00:30:13,433 --> 00:30:17,422
+Ambas dejan 5 dólares, y se prometió hacer por lo menos 2
+mesas.
+
+408
+00:30:17,642 --> 00:30:19,754
+Queremos maximizar la contribución.
+
+409
+00:30:21,024 --> 00:30:24,245
+Definimos equis uno como mesas y equis dos como sillas.
+
+410
+00:30:24,465 --> 00:30:27,900
+Maximizamos zeta igual a 5 equis uno más 5 equis dos.
+
+411
+00:30:28,120 --> 00:30:35,507
+Las restricciones son: material, 12 equis uno más 8 equis
+dos menor o igual que 96; mano de obra, 6 equis uno más 12
+
+412
+00:30:35,507 --> 00:30:40,792
+equis dos menor o igual que 72; compromiso de mesas, equis
+uno mayor o igual que 2.
+
+413
+00:30:41,012 --> 00:30:43,103
+Y ambas variables son no negativas.
+
+414
+00:30:44,373 --> 00:30:46,122
+Pasamos al método gráfico.
+
+415
+00:30:46,342 --> 00:30:54,043
+La recta de material, 12 equis uno más 8 equis dos igual a
+96, corta los ejes en el punto 8, 0 y en el punto 0, 12.
+
+416
+00:30:54,263 --> 00:30:56,866
+Como es menor o igual, sirve el lado del origen.
+
+417
+00:30:57,086 --> 00:31:04,574
+La recta de mano de obra, 6 equis uno más 12 equis dos igual
+a 72, corta los ejes en el punto 12, 0 y en el punto 0, 6.
+
+418
+00:31:04,794 --> 00:31:07,397
+Como es menor o igual, sirve el lado del origen.
+
+419
+00:31:07,617 --> 00:31:13,099
+Compromiso de mesas: equis uno mayor o igual que 2 es una
+recta vertical; sirve el lado derecho.
+
+420
+00:31:13,319 --> 00:31:18,717
+La región factible es la zona que cumple todas las
+restricciones a la vez, en el primer cuadrante.
+
+421
+00:31:19,987 --> 00:31:28,407
+Ahora ubicamos los vértices de la región y evaluamos zeta en
+cada uno: en el punto 2, 0, zeta vale 10; en el punto 8, 0,
+
+422
+00:31:28,407 --> 00:31:33,811
+zeta vale 40; en el punto 6, 3, zeta vale 45; en el punto 2,
+5, zeta vale 35.
+
+423
+00:31:34,031 --> 00:31:36,591
+Como maximizamos, el mayor es 45.
+
+424
+00:31:36,811 --> 00:31:40,992
+El óptimo está en el punto 6, 3, donde se cruzan material y
+mano de obra.
+
+425
+00:31:41,212 --> 00:31:44,561
+La condición de al menos 2 mesas no está activa en el
+óptimo.
+
+426
+00:31:45,831 --> 00:31:49,138
+Para los métodos algebraicos escribimos la forma estándar.
+
+427
+00:31:49,358 --> 00:31:52,217
+A la restricción 1 le sumamos la holgura ese uno.
+
+428
+00:31:52,437 --> 00:31:55,359
+A la restricción 2 le sumamos la holgura ese dos.
+
+429
+00:31:55,579 --> 00:32:01,787
+A la restricción 3, que es mayor o igual, le restamos el
+exceso ese tres y le sumamos la artificial a tres.
+
+430
+00:32:02,007 --> 00:32:05,314
+En la Gran M, cada artificial se penaliza con menos eme.
+
+431
+00:32:05,534 --> 00:32:10,142
+En la Fase 1 de las dos fases, minimizamos doble ve, la suma
+de las artificiales.
+
+432
+00:32:10,362 --> 00:32:13,135
+La base inicial es: ese uno, ese dos, a tres.
+
+433
+00:32:14,405 --> 00:32:16,261
+Tablero inicial de la Gran M.
+
+434
+00:32:16,481 --> 00:32:23,249
+La fila zeta ya está limpia de artificiales: por ejemplo, el
+coeficiente de equis uno es menos eme menos 5, porque se
+
+435
+00:32:23,249 --> 00:32:25,911
+suma eme veces cada fila que tiene artificial.
+
+436
+00:32:26,131 --> 00:32:32,381
+El coeficiente más negativo de la fila zeta es menos eme
+menos 5, en la columna de equis uno: entra equis uno.
+
+437
+00:32:32,601 --> 00:32:35,503
+Como eme es muy grande, manda el término que tiene eme.
+
+438
+00:32:35,723 --> 00:32:44,189
+Razones: en la fila de ese uno, 96 entre 12 da 8; en la fila
+de ese dos, 72 entre 6 da 12; en la fila de a tres, 2 entre
+
+439
+00:32:44,189 --> 00:32:44,683
+1 da 2.
+
+440
+00:32:44,903 --> 00:32:49,105
+La menor razón es 2, en la fila de a tres: sale a tres y el
+pivote es 1.
+
+441
+00:32:49,325 --> 00:32:53,784
+Dividimos la fila pivote entre el pivote y hacemos ceros en
+el resto de su columna.
+
+442
+00:32:55,054 --> 00:32:56,121
+Iteración 1.
+
+443
+00:32:56,341 --> 00:33:01,866
+El coeficiente más negativo de la fila zeta es menos 5, en
+la columna de equis dos: entra equis dos.
+
+444
+00:33:02,086 --> 00:33:08,507
+Razones: en la fila de ese uno, 72 entre 8 da 9; en la fila
+de ese dos, 60 entre 12 da 5.
+
+445
+00:33:08,727 --> 00:33:12,247
+Las filas con coeficiente cero o negativo no se consideran.
+
+446
+00:33:12,467 --> 00:33:17,075
+La menor razón es 5, en la fila de ese dos: sale ese dos y
+el pivote es 12.
+
+447
+00:33:18,345 --> 00:33:19,455
+Iteración 2.
+
+448
+00:33:19,675 --> 00:33:25,797
+El coeficiente más negativo de la fila zeta es menos 5
+medios, en la columna de ese tres: entra ese tres.
+
+449
+00:33:26,017 --> 00:33:32,481
+Razones: en la fila de ese uno, 32 entre 8 da 4; en la fila
+de equis dos, 5 entre un medio da 10.
+
+450
+00:33:32,701 --> 00:33:36,221
+Las filas con coeficiente cero o negativo no se consideran.
+
+451
+00:33:36,441 --> 00:33:41,092
+La menor razón es 4, en la fila de ese uno: sale ese uno y
+el pivote es 8.
+
+452
+00:33:42,362 --> 00:33:43,450
+Iteración 3.
+
+453
+00:33:43,670 --> 00:33:48,897
+Todos los coeficientes de la fila zeta son mayores o iguales
+que cero: el tablero es óptimo.
+
+454
+00:33:49,117 --> 00:33:51,485
+Equis dos vale 3, equis uno vale 6.
+
+455
+00:33:51,705 --> 00:33:53,326
+Zeta vale 45.
+
+456
+00:33:54,596 --> 00:33:56,537
+Tablero inicial de la Fase 1.
+
+457
+00:33:56,757 --> 00:34:03,125
+La fila doble ve se obtiene restando las filas de las
+artificiales: por ejemplo, el coeficiente de equis uno es
+
+458
+00:34:03,125 --> 00:34:03,584
+menos 1.
+
+459
+00:34:03,804 --> 00:34:09,393
+El coeficiente más negativo de la fila doble ve es menos 1,
+en la columna de equis uno: entra equis uno.
+
+460
+00:34:09,613 --> 00:34:18,079
+Razones: en la fila de ese uno, 96 entre 12 da 8; en la fila
+de ese dos, 72 entre 6 da 12; en la fila de a tres, 2 entre
+
+461
+00:34:18,079 --> 00:34:18,573
+1 da 2.
+
+462
+00:34:18,793 --> 00:34:22,996
+La menor razón es 2, en la fila de a tres: sale a tres y el
+pivote es 1.
+
+463
+00:34:24,266 --> 00:34:25,333
+Iteración 1.
+
+464
+00:34:25,553 --> 00:34:31,690
+Todos los coeficientes de la fila doble ve son mayores o
+iguales que cero, y doble ve vale cero: el problema es
+
+465
+00:34:31,690 --> 00:34:32,187
+factible.
+
+466
+00:34:32,407 --> 00:34:33,965
+Pasamos a la Fase 2.
+
+467
+00:34:35,235 --> 00:34:37,197
+Tablero inicial de la Fase 2.
+
+468
+00:34:37,417 --> 00:34:42,943
+Quitamos las columnas artificiales y recalculamos la fila
+zeta con la función objetivo original.
+
+469
+00:34:43,163 --> 00:34:48,688
+El coeficiente más negativo de la fila zeta es menos 5, en
+la columna de equis dos: entra equis dos.
+
+470
+00:34:48,908 --> 00:34:55,329
+Razones: en la fila de ese uno, 72 entre 8 da 9; en la fila
+de ese dos, 60 entre 12 da 5.
+
+471
+00:34:55,549 --> 00:34:59,069
+Las filas con coeficiente cero o negativo no se consideran.
+
+472
+00:34:59,289 --> 00:35:03,897
+La menor razón es 5, en la fila de ese dos: sale ese dos y
+el pivote es 12.
+
+473
+00:35:05,167 --> 00:35:06,234
+Iteración 1.
+
+474
+00:35:06,454 --> 00:35:12,577
+El coeficiente más negativo de la fila zeta es menos 5
+medios, en la columna de ese tres: entra ese tres.
+
+475
+00:35:12,797 --> 00:35:19,260
+Razones: en la fila de ese uno, 32 entre 8 da 4; en la fila
+de equis dos, 5 entre un medio da 10.
+
+476
+00:35:19,481 --> 00:35:23,001
+Las filas con coeficiente cero o negativo no se consideran.
+
+477
+00:35:23,221 --> 00:35:27,871
+La menor razón es 4, en la fila de ese uno: sale ese uno y
+el pivote es 8.
+
+478
+00:35:29,141 --> 00:35:30,251
+Iteración 2.
+
+479
+00:35:30,471 --> 00:35:35,697
+Todos los coeficientes de la fila zeta son mayores o iguales
+que cero: el tablero es óptimo.
+
+480
+00:35:35,917 --> 00:35:38,285
+Equis dos vale 3, equis uno vale 6.
+
+481
+00:35:38,505 --> 00:35:40,127
+Zeta vale 45.
+
+482
+00:35:41,397 --> 00:35:42,719
+¿Y el Simplex directo?
+
+483
+00:35:42,939 --> 00:35:46,630
+El Simplex básico empieza en el origen, con las holguras
+como base.
+
+484
+00:35:46,850 --> 00:35:50,839
+Pero aquí el origen no es factible, porque no cumple
+compromiso de mesas.
+
+485
+00:35:51,059 --> 00:35:53,683
+Por eso hacen falta variables artificiales.
+
+486
+00:35:53,903 --> 00:36:00,292
+En realidad, la Gran M y las dos fases son el Simplex con
+artificiales: cada tablero que vimos es una iteración
+
+487
+00:36:00,292 --> 00:36:04,954
+Simplex, con la misma regla de entrada, la misma razón
+mínima y el mismo pivoteo.
+
+488
+00:36:05,174 --> 00:36:10,102
+En este problema hay además un truco para usar el Simplex
+puro, que vemos a continuación.
+
+489
+00:36:11,372 --> 00:36:17,544
+Como equis uno debe ser al menos 2, escribimos equis uno
+igual a 2 más equis uno prima, con equis uno prima no
+
+490
+00:36:17,544 --> 00:36:18,049
+negativa.
+
+491
+00:36:18,269 --> 00:36:23,389
+Sustituyendo, la función objetivo queda 10 más 5 equis uno
+prima más 5 equis dos.
+
+492
+00:36:23,609 --> 00:36:31,127
+El material queda 12 equis uno prima más 8 equis dos menor o
+igual que 72, y la mano de obra, 6 equis uno prima más 12
+
+493
+00:36:31,127 --> 00:36:33,103
+equis dos menor o igual que 60.
+
+494
+00:36:33,323 --> 00:36:37,781
+Ahora todas las restricciones son menor o igual, y el
+Simplex puro puede arrancar.
+
+495
+00:36:39,051 --> 00:36:44,150
+Tablero inicial: la base está formada por las holguras y las
+variables de decisión valen cero.
+
+496
+00:36:44,370 --> 00:36:50,727
+El coeficiente más negativo de la fila zeta es menos 5, en
+la columna de equis uno prima: entra equis uno prima.
+
+497
+00:36:50,947 --> 00:36:57,347
+Razones: en la fila de ese uno, 72 entre 12 da 6; en la fila
+de ese dos, 60 entre 6 da 10.
+
+498
+00:36:57,567 --> 00:37:02,047
+La menor razón es 6, en la fila de ese uno: sale ese uno y
+el pivote es 12.
+
+499
+00:37:03,317 --> 00:37:04,384
+Iteración 1.
+
+500
+00:37:04,604 --> 00:37:10,492
+El coeficiente más negativo de la fila zeta es menos 5
+tercios, en la columna de equis dos: entra equis dos.
+
+501
+00:37:10,712 --> 00:37:17,539
+Razones: en la fila de equis uno prima, 6 entre 2 tercios da
+9; en la fila de ese dos, 24 entre 8 da 3.
+
+502
+00:37:17,759 --> 00:37:22,281
+La menor razón es 3, en la fila de ese dos: sale ese dos y
+el pivote es 8.
+
+503
+00:37:23,551 --> 00:37:24,661
+Iteración 2.
+
+504
+00:37:24,881 --> 00:37:30,107
+Todos los coeficientes de la fila zeta son mayores o iguales
+que cero: el tablero es óptimo.
+
+505
+00:37:30,327 --> 00:37:33,250
+Equis uno prima vale 4, equis dos vale 3.
+
+506
+00:37:33,470 --> 00:37:38,611
+La fila zeta muestra 35; sumando la constante 10, zeta vale
+45.
+
+507
+00:37:39,881 --> 00:37:46,153
+Volvemos a la variable original: equis uno prima vale 4, así
+que equis uno vale 2 más 4, igual a 6.
+
+508
+00:37:46,373 --> 00:37:50,747
+Equis dos vale 3, y zeta vale 10 más 35, igual a 45.
+
+509
+00:37:50,967 --> 00:37:54,828
+Es el mismo resultado del gráfico, de la Gran M y de las dos
+fases.
+
+510
+00:37:56,098 --> 00:38:03,607
+Conclusión del problema E 6: conviene fabricar 6 mesas y 3
+sillas, con una contribución máxima de 45 dólares.
+
+511
+00:38:03,827 --> 00:38:12,262
+Verificamos en las restricciones originales: material, 96,
+menor o igual que 96; mano de obra, 72, menor o igual que
+
+512
+00:38:12,262 --> 00:38:15,753
+72; compromiso de mesas, 6, mayor o igual que 2.
+
+513
+00:38:15,973 --> 00:38:19,258
+Todo se cumple, y todos los métodos dan el mismo resultado.
+
+514
+00:38:20,528 --> 00:38:21,552
+Resumen final.
+
+515
+00:38:21,772 --> 00:38:25,868
+Arreglos florales: 1 arreglo A y 3 B, con costo mínimo de
+19.
+
+516
+00:38:26,088 --> 00:38:31,592
+Mesas y sillas del plan diario: 4 mesas y 6 sillas, con
+ganancia de 480.
+
+517
+00:38:31,812 --> 00:38:37,145
+Bicicletas: 20 de paseo y 30 de montaña, con 45500 balboas.
+
+518
+00:38:37,365 --> 00:38:42,507
+Jugos y batidos: 4 jugos y 3 batidos, con 18, y hay óptimos
+alternativos.
+
+519
+00:38:42,727 --> 00:38:46,375
+Dieta: 4 unidades de A y 4 de B, con costo de 8 balboas.
+
+520
+00:38:46,595 --> 00:38:51,075
+Y mesas y sillas con material: 6 mesas y 3 sillas, con 45.
+
+521
+00:38:51,295 --> 00:38:57,637
+Recuerda: revisa el tipo de cada restricción, verifica la
+respuesta en las restricciones originales y responde en
+
+522
+00:38:57,637 --> 00:38:58,143
+palabras.
+
+523
+00:38:58,363 --> 00:38:59,963
+Mucho éxito en el parcial.
