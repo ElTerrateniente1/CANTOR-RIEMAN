@@ -89,13 +89,15 @@ class Cap08Relatividad(LeccionPro):
         rayos = VGroup(Line(S, B, color=ORO), Line(B, M1, color=ORO),
                        Line(M1, B, color=ROJO).shift(DOWN * 0.09), Line(B, M2, color=ORO),
                        Line(M2, B, color=ROJO).shift(RIGHT * 0.09), Line(B, D, color=ROJO))
-        vT = flecha(B + UP * 3.2 + LEFT * 1.2, B + UP * 3.2 + RIGHT * 0.3, color=LILA, grosor=4)
-        lvT = X(r"movimiento de la Tierra respecto del éter", size=22, color=LILA).next_to(vT, UP, buff=0.08)
+        vT = flecha(np.array([-6.35, 2.35, 0]), np.array([-4.65, 2.35, 0]), color=LILA, grosor=4)
+        lvT = X(r"movimiento de la Tierra respecto del éter", size=21, ancho=2.6,
+                color=LILA).next_to(vT, DOWN, buff=0.1)
         txt = VGroup(
             X(r"Un rayo se divide, recorre dos brazos perpendiculares, vuelve e \textbf{interfiere}.", size=27, ancho=4.9),
             X(r"Si hubiera éter, los tiempos de ida y vuelta diferirían en $\Delta t\approx\dfrac{L}{c}\dfrac{V^2}{c^2}$; "
               r"al \emph{girar} el aparato $90^\circ$ las franjas deberían desplazarse.", size=27, ancho=4.9),
-            X(r"Desplazamiento esperado: $\sim0{,}4$ franjas. \ Observado: $<0{,}01$. \textbf{Nada}.", size=27, ancho=4.9, color=ORO),
+            X(r"Desplazamiento esperado: $\sim0{,}4$ franjas. \ Observado: $<0{,}02$ (y «probablemente» "
+              r"$<0{,}01$). \textbf{Nada}.", size=27, ancho=4.9, color=ORO),
             X(r"Repetido durante décadas, con precisión creciente, siempre con el mismo resultado.", size=26, ancho=4.9, color=TENUE),
         ).arrange(DOWN, buff=0.25, aligned_edge=LEFT).move_to([4.0, 0.3, 0])
         self.decir("Michelson y Morley diseñaron el experimento decisivo. Un rayo de luz se divide en dos, cada uno "
@@ -107,7 +109,8 @@ class Cap08Relatividad(LeccionPro):
                    "diferencia proporcional al cuadrado de ve sobre ce. Al girar el aparato noventa grados, las "
                    "franjas deberían desplazarse.", GrowArrow(vT), FadeIn(lvT), FadeIn(txt[1]), run_time=2.5)
         self.decir("El desplazamiento esperado era de unas cuatro décimas de franja, perfectamente medible. Lo "
-                   "observado fue menos de una centésima: nada. El experimento se ha repetido durante más de un "
+                   "observado fue menos de dos centésimas, y según los propios autores probablemente menos de una: "
+                   "nada. El experimento se ha repetido durante más de un "
                    "siglo con precisión creciente, y el resultado es siempre el mismo.", FadeIn(txt[2:]), run_time=3)
         self.limpiar()
         self.titulo("Los dos postulados de Einstein (1905)")
@@ -222,7 +225,7 @@ class Cap08Relatividad(LeccionPro):
         self.limpiar()
         self.titulo("El factor γ, con números")
         ax, g = grafica([0, 1, 0.2], [0, 7.5, 1], "V/c", r"\gamma", 7.0, 4.2, centro=LEFT * 2.0 + DOWN * 0.6,
-                        numeros_x=[0.2, 0.4, 0.6, 0.8, 1.0], numeros_y=[1, 3, 5, 7])
+                        numeros_x=[0.2, 0.4, 0.6, 0.8], numeros_y=[1, 3, 5, 7])
         gr = ax.plot(lambda b: 1 / np.sqrt(1 - b * b), x_range=[0, 0.991, 0.0015], color=ORO, stroke_width=4)
         t = tabla([[r"$0{,}01\,c$ (3000 km/s)", r"$1{,}00005$"], [r"$0{,}1\,c$", r"$1{,}005$"],
                    [r"$0{,}5\,c$", r"$1{,}155$"], [r"$0{,}9\,c$", r"$2{,}294$"],
@@ -567,7 +570,7 @@ class Cap08Relatividad(LeccionPro):
         self.limpiar()
         self.titulo("La energía en reposo no es un adorno")
         ax, g = grafica([0, 1, 0.2], [0, 3.2, 1], "v/c", "T/mc^2", 6.6, 3.6, centro=LEFT * 2.6 + DOWN * 0.8,
-                        numeros_x=[0.2, 0.4, 0.6, 0.8, 1.0], numeros_y=[1, 2, 3])
+                        numeros_x=[0.2, 0.4, 0.6, 0.8], numeros_y=[1, 2, 3])
         gN = ax.plot(lambda b: 0.5 * b * b, x_range=[0, 1], color=TENUE, stroke_width=3)
         gR = ax.plot(lambda b: 1 / np.sqrt(1 - b * b) - 1, x_range=[0, 0.955, 0.002], color=ORO, stroke_width=4)
         txt = VGroup(
@@ -625,7 +628,7 @@ class Cap08Relatividad(LeccionPro):
                   "En un sistema ligado, la masa total es menor que la suma de las masas de los componentes libres. "
                   "La diferencia, el defecto de masa, multiplicada por ce cuadrado, es la energía de enlace: la que "
                   "habría que aportar para separar las piezas.")]
-        self.cadena(pasos, size=38, centro_y=1.3)
+        self.cadena(pasos, size=38, centro_y=1.45, alto=1.95)
         t = tabla([[r"Deuterón ($p+n$)", r"$0{,}0024$ u", r"$2{,}2$ MeV", r"$\sim0{,}1~\%$"],
                    [r"Fisión de $^{235}$U", r"---", r"$\approx200$ MeV", r"$\sim0{,}09~\%$"],
                    [r"Fusión $4p\to{}^4$He (Sol)", r"---", r"$26{,}7$ MeV", r"$0{,}7~\%$"],
@@ -633,7 +636,7 @@ class Cap08Relatividad(LeccionPro):
                    [r"Calentar 1 kg de agua 100 K", r"$5\cdot10^{-12}$ kg", r"$4{,}2\cdot10^5$ J", r"inmedible"]],
                   cabeceras=["Proceso", "Defecto de masa", "Energía", r"Fracción de $mc^2$"],
                   colores=[TEXTO, TENUE, ORO, VERDE], size=25)
-        ajustar(t, ancho=12.6, alto=3.2, centro=np.array([0, -1.6, 0]))
+        ajustar(t, ancho=12.6, alto=3.1, centro=np.array([0, -1.78, 0]))
         self.decir("Y aquí están los números, que es lo que da sentido al asunto. En el deuterón, el defecto de masa "
                    "es una milésima; en la fisión del uranio, una parte en mil; en la fusión solar, siete partes en "
                    "mil. En cambio, en la combustión del carbón la fracción es de diez a la menos diez, y calentar un "
