@@ -58,8 +58,8 @@ const cuerpo = [
 <p class="lema">Respuestas paso a paso a cinco preguntas: las dos parametrizaciones básicas, por qué el radio no influye, cómo evaluar los límites, de dónde salen los límites de integración y la primitiva de ${M('$\\Log z$')}.</p></header>`,
 
   // ---------------- 1 ----------------
-  sec(1, '¿Por qué hay dos parametrizaciones características?', M(r`
-<div class="ojo"><span class="rot">Interpretación.</span> Entiendo la pregunta como «¿por qué se insiste en memorizar dos: el <b>segmento</b> y la <b>circunferencia</b>?». Al final hay una nota por si te referías a las dos formas de escribir la circunferencia (con $\cos,\sen$ o con $e^{it}$).</div>
+  sec(1, '¿Por qué las parametrizaciones que hay que saber de memoria son dos?', M(r`
+
 ${sub('a) Son las dos piezas con las que se construyen casi todos los contornos')}
 <table class="t"><tr><th>Parametrización</th><th>Describe</th></tr>
 <tr><td>$\gamma(t)=z_0+t\,(z_1-z_0),\ \ 0\le t\le1$</td><td>movimiento en <b>línea recta</b> (dirección fija)</td></tr>
@@ -74,7 +74,7 @@ ${sub('b) Corresponden a las dos formas de escribir un número complejo')}
 <li><b>Forma polar</b>, $z=r\,e^{i\theta}$: lo natural para moverse en círculo es dejar $r$ fijo y que el <b>ángulo</b> cambie. Eso es la circunferencia.</li></ul>
 ${sub('c) Hacen que las cuentas sean mínimas')}
 <p>En ambas, la derivada es muy simple: $\gamma'(t)=z_1-z_0$ es una constante y $\gamma'(t)=i\,r\,e^{it}$ es casi igual a $\gamma(t)-c$. Por eso la integral queda corta.</p>
-<p class="pie"><b>Si te referías a las dos formas de la circunferencia:</b> son la misma curva escrita de dos maneras, $x=a+r\cos t,\ y=b+r\sen t$ es idéntico a $\gamma(t)=c+r\,e^{it}$ por la fórmula de Euler. En variable compleja se prefiere $e^{it}$ porque derivar y multiplicar exponenciales es mucho más fácil que manejar productos de senos y cosenos.</p>`)),
+<p class="pie"><b>Nota:</b> la circunferencia también se escribe $x=a+r\cos t,\ y=b+r\sen t$; es la misma curva que $c+r\,e^{it}$ por la fórmula de Euler. Se prefiere $e^{it}$ porque derivar y multiplicar exponenciales es más fácil que manejar productos de senos y cosenos.</p>`)),
 
   // ---------------- 2 ----------------
   sec(2, '¿Por qué el radio desaparece y el resultado no depende de él?', M(r`
