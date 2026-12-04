@@ -78,7 +78,7 @@ ${sub('c) Hacen que las cuentas sean mínimas')}
 
   // ---------------- 2 ----------------
   sec(2, '¿Por qué el radio desaparece y el resultado no depende de él?', M(r`
-<div class="figura">${figRadios}<p class="pie-fig">El resultado es el mismo para $r_1$ y $r_2$ (rodean solo al $0$) y cambia para $r_3$ (rodea también al $2$).</p></div>
+<div class="figura">${figRadios}<p class="pie-fig">Mismo resultado con $r_1$ y $r_2$, que solo rodean al $0$. Con $r_3$ cambia, porque también rodea al $2$.</p></div>
 ${sub('a) La cuenta: el radio se cancela')}
 <p>Sobre $|z-c|=r$: $\ z-c=r\,e^{it}$ y $dz=i\,r\,e^{it}\,dt$. Entonces</p>
 $$\frac{dz}{z-c}=\frac{i\,r\,e^{it}\,dt}{r\,e^{it}}=i\,dt.$$
@@ -99,12 +99,33 @@ ${sub('d) La razón de fondo: el teorema de Cauchy')}
 
   // ---------------- 3 ----------------
   sec(3, '¿Cómo se evalúan los límites de integración?', M(r`
-${sub('a) La regla: teorema fundamental del cálculo, también para funciones complejas')}
+<p>Primero la integral concreta de la circunferencia; después la regla general que justifica cada paso.</p>
+${sub('a) La integral de la circunferencia, paso a paso')}
+<p>Calcular $\displaystyle\oint_{|z-c|=r}\frac{dz}{z-c}$.</p>
+<ol class="l">
+<li><b>De dónde salen los límites.</b> Con $\gamma(t)=c+r\,e^{it}$, el parámetro $t$ es el ángulo. Una vuelta completa en sentido antihorario empieza en el ángulo $0$ y termina en el ángulo $2\pi$. Por tanto $t$ va de $0$ a $2\pi$.
+<br>Comprobación: $\gamma(0)=c+r\,e^{0}=c+r$ y $\gamma(2\pi)=c+r\,e^{2\pi i}=c+r$. Empieza y termina en el mismo punto, como debe pasar en una curva cerrada.</li>
+<li><b>Sustituir.</b> $z-c=r\,e^{it}$ y $dz=\gamma'(t)\,dt=i\,r\,e^{it}\,dt$:
+$$\oint_{|z-c|=r}\frac{dz}{z-c}=\int_{t=0}^{t=2\pi}\frac{i\,r\,e^{it}}{r\,e^{it}}\,dt .$$
+Los límites se escriben en $t$, no en $z$: después de parametrizar, la integral es una integral real ordinaria en la variable $t$.</li>
+<li><b>Simplificar.</b> $\dfrac{i\,r\,e^{it}}{r\,e^{it}}=i$, una constante:
+$$\int_0^{2\pi}i\,dt .$$</li>
+<li><b>Primitiva.</b> La primitiva de la constante $i$ respecto a $t$ es $G(t)=i\,t$. Comprobación: $G'(t)=i$ ✓</li>
+<li><b>Evaluar en el límite superior:</b> $\;G(2\pi)=i\cdot2\pi=2\pi i$.</li>
+<li><b>Evaluar en el límite inferior:</b> $\;G(0)=i\cdot0=0$.</li>
+<li><b>Restar:</b>
+<div class="res centro">$$\oint_{|z-c|=r}\frac{dz}{z-c}=\Big[\,i\,t\,\Big]_0^{2\pi}=G(2\pi)-G(0)=2\pi i-0=2\pi i .$$</div></li></ol>
+<p><b>Con números</b> (ejemplo de la ficha de la circunferencia: $c=1+2i$, $r=3$). Los límites son los mismos, $0$ y $2\pi$, porque siguen describiendo una vuelta completa; el centro y el radio no cambian el rango del ángulo:</p>
+$$\oint_{|z-(1+2i)|=3}\frac{dz}{z-(1+2i)}=\int_0^{2\pi}\frac{3i\,e^{it}}{3\,e^{it}}\,dt=\int_0^{2\pi}i\,dt=\Big[\,i\,t\,\Big]_0^{2\pi}=2\pi i-0=2\pi i .$$
+<p><b>Si solo se recorre un arco</b>, los límites son los ángulos inicial y final del arco, y el procedimiento es idéntico. Por ejemplo, un cuarto de vuelta: $\displaystyle\int_0^{\pi/2}i\,dt=\Big[\,i\,t\,\Big]_0^{\pi/2}=\frac{\pi}{2}\,i-0=\frac{\pi}{2}\,i$.</p>
+<div class="ojo"><span class="rot">¿Por qué no evaluar en $z$, si la curva empieza y termina en el mismo punto?</span>
+Una primitiva de $\frac{1}{z-c}$ sería $\Log(z-c)$. Si se evaluara en $z$, como el punto final y el inicial coinciden, daría $\Log(r)-\Log(r)=0$, que es <b>falso</b>. El error es que $\Log(z-c)$ no es continuo a lo largo de toda la vuelta: su argumento salta $2\pi$ al cruzar el corte de rama. Ese salto es exactamente el $2\pi i$ que falta. Por eso esta integral se calcula en $t$, donde el ángulo crece sin saltos de $0$ a $2\pi$.</div>
+${sub('b) La regla: teorema fundamental del cálculo, también para funciones complejas')}
 <p>Si $g(t)=u(t)+i\,v(t)$ es una función de variable real con valores complejos y $G'(t)=g(t)$, entonces</p>
 <div class="res centro">$$\int_a^b g(t)\,dt=\Big[G(t)\Big]_a^b=G(b)-G(a).$$</div>
 <p><b>Por qué vale.</b> Por definición, $\int_a^b g\,dt=\int_a^b u\,dt+i\int_a^b v\,dt$. Si $G=U+iV$ con $U'=u$ y $V'=v$, se aplica la regla de Barrow real a cada parte:</p>
 $$\int_a^b g\,dt=\big[U(b)-U(a)\big]+i\big[V(b)-V(a)\big]=G(b)-G(a).$$
-${sub('b) Procedimiento')}
+${sub('c) Procedimiento')}
 <ol class="l"><li>Hallar una primitiva $G(t)$ del integrando.</li>
 <li>Comprobarla derivando: $G'(t)$ debe ser el integrando.</li>
 <li>Evaluar en el límite <b>superior</b>: $G(b)$.</li>
@@ -112,7 +133,7 @@ ${sub('b) Procedimiento')}
 <li>Restar $G(b)-G(a)$ y simplificar con la tabla de $e^{i\theta}$.</li></ol>
 <table class="t"><tr><th>$\theta$</th><td>$0$</td><td>$\pi/2$</td><td>$\pi$</td><td>$3\pi/2$</td><td>$2\pi$</td><td>$2\pi k$ ($k$ entero)</td></tr>
 <tr><th>$e^{i\theta}$</th><td>$1$</td><td>$i$</td><td>$-1$</td><td>$-i$</td><td>$1$</td><td>$1$</td></tr></table>
-${sub('c) Ejemplo 1: la integral de una vuelta completa')}
+${sub('d) Ejemplo 1: la integral de una vuelta completa')}
 <p>Calcular $\displaystyle\int_0^{2\pi}e^{ikt}\,dt$ con $k\neq0$ entero.</p>
 <ol class="l"><li>Primitiva: $G(t)=\dfrac{e^{ikt}}{ik}$.</li>
 <li>Comprobación: $G'(t)=\dfrac{ik\,e^{ikt}}{ik}=e^{ikt}$ ✓</li>
@@ -120,7 +141,7 @@ ${sub('c) Ejemplo 1: la integral de una vuelta completa')}
 <li>Límite inferior: $G(0)=\dfrac{e^0}{ik}=\dfrac{1}{ik}$.</li>
 <li>Resta: $G(2\pi)-G(0)=\dfrac{1}{ik}-\dfrac{1}{ik}=0$.</li></ol>
 <p>Si $k=0$, el integrando es $1$ y la integral vale $2\pi$. Este es el paso clave de la pregunta 2b, con $k=n+1$.</p>
-${sub('d) Ejemplo 2: un cuarto de vuelta, comprobado de dos formas')}
+${sub('e) Ejemplo 2: un cuarto de vuelta, comprobado de dos formas')}
 <p>Calcular $\displaystyle\int_0^{\pi/2}e^{2it}\,dt$.</p>
 <p><b>Con la primitiva compleja:</b></p>
 $$\Big[\frac{e^{2it}}{2i}\Big]_0^{\pi/2}=\frac{e^{i\pi}}{2i}-\frac{e^{0}}{2i}=\frac{-1-1}{2i}=\frac{-2}{2i}=-\frac1i=i .$$
@@ -128,7 +149,7 @@ $$\Big[\frac{e^{2it}}{2i}\Big]_0^{\pi/2}=\frac{e^{i\pi}}{2i}-\frac{e^{0}}{2i}=\f
 <p><b>Separando parte real e imaginaria:</b> $e^{2it}=\cos2t+i\sen2t$.</p>
 $$\int_0^{\pi/2}\cos2t\,dt=\Big[\tfrac{\sen2t}{2}\Big]_0^{\pi/2}=0,\qquad \int_0^{\pi/2}\sen2t\,dt=\Big[-\tfrac{\cos2t}{2}\Big]_0^{\pi/2}=\tfrac12+\tfrac12=1.$$
 <p>Total: $0+i\cdot1=i$ ✓. Las dos formas coinciden.</p>
-${sub('e) Ejemplo 3: con una primitiva en la variable z')}
+${sub('f) Ejemplo 3: con una primitiva en la variable z')}
 <p>Si $F'(z)=f(z)$, se evalúa en los <b>puntos</b> inicial y final de la curva, no en los valores de $t$:</p>
 $$\int_\gamma f(z)\,dz=F(\text{punto final})-F(\text{punto inicial}).$$
 <p>Ejemplo: $\int_\gamma z^2\,dz$ con $\gamma(t)=\cos t$, $0\le t\le\pi/2$. La curva va de $\gamma(0)=1$ a $\gamma(\pi/2)=0$:</p>
