@@ -1,0 +1,480 @@
+\documentclass[11pt]{article}
+\input{preambulo}
+\usepackage{pdflscape}
+\usetikzlibrary{positioning,shapes.misc}
+\fancyhead[L]{\small Física II -- Mapa conceptual de demostraciones}
+\fancyhead[R]{\small De Kepler a los circuitos RC}
+
+\newcommand{\nodo}[4]{%
+\subsection*{N#1.\ #2}\addcontentsline{toc}{subsection}{N#1.\ #2}
+{\small\color{gris}\textbf{Depende de:} #3\quad$\longrightarrow$\quad\textbf{Alimenta a:} #4}\par\smallskip}
+\newcommand{\silo}[3]{%
+\begin{tcolorbox}[base,colback=fondo,colframe=azul,title=Silogismo]
+\textbf{Premisa mayor.} #1\par\smallskip
+\textbf{Premisa menor.} #2\par\smallskip
+\textbf{Conclusión ($\therefore$).} #3
+\end{tcolorbox}}
+\newcommand{\demo}{\par\noindent\textbf{Demostración.}\ }
+\newcommand{\qedf}{\hfill$\blacksquare$\par}
+
+\begin{document}
+
+%======================================================================
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\color{azul}\rule{\linewidth}{1.5pt}}\\[0.5cm]
+{\Huge\bfseries Mapa conceptual de demostraciones}\\[0.3cm]
+{\Large De las leyes de Kepler a los circuitos RC}\\[0.3cm]
+{\color{azul}\rule{\linewidth}{1.5pt}}\\[1cm]
+{\large Inverso del cuadrado $\cdot$ campo $\cdot$ potencial $\cdot$ flujo y Gauss $\cdot$ energía del campo $\cdot$ densidad y distribuciones de corriente $\cdot$ ley de Ohm $\cdot$ fem de una batería $\cdot$ Kirchhoff $\cdot$ circuitos R y RC}\\[1.2cm]
+
+\begin{tcolorbox}[base,colback=fondo,colframe=azul,width=0.9\linewidth,title=Cómo leer este documento]
+\begin{enumerate}[leftmargin=*]
+\item La página siguiente es el \textbf{mapa}: 30 nodos agrupados en 7 bloques. Cada flecha significa «se usa para demostrar».
+\item Cada nodo tiene la misma estructura:
+\begin{itemize}
+\item \textbf{Silogismo}: la \emph{premisa mayor} es una ley o un resultado general ya establecido; la \emph{premisa menor} es la condición particular del caso; la \emph{conclusión} es el nuevo resultado.
+\item \textbf{Demostración}: el detalle matemático que justifica la conclusión.
+\end{itemize}
+\item Las líneas «Depende de / Alimenta a» permiten recorrer el mapa hacia atrás (¿de dónde sale esto?) o hacia adelante (¿para qué sirve?).
+\item Al final hay una \textbf{cadena resumida} de las 30 conclusiones, para repasar en 10 minutos.
+\end{enumerate}
+\end{tcolorbox}
+\vfill
+\begin{tcolorbox}[base,colback=red!3,colframe=rojo,width=0.9\linewidth,title=Nota de honestidad epistemológica]
+\small Las leyes de Kepler llevan \emph{deductivamente} a la gravitación universal: fuerza central e inverso del cuadrado. La ley de Coulomb, en cambio, \textbf{no se deduce de Kepler}: es un hecho experimental (balanza de torsión, 1785) que resulta tener la \emph{misma forma matemática}. Por eso el paso N4$\to$N5 es una \emph{analogía} sostenida por el experimento, no una deducción. Desde Coulomb en adelante todo es deductivo. Las únicas premisas nuevas que se añaden son experimentales o de modelo, y se señalan explícitamente: superposición, modelo de electrones libres, existencia de fuerzas extrañas y termodinámica de la pila.
+\end{tcolorbox}
+\end{titlepage}
+
+%======================================================================
+\begin{landscape}
+\thispagestyle{empty}
+\begin{center}
+{\Large\bfseries Mapa conceptual}\\[2pt]
+{\small Flecha negra: dependencia principal. Flecha gris: dependencia secundaria.}
+\end{center}
+\vspace{-2pt}
+\hspace*{-0.3cm}\begin{tikzpicture}[
+  n/.style={rounded corners=3pt,draw=#1!70!black,fill=#1!12,thick,text width=2.95cm,align=center,font=\scriptsize,minimum height=1.25cm,inner sep=2pt},
+  h/.style={font=\footnotesize\bfseries,text width=3.1cm,align=center},
+  a/.style={-{Stealth[length=2mm]},thick},
+  b/.style={-{Stealth[length=1.6mm]},gray!70,semithick},
+  x=3.62cm,y=-2.4cm]
+% encabezados
+\node[h,text=blue!60!black]   at (0,-0.55) {I. Inverso del cuadrado};
+\node[h,text=teal!60!black]   at (1,-0.55) {II. Campo};
+\node[h,text=violet!70!black] at (2,-0.55) {III. Potencial};
+\node[h,text=orange!70!black] at (3,-0.55) {IV. Flujo y Gauss};
+\node[h,text=red!60!black]    at (4,-0.55) {V. Energía};
+\node[h,text=green!45!black]  at (5,-0.55) {VI. Corriente};
+\node[h,text=brown!70!black]  at (6,-0.55) {VII. Circuitos};
+% columna I
+\node[n=blue] (n1) at (0,0) {\textbf{N1} Leyes de Kepler};
+\node[n=blue] (n2) at (0,1) {\textbf{N2} 2.ª ley $\Rightarrow$ fuerza central};
+\node[n=blue] (n3) at (0,2) {\textbf{N3} 1.ª ley $\Rightarrow$ $F\propto1/r^2$ (Binet)};
+\node[n=blue] (n4) at (0,3) {\textbf{N4} 3.ª ley $\Rightarrow$ $F=Gm_1m_2/r^2$};
+\node[n=blue] (n5) at (0,4) {\textbf{N5} Ley de Coulomb\\ (experimento + analogía)};
+% columna II
+\node[n=teal] (n6) at (1,0) {\textbf{N6} Campo $\vE=\vec F/q_0$; carga puntual};
+\node[n=teal] (n7) at (1,1) {\textbf{N7} Superposición; $dq=\lambda dl,\ \sigma dS,\ \rho dV$};
+\node[n=teal] (n8) at (1,2) {\textbf{N8} Campos de alambre, anillo, disco, plano};
+% columna III
+\node[n=violet] (n9)  at (2,0) {\textbf{N9} $\oint\vE\cdot d\vec l=0$ (campo conservativo)};
+\node[n=violet] (n10) at (2,1) {\textbf{N10} Potencial $\varphi$; $\vE=-\nabla\varphi$};
+\node[n=violet] (n11) at (2,2) {\textbf{N11} Potencial de distribuciones};
+% columna IV
+\node[n=orange] (n12) at (3,0) {\textbf{N12} Flujo y ángulo sólido};
+\node[n=orange] (n13) at (3,1) {\textbf{N13} Ley de Gauss (integral y diferencial)};
+\node[n=orange] (n14) at (3,2) {\textbf{N14} Esfera, cilindro, plano por Gauss};
+\node[n=orange] (n15) at (3,3) {\textbf{N15} Conductores y capacitancia};
+\node[n=orange] (n16) at (3,4) {\textbf{N16} Dieléctricos y vector $\vD$};
+% columna V
+\node[n=red] (n17) at (4,0) {\textbf{N17} Energía de un sistema de cargas};
+\node[n=red] (n18) at (4,1) {\textbf{N18} Energía del capacitor $\tfrac12QU$};
+\node[n=red] (n19) at (4,2) {\textbf{N19} Densidad de energía $\tfrac12\varepsilon E^2$};
+% columna VI
+\node[n=green] (n20) at (5,0) {\textbf{N20} Intensidad; $\vj=nq\vec v_d$};
+\node[n=green] (n21) at (5,1) {\textbf{N21} Corriente lineal, superficial y volumétrica};
+\node[n=green] (n22) at (5,2) {\textbf{N22} Ecuación de continuidad};
+\node[n=green] (n23) at (5,3) {\textbf{N23} Ohm diferencial $\vj=\sigma\vE$};
+\node[n=green] (n24) at (5,4) {\textbf{N24} Ohm integral y resistencia};
+% columna VII
+\node[n=brown] (n25) at (6,0) {\textbf{N25} Fem y Ohm generalizada};
+\node[n=brown] (n26) at (6,1) {\textbf{N26} Fem de una batería};
+\node[n=brown] (n27) at (6,2) {\textbf{N27} Reglas de Kirchhoff};
+\node[n=brown] (n28) at (6,3) {\textbf{N28} Circuitos R};
+\node[n=brown] (n29) at (6,4) {\textbf{N29} Ley de Joule--Lenz};
+\node[n=brown] (n30) at (6,5) {\textbf{N30} Circuito RC};
+% cadenas internas
+\foreach \u/\v in {n1/n2,n2/n3,n3/n4,n4/n5,n6/n7,n7/n8,n9/n10,n10/n11,n12/n13,n13/n14,n14/n15,n15/n16,n17/n18,n18/n19,n20/n21,n21/n22,n22/n23,n23/n24,n25/n26,n26/n27,n27/n28,n28/n29,n29/n30}
+  \draw[a] (\u) -- (\v);
+% enlaces principales entre bloques
+\draw[a] (n5.east) -- ++(0.22,0) |- (n6.west);
+\draw[a] (n6) -- (n9);
+\draw[a] (n9.east) -- (n12.west);
+\draw[a] (n12.east) -- (n17.west);
+\draw[a] (n17.east) -- (n20.west);
+\draw[a] (n20.east) -- (n25.west);
+\draw[a] (n24.east) to[out=0,in=180] (n28.west);
+% enlaces secundarios
+\draw[b] (n7.east) -- (n11.west);
+\draw[b] (n15.east) -- (n18.west);
+\draw[b] (n13.east) -- (n19.west);
+\draw[b] (n15.east) to[out=-10,in=180] (n30.west);
+\draw[b] (n23.east) to[out=0,in=200] (n25.west);
+\draw[b] (n22.east) -- (n27.west);
+\draw[b] (n24.east) to[out=-20,in=180] (n29.west);
+\end{tikzpicture}
+\end{landscape}
+
+\tableofcontents
+\newpage
+
+%======================================================================
+\section*{Bloque 0. Herramientas matemáticas (axiomas de cálculo)}
+\addcontentsline{toc}{section}{Bloque 0. Herramientas matemáticas}
+Se usan sin demostrar, porque son teoremas de cálculo vectorial:
+\begin{itemize}
+\item \textbf{Gradiente}: $d\varphi=\nabla\varphi\cdot d\vec l$. Si $\vec F=-\nabla U$, entonces $\int_1^2\vec F\cdot d\vec l=U_1-U_2$ no depende del camino.
+\item \textbf{Teorema de Gauss--Ostrogradski}: $\oint_S\vec A\cdot d\vec S=\int_V\nabla\cdot\vec A\,dV$.
+\item \textbf{Teorema de Stokes}: $\oint_L\vec A\cdot d\vec l=\int_S(\nabla\times\vec A)\cdot d\vec S$.
+\item \textbf{Ángulo sólido}: un elemento $dS$ visto desde una distancia $r$, con normal inclinada un ángulo $\alpha$, subtiende $d\Omega=dS\cos\alpha/r^2$; la esfera completa subtiende $4\pi$.
+\item \textbf{Coordenadas polares}: $\vec r=r\hat r$, $\vec v=\dot r\hat r+r\dot\theta\hat\theta$, $\vec a=(\ddot r-r\dot\theta^2)\hat r+\frac1r\frac{d}{dt}(r^2\dot\theta)\hat\theta$.
+\end{itemize}
+
+%======================================================================
+\section{Bloque I. La ley del inverso del cuadrado}
+
+\nodo{1}{Leyes de Kepler (premisas empíricas)}{observaciones de Tycho Brahe}{N2, N3, N4}
+\begin{enumerate}
+\item \textbf{1.ª ley (órbitas)}: cada planeta describe una elipse con el Sol en uno de sus focos: $r(\theta)=\dfrac{p}{1+e\cos\theta}$, con $p=b^2/a$.
+\item \textbf{2.ª ley (áreas)}: el radio vector barre áreas iguales en tiempos iguales: $\dfrac{dA}{dt}=$ constante.
+\item \textbf{3.ª ley (períodos)}: $\dfrac{T^2}{a^3}$ es la misma constante para todos los planetas.
+\end{enumerate}
+Son leyes \emph{empíricas}: describen el movimiento pero no lo explican. El trabajo de Newton fue deducir de ellas la fuerza.
+
+\nodo{2}{La 2.ª ley implica que la fuerza es central}{N1, cinemática polar}{N3}
+\silo{Si el momento angular de una partícula se conserva, el torque sobre ella es nulo y la fuerza es paralela al radio vector (fuerza central).}
+{La 2.ª ley de Kepler afirma que la velocidad areolar $dA/dt=\tfrac12r^2\dot\theta$ es constante.}
+{La fuerza que el Sol ejerce sobre el planeta es central: $\vec F=F(r)\,\hat r$.}
+\demo En un tiempo $dt$ el radio vector barre el triángulo $dA=\tfrac12r\,(r\,d\theta)$, así que $\dfrac{dA}{dt}=\tfrac12r^2\dot\theta$. Si es constante, $h\equiv r^2\dot\theta$ es constante y $L=mr^2\dot\theta=mh$ también. Entonces $\dfrac{d\vec L}{dt}=\vec r\times\vec F=0\Rightarrow\vec F\parallel\vec r$. Equivalentemente, la componente transversal de la aceleración es $a_\theta=\frac1r\frac{d}{dt}(r^2\dot\theta)=0$. \qedf
+
+\nodo{3}{La 1.ª ley implica el inverso del cuadrado (fórmula de Binet)}{N1, N2}{N4}
+\silo{Para una fuerza central con $h=r^2\dot\theta$ constante, la aceleración radial es $a_r=-h^2u^2\left(\dfrac{d^2u}{d\theta^2}+u\right)$, con $u=1/r$ (fórmula de Binet).}
+{La 1.ª ley afirma que la órbita es una cónica: $u=\dfrac{1+e\cos\theta}{p}$.}
+{$a_r=-\dfrac{h^2}{p}\dfrac1{r^2}$: la fuerza es atractiva e inversamente proporcional al cuadrado de la distancia.}
+\demo \emph{Fórmula de Binet.} Con $r=1/u$ y $\dot\theta=hu^2$:
+\[
+\dot r=-\frac{1}{u^2}\frac{du}{d\theta}\dot\theta=-h\frac{du}{d\theta},\qquad
+\ddot r=-h\frac{d^2u}{d\theta^2}\dot\theta=-h^2u^2\frac{d^2u}{d\theta^2},\qquad r\dot\theta^2=\frac1u h^2u^4=h^2u^3.
+\]
+Por lo tanto $a_r=\ddot r-r\dot\theta^2=-h^2u^2\big(u''+u\big)$.
+
+\emph{Aplicación.} $u''=-\dfrac{e\cos\theta}{p}$, así que $u''+u=\dfrac1p$, que es constante. Entonces $a_r=-\dfrac{h^2}{p}u^2=-\dfrac{h^2/p}{r^2}$. El signo menos indica que la fuerza apunta hacia el Sol. \qedf
+
+\nodo{4}{La 3.ª ley implica la gravitación universal}{N1, N3, 3.ª ley de Newton}{N5 (por analogía)}
+\silo{La aceleración de cada planeta es $a_r=-K/r^2$ con $K=h^2/p$ (N3).}
+{La 3.ª ley de Kepler dice que $T^2/a^3$ es igual para todos los planetas, y la 3.ª ley de Newton exige que la fuerza sea simétrica en las dos masas.}
+{$K$ es la misma constante para todos los planetas y es proporcional a la masa del Sol: $\vec F=-G\dfrac{Mm}{r^2}\hat r$.}
+\demo El área de la elipse es $\pi ab$ y se barre a ritmo $h/2$, así que $T=2\pi ab/h$. Con $p=b^2/a$:
+\[
+K=\frac{h^2}{p}=\frac{4\pi^2a^2b^2}{T^2}\cdot\frac{a}{b^2}=4\pi^2\frac{a^3}{T^2}=\text{constante (3.ª ley de Kepler)}.
+\]
+La fuerza es $F=mK/r^2\propto m$. Por acción y reacción, el planeta tira del Sol con la misma fuerza, que debe ser $\propto M$. Por lo tanto $F=G\,Mm/r^2$. \qedf
+
+\nodo{5}{Ley de Coulomb}{experimento (balanza de torsión); analogía formal con N4}{N6, N9, N12}
+\silo{Una fuerza central, inversamente proporcional al cuadrado de la distancia y proporcional al producto de dos «cargas» tiene la forma $\vec F=C\,\dfrac{s_1s_2}{r^2}\hat r$. Todo lo que se demuestre para una fuerza así (conservatividad, teorema de Gauss, teorema de las capas) depende \emph{solo de esa forma}.}
+{Experimentalmente (Coulomb, 1785, y pruebas modernas del exponente 2 con altísima precisión), la fuerza entre cargas eléctricas en reposo tiene exactamente esa forma, con signo que permite repulsión.}
+{$\boxed{\vec F_{12}=k\dfrac{q_1q_2}{r^2}\hat r_{12},\quad k=\dfrac{1}{4\pi\varepsilon_0}=8.99\times10^9\uu{N\,m^2/C^2}}$. Todos los teoremas de la gravitación son válidos en electrostática.}
+\begin{alerta}[Importante]
+Este paso es \emph{inductivo} (experimental), no deductivo. Diferencias con la gravedad: existen cargas de los dos signos, las de igual signo se repelen y la fuerza eléctrica es unas $10^{36}$ veces más intensa que la gravitatoria entre dos protones.
+\end{alerta}
+
+%======================================================================
+\section{Bloque II. Campo eléctrico}
+
+\nodo{6}{Campo eléctrico de una carga puntual}{N5}{N7, N9, N12, N20, N23}
+\silo{La fuerza sobre una carga de prueba $q_0$ es proporcional a $q_0$ (N5).}
+{Se define $\vE=\vec F/q_0$, una propiedad del espacio que no depende de la carga de prueba.}
+{$\boxed{\vE(\vec r)=k\dfrac{q}{r^2}\hat r}$, con unidades $\mathrm{N/C}=\mathrm{V/m}$.}
+\demo Por N5, $\vec F=k\dfrac{qq_0}{r^2}\hat r$. Al dividir por $q_0$, el cociente solo depende de la fuente $q$ y de la posición. \qedf
+
+\nodo{7}{Superposición y distribuciones continuas de carga}{N6; superposición (experimental)}{N8, N11, N13, N17}
+\silo{Las fuerzas de Coulomb de varias cargas se suman vectorialmente (principio de superposición, verificado experimentalmente).}
+{Una distribución continua se divide en elementos $dq$ que se comportan como cargas puntuales: $dq=\lambda\,dl$ (curva), $dq=\sigma\,dS$ (superficie), $dq=\rho\,dV$ (volumen).}
+{$\boxed{\vE(\vec r)=k\displaystyle\int\frac{dq\,(\vec r-\vec r\,')}{|\vec r-\vec r\,'|^3}}$}
+\demo Para $N$ cargas: $\vE=\sum_ik\,q_i(\vec r-\vec r_i)/|\vec r-\vec r_i|^3$. Al hacer el paso al límite de la suma a la integral, $q_i\to dq$.
+
+\textbf{Distribución homogénea} (densidad constante): $\lambda=Q/L$, $\sigma=Q/S$, $\rho=Q/V$; la densidad sale de la integral y el problema se reduce a geometría. \qedf
+
+\nodo{8}{Campos de distribuciones homogéneas en curva y superficie}{N7}{N14 (comprobación), N11}
+\silo{$\vE=k\int dq\,\hat r/r^2$ (N7), y las componentes que se anulan por simetría no hace falta integrarlas.}
+{Distribuciones homogéneas con simetría: alambre recto, anillo y disco.}
+{Los resultados de la tabla siguiente.}
+\demo
+\textbf{(a) Alambre recto} de $x_1$ a $x_2$ sobre el eje $x$, con densidad $\lambda$; punto $P=(0,a)$. El vector desde el elemento hasta $P$ es $(-x,a)$:
+\[
+E_y=k\lambda a\!\int_{x_1}^{x_2}\!\frac{dx}{(x^2+a^2)^{3/2}}=\frac{k\lambda}{a}(\sin\theta_2-\sin\theta_1),\qquad
+E_x=-k\lambda\!\int_{x_1}^{x_2}\!\frac{x\,dx}{(x^2+a^2)^{3/2}}=\frac{k\lambda}{a}(\cos\theta_2-\cos\theta_1),
+\]
+con $\sin\theta=x/\sqrt{x^2+a^2}$ y $\cos\theta=a/\sqrt{x^2+a^2}$. \textbf{Alambre infinito} ($\theta_1=-\pi/2$, $\theta_2=\pi/2$): $E=\dfrac{2k\lambda}{a}=\dfrac{\lambda}{2\pi\varepsilon_0a}$.
+
+\textbf{(b) Anillo} de radio $R$ y carga $Q$, en un punto del eje a distancia $y$: las componentes perpendiculares se cancelan por pares y solo queda $dE_y=k\,dq\cos\beta/(R^2+y^2)$ con $\cos\beta=y/\sqrt{R^2+y^2}$:
+\[
+E_y=\frac{kQy}{(R^2+y^2)^{3/2}}.
+\]
+\textbf{(c) Disco} de radio $R$ y densidad $\sigma$: se suman anillos de radio $s$ con $dq=\sigma\,2\pi s\,ds$:
+\[
+E_y=2\pi k\sigma y\int_0^R\frac{s\,ds}{(s^2+y^2)^{3/2}}=\frac{\sigma}{2\varepsilon_0}\Big(1-\frac{y}{\sqrt{R^2+y^2}}\Big)\ \xrightarrow{R\to\infty}\ \boxed{\frac{\sigma}{2\varepsilon_0}}\ (\text{plano infinito}).
+\]
+\textbf{(d) Volumen}: la esfera homogénea se puede integrar directamente (teorema de las capas de Newton), pero Gauss (N14) lo hace en tres líneas. \qedf
+
+%======================================================================
+\section{Bloque III. Potencial}
+
+\nodo{9}{El campo electrostático es conservativo}{N5, N6, N7}{N10, N15, N25, N27}
+\silo{Una fuerza central que depende solo de $r$ es conservativa: su trabajo depende solo de los puntos inicial y final.}
+{El campo de una carga puntual es central y depende solo de $r$ (N6), y el de cualquier distribución es una suma de ellos (N7).}
+{$\boxed{\oint_L\vE\cdot d\vec l=0}$ para todo lazo $L$; equivalentemente, $\nabla\times\vE=0$. Es el segundo teorema electrostático fundamental.}
+\demo Para una carga puntual, $\vE\cdot d\vec l=k\dfrac{q}{r^2}\hat r\cdot d\vec l=k\dfrac{q}{r^2}dr$, que es la diferencial exacta de $-kq/r$. Entonces
+\[
+\int_1^2\vE\cdot d\vec l=kq\Big(\frac1{r_1}-\frac1{r_2}\Big),
+\]
+que solo depende de los extremos; en un lazo cerrado, $r_1=r_2$ y la integral vale $0$. Por superposición vale para cualquier distribución. Por Stokes, si $\int_S(\nabla\times\vE)\cdot d\vec S=0$ para toda superficie, entonces $\nabla\times\vE=0$. \qedf
+
+\nodo{10}{Potencial eléctrico y $\vE=-\nabla\varphi$}{N9}{N11, N15, N17, N25}
+\silo{Si la circulación de un campo es nula, existe una función escalar cuyo gradiente cambiado de signo es el campo (N9 y Bloque 0).}
+{Se define $\varphi(P)=\displaystyle\int_P^{\infty}\vE\cdot d\vec l$: el trabajo por unidad de carga para llevar una carga desde $P$ hasta el infinito.}
+{$\boxed{\varphi=k\dfrac{q}{r}}$ para una carga puntual; $\boxed{\vE=-\nabla\varphi}$; y $\varphi_1-\varphi_2=\displaystyle\int_1^2\vE\cdot d\vec l$.}
+\demo $\varphi(r)=\int_r^\infty kq\,dr'/r'^2=kq/r$. La definición no es ambigua porque, por N9, no depende del camino. Además $d\varphi=-\vE\cdot d\vec l$ y $d\varphi=\nabla\varphi\cdot d\vec l$, así que $\vE=-\nabla\varphi$. Interpretación energética: la energía potencial de $q_0$ en $P$ es $q_0\varphi(P)$. \qedf
+
+\nodo{11}{Potencial de distribuciones continuas}{N7, N10}{N14, N15, N17}
+\silo{$\varphi$ es un escalar y cumple el principio de superposición: $\varphi=k\int dq/|\vec r-\vec r\,'|$.}
+{Distribuciones homogéneas: anillo, disco y alambre.}
+{Del valor de $\varphi$ se obtiene $\vE=-\nabla\varphi$ derivando, sin necesidad de sumar vectores.}
+\demo
+\textbf{Anillo}: todos los $dq$ están a la misma distancia del punto, así que $\varphi=\dfrac{kQ}{\sqrt{R^2+y^2}}$ y $E_y=-\dfrac{d\varphi}{dy}=\dfrac{kQy}{(R^2+y^2)^{3/2}}$, que coincide con N8(b) \checkmark.
+
+\textbf{Disco}: $\varphi=2\pi k\sigma\displaystyle\int_0^R\frac{s\,ds}{\sqrt{s^2+y^2}}=\frac{\sigma}{2\varepsilon_0}\big(\sqrt{R^2+y^2}-y\big)$ y $E_y=-\dfrac{d\varphi}{dy}=\dfrac{\sigma}{2\varepsilon_0}\Big(1-\dfrac{y}{\sqrt{R^2+y^2}}\Big)$, que coincide con N8(c) \checkmark.
+
+\textbf{Alambre finito}: $\varphi=k\lambda\displaystyle\int_{x_1}^{x_2}\frac{dx}{\sqrt{x^2+a^2}}=k\lambda\ln\frac{x_2+\sqrt{x_2^2+a^2}}{x_1+\sqrt{x_1^2+a^2}}$.
+
+\textbf{Alambre infinito}: la integral diverge, porque la carga llega hasta el infinito y la referencia $\varphi(\infty)=0$ deja de servir. Solo tienen sentido las diferencias: $\varphi(a)-\varphi(b)=\int_a^b\frac{\lambda}{2\pi\varepsilon_0r}dr=\frac{\lambda}{2\pi\varepsilon_0}\ln\frac ba$. \qedf
+
+%======================================================================
+\section{Bloque IV. Flujo y ley de Gauss}
+
+\nodo{12}{Flujo del campo eléctrico de una carga puntual y ángulo sólido}{N6, Bloque 0}{N13}
+\silo{El flujo a través de un elemento es $d\Phi=\vE\cdot d\vec S=E\,dS\cos\alpha$.}
+{Para una carga puntual, $E=kq/r^2$ y $dS\cos\alpha/r^2=d\Omega$ es el ángulo sólido.}
+{$\boxed{d\Phi=kq\,d\Omega}$: el flujo a través de un elemento depende solo del ángulo sólido con que se ve desde la carga, no de la distancia ni de la orientación.}
+\demo $d\Phi=k\dfrac{q}{r^2}dS\cos\alpha=kq\dfrac{dS\cos\alpha}{r^2}=kq\,d\Omega$. La clave es que el factor $1/r^2$ del campo se compensa exactamente con el $r^2$ del área: esto ocurre \emph{solo} porque la ley es del inverso del cuadrado (N3, N5). \qedf
+
+\nodo{13}{Ley de Gauss}{N7, N12}{N14, N15, N16, N19, N22}
+\silo{$d\Phi=kq\,d\Omega$ (N12) y los campos se superponen (N7).}
+{Una superficie cerrada $S$ subtiende $4\pi$ desde un punto interior, y desde un punto exterior cada cono elemental la corta un número par de veces, con flujos de signos opuestos.}
+{$\boxed{\oint_S\vE\cdot d\vec S=\dfrac{Q_{\text{int}}}{\varepsilon_0}}$ (forma integral) y $\boxed{\nabla\cdot\vE=\dfrac{\rho}{\varepsilon_0}}$ (forma diferencial).}
+\demo \emph{Carga interior}: $\oint d\Phi=kq\oint d\Omega=kq\,4\pi=q/\varepsilon_0$. \emph{Carga exterior}: en cada cono que sale de $q$, la superficie se cruza al entrar (flujo $-kq\,d\Omega$) y al salir ($+kq\,d\Omega$), así que el total es $0$. \emph{Varias cargas}: por superposición se suman y solo cuentan las interiores.
+
+\emph{Forma diferencial}: $\oint\vE\cdot d\vec S=\int_V\nabla\cdot\vE\,dV$ (Gauss--Ostrogradski) y $Q_{\text{int}}=\int_V\rho\,dV$. Como esto vale para todo volumen, los integrandos son iguales. \qedf
+
+\nodo{14}{Aplicaciones con distribuciones homogéneas en volumen, curva y superficie}{N13}{N15, N18}
+\silo{Si la simetría hace $E$ constante y normal sobre una superficie gaussiana, entonces $\oint\vE\cdot d\vec S=E\cdot(\text{área})$.}
+{Esfera de densidad volumétrica $\rho$ homogénea; línea infinita $\lambda$; plano infinito $\sigma$.}
+{Los campos de la tabla (que coinciden con N8 donde ambos métodos se aplican).}
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Distribución & Superficie gaussiana & Ecuación & Campo\\
+\midrule
+Esfera $\rho$, radio $R$, $r<R$ & esfera de radio $r$ & $E4\pi r^2=\rho\frac43\pi r^3/\varepsilon_0$ & $E=\dfrac{\rho r}{3\varepsilon_0}$\\
+Esfera, $r>R$ & esfera de radio $r$ & $E4\pi r^2=Q/\varepsilon_0$ & $E=\dfrac{Q}{4\pi\varepsilon_0r^2}$\\
+Línea infinita $\lambda$ & cilindro $r$, altura $h$ & $E2\pi rh=\lambda h/\varepsilon_0$ & $E=\dfrac{\lambda}{2\pi\varepsilon_0r}$\\
+Plano infinito $\sigma$ & cilindro que lo atraviesa & $2EA=\sigma A/\varepsilon_0$ & $E=\dfrac{\sigma}{2\varepsilon_0}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Comprobación}: la línea y el plano coinciden con N8(a) y N8(c) \checkmark. Fuera de la esfera, el campo es como si toda la carga estuviera en el centro (teorema de las capas de Newton, aquí en tres líneas). \qedf
+
+\nodo{15}{Conductores en equilibrio y capacitancia}{N9, N10, N13, N14}{N16, N18, N30}
+\silo{En un conductor, las cargas libres se mueven mientras actúe sobre ellas un campo.}
+{En equilibrio electrostático las cargas están en reposo.}
+{(i) $\vE=0$ dentro del conductor; (ii) por Gauss, $\rho=0$ dentro y la carga está en la superficie; (iii) el conductor es equipotencial; (iv) justo afuera, $E=\sigma/\varepsilon_0$, perpendicular a la superficie. Para dos conductores con cargas $\pm Q$, $Q\propto U$ y se define $C=Q/U$.}
+\demo (iv): con un cilindro gaussiano que atraviesa la superficie, $EA=\sigma A/\varepsilon_0$; la componente tangencial es nula por N9 (un rectángulo que cruza la superficie). Proporcionalidad: si se duplican las cargas, por superposición se duplica $\vE$ en todas partes y también $U=\int\vE\cdot d\vec l$; por lo tanto $C=Q/U$ depende solo de la geometría.
+
+\textbf{Capacitores} (Gauss más $U=\int E\,dr$):
+\begin{gather*}
+\text{plano: }E=\frac{\sigma}{\varepsilon_0}\Rightarrow C=\frac{\varepsilon_0S}{d};\qquad
+\text{cilíndrico: }U=\frac{Q}{2\pi\varepsilon_0H}\ln\frac{R_2}{R_1}\Rightarrow C=\frac{2\pi\varepsilon_0H}{\ln(R_2/R_1)};\\
+\text{esférico: }U=\frac{Q}{4\pi\varepsilon_0}\Big(\frac1{R_1}-\frac1{R_2}\Big)\Rightarrow C=\frac{4\pi\varepsilon_0R_1R_2}{R_2-R_1}.
+\end{gather*}
+\qedf
+
+\nodo{16}{Dieléctricos y vector de inducción $\vD$}{N13, N15}{N18, N19}
+\silo{La ley de Gauss vale para \emph{todas} las cargas: $\varepsilon_0\nabla\cdot\vE=\rho_{\text{libre}}+\rho_{\text{pol}}$.}
+{En un dieléctrico polarizado, con polarización $\vec P$, aparece la carga ligada $\rho_{\text{pol}}=-\nabla\cdot\vec P$; en un medio lineal e isótropo, $\vec P=\varepsilon_0\chi\vE$.}
+{$\boxed{\nabla\cdot\vD=\rho_{\text{libre}},\ \oint\vD\cdot d\vec S=q_{\text{libre}}}$, con $\vD=\varepsilon_0\vE+\vec P=\varepsilon\vE$ y $\varepsilon=\varepsilon_0(1+\chi)=K\varepsilon_0$.}
+\demo Al sustituir, $\nabla\cdot(\varepsilon_0\vE+\vec P)=\rho_{\text{libre}}$. \emph{Consecuencia}: en un dieléctrico homogéneo e infinito, una carga puntual crea $E=q/(4\pi\varepsilon r^2)$, es decir, la ley de Coulomb con $\varepsilon_0\to\varepsilon$, y todas las capacitancias de N15 se multiplican por $K$. \emph{Matiz}: si el dieléctrico no llena todo el espacio, el simple reemplazo $\varepsilon_0\to\varepsilon$ no es exacto y hay que trabajar con $\vD$ y las condiciones de frontera. \qedf
+
+%======================================================================
+\section{Bloque V. Energía del campo}
+
+\nodo{17}{Energía de un sistema de cargas}{N5, N7, N10}{N18, N19}
+\silo{Traer $q_j$ desde el infinito hasta un punto donde las cargas ya presentes crean el potencial $\varphi$ cuesta $q_j\varphi$ (N10).}
+{Se reúnen las cargas una a una; cada pareja $(i,j)$ interviene una sola vez.}
+{$\boxed{W=\sum_{i<j}k\frac{q_iq_j}{r_{ij}}=\frac12\sum_iq_i\varphi_i}$ y, para una distribución continua, $W=\tfrac12\int\varphi\,dq$.}
+\demo $W=\sum_j q_j\sum_{i<j}kq_i/r_{ij}$. En la doble suma simétrica cada pareja aparece dos veces, de ahí el factor $\tfrac12$. Aquí $\varphi_i$ es el potencial en $q_i$ creado por las demás cargas. \qedf
+
+\nodo{18}{Energía del capacitor}{N15, N17}{N19, N30}
+\silo{$W=\tfrac12\int\varphi\,dq$ (N17).}
+{Las armaduras son equipotenciales, a $\varphi_\pm$, con cargas $\pm Q$ (N15).}
+{$\boxed{W=\tfrac12QU=\tfrac12CU^2=\dfrac{Q^2}{2C}}$.}
+\demo $W=\tfrac12[\varphi_+Q+\varphi_-(-Q)]=\tfrac12Q(\varphi_+-\varphi_-)$.
+
+\emph{Camino alternativo (trabajo de carga)}: trasladar $dq$ contra la tensión $u=q/C$ cuesta $dW=(q/C)\,dq$, y $\int_0^Q=Q^2/2C$.
+
+\emph{Camino alternativo (fuerza entre placas)}: cada placa siente solo el campo de la otra, $\sigma/2\varepsilon_0$, así que $F=Q^2/(2\varepsilon_0S)$; separarlas de $0$ a $d$ cuesta $Fd=Q^2/2C$. Los tres caminos coinciden. \qedf
+
+\nodo{19}{Densidad de energía del campo eléctrico}{N13, N16, N17, N18}{N29 (comparación con disipación)}
+\silo{$W=\tfrac12\int\rho\varphi\,dV$ (N17) y $\rho=\varepsilon_0\nabla\cdot\vE$ (N13).}
+{Las cargas ocupan una región acotada, así que en el infinito $\varphi\sim1/r$ y $E\sim1/r^2$.}
+{$\boxed{W=\int\tfrac12\varepsilon_0E^2\,dV}$: la energía se localiza en el campo, con densidad $w_e=\tfrac12\varepsilon_0E^2$ (en un dieléctrico lineal, $\tfrac12\vE\cdot\vD$).}
+\demo Con $\nabla\cdot(\varphi\vE)=\varphi\nabla\cdot\vE+\vE\cdot\nabla\varphi$ y $\nabla\varphi=-\vE$:
+\[
+W=\frac{\varepsilon_0}{2}\int\varphi\nabla\cdot\vE\,dV=\frac{\varepsilon_0}{2}\oint_{S_\infty}\varphi\vE\cdot d\vec S+\frac{\varepsilon_0}{2}\int E^2dV.
+\]
+La integral de superficie va como $\frac1r\cdot\frac1{r^2}\cdot r^2\to0$. \emph{Comprobación} con el capacitor plano: $\tfrac12\varepsilon_0E^2\cdot Sd=\tfrac12\frac{\varepsilon_0S}{d}(Ed)^2=\tfrac12CU^2$ \checkmark. \qedf
+
+%======================================================================
+\section{Bloque VI. Corriente eléctrica}
+
+\nodo{20}{Intensidad y vector densidad de corriente}{N6 (el campo pone en movimiento las cargas)}{N21, N22, N23, N25}
+\silo{La corriente a través de una superficie es la carga que la cruza por unidad de tiempo: $I=dq/dt$.}
+{Hay $n$ portadores por unidad de volumen, de carga $q$, que derivan con velocidad media $\vec v_d$.}
+{$\boxed{\vj=nq\vec v_d=\rho_{\text{móvil}}\vec v_d}$ y $\boxed{I=\int_S\vj\cdot d\vec S}$.}
+\demo En un tiempo $dt$ cruzan $d\vec S$ los portadores contenidos en el prisma de base $dS$ y arista $\vec v_d\,dt$, de volumen $\vec v_d\cdot d\vec S\,dt$. Por lo tanto $dq=nq\,\vec v_d\cdot d\vec S\,dt$, así que $dI=nq\vec v_d\cdot d\vec S\equiv\vj\cdot d\vec S$. \qedf
+
+\nodo{21}{Distribuciones de corriente: lineal, superficial y volumétrica}{N20, N7 (mismo esquema que $\lambda,\sigma,\rho$)}{N22, N24; en el bloque siguiente: Biot--Savart y Ampère}
+\silo{Una carga distribuida con densidad $\lambda$, $\sigma$ o $\rho$ que se mueve con velocidad $\vec v$ transporta corriente (N20).}
+{Según la geometría del conductor, la carga se mueve a lo largo de una curva (hilo), de una superficie (lámina o cascarón) o de un volumen.}
+{Corriente \emph{lineal} $I=\lambda v$ (A); densidad \emph{superficial} de corriente $\vec K=\sigma\vec v$ (A/m), con $dI=K\,dl_\perp$; densidad \emph{volumétrica} $\vj=\rho\vec v$ (A/m$^2$), con $dI=\vj\cdot d\vec S$. Los elementos de corriente son equivalentes: $\boxed{I\,d\vec l\leftrightarrow\vec K\,dS\leftrightarrow\vj\,dV}$.}
+\demo
+\emph{Lineal}: en $dt$ pasa por un punto del hilo el tramo $v\,dt$, con carga $\lambda v\,dt$, así que $I=\lambda v$.
+\emph{Superficial}: por un segmento $dl_\perp$ trazado sobre la lámina, perpendicular a $\vec v$, pasa en $dt$ la carga de la franja $dl_\perp\cdot v\,dt$, es decir, $\sigma v\,dl_\perp\,dt$. Por lo tanto $dI=K\,dl_\perp$ con $K=\sigma v$.
+\emph{Volumétrica}: N20.
+\emph{Equivalencia}: en un hilo de sección $A$, $\vj\,dV=\vj A\,dl=I\,d\vec l$; en una lámina de espesor $t\to0$, $\vj\,dV=(\vj t)\,dS=\vec K\,dS$.
+
+\textbf{Distribuciones homogéneas}:
+\begin{itemize}
+\item Cilindro macizo de radio $a$: $j=\dfrac{I}{\pi a^2}$.
+\item Cascarón cilíndrico delgado de radio $a$: $K=\dfrac{I}{2\pi a}$.
+\item Lámina plana de ancho $w$: $K=\dfrac Iw$.
+\item Hilo: $I$ uniforme a lo largo del hilo, por continuidad.
+\end{itemize}
+\textbf{Distribución no homogénea en volumen} (ejemplo): $j(r)=j_0r/a$ en un alambre de radio $a$, entonces $I=\int_0^aj_0\frac ra\,2\pi r\,dr=\frac23\pi a^2j_0$. \qedf
+
+\nodo{22}{Ecuación de continuidad}{N13 (Gauss--Ostrogradski), N20; conservación de la carga}{N27}
+\silo{La carga eléctrica se conserva: lo que sale por una superficie cerrada es lo que pierde su interior.}
+{La corriente que sale por $S$ es $\oint\vj\cdot d\vec S$ (N20).}
+{$\boxed{\oint\vj\cdot d\vec S=-\dfrac{dq}{dt},\quad\nabla\cdot\vj=-\dfrac{\partial\rho}{\partial t}}$. En régimen estacionario, $\nabla\cdot\vj=0$.}
+\demo Con $q=\int\rho\,dV$ y el teorema de Gauss--Ostrogradski, $\int_V(\nabla\cdot\vj+\partial_t\rho)dV=0$ para todo volumen $V$. \qedf
+
+\nodo{23}{Ley de Ohm en forma diferencial}{N6, N20; modelo clásico de electrones libres}{N24, N25, N29}
+\silo{Entre choques, un electrón se acelera con $\vec a=-e\vE/m$ (N6 más la 2.ª ley de Newton); en cada choque pierde la velocidad dirigida.}
+{El tiempo medio entre choques, $\tau$, no depende de $E$ (hipótesis del modelo).}
+{$\boxed{\vj=\sigma\vE}$, con $\sigma=\dfrac{ne^2\tau}{m}=\dfrac1\rho$.}
+\demo $\vec v_d=-\dfrac{e\tau}{m}\vE$, así que $\vj=-ne\vec v_d=\dfrac{ne^2\tau}{m}\vE$. (Con tiempo libre fijo resulta $\sigma=ne^2\tau/2m$: cambia el factor, no la ley.) \qedf
+
+\nodo{24}{Ley de Ohm integral y resistencia}{N9, N21, N23}{N28, N29}
+\silo{$\vj=\sigma\vE$ (N23), $I=\int\vj\cdot d\vec S$ (N20) y $U=\int\vE\cdot d\vec l$ (N10).}
+{Conductor de longitud $L$ y sección $A$, o de geometría arbitraria entre dos electrodos equipotenciales.}
+{$\boxed{I=\dfrac UR},\ \boxed{R=\displaystyle\int\frac{\rho\,dl}{A}}$, que para un conductor homogéneo y de sección constante es $R=\rho L/A$.}
+\demo Cilindro: $E=U/L$, $I=\sigma AU/L$. Geometría variable: las rebanadas están en serie, $dR=\rho\,dl/A(l)$. Ejemplos: esferas concéntricas, $R=\frac{\rho}{4\pi}\big(\frac1{R_1}-\frac1{R_2}\big)$; cilindros coaxiales, $R=\frac{\rho}{2\pi H}\ln\frac{R_2}{R_1}$. \qedf
+
+%======================================================================
+\section{Bloque VII. Circuitos}
+
+\nodo{25}{Fuerza electromotriz y ley de Ohm generalizada}{N9, N23}{N26, N27}
+\silo{En un circuito cerrado con corriente estacionaria se disipa energía (N29), pero $\oint\vE\cdot d\vec l=0$ (N9): el campo electrostático solo no puede mantener la corriente.}
+{Dentro de las fuentes actúan fuerzas extrañas (no electrostáticas), descritas por el campo $\vE^*$.}
+{$\boxed{\vj=\sigma(\vE+\vE^*)}$, $\boxed{\fem=\oint\vE^*\cdot d\vec l}$ y, para un tramo, $\boxed{IR_{12}=\varphi_1-\varphi_2+\fem_{12}}$.}
+\demo \emph{Imposibilidad sin fem}: si solo actuara $\vE$, al recorrer una línea de corriente $\oint\vE\cdot d\vec l=\oint\rho j\,dl>0$, en contradicción con N9. \emph{Tramo}: se despeja $\vE+\vE^*=\rho\vj$ y se integra de 1 a 2 con $j=I/A$: $(\varphi_1-\varphi_2)+\fem_{12}=I\int\rho\,dl/A=IR_{12}$. \qedf
+
+\nodo{26}{La fem de una batería}{N25; termodinámica de la reacción química}{N27, N28, N30}
+\silo{La fem es el trabajo de las fuerzas extrañas por unidad de carga (N25). En una pila, ese trabajo lo suministra la reacción química.}
+{En la reacción (por ejemplo, $\mathrm{Zn+Cu^{2+}\to Zn^{2+}+Cu}$) se transfieren $z$ electrones por cada unidad de reacción, y la energía libre máxima convertible en trabajo eléctrico es $-\Delta G$ por mol.}
+{$\boxed{\fem=-\dfrac{\Delta G}{zF}}$, con $F=N_Ae=96\,485\uu{C/mol}$ (constante de Faraday). Pila de Daniell: $\Delta G^\circ\approx-212\uu{kJ/mol}$ y $z=2$, así que $\fem\approx1.10\uu V$. Modelo de pila real: $\boxed{U=\fem-Ir}$.}
+\demo \emph{Fem química}: por cada mol de reacción pasan $zN_A$ electrones, es decir, la carga $zF$. El trabajo eléctrico es $\fem\cdot zF$, y en condiciones reversibles (corriente $\to0$) es igual a la energía libre liberada, $-\Delta G$. \emph{Matiz}: esta es la fem de equilibrio (pila abierta); depende de las concentraciones (ecuación de Nernst) y de la temperatura.
+
+\emph{Pila real}: el electrolito y los electrodos tienen resistencia $r$. Aplicando N25 al interior de la pila (de $-$ a $+$, con corriente $I$ saliendo por el borne $+$): $Ir=\varphi_--\varphi_++\fem$, de donde $U=\varphi_+-\varphi_-=\fem-Ir$. \emph{Balance}: $\fem I=UI+I^2r$; la potencia química se reparte entre el circuito externo y el calentamiento interno. \qedf
+
+\nodo{27}{Reglas de Kirchhoff}{N22, N25}{N28, N30}
+\silo{Conservación de la carga en régimen estacionario (N22) y ley de Ohm para un tramo no homogéneo (N25).}
+{Un circuito formado por nodos y ramas filiformes.}
+{\textbf{Nodos}: $\sum I_k=0$. \textbf{Mallas}: $\sum I_kR_k=\sum\fem_k$.}
+\demo \emph{Nodos}: una superficie que encierra el nodo solo la cortan los cables, así que $\oint\vj\cdot d\vec S=\sum(\pm I_k)=0$. \emph{Mallas}: se suma $I_kR_k=\varphi_k-\varphi_{k+1}+\fem_k$ a lo largo de un lazo cerrado; las diferencias de potencial se cancelan en cadena (telescopio), lo que es otra forma de N9. \qedf
+
+\nodo{28}{Circuitos de resistencias}{N24, N27}{N29, N30}
+\silo{Reglas de Kirchhoff (N27) y ley de Ohm $U=IR$ (N24).}
+{Resistencias en serie (misma $I$), en paralelo (misma $U$), en triángulo o en puente.}
+{$R_s=\sum R_k$; $\dfrac1{R_p}=\sum\dfrac1{R_k}$ con $R_p<R_{\min}$; condición de equilibrio del puente, $R_1R_4=R_2R_3$; transformación triángulo--estrella, $R_a=\dfrac{R_{ab}R_{ca}}{\Sigma}$.}
+\demo \emph{Serie}: $U=\sum IR_k=I\sum R_k$. \emph{Paralelo}: $I=\sum U/R_k$. \emph{$R_p<R_{\min}$}: $\frac1{R_p}=\frac1{R_{\min}}+(\text{términos}>0)$. Para dos resistencias, $R_1-\frac{R_1R_2}{R_1+R_2}=\frac{R_1^2}{R_1+R_2}>0$. \emph{Puente}: con $I_G=0$, $\varphi_c=\varphi_d$, así que $I_1R_1=I_3R_3$ e $I_1R_2=I_3R_4$; al dividir, $R_1/R_2=R_3/R_4$. \emph{Triángulo--estrella}: se igualan las tres resistencias entre parejas de terminales y se resuelve el sistema. \qedf
+
+\nodo{29}{Ley de Joule--Lenz}{N23, N24, N19}{N30}
+\silo{Al mover $dq$ a través de una diferencia de potencial $U$, el campo realiza el trabajo $U\,dq$ (N10).}
+{En un conductor fijo, sin reacciones químicas y con corriente estacionaria, la energía cinética de los portadores no aumenta: el trabajo pasa a la red en los choques.}
+{$\boxed{P=UI=I^2R=U^2/R}$ y, en forma local, $\boxed{w=\vj\cdot\vE=\sigma E^2=\rho j^2}$.}
+\demo Integral: $dW=U\,dq=UI\,dt$. Local: en un cilindro elemental, $dP=dI^2\,dR=(j\,dS)^2\rho\,dl/dS=\rho j^2\,dV$. Desde el modelo de N23: la energía cedida por choque es $\tfrac12mu^2$ con $u=eE\tau/m$, y con $n/\tau$ choques por unidad de volumen y de tiempo se obtiene $w=\sigma E^2$. \qedf
+
+\nodo{30}{Circuito RC: carga, descarga y energía}{N15, N18, N26, N27, N29}{fin del mapa (síntesis)}
+\silo{Regla de mallas (N27), con caída $q/C$ en el capacitor (N15) e $IR$ en la resistencia (N24).}
+{Carga: fuente $\fem$, con $I=dq/dt$ y $q(0)=0$. Descarga: sin fuente, con $I=-dq/dt$ y $q(0)=q_0$.}
+{Carga: $q=C\fem(1-e^{-t/RC})$, $I=\frac{\fem}{R}e^{-t/RC}$. Descarga: $q=q_0e^{-t/RC}$. El calor disipado al cargar es $\tfrac12C\fem^2$, independiente de $R$.}
+\demo \emph{Carga}: $\fem=R\dot q+q/C$, de donde $\dfrac{dq}{C\fem-q}=\dfrac{dt}{RC}$ y, integrando, $\ln\dfrac{C\fem}{C\fem-q}=\dfrac t{RC}$. \emph{Descarga}: $q/C=-R\dot q$, de donde $\ln\dfrac{q}{q_0}=-\dfrac t{RC}$.
+
+\emph{Energía}: la fuente entrega $\fem Q=C\fem^2$, el capacitor almacena $\tfrac12C\fem^2$ (N18) y la diferencia es calor de Joule (N29). Comprobación: $\int_0^\infty I^2R\,dt=\frac{\fem^2}{R}\frac{RC}{2}=\tfrac12C\fem^2$ \checkmark. Si el «resistor» es el propio dieléctrico con fugas, $RC=\varepsilon\rho$ (N16, N24). \qedf
+
+%======================================================================
+\section*{Cadena resumida (repaso de 10 minutos)}
+\addcontentsline{toc}{section}{Cadena resumida}
+\small
+\begin{longtable}{@{}p{0.8cm}p{6.2cm}p{8.0cm}@{}}
+\toprule
+\textbf{Nodo} & \textbf{Porque\ldots} & \textbf{\ldots entonces}\\
+\midrule
+\endhead
+N2 & las áreas se barren uniformemente & la fuerza es central\\
+N3 & la órbita es una cónica & $F\propto1/r^2$\\
+N4 & $T^2/a^3$ es constante y hay acción y reacción & $F=GMm/r^2$\\
+N5 & el experimento da la misma forma para las cargas & $F=kq_1q_2/r^2$\\
+N6 & $F\propto q_0$ & $\vE=kq\hat r/r^2$\\
+N7 & las fuerzas se superponen & $\vE=k\int dq\,\hat r/r^2$\\
+N8 & hay simetría & alambre $2k\lambda/a$; anillo; plano $\sigma/2\varepsilon_0$\\
+N9 & la fuerza es central y depende solo de $r$ & $\oint\vE\cdot d\vec l=0$\\
+N10 & la circulación es nula & existe $\varphi=kq/r$ y $\vE=-\nabla\varphi$\\
+N11 & $\varphi$ es un escalar que se superpone & primero $\varphi$, luego $\vE$ derivando\\
+N12 & $E\propto1/r^2$ y el área $\propto r^2$ & $d\Phi=kq\,d\Omega$\\
+N13 & el ángulo total es $4\pi$ & $\oint\vE\cdot d\vec S=Q/\varepsilon_0$\\
+N14 & hay simetría esférica, cilíndrica o plana & $\rho r/3\varepsilon_0$, $\lambda/2\pi\varepsilon_0r$, $\sigma/2\varepsilon_0$\\
+N15 & las cargas libres están en reposo & $E_{\text{int}}=0$, el conductor es equipotencial, $C=Q/U$\\
+N16 & aparece carga de polarización & $\oint\vD\cdot d\vec S=q_{\text{libre}}$, $\varepsilon_0\to\varepsilon$\\
+N17 & reunir cargas cuesta $q\varphi$ & $W=\tfrac12\sum q\varphi$\\
+N18 & las placas son equipotenciales & $W=\tfrac12QU$\\
+N19 & $\rho=\varepsilon_0\nabla\cdot\vE$ & $w=\tfrac12\varepsilon_0E^2$\\
+N20 & los portadores derivan & $\vj=nq\vec v_d$, $I=\int\vj\cdot d\vec S$\\
+N21 & la carga se mueve en un hilo, una lámina o un volumen & $I=\lambda v$, $K=\sigma v$, $j=\rho v$\\
+N22 & la carga se conserva & $\nabla\cdot\vj=-\partial_t\rho$\\
+N23 & hay choques con tiempo medio $\tau$ & $\vj=\sigma\vE$\\
+N24 & se integra $\vj=\sigma\vE$ & $R=\int\rho\,dl/A$\\
+N25 & la circulación de $\vE$ es nula pero hay disipación & hace falta fem: $IR=\Delta\varphi+\fem$\\
+N26 & la reacción química libera $-\Delta G$ & $\fem=-\Delta G/zF$, $U=\fem-Ir$\\
+N27 & la carga y la energía se conservan & reglas de nodos y de mallas\\
+N28 & Kirchhoff y Ohm & serie, paralelo ($R_p<R_{\min}$), puente\\
+N29 & el trabajo del campo se convierte en calor & $P=I^2R$, $w=\sigma E^2$\\
+N30 & $\fem=IR+q/C$ & la carga es exponencial con $\tau=RC$ y se disipa $\tfrac12C\fem^2$\\
+\bottomrule
+\end{longtable}
+
+\end{document}
