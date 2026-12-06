@@ -1,0 +1,70 @@
+% Guía de estudio: Topología general hasta los axiomas de separación.
+% Compilar:  latexmk -pdf -outdir=.construccion Guia_Topologia_General.tex
+%            (o bien: python3 guia/compilar_guia.py)
+\documentclass[11pt,a4paper,oneside,openany]{book}
+\input{preambulo}
+\usepackage{colortbl}
+
+\title{Topología general: de Cantor y Riemann a los axiomas de separación}
+\author{Guía de estudio con teoría, prácticas desarrolladas y prácticas propuestas}
+\date{Diciembre de 2026}
+
+\begin{document}
+\frontmatter
+\renewcommand{\theHchapter}{pre.\arabic{chapter}}
+\hypersetup{pageanchor=false}
+% ------------------------------------------------------------------ Portada
+\begin{titlepage}
+\pagecolor{tinta}\color{white}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[naranjarelleno] ($(current page.north west)+(2.4,-3.0)$) rectangle ++(1.6,-0.12);
+  \node[anchor=north west,text=regla,font=\sffamily\bfseries\small] at ($(current page.north west)+(2.4,-3.5)$)
+    {GUÍA DE ESTUDIO · TERCER AÑO DE LICENCIATURA};
+  \node[anchor=north west,text width=15.5cm,font=\sffamily\bfseries\fontsize{34}{40}\selectfont,text=white]
+    at ($(current page.north west)+(2.4,-5.0)$) {Topología general};
+  \node[anchor=north west,text width=15.5cm,font=\fontsize{20}{26}\selectfont\itshape,text=naranjaclaro]
+    at ($(current page.north west)+(2.4,-7.0)$) {De Cantor y Riemann a los axiomas de separación};
+  \node[anchor=north west,text width=15cm,font=\large,text=regla,align=left]
+    at ($(current page.north west)+(2.4,-9.4)$)
+    {Teoría con demostraciones paso a paso · Ejemplos resueltos tomados de los PDF del repositorio · Prácticas propuestas con pistas · Un video narrado por capítulo};
+  % Conjunto de Cantor decorativo (etapas 0 a 5)
+  \begin{scope}[shift={($(current page.north west)+(2.4,-17.2)$)},fill=naranjarelleno!85]
+    \dibujacantor{0}{16}{5}{0}
+  \end{scope}
+  \node[anchor=south west,text=regla,font=\small\sffamily,align=left] at ($(current page.south west)+(2.4,2.2)$)
+    {Material de apoyo del repositorio \texttt{CANTOR-RIEMAN} · Diciembre de 2026};
+\end{tikzpicture}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\nopagecolor\color{texto}
+
+\tableofcontents
+
+\include{capitulos/prefacio}
+
+\mainmatter
+\renewcommand{\theHchapter}{\arabic{chapter}}
+\part{Teoría}
+\include{capitulos/cap00}
+\include{capitulos/cap01}
+\include{capitulos/cap02}
+\include{capitulos/cap03}
+\include{capitulos/cap04}
+\include{capitulos/cap05}
+\include{capitulos/cap06}
+\include{capitulos/cap07}
+\include{capitulos/cap08}
+\include{capitulos/cap09}
+\include{capitulos/cap10}
+\include{capitulos/cap11}
+
+\part{Prácticas desarrolladas de los talleres}
+\include{capitulos/cap12}
+\include{capitulos/cap13}
+\include{capitulos/cap14}
+\include{capitulos/cap15}
+
+\appendix
+\include{capitulos/apendice}
+
+\end{document}

@@ -1,0 +1,312 @@
+\chapter{Continuidad y homeomorfismos}
+\label{cap:6}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Definir la continuidad entre espacios topológicos y demostrar sus caracterizaciones equivalentes (abiertos, cerrados, clausura, entornos, subbases).
+  \item Comprobar que en espacios métricos coincide con la continuidad $\eps$–$\delta$ de Weierstrass.
+  \item Definir homeomorfismo e invariante topológico; deducir la proyección estereográfica y distinguir biyección continua de homeomorfismo.
+  \item Entender, con el ejemplo histórico, por qué la biyección de Cantor entre segmento y cuadrado plantea el problema de la dimensión, y qué hace la curva de Peano.
+  \item Decidir en espacios finitos si una función es continua (en un punto o en todo el espacio), abierta o cerrada, y si dos espacios son homeomorfos (parte IV del taller 2).
+\end{itemize}
+\end{objetivos}
+
+\begin{historia}
+\pdfA\ (sección 3.2): tras la biyección segmento–cuadrado de 1877, Dedekind respondió que esa correspondencia era necesariamente
+discontinua y que la dimensión debía conservarse bajo correspondencias biunívocas \emph{continuas}. «Queda así planteada una pregunta
+típicamente topológica: qué propiedades se conservan por transformaciones continuas con inversa continua, lo que hoy llamamos
+homeomorfismos». Siguieron pruebas parciales (Lüroth, Thomae, Netto, 1878–1879), la curva de Peano (1890) ---continua y sobreyectiva sobre
+el cuadrado--- y la prueba general de Brouwer (1911).
+\end{historia}
+
+\section{Definición y caracterizaciones}
+
+\begin{definicion}
+Una función $f\colon(X,\T_X)\to(Y,\T_Y)$ es \emph{continua} si $f^{-1}(V)\in\T_X$ para todo $V\in\T_Y$. Es \emph{continua en $x$} si para todo entorno $W$ de $f(x)$ existe un
+entorno $N$ de $x$ con $f(N)\subseteq W$.
+\end{definicion}
+
+\begin{teorema}[Caracterizaciones de la continuidad]\label{teo:caract-continuidad}
+Para $f\colon X\to Y$ son equivalentes:
+\begin{enumerate}
+  \item $f$ es continua;
+  \item $f^{-1}(F)$ es cerrado para todo cerrado $F\subseteq Y$;
+  \item $f(\cl A)\subseteq\cl{f(A)}$ para todo $A\subseteq X$;
+  \item $f$ es continua en cada punto $x\in X$;
+  \item $f^{-1}(S)$ es abierto para todo $S$ de una subbase (o base) de $\T_Y$.
+\end{enumerate}
+\end{teorema}
+\begin{proof}
+\begin{deduccion}
+\paso{(1)$\Rightarrow$(2): $f^{-1}(F)=X\setminus f^{-1}(Y\setminus F)$, complemento de un abierto.}{Proposición~\ref{prop:preimagen}.}
+\paso{(2)$\Rightarrow$(3): $f^{-1}(\cl{f(A)})$ es cerrado y contiene a $A$, luego contiene a $\cl A$; es decir, $f(\cl A)\subseteq\cl{f(A)}$.}{(2) y minimalidad de $\cl A$.}
+\paso{(3)$\Rightarrow$(2): sea $F$ cerrado y $A=f^{-1}(F)$. Entonces $f(\cl A)\subseteq\cl{f(A)}\subseteq\cl F=F$, luego $\cl A\subseteq f^{-1}(F)=A$: $A$ es cerrado.}{(3); $f(f^{-1}(F))\subseteq F$.}
+\paso{(2)$\Rightarrow$(1): $f^{-1}(V)=X\setminus f^{-1}(Y\setminus V)$ es abierto.}{Igual que (1).}
+\paso{(1)$\Rightarrow$(4): si $W$ es entorno de $f(x)$, contiene un abierto $V\ni f(x)$; $N=f^{-1}(V)$ es un abierto que contiene a $x$ y $f(N)\subseteq V\subseteq W$.}{Definiciones.}
+\paso{(4)$\Rightarrow$(1): sea $V$ abierto y $x\in f^{-1}(V)$. $V$ es entorno de $f(x)$; hay un entorno $N_x$ de $x$ con $f(N_x)\subseteq V$, es decir, $N_x\subseteq f^{-1}(V)$.}{(4).}
+\paso{$f^{-1}(V)$ es entorno de cada uno de sus puntos, luego abierto.}{Proposición~\ref{prop:abierto-entorno}.}
+\paso{(1)$\Leftrightarrow$(5): todo abierto de $Y$ es unión de intersecciones finitas de subbásicos, y $f^{-1}$ respeta uniones e intersecciones.}{Proposición~\ref{prop:preimagen}.}
+\end{deduccion}
+\end{proof}
+
+\begin{teorema}[Continuidad topológica y $\eps$–$\delta$]\label{teo:top-epsdelta}
+Si $X,Y$ son espacios métricos con sus topologías métricas, $f$ es continua en $x$ (en el sentido topológico) si y solo si cumple la definición $\eps$–$\delta$ en $x$.
+\end{teorema}
+\begin{proof}
+Las bolas $B(f(x),\eps)$ forman una base de entornos de $f(x)$ y las bolas $B(x,\delta)$ una de $x$. «Para todo entorno $W$ de $f(x)$ existe un entorno $N$ de $x$ con
+$f(N)\subseteq W$» equivale, por tanto, a «para todo $\eps$ existe $\delta$ con $f(B(x,\delta))\subseteq B(f(x),\eps)$».
+\end{proof}
+
+\begin{ejemplo}[La continuidad depende de las dos topologías]
+(a) Toda función con dominio discreto es continua, y toda función con codominio indiscreto también. (b) La identidad $(X,\T')\to(X,\T)$ es continua si y
+solo si $\T\subseteq\T'$: «más abiertos en el dominio» facilita la continuidad. (c) La parte entera $\lfloor\cdot\rfloor\colon\R\to\R$ no es continua con la topología usual en
+ambos lados, pero sí lo es como función $\Rl\to\R$: la preimagen de cualquier abierto es una unión de intervalos $[n,n+1)$, abiertos en $\Rl$. (d) La función
+indicadora $\chi_{[0,1)}\colon\Rl\to\R$ es continua, porque $[0,1)$ es abierto y cerrado en $\Rl$.
+\end{ejemplo}
+
+\begin{proposicion}
+La composición de funciones continuas es continua.
+\end{proposicion}
+\begin{proof}
+$(g\circ f)^{-1}(W)=f^{-1}(g^{-1}(W))$: preimagen por $f$ de un abierto.
+\end{proof}
+
+\begin{lema}[Lema de pegado]\label{lem:pegado}
+Sea $X=A\cup B$ con $A$ y $B$ cerrados, y $f\colon X\to Y$ tal que $f|_A$ y $f|_B$ son continuas (con la topología relativa, capítulo~\ref{cap:7}). Entonces $f$ es continua.
+\end{lema}
+\begin{proof}
+Si $F\subseteq Y$ es cerrado, $f^{-1}(F)=(f|_A)^{-1}(F)\cup(f|_B)^{-1}(F)$. Cada término es cerrado en $A$ (resp. $B$), y un cerrado de un subespacio cerrado es cerrado en $X$
+(proposición~\ref{prop:cerrado-en-cerrado}). La unión de dos cerrados es cerrada; se aplica el teorema~\ref{teo:caract-continuidad}(2).
+\end{proof}
+
+\begin{cuidado}
+La hipótesis «cerrados» es necesaria: con $A=(-\infty,0)$, $B=[0,\infty)$ y $f=-1$ en $A$, $f=1$ en $B$, ambas restricciones son constantes (continuas) y $f$ no es continua.
+\end{cuidado}
+
+\section{Homeomorfismos e invariantes topológicos}
+
+\begin{definicion}
+Un \emph{homeomorfismo} es una biyección $f\colon X\to Y$ continua con inversa continua. Si existe, $X$ e $Y$ son \emph{homeomorfos}, $X\cong Y$. Una propiedad es
+\emph{topológica} (o un \emph{invariante topológico}) si, cuando la tiene $X$, la tiene todo espacio homeomorfo a $X$.
+\end{definicion}
+
+Una biyección $f$ es un homeomorfismo si y solo si «$U$ abierto $\iff f(U)$ abierto»: $f$ identifica los puntos \emph{y} los abiertos. Por eso cualquier propiedad
+definida solo con abiertos (ser discreto, ser de Hausdorff, ser conexo, compacto, separable\dots) es topológica.
+
+\begin{ejemplo}[$(-1,1)\cong\R$]\label{ej:intervalo-recta}
+$f(x)=\dfrac{x}{1-|x|}$ y $g(y)=\dfrac{y}{1+|y|}$ son inversas: si $x\ge0$, $y=\frac{x}{1-x}\ge0$ y $\frac{y}{1+y}=\frac{x/(1-x)}{1/(1-x)}=x$; el caso $x<0$ es simétrico. Ambas son
+continuas (cocientes de continuas con denominador no nulo). Por composición con funciones afines, todo intervalo abierto es homeomorfo a $\R$.
+Moraleja: \emph{ser acotado} y \emph{ser completo} no son propiedades topológicas.
+\end{ejemplo}
+
+\begin{ejemplo}[Proyección estereográfica: $S^1\setminus\{N\}\cong\R$]\label{ej:estereografica}
+Sea $S^1=\{(x,y): x^2+y^2=1\}$ y $N=(0,1)$. A cada $P=(x,y)\in S^1\setminus\{N\}$ se le asocia el punto $(t,0)$ donde la recta $NP$ corta al eje horizontal.
+\begin{deduccion}
+\paso{La recta $NP$: $N+s(P-N)=(sx,\ 1+s(y-1))$, $s\in\R$.}{Parametrización.}
+\paso{Corta a $y=0$ cuando $1+s(y-1)=0$, es decir $s=\frac1{1-y}$ ($y\neq1$).}{Despejar.}
+\paso{$\sigma(x,y)=t=\dfrac{x}{1-y}$.}{Sustituir en la primera coordenada.}
+\paso{Inversa: la recta de $N$ a $(t,0)$ es $(st,1-s)$; está en $S^1$ si $s^2t^2+(1-s)^2=1$, o sea $s\,(s(t^2+1)-2)=0$.}{Sustituir en $x^2+y^2=1$.}
+\paso{La solución $s\neq0$ es $s=\frac{2}{t^2+1}$, y $\sigma^{-1}(t)=\Big(\dfrac{2t}{t^2+1},\ \dfrac{t^2-1}{t^2+1}\Big)$.}{Despejar $s$; $1-\frac{2}{t^2+1}=\frac{t^2-1}{t^2+1}$.}
+\paso{$\sigma$ y $\sigma^{-1}$ son continuas: cocientes de polinomios con denominador no nulo.}{Continuidad de las operaciones.}
+\end{deduccion}
+La misma construcción en una dimensión más da $S^2\setminus\{N\}\cong\R^2$, que es la base de la \emph{esfera de Riemann} (capítulo~\ref{cap:9}).
+\end{ejemplo}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5,font=\small]
+  \draw[gris,->] (-2.6,0) -- (2.8,0); \draw[gris,->] (0,-1.3) -- (0,1.4);
+  \draw[azul,thick] (0,0) circle (1);
+  \fill (0,1) circle (1.2pt) node[above right] {$N$};
+  \coordinate (P) at ({cos(-20)},{sin(-20)});
+  \fill (P) circle (1.2pt) node[below right] {$P$};
+  \pgfmathsetmacro{\t}{cos(-20)/(1-sin(-20))}
+  \draw[naranjarelleno,thick] (0,1) -- (\t,0);
+  \fill[naranjarelleno] (\t,0) circle (1.4pt) node[below] {$\sigma(P)$};
+  \coordinate (Q) at ({cos(150)},{sin(150)});
+  \pgfmathsetmacro{\tq}{cos(150)/(1-sin(150))}
+  \draw[naranjarelleno,thick] (0,1) -- (\tq,0);
+  \fill (Q) circle (1.2pt) node[above left] {$Q$};
+  \fill[naranjarelleno] (\tq,0) circle (1.4pt) node[below] {$\sigma(Q)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{ejemplo}[Biyección continua que no es homeomorfismo]\label{ej:biyeccion-no-homeo}
+$e\colon[0,1)\to S^1$, $e(t)=(\cos2\pi t,\sin2\pi t)$, es continua y biyectiva, pero $e^{-1}$ no es continua en $(1,0)$: los puntos $p_n=e(1-\frac1n)$ tienden a $(1,0)=e(0)$ y,
+sin embargo, $e^{-1}(p_n)=1-\frac1n\to1\neq0$ (teorema~\ref{teo:continuidad-secuencial}). Topológicamente: $[0,\frac12)$ es abierto en $[0,1)$ y su imagen, un arco que incluye su
+extremo $(1,0)$, no es abierto en $S^1$. Otro ejemplo: la identidad $(\R,\text{discreta})\to(\R,\text{usual})$.
+\end{ejemplo}
+
+\begin{definicion}
+$f\colon X\to Y$ es \emph{abierta} si $f(U)$ es abierto para todo abierto $U$, y \emph{cerrada} si $f(F)$ es cerrado para todo cerrado $F$.
+\end{definicion}
+
+\begin{proposicion}\label{prop:biyeccion-abierta}
+Para una biyección continua $f$ son equivalentes: $f$ es homeomorfismo; $f$ es abierta; $f$ es cerrada.
+\end{proposicion}
+\begin{proof}
+Para una biyección, $(f^{-1})^{-1}(U)=f(U)$. Así, $f^{-1}$ es continua $\iff f$ es abierta; y, con cerrados, $\iff f$ es cerrada.
+\end{proof}
+
+\begin{ejemplo}
+La proyección $p\colon\R^2\to\R$, $p(x,y)=x$, es abierta (la imagen de una bola es un intervalo abierto) pero no cerrada: la hipérbola $\{xy=1\}$ es cerrada y su
+proyección $\R\setminus\{0\}$ no lo es.
+\end{ejemplo}
+
+\begin{ejemplo}[Las tres propiedades son independientes]\label{ej:abierta-cerrada-independientes}
+(a) $f(x)=x^2$ en $\R$ es continua y cerrada, pero no abierta: $f\big((-1,1)\big)=[0,1)$ no es abierto (taller 2, IV.2; capítulo~\ref{cap:14}). (b) La proyección anterior es continua
+y abierta, pero no cerrada. (c) Una función constante $\R\to\R$ es continua y cerrada (la imagen de un cerrado no vacío es un punto) pero no abierta. (d) La identidad
+$(\R,\text{usual})\to(\R,\text{discreta})$ es abierta y cerrada (todo conjunto es abierto y cerrado en el codominio) pero no continua. Por eso los talleres preguntan por
+separado «continua, abierta o cerrada».
+\end{ejemplo}
+\begin{proof}[Comprobación de (a): $x^2$ es cerrada]
+\begin{deduccion}
+\paso{Sea $F\subseteq\R$ cerrado y $y\in\cl{f(F)}$: hay $x_n\in F$ con $x_n^2\to y$.}{Corolario~\ref{cor:clausura-metrica}.}
+\paso{$(x_n)$ es acotada ($x_n^2$ converge); tiene una subsucesión $x_{n_k}\to x$.}{Bolzano–Weierstrass.}
+\paso{$x\in F$ y $x^2=\lim x_{n_k}^2=y$; luego $y\in f(F)$ y $f(F)$ es cerrado.}{$F$ cerrado; continuidad de $x^2$.}
+\end{deduccion}
+\end{proof}
+
+\section{Continuidad y homeomorfismos en espacios finitos}\label{sec:continuidad-finita}
+
+\begin{teorema}[Continuidad con abiertos minimales]\label{teo:continuidad-finita}
+Sean $X$, $Y$ con topologías finitas y $f\colon X\to Y$. Entonces:
+\begin{enumerate}
+  \item $f$ es continua en $x$ si y solo si $f(U_x)\subseteq U_{f(x)}$;
+  \item $f$ es continua si y solo si es continua en todo punto, si y solo si $f^{-1}(U_y)$ es abierto para todo $y\in Y$.
+\end{enumerate}
+\end{teorema}
+\begin{proof}
+\begin{deduccion}
+\paso{($\Rightarrow$ en 1) $U_{f(x)}$ es entorno de $f(x)$: hay un entorno $N$ de $x$ con $f(N)\subseteq U_{f(x)}$, y $U_x\subseteq N$.}{Definición de continuidad en $x$; proposición~\ref{prop:vecindades-finito}.}
+\paso{Entonces $f(U_x)\subseteq f(N)\subseteq U_{f(x)}$.}{Monotonía de la imagen.}
+\paso{($\Leftarrow$ en 1) Si $W$ es entorno de $f(x)$, $U_{f(x)}\subseteq W$ y $N=U_x$ cumple $f(N)\subseteq W$.}{Proposición~\ref{prop:vecindades-finito}.}
+\paso{(2) Continua $\Rightarrow$ $f^{-1}(U_y)$ abierto para todo $y$.}{Los $U_y$ son abiertos.}
+\paso{Si cada $f^{-1}(U_y)$ es abierto y $V\subseteq Y$ es abierto, $V=\bigcup_{y\in V}U_y$ y $f^{-1}(V)=\bigcup_{y\in V}f^{-1}(U_y)$ es abierto.}{Proposición~\ref{prop:abierto-minimal}(d); la preimagen respeta uniones.}
+\paso{Continua en todo punto $\iff$ continua: si $f(U_x)\subseteq U_{f(x)}$ para todo $x$ y $x\in f^{-1}(V)$, entonces $U_x\subseteq f^{-1}(U_{f(x)})\subseteq f^{-1}(V)$, y se aplica la proposición~\ref{prop:abierto-minimal}(d). El recíproco es (1) con (4).}{(1), (5).}
+\end{deduccion}
+\end{proof}
+
+\begin{ejemplo}[Una función continua en unos puntos y en otros no]\label{ej:continuidad-puntual-finita}
+En $X=\{a,b,c\}$ con $\T=\{\vacio,\{a\},\{a,b\},X\}$ se tiene $U_a=\{a\}$, $U_b=\{a,b\}$, $U_c=X$. Sea $f\colon X\to X$ con $f(a)=b$, $f(b)=a$, $f(c)=c$.
+En $a$: $f(U_a)=\{b\}\subseteq\{a,b\}=U_{f(a)}$, continua. En $b$: $f(U_b)=\{a,b\}\not\subseteq U_a=\{a\}$, \emph{no} continua. En $c$: $f(U_c)=X\subseteq U_c=X$,
+continua. Así $f$ no es continua, y la preimagen que falla es $f^{-1}(\{a\})=\{b\}$, que no es abierto.
+\end{ejemplo}
+
+\begin{proposicion}[Homeomorfismos entre espacios finitos]\label{prop:homeo-finito}
+Sean $X$, $Y$ finitos. Una biyección $h\colon X\to Y$ es un homeomorfismo si y solo si $\{h(U): U\in\T_X\}=\T_Y$, si y solo si $h(U_x)=U_{h(x)}$ para todo $x$. En
+consecuencia, si $X\cong Y$: (a) $\card X=\card Y$; (b) $\card{\T_X}=\card{\T_Y}$; (c) los multiconjuntos de tamaños $\{\card{U_x}\}$ coinciden; (d) hay tantos puntos abiertos
+($U_x=\{x\}$) en $X$ como en $Y$.
+\end{proposicion}
+\begin{proof}
+La primera equivalencia es la observación que sigue a la definición de homeomorfismo: $h$ y $h^{-1}$ continuas $\iff$ ($U$ abierto $\iff h(U)$ abierto). Si $h$ lleva
+abiertos sobre abiertos biyectivamente, lleva «el menor abierto que contiene a $x$» sobre «el menor abierto que contiene a $h(x)$». Recíprocamente, si $h(U_x)=U_{h(x)}$ para todo
+$x$, la imagen de cada abierto $U=\bigcup_{x\in U}U_x$ es la unión $\bigcup U_{h(x)}$, abierta, y lo mismo con $h^{-1}$. Las consecuencias (a)--(d) son invariantes de esta biyección.
+\end{proof}
+
+\begin{ejemplo}\label{ej:tau1-tau4-homeomorfas}
+En $X=\{a,b,c,d,e\}$, las topologías $\tau_1=\{X,\vacio,\{a\},\{c,d\},\{a,c,d\},\{b,c,d,e\}\}$ y $\tau_4=\{X,\vacio,\{a\},\{b,e\},\{a,b,e\},\{b,c,d,e\}\}$ de la parte I del taller 2 son
+distintas pero homeomorfas: $h(a)=a$, $h(c)=b$, $h(d)=e$, $h(b)=c$, $h(e)=d$ cumple $h(\{c,d\})=\{b,e\}$, $h(\{a,c,d\})=\{a,b,e\}$ y $h(\{b,c,d,e\})=\{b,c,d,e\}$. Ser homeomorfas no
+es ser iguales: $\tau_1\neq\tau_4$ como familias de subconjuntos de $X$.
+\end{ejemplo}
+
+\section{Ejemplo histórico resuelto: el problema de la dimensión}
+
+\begin{ejemplopdf}[Dedekind, 1877: ¿qué conserva una biyección continua?]\label{ej:dimension}
+La biyección $[0,1]\to[0,1]^2$ del capítulo~\ref{cap:1} (ejemplo~\ref{ej:segmento-cuadrado}) muestra que el cardinal no distingue la recta del plano. La propuesta de Dedekind
+fue exigir continuidad. En esta guía se demuestra:
+\begin{enumerate}
+  \item no existe homeomorfismo $\R\to\R^2$ ni $[0,1]\to[0,1]^2$ (capítulo~\ref{cap:8}, por conexión: quitar un punto desconecta el segmento y no el cuadrado);
+  \item no existe ni siquiera una \emph{biyección continua} $[0,1]\to[0,1]^2$ (capítulo~\ref{cap:9}: una biyección continua de un compacto en un Hausdorff es homeomorfismo);
+  \item en cambio, \emph{sí} existe una sobreyección continua $[0,1]\to[0,1]^2$: la curva de Peano.
+\end{enumerate}
+La estrategia es la del capítulo~\ref{cap:0}: encontrar un invariante (conexión tras quitar un punto) que distinga los espacios. La invariancia de la dimensión
+en general ($\R^m\cong\R^n\Rightarrow m=n$) requiere herramientas de topología algebraica y la probó Brouwer en 1911.
+\end{ejemplopdf}
+
+\begin{ejemplopdf}[La curva de Peano (1890) en la versión de Hilbert (1891)]\label{ej:peano}
+Existe una función continua y sobreyectiva $H\colon[0,1]\to[0,1]^2$.
+\end{ejemplopdf}
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+  \foreach \n/\x in {1/0,2/4,3/8,4/12}{
+    \pgfmathsetmacro{\paso}{3/(2^\n)}
+    \pgfmathsetmacro{\margen}{3/(2^(\n+1))}
+    \draw[regla] (\x,0) rectangle ++(3,3);
+    \foreach \i in {1,...,15}{\pgfmathsetmacro{\pos}{\i*\paso}\ifdim\pos pt<3pt \draw[regla!60,very thin] (\x+\pos,0) -- ++(0,3) (\x,\pos) -- ++(3,0);\fi}
+    \begin{scope}[shift={(\x+\margen,\margen)}]
+      \draw[azul,thick,line join=round] (0,0) [lindenmayer system={Hilbert,axiom=L,order=\n,step=\paso cm,angle=90}] lindenmayer system;
+    \end{scope}
+    \node[below] at (\x+1.5,-0.1) {$H_{\n}$};}
+\end{tikzpicture}\\
+{\small Primeras aproximaciones $H_n$: en cada paso, cada cuadradito se divide en $4$ y se recorre en el mismo orden.}
+\end{center}
+
+\begin{proof}[Esquema riguroso]
+\begin{deduccion}
+\paso{Se divide $[0,1]^2$ en $4^n$ cuadraditos de lado $2^{-n}$, ordenados como en la figura, y $H_n$ es una poligonal continua que durante el intervalo de tiempo $I_k=[\frac{k}{4^n},\frac{k+1}{4^n}]$ recorre el $k$-ésimo cuadradito sin salir de él.}{Construcción (el orden garantiza que cuadraditos consecutivos son adyacentes).}
+\paso{Si $t\in I_k$, tanto $H_n(t)$ como $H_m(t)$ ($m\ge n$) están en el $k$-ésimo cuadradito del nivel $n$.}{Autosemejanza: en el nivel $m$ ese cuadradito se subdivide y sus piezas se recorren durante subintervalos de $I_k$.}
+\paso{$d_\infty(H_n,H_m)\le\sqrt2\cdot2^{-n}$ para $m\ge n$: $(H_n)$ es de Cauchy en la métrica uniforme.}{(2): diámetro de un cuadradito de lado $2^{-n}$.}
+\paso{$H_n$ converge uniformemente a una $H$ continua.}{Completitud de $\R^2$ y teorema~\ref{teo:limite-uniforme} (en cada coordenada).}
+\paso{Todo punto de $[0,1]^2$ está a distancia $\le\sqrt2\cdot2^{-n}$ de $H_n([0,1])$, y por (3) a distancia $\le2\sqrt2\cdot2^{-n}$ de $H([0,1])$: la imagen de $H$ es densa.}{(2), (3).}
+\paso{$H([0,1])$ es cerrado (imagen continua de un compacto en un Hausdorff), luego es todo el cuadrado.}{Capítulo~\ref{cap:9}; densa y cerrada.}
+\end{deduccion}
+$H$ no es inyectiva: no podría serlo, por el punto 2 del ejemplo anterior.
+\end{proof}
+
+\section{Prácticas propuestas}
+
+\begin{ejercicio}\nivel{1}
+Pruebe que $f\colon X\to\R$ es continua si y solo si $f^{-1}((-\infty,a))$ y $f^{-1}((b,\infty))$ son abiertos para todos $a,b\in\R$.
+\pista{Las semirrectas forman una subbase (capítulo~\ref{cap:3}); use el teorema~\ref{teo:caract-continuidad}(5).}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{1}
+Pruebe que toda función inyectiva $f\colon(\R,\T_{cf})\to(\R,\T_{cf})$ es continua. ¿Y si no es inyectiva?
+\pista{La preimagen de un finito por una inyectiva es finita. Una constante también es continua; $f(x)=x^2$ también (la preimagen de un finito tiene a lo sumo el doble de puntos). Busque una no continua: una función con una fibra infinita y no constante, como $\lfloor x\rfloor$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{1}
+Pruebe que la identidad $\Rl\to\R$ es continua y que $\R\to\Rl$ no lo es. ¿Es $x\mapsto-x$ un homeomorfismo de $\Rl$ en sí mismo?
+\pista{$x\mapsto-x$ lleva $[a,b)$ a $(-b,-a]$, que no es abierto en $\Rl$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Generalice la proyección estereográfica: pruebe que $S^n\setminus\{N\}\cong\R^n$ con $\sigma(x_1,\dots,x_{n+1})=\dfrac{(x_1,\dots,x_n)}{1-x_{n+1}}$ y encuentre la inversa.
+\pista{$\sigma^{-1}(y)=\Big(\dfrac{2y}{|y|^2+1},\dfrac{|y|^2-1}{|y|^2+1}\Big)$; repita los pasos del ejemplo~\ref{ej:estereografica}.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que el disco abierto $\{x\in\R^2: |x|<1\}$ es homeomorfo a $\R^2$ y que $\Q\cong\Q\cap(-1,1)$.
+\pista{$x\mapsto\frac{x}{1-|x|}$. Para $\Q$, la función del ejemplo~\ref{ej:intervalo-recta} lleva racionales a racionales y su inversa también.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que un homeomorfismo lleva puntos aislados en puntos aislados y conjuntos derivados en conjuntos derivados: $f(A')=f(A)'$. Deduzca que $\{0\}\cup\{\frac1n\}$ no es homeomorfo a $\N$.
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que $f(x)=\frac1x$ es continua en $(0,1)$, lleva la sucesión de Cauchy $\frac1n$ a una sucesión que no es de Cauchy, y que eso es imposible si $f$ es uniformemente continua.
+\pista{Uniforme continuidad: el $\delta$ no depende del punto. Si $d(x_m,x_n)<\delta$ para $m,n\ge N$, entonces $d(f(x_m),f(x_n))<\eps$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Demuestre el lema de pegado para una familia \emph{finita} de cerrados y muestre que falla para una familia infinita (por ejemplo, $\{\{x\}: x\in\R\}$).
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{3}
+(Curva de Lebesgue.) Para $x=0{,}a_1a_2a_3\dots\in\Cantor$ (cifras $0$, $2$) defina $L(x)=\big(\varphi(0{,}a_1a_3a_5\dots),\ \varphi(0{,}a_2a_4a_6\dots)\big)$, con $\varphi$ la función de Cantor. Pruebe que $L\colon\Cantor\to[0,1]^2$ es continua y sobreyectiva, y extiéndala linealmente a cada hueco de $[0,1]\setminus\Cantor$ para obtener otra curva que llena el cuadrado.
+\pista{Continuidad: puntos de $\Cantor$ muy cercanos comparten muchas cifras. Sobreyectividad: dado $(u,v)$, entrelace las cifras binarias de $u$ y $v$ y conviértalas en cifras $0$, $2$. La extensión lineal es continua por el lema de pegado en cada intervalo cerrado.}
+\end{ejercicio}
+
+\begin{resumen}
+Una función es continua si las preimágenes de abiertos son abiertas; equivalentemente, de cerrados son cerradas, $f(\cl A)\subseteq\cl{f(A)}$, o es
+continua punto a punto con entornos. En métricos esto es la definición de Weierstrass. Un homeomorfismo identifica puntos y abiertos, y las
+propiedades topológicas son las que conserva. Biyectivo y continuo no basta para ser homeomorfismo. El problema de la dimensión de
+Cantor y Dedekind pide distinguir $[0,1]$ de $[0,1]^2$ con un invariante; la curva de Peano muestra que la sobreyectividad continua no basta.
+\end{resumen}
+
+\begin{video}{6}
+\texttt{Video/Cap06\_Continuidad\_y\_homeomorfismos.mp4}: las cinco caracterizaciones con su cadena de implicaciones, equivalencia con
+$\eps$–$\delta$, homeomorfismos, la proyección estereográfica deducida en pantalla, el ejemplo $[0,1)\to S^1$ y la curva de Hilbert.
+\end{video}

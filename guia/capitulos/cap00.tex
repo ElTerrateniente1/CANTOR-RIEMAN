@@ -1,0 +1,335 @@
+\setcounter{chapter}{-1}
+\chapter{Introducción: de Königsberg a Hausdorff y el arte de demostrar}
+\label{cap:0}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Situar la topología general en la historia que cuentan los PDF del repositorio: de Euler (1736) a Hausdorff (1914).
+  \item Repasar el lenguaje lógico (cuantificadores, negaciones, implicaciones) que se usa en todo el curso.
+  \item Conocer un sistema de deducción natural y los métodos de demostración (directa, contrarrecíproca, absurdo, inducción, doble inclusión).
+  \item Resolver con rigor el problema de los puentes de Königsberg, primer ejemplo de razonamiento «topológico».
+\end{itemize}
+\end{objetivos}
+
+\begin{historia}
+La figura 1 de \pdfB\ sitúa la historia en cinco hitos: \emph{1 · Euler, 1736} (puentes de Königsberg),
+\emph{2 · Cauchy y Weierstrass} (el rigor del análisis), \emph{3 · Riemann y Cantor} (la forma y la textura del
+espacio), \emph{4 · Fréchet, 1906} (espacios métricos abstractos) y \emph{5 · Hausdorff, 1914} (espacios
+topológicos mediante entornos). Esta guía recorre esos hitos en orden lógico, no cronológico: primero las
+herramientas (conjuntos, métricas), luego la abstracción de Hausdorff y, sobre ella, las nociones de Cantor y
+Riemann convertidas en teoremas.
+\end{historia}
+
+\section{¿Qué estudia la topología?}
+
+La geometría euclídea estudia propiedades que se conservan por movimientos rígidos: longitudes,
+ángulos, áreas. La topología estudia propiedades que se conservan por \emph{deformaciones continuas con
+inversa continua}, llamadas \emph{homeomorfismos} (capítulo~\ref{cap:6}). Una circunferencia y un
+cuadrado son topológicamente iguales; una circunferencia y un segmento no lo son; un toro y una esfera
+tampoco. Las propiedades que sobreviven a toda deformación de ese tipo se llaman \emph{invariantes
+topológicos}: el número de «piezas» (conexión, capítulo~\ref{cap:8}), el ser «cerrado y acotado» en el
+sentido abstracto (compacidad, capítulo~\ref{cap:9}), el número de agujeros de una superficie (género,
+capítulo~\ref{cap:7}), la capacidad de separar puntos con abiertos (axiomas de separación,
+capítulo~\ref{cap:11}).
+
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=1cm,font=\small\sffamily]
+  \draw[regla,line width=1.2pt] (0,0) -- (10,0);
+  \foreach \x/\a/\t/\c in {0/1736/Euler: Königsberg/gris,
+                           2.2/1821--72/Cauchy · Weierstrass/gris,
+                           4.6/1851--83/Riemann · Cantor/naranjarelleno,
+                           7.3/1906/Fréchet: métricos/azul,
+                           9.6/1914/Hausdorff: topológicos/azul}{
+    \fill[\c] (\x,0) circle (4pt);
+    \node[above=6pt,font=\sffamily\bfseries\small,text=tinta] at (\x,0) {\a};
+    \node[below=6pt,text width=2.1cm,align=center,font=\sffamily\scriptsize,text=texto] at (\x,0) {\t};
+  }
+\end{tikzpicture}
+\end{center}
+
+Dos preguntas guían la historia, en palabras de los PDF: Cauchy y Weierstrass precisaron \emph{qué significa
+acercarse a un punto}; Riemann y Cantor se preguntaron \emph{cómo es el espacio en el que uno se acerca}. La
+topología general responde a ambas con una sola estructura: una familia de conjuntos «abiertos» que codifica
+qué puntos están cerca de cuáles, sin medir distancias.
+
+\section{Lenguaje lógico}
+
+\subsection{Conectivos y tablas de verdad}
+Si $P$ y $Q$ son proposiciones, $\neg P$ (no $P$), $P\wedge Q$ (y), $P\vee Q$ (o inclusivo), $P\Rightarrow Q$
+(si $P$ entonces $Q$) y $P\iff Q$ (si y solo si) se definen por sus tablas de verdad. La implicación
+$P\Rightarrow Q$ solo es falsa cuando $P$ es verdadera y $Q$ falsa. De ahí tres equivalencias que se usan sin
+cesar:
+\begin{gather*}
+(P\Rightarrow Q)\equiv(\neg Q\Rightarrow\neg P),\qquad
+\neg(P\Rightarrow Q)\equiv(P\wedge\neg Q),\\
+(P\iff Q)\equiv\big((P\Rightarrow Q)\wedge(Q\Rightarrow P)\big).
+\end{gather*}
+La primera es el \emph{contrarrecíproco}. No debe confundirse con el \emph{recíproco} $Q\Rightarrow P$, que en
+general \emph{no} es equivalente.
+
+\begin{proof}[Verificación de $\neg(P\Rightarrow Q)\equiv P\wedge\neg Q$]
+Se construye la tabla de verdad de ambos lados:
+\begin{center}
+\begin{tabular}{cc|c|c|c}
+$P$ & $Q$ & $P\Rightarrow Q$ & $\neg(P\Rightarrow Q)$ & $P\wedge\neg Q$\\\hline
+V&V&V&F&F\\ V&F&F&V&V\\ F&V&V&F&F\\ F&F&V&F&F
+\end{tabular}
+\end{center}
+Las dos últimas columnas coinciden fila a fila.
+\end{proof}
+
+\subsection{Cuantificadores y su negación}
+$\forall x\,P(x)$: «para todo $x$, $P(x)$»; $\exists x\,P(x)$: «existe $x$ con $P(x)$». Las reglas de negación son
+\[
+\neg\,\forall x\,P(x)\equiv\exists x\,\neg P(x),\qquad \neg\,\exists x\,P(x)\equiv\forall x\,\neg P(x).
+\]
+Para negar una frase con varios cuantificadores se recorre de izquierda a derecha cambiando cada
+$\forall$ por $\exists$ y viceversa, y se niega la condición final.
+
+\begin{ejemplo}[Negar la continuidad $\eps$–$\delta$]\label{ej:negacion-continuidad}
+$f\colon\R\to\R$ es continua en $a$ si
+\[\forall\eps>0\ \exists\delta>0\ \forall x\ \big(|x-a|<\delta\Rightarrow|f(x)-f(a)|<\eps\big).\]
+Su negación, paso a paso:
+\begin{deduccion}
+\paso{$\neg\,\forall\eps>0\ \exists\delta>0\ \forall x\,(\dots)$}{Se niega la frase completa.}
+\paso{$\exists\eps>0\ \neg\,\exists\delta>0\ \forall x\,(\dots)$}{$\neg\forall\equiv\exists\neg$.}
+\paso{$\exists\eps>0\ \forall\delta>0\ \neg\,\forall x\,(\dots)$}{$\neg\exists\equiv\forall\neg$.}
+\paso{$\exists\eps>0\ \forall\delta>0\ \exists x\ \neg\big(|x-a|<\delta\Rightarrow|f(x)-f(a)|<\eps\big)$}{$\neg\forall\equiv\exists\neg$.}
+\paso{$\exists\eps>0\ \forall\delta>0\ \exists x\ \big(|x-a|<\delta\ \wedge\ |f(x)-f(a)|\ge\eps\big)$}{$\neg(P\Rightarrow Q)\equiv P\wedge\neg Q$.}
+\end{deduccion}
+En palabras: hay una tolerancia $\eps$ que \emph{ningún} $\delta$ consigue garantizar. Así se prueba que la
+función signo no es continua en $0$: con $\eps=\tfrac12$, para todo $\delta>0$ el punto $x=\delta/2$ cumple
+$|x|<\delta$ y $|\operatorname{sgn}(x)-\operatorname{sgn}(0)|=1\ge\tfrac12$.
+\end{ejemplo}
+
+\section{Un sistema de deducción natural}
+
+Un \emph{sistema de deducción} es un conjunto de reglas que permiten pasar de afirmaciones ya
+establecidas a otras nuevas. El de \emph{deducción natural} (Gentzen, 1934) tiene, para cada conectivo, una
+regla de \emph{introducción} (cómo se demuestra) y una de \emph{eliminación} (cómo se usa). Son exactamente
+los movimientos que se hacen en una demostración matemática escrita en prosa.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\bfseries}l p{5.2cm} p{6.3cm}@{}}
+\toprule
+\textsf{Conectivo} & \textsf{Para demostrarlo (introducción)} & \textsf{Para usarlo (eliminación)}\\
+\midrule
+$P\wedge Q$ & Demostrar $P$ y demostrar $Q$. & De $P\wedge Q$ se obtiene $P$ (y también $Q$).\\
+$P\vee Q$ & Demostrar $P$, o bien demostrar $Q$. & \emph{Por casos}: si $P\Rightarrow R$ y $Q\Rightarrow R$, entonces $R$.\\
+$P\Rightarrow Q$ & Suponer $P$ y deducir $Q$. & \emph{Modus ponens}: de $P$ y $P\Rightarrow Q$, se obtiene $Q$.\\
+$\neg P$ & Suponer $P$ y llegar a una contradicción. & De $P$ y $\neg P$ se obtiene cualquier cosa.\\
+$\forall x\,P(x)$ & Tomar $x$ \emph{arbitrario} y demostrar $P(x)$. & \emph{Particularizar}: $P(a)$ para cualquier $a$ concreto.\\
+$\exists x\,P(x)$ & Exhibir un $a$ concreto con $P(a)$. & «Sea $a$ tal que $P(a)$» (nombre nuevo) y seguir.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Con estas seis parejas de reglas, más la \emph{reducción al absurdo} (de $\neg P\Rightarrow$ contradicción se
+concluye $P$) y el principio de \emph{inducción}, se escriben todas las demostraciones de esta guía. La columna
+de justificaciones del formato deductivo menciona, cuando ayuda, cuál de ellas se usa.
+
+\section{Métodos de demostración}
+
+\subsection{Demostración directa y por doble inclusión}
+Para probar $A=B$ entre conjuntos se prueban $A\subseteq B$ y $B\subseteq A$; para $A\subseteq B$ se toma
+$x\in A$ arbitrario y se deduce $x\in B$ (introducción de $\forall$ y de $\Rightarrow$).
+
+\begin{proposicion}[Leyes de De Morgan para familias]\label{prop:demorgan}
+Sea $\{A_i\}_{i\in I}$ una familia de subconjuntos de $X$. Entonces
+\[ X\setminus\bigcup_{i\in I}A_i=\bigcap_{i\in I}(X\setminus A_i),\qquad X\setminus\bigcap_{i\in I}A_i=\bigcup_{i\in I}(X\setminus A_i).\]
+\end{proposicion}
+\begin{proof}
+Primera igualdad, por doble inclusión en formato deductivo:
+\begin{deduccion}
+\paso{Sea $x\in X\setminus\bigcup_i A_i$.}{Introducción de $\forall$: $x$ arbitrario.}
+\paso{$x\in X$ y no existe $i$ con $x\in A_i$.}{Definición de diferencia y de unión.}
+\paso{Para todo $i\in I$: $x\notin A_i$.}{$\neg\exists\equiv\forall\neg$.}
+\paso{Para todo $i$: $x\in X\setminus A_i$; luego $x\in\bigcap_i(X\setminus A_i)$.}{(2), (3) y definición de intersección.}
+\paso{Recíprocamente, sea $x\in\bigcap_i(X\setminus A_i)$: para todo $i$, $x\in X$ y $x\notin A_i$.}{Definición de intersección.}
+\paso{No existe $i$ con $x\in A_i$; luego $x\in X\setminus\bigcup_iA_i$.}{$\forall\neg\equiv\neg\exists$.}
+\paso{Las dos inclusiones dan la igualdad.}{Doble inclusión: (1)–(4) y (5)–(6).}
+\end{deduccion}
+La segunda igualdad se obtiene aplicando la primera a la familia $\{X\setminus A_i\}$ y tomando complementos.
+\end{proof}
+
+Esta proposición es la razón por la que los axiomas de los abiertos (uniones arbitrarias, intersecciones
+finitas) se traducen en los de los cerrados (intersecciones arbitrarias, uniones finitas), capítulo~\ref{cap:4}.
+
+\subsection{Contrarrecíproco}
+\begin{proposicion}\label{prop:par}
+Si $n\in\Z$ y $n^2$ es par, entonces $n$ es par.
+\end{proposicion}
+\begin{proof}
+Se prueba el contrarrecíproco: si $n$ es impar, $n^2$ es impar. Si $n=2k+1$, entonces
+$n^2=4k^2+4k+1=2(2k^2+2k)+1$, que es impar.
+\end{proof}
+
+\subsection{Reducción al absurdo}
+\begin{teorema}\label{teo:raiz2}
+No existe $q\in\Q$ con $q^2=2$.
+\end{teorema}
+\begin{proof}
+\begin{deduccion}
+\paso{Supongamos que $q=m/n$ con $m,n\in\Z$, $n\neq0$, $\gcd(m,n)=1$ y $q^2=2$.}{Hipótesis del absurdo; toda fracción se reduce a términos primos entre sí.}
+\paso{$m^2=2n^2$, así que $m^2$ es par.}{Multiplicar por $n^2$.}
+\paso{$m$ es par: $m=2k$.}{Proposición~\ref{prop:par}.}
+\paso{$4k^2=2n^2$, luego $n^2=2k^2$ es par y $n$ es par.}{Sustituir en (2); Proposición~\ref{prop:par}.}
+\paso{$2$ divide a $m$ y a $n$, contra $\gcd(m,n)=1$.}{(3), (4).}
+\paso{La suposición (1) es falsa.}{Reducción al absurdo.}
+\end{deduccion}
+\end{proof}
+Este hecho reaparece en el capítulo~\ref{cap:2}: la sucesión de racionales $1;\ 1{,}4;\ 1{,}41;\ 1{,}414;\dots$ es de
+Cauchy pero no converge en $\Q$. Esa «falta de puntos» fue lo que Cantor (1872) remedió al construir $\R$ con
+sucesiones fundamentales.
+
+\subsection{Inducción}
+\begin{proposicion}\label{prop:partes}
+Si $X$ tiene $n$ elementos, el conjunto de sus partes $\Pa(X)$ tiene $2^n$ elementos.
+\end{proposicion}
+\begin{proof}
+Inducción en $n$. Si $n=0$, $X=\vacio$ y $\Pa(X)=\{\vacio\}$ tiene $1=2^0$ elemento. Supongamos el resultado para
+conjuntos de $n$ elementos y sea $X=Y\cup\{a\}$ con $a\notin Y$, $\card{Y}=n$. Cada subconjunto de $X$ o no
+contiene a $a$ (y es un subconjunto de $Y$), o lo contiene (y es $S\cup\{a\}$ con $S\subseteq Y$, de manera única).
+Hay $2^n$ de cada tipo, en total $2^{n+1}$.
+\end{proof}
+En el capítulo~\ref{cap:3} se verá que, de los $2^{2^n}$ subconjuntos de $\Pa(X)$, solo unos pocos son
+topologías: para $n=3$ hay $256$ familias de subconjuntos y solo $29$ topologías.
+
+\section{Ejemplo histórico resuelto: los puentes de Königsberg}
+
+\begin{ejemplopdf}[Euler, 1736]\label{ej:konigsberg}
+\pdfB\ cita el trabajo de Euler sobre los puentes de Königsberg como la primera publicación sustancial de
+topología y de teoría de grafos: Euler resolvió el problema atendiendo solo a la \emph{conexión}, no a las
+longitudes. El río Pregel dividía la ciudad en cuatro regiones ---la isla Kneiphof ($A$), las orillas norte ($B$) y
+sur ($C$) y la zona oriental entre los dos brazos del río ($D$)--- unidas por siete puentes. ¿Se puede dar un paseo
+que cruce cada puente exactamente una vez?
+\end{ejemplopdf}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05,v/.style={circle,fill=tinta,text=white,inner sep=2pt,minimum size=17pt,font=\sffamily\bfseries\small}]
+  \node[v] (B) at (0,2.2) {B};
+  \node[v] (A) at (0,0) {A};
+  \node[v] (C) at (0,-2.2) {C};
+  \node[v] (D) at (3,0) {D};
+  \draw[azul,thick] (A) to[bend left=25] (B);
+  \draw[azul,thick] (A) to[bend right=25] (B);
+  \draw[azul,thick] (A) to[bend left=25] (C);
+  \draw[azul,thick] (A) to[bend right=25] (C);
+  \draw[azul,thick] (A) -- (D);
+  \draw[azul,thick] (B) -- (D);
+  \draw[azul,thick] (C) -- (D);
+  \node[right=4pt,font=\scriptsize\sffamily,text=naranja] at (B.east) {$\deg=3$};
+  \node[left=10pt,font=\scriptsize\sffamily,text=naranja] at (A.west) {$\deg=5$};
+  \node[right=4pt,font=\scriptsize\sffamily,text=naranja] at (C.east) {$\deg=3$};
+  \node[right=4pt,font=\scriptsize\sffamily,text=naranja] at (D.east) {$\deg=3$};
+  \node[text width=6.2cm,font=\small,anchor=west] at (5,0) {Cada región es un vértice y cada puente una arista.
+  Lo único que importa es \emph{qué} regiones une cada puente: deformar el mapa no cambia el problema.};
+\end{tikzpicture}
+\end{center}
+
+\begin{definicion}
+Un \emph{multigrafo} es un conjunto finito de vértices $V$ y un conjunto finito de aristas $E$, cada una con dos
+extremos en $V$ (se admiten aristas repetidas). El \emph{grado} $\deg(v)$ es el número de extremos de aristas en
+$v$. Un \emph{camino euleriano} es una sucesión $v_0,e_1,v_1,e_2,\dots,e_m,v_m$ que usa cada arista exactamente
+una vez, donde $e_k$ une $v_{k-1}$ con $v_k$.
+\end{definicion}
+
+\begin{lema}[de los apretones de manos]\label{lem:apretones}
+En todo multigrafo, $\sum_{v\in V}\deg(v)=2\card{E}$. En consecuencia, el número de vértices de grado impar es par.
+\end{lema}
+\begin{proof}
+Cada arista tiene exactamente dos extremos y aporta $2$ a la suma de los grados; sumando sobre las aristas
+se obtiene $2\card{E}$. Si el número de vértices de grado impar fuera impar, la suma de los grados sería impar,
+contra la igualdad.
+\end{proof}
+
+\begin{teorema}[Euler]\label{teo:euler}
+Si un multigrafo tiene un camino euleriano, entonces tiene $0$ o $2$ vértices de grado impar. Si tiene $0$, el
+camino es cerrado ($v_0=v_m$); si tiene $2$, el camino empieza en uno de ellos y termina en el otro.
+\end{teorema}
+\begin{proof}
+\begin{deduccion}
+\paso{Sea $v_0,e_1,v_1,\dots,e_m,v_m$ un camino euleriano y $v$ un vértice.}{Hipótesis.}
+\paso{Cada vez que el camino \emph{pasa} por $v$ en una posición intermedia ($v=v_k$, $0<k<m$) usa dos aristas distintas en $v$: $e_k$ (llega) y $e_{k+1}$ (sale).}{Definición de camino.}
+\paso{Como el camino usa cada arista una sola vez y las usa todas, $\deg(v)$ = $2\cdot$(pasos intermedios por $v$) + [$v=v_0$] + [$v=v_m$].}{(2); los corchetes valen $1$ si se cumple la condición y $0$ si no.}
+\paso{Si $v\neq v_0$ y $v\neq v_m$, $\deg(v)$ es par.}{(3).}
+\paso{Si $v_0=v_m$, $\deg(v_0)$ = par $+2$, que es par: todos los grados son pares.}{(3), (4).}
+\paso{Si $v_0\neq v_m$, $\deg(v_0)$ y $\deg(v_m)$ son impares y los demás pares: exactamente $2$ impares.}{(3), (4).}
+\end{deduccion}
+\end{proof}
+
+\begin{solucion}[Solución del problema de Königsberg]
+Grados: $\deg(A)=5$ (dos puentes a $B$, dos a $C$, uno a $D$), $\deg(B)=3$, $\deg(C)=3$, $\deg(D)=3$. Comprobación con
+el lema~\ref{lem:apretones}: $5+3+3+3=14=2\cdot7$. Hay \emph{cuatro} vértices de grado impar, así que, por el
+teorema~\ref{teo:euler} (en su forma contrarrecíproca), no existe camino euleriano: el paseo es imposible.
+\end{solucion}
+
+\begin{observacion}[Matiz histórico y recíproco]
+Euler demostró la condición necesaria. El recíproco ---un multigrafo \emph{conexo} con $0$ o $2$ vértices de grado
+impar tiene camino euleriano--- se atribuye a Carl Hierholzer, cuya prueba se publicó póstumamente en 1873.
+La palabra clave es \emph{conexo}: la conexión será uno de los invariantes topológicos centrales del curso
+(capítulo~\ref{cap:8}).
+\end{observacion}
+
+\begin{observacion}[¿Por qué es «topológico»?]
+La respuesta no depende de longitudes, ángulos ni de la forma de las orillas. Solo depende de un dato
+combinatorio ---cuántos puentes llegan a cada región--- que no cambia si el mapa se deforma. Ese es el
+germen de la noción de \emph{invariante}: un número o propiedad que no cambia bajo las transformaciones
+permitidas y que, por eso, sirve para demostrar imposibilidades.
+\end{observacion}
+
+\section{Prácticas propuestas}
+
+\begin{ejercicio}\nivel{1}
+Niegue las frases siguientes y diga, en cada caso, cuál es verdadera:
+(a) $\forall x\in\R\ \exists y\in\R\ (y>x)$; (b) $\exists y\in\R\ \forall x\in\R\ (y>x)$;
+(c) «la sucesión $(a_n)$ converge a $L$»: $\forall\eps>0\ \exists N\ \forall n\ge N\ |a_n-L|<\eps$.
+\pista{En (a) y (b) el orden de los cuantificadores cambia el significado: (a) es verdadera y (b) falsa. Para (c), la negación es $\exists\eps>0\ \forall N\ \exists n\ge N$ con $|a_n-L|\ge\eps$: «infinitos términos se quedan lejos de $L$».}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{1}
+Demuestre por contrarrecíproco: si $n^2$ es múltiplo de $3$, entonces $n$ es múltiplo de $3$. Deduzca que $\sqrt3\notin\Q$ imitando el teorema~\ref{teo:raiz2} en formato deductivo.
+\pista{Si $n$ no es múltiplo de $3$, $n=3k+1$ o $n=3k+2$; calcule $n^2$ módulo $3$ en ambos casos.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{1}
+Sean $A,B,C\subseteq X$. Pruebe por doble inclusión: $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$ y $A\setminus(B\cap C)=(A\setminus B)\cup(A\setminus C)$.
+\pista{Para la segunda, escriba $A\setminus D=A\cap(X\setminus D)$ y use De Morgan.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Demuestre por inducción que $\sum_{k=1}^{n}k^3=\big(\tfrac{n(n+1)}{2}\big)^2$ y que $2^n>n$ para todo $n\in\N$. ¿Qué paso de la inducción falla si se intenta «probar» que todos los caballos tienen el mismo color?
+\pista{En el falso argumento de los caballos, el paso de $n=1$ a $n=2$ requiere que dos subconjuntos de tamaño $n$ se solapen, y para $n=1$ no se solapan.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+(Variantes de Königsberg.) (a) ¿Cuál es el mínimo número de puentes que habría que añadir para que exista un paseo que cruce cada puente una vez? ¿Y para que además el paseo sea cerrado? (b) ¿Se puede dibujar el «sobre abierto» (un cuadrado con sus dos diagonales y un triángulo encima) sin levantar el lápiz ni repetir trazos?
+\pista{(a) Cada puente nuevo cambia la paridad de dos vértices: basta uno para dejar dos impares, dos para dejar ninguno. (b) Cuente los grados: hay exactamente dos vértices impares (los de la base), así que sí, empezando en uno de ellos.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que en cualquier reunión de personas el número de personas que han dado la mano a un número impar de asistentes es par.
+\pista{Es el lema~\ref{lem:apretones}: vértices = personas, aristas = apretones.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{3}
+Demuestre el recíproco del teorema de Euler para multigrafos conexos con todos los grados pares: existe un camino euleriano cerrado.
+\pista{Algoritmo de Hierholzer: parta de un vértice y avance por aristas no usadas; como los grados son pares, solo puede atascarse en el vértice inicial, cerrando un ciclo. Si quedan aristas, por conexión alguna toca el ciclo; construya otro ciclo desde allí y empálmelo. Use inducción sobre el número de aristas.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Escriba en formato deductivo (afirmación | justificación) la prueba de que la composición de dos funciones inyectivas es inyectiva, señalando qué regla de deducción natural usa cada paso.
+\pista{Introducción de $\forall$ (tome $x,y$ arbitrarios), introducción de $\Rightarrow$ (suponga $g(f(x))=g(f(y))$), modus ponens con la inyectividad de $g$ y luego con la de $f$.}
+\end{ejercicio}
+
+\begin{resumen}
+La topología estudia lo que no cambia bajo deformaciones continuas. Para trabajar con rigor se necesita
+dominar la negación de frases con cuantificadores y un repertorio de métodos de prueba. El problema de
+Königsberg muestra en miniatura la estrategia de todo el curso: encontrar un invariante (la paridad de los
+grados) que demuestre que dos situaciones no pueden ser equivalentes.
+\end{resumen}
+
+\begin{video}{0}
+\texttt{Video/Cap00\_Introduccion\_Konigsberg\_y\_demostraciones.mp4}: mapa histórico, reglas de deducción
+natural, negación de la continuidad, $\sqrt2\notin\Q$ y solución completa de Königsberg.
+\end{video}

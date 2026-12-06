@@ -1,0 +1,237 @@
+\chapter{Taller 2, parte IV: continuidad y homeomorfismos}
+\label{cap:14}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Resolver los cuatro problemas de la parte IV del taller 2: continuidad global y puntual, funciones abiertas y cerradas, homeomorfismos.
+  \item Usar el teorema~\ref{teo:continuidad-finita} ($f$ continua en $x$ $\iff f(U_x)\subseteq U_{f(x)}$) y la proposición~\ref{prop:homeo-finito} (invariantes de los homeomorfismos finitos).
+  \item Detectar y explicar un error en el enunciado (problema 3) sin dejar de resolver lo que tiene sentido.
+\end{itemize}
+\end{objetivos}
+
+\begin{historia}
+La pregunta «¿qué se conserva por una biyección continua con inversa continua?» es la que Dedekind planteó a Cantor en 1877 (capítulo~\ref{cap:6}). En
+espacios finitos la respuesta es completamente combinatoria: un homeomorfismo es un renombramiento de los puntos que lleva la lista de abiertos sobre la lista de
+abiertos. Por eso contar abiertos, o comparar los tamaños de los abiertos minimales, basta muchas veces para decidir que dos espacios \emph{no} son homeomorfos.
+\end{historia}
+
+\section{Problema 1: continuidad global y en un punto}
+
+\begin{enunciado}{2, IV.1}
+Sea $X=\{a,b,c,d\}$ con $\tau=\{X,\vacio,\{a\},\{b\},\{a,b\},\{b,c,d\}\}$ y $f\colon X\to X$ dada por el diagrama $f(a)=b$, $f(b)=d$, $f(c)=b$, $f(d)=c$.
+(a) ¿Es $f$ continua? (b) ¿Es $f$ continua en $d$?
+\end{enunciado}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth]
+  \draw[regla,thick] (0,0) ellipse (0.9 and 1.5); \draw[regla,thick] (4,0) ellipse (0.9 and 1.5);
+  \foreach \p/\y in {a/0.9,b/0.3,c/-0.3,d/-0.9}{\node (L\p) at (0,\y) {$\p$}; \node (R\p) at (4,\y) {$\p$};}
+  \draw[->,azul,thick] (La) -- (Rb); \draw[->,azul,thick] (Lb) -- (Rd); \draw[->,azul,thick] (Lc) -- (Rb); \draw[->,azul,thick] (Ld) -- (Rc);
+  \node[above] at (2,1.4) {$f$};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Lectura del diagrama.} La flecha de $a$ llega a $b$; la de $b$ baja hasta $d$; la de $c$ sube a $b$; la de $d$ sube a $c$. (Coincide con el ejemplo clásico de
+Lipschutz del que procede el ejercicio.)
+
+\paragraph{Abiertos minimales.} $U_a=\{a\}$, $U_b=\{b\}$, $U_c=U_d=\{b,c,d\}$. Primero se comprueba que $\tau$ es topología: el único par no encajado relevante es
+$\{a\},\{b,c,d\}$ (unión $X$, intersección $\vacio$) y $\{a,b\},\{b,c,d\}$ (unión $X$, intersección $\{b\}$).
+
+\begin{proof}[(a) $f$ no es continua]
+\begin{deduccion}
+\paso{$f^{-1}(\{a\})=\vacio$, abierto.}{Nadie va a $a$.}
+\paso{$f^{-1}(\{b\})=\{a,c\}$, que \textbf{no} está en $\tau$.}{$f(a)=f(c)=b$.}
+\paso{Ya hay un abierto con preimagen no abierta: $f$ no es continua.}{Definición de continuidad.}
+\paso{(Completando la lista: $f^{-1}(\{a,b\})=\{a,c\}\notin\tau$; $f^{-1}(\{b,c,d\})=X\in\tau$.)}{Cálculo.}
+\end{deduccion}
+\end{proof}
+
+\paragraph{(b) Continuidad punto a punto.} Se aplica $f$ continua en $x\iff f(U_x)\subseteq U_{f(x)}$:
+\begin{center}\small
+\begin{tabular}{@{}c|c|c|c|c|c@{}}
+$x$ & $U_x$ & $f(U_x)$ & $f(x)$ & $U_{f(x)}$ & ¿continua en $x$?\\\hline
+$a$ & $\{a\}$ & $\{b\}$ & $b$ & $\{b\}$ & sí\\
+$b$ & $\{b\}$ & $\{d\}$ & $d$ & $\{b,c,d\}$ & sí\\
+$c$ & $\{b,c,d\}$ & $\{b,c,d\}$ & $b$ & $\{b\}$ & \textbf{no}\\
+$d$ & $\{b,c,d\}$ & $\{b,c,d\}$ & $c$ & $\{b,c,d\}$ & \textbf{sí}
+\end{tabular}
+\end{center}
+\begin{respuesta}[ · IV.1]
+(a) $f$ \textbf{no} es continua: $f^{-1}(\{b\})=\{a,c\}\notin\tau$. (b) $f$ \textbf{sí} es continua en $d$: el único abierto que contiene a $f(d)=c$ y no es $X$ es $\{b,c,d\}$, y el abierto
+$\{b,c,d\}\ni d$ cumple $f(\{b,c,d\})=\{d,b,c\}\subseteq\{b,c,d\}$. El único punto de discontinuidad es $c$, coherente con (a): la preimagen que falla, $\{a,c\}$, «falla» en $c$.
+\end{respuesta}
+
+\section{Problema 2: \texorpdfstring{$x^2$}{x²} no es abierta}
+
+\begin{enunciado}{2, IV.2}
+Considere $\R$ con la topología usual y $f\colon\R\to\R$, $f(x)=x^2$. ¿Es $f$ una función abierta?
+\end{enunciado}
+\begin{proof}[No]
+\begin{deduccion}
+\paso{$(-1,1)$ es abierto en $\R$.}{Intervalo abierto.}
+\paso{$f\big((-1,1)\big)=\{x^2: -1<x<1\}=[0,1)$.}{$x^2$ toma todos los valores de $[0,1)$ (con $x=\sqrt t$) y ninguno fuera.}
+\paso{$[0,1)$ no es abierto: todo intervalo $(-\eps,\eps)$ alrededor de $0$ contiene números negativos, que no están en $[0,1)$.}{Definición de abierto en $\R$.}
+\paso{$f$ no es abierta.}{Definición.}
+\end{deduccion}
+\end{proof}
+\begin{respuesta}[ · IV.2]
+No es abierta (aunque sí es continua y cerrada; ejemplo~\ref{ej:abierta-cerrada-independientes}). Con cualquier abierto que contenga a $0$ ocurre lo mismo: su imagen contiene a
+$0$ pero ningún negativo. En cambio, la restricción $f\colon(0,\infty)\to(0,\infty)$ sí es abierta (es un homeomorfismo con inversa $\sqrt{\ }$).
+\end{respuesta}
+
+\section{Problema 3: cuatro funciones entre dos espacios}
+
+\begin{enunciado}{2, IV.3}
+Sean $X=\{1,2,3,4\}$ e $Y=\{a,b,c,d\}$ con $\tau_1=\{X,\vacio,\{2\},\{2,3\},\{2,3,4\},\{3\},\{2,4\},\{1,2,4\},\{1,2,3\}\}$ y $\tau_2=\{Y,\vacio,\{c\},\{c,d\},\{a,b,c\}\}$.
+(a) Verifique si las funciones $f,g\colon X\to Y$ y $h,k\colon Y\to X$ de los diagramas son continuas, abiertas o cerradas. (b) Pruebe que $X\cong Y$.
+\end{enunciado}
+
+\paragraph{Lectura de los diagramas.}
+\begin{center}\small
+\begin{tabular}{@{}l@{\qquad}l@{}}
+$f$: $1\mapsto a$, $2\mapsto a$, $3\mapsto d$, $4\mapsto c$ & $g$: $1\mapsto b$, $2\mapsto c$, $3\mapsto c$, $4\mapsto d$\\
+$h$: $a\mapsto2$, $b\mapsto3$, $c\mapsto4$, $d\mapsto1$ & $k$: $a\mapsto2$, $b\mapsto4$, $c\mapsto3$, $d\mapsto3$
+\end{tabular}
+\end{center}
+
+\begin{cuidado}[$\tau_1$, tal como está escrita, no es topología]
+$\{1,2,4\}\cap\{1,2,3\}=\{1,2\}$ y $\{1,2\}\notin\tau_1$: falla (A3). Es el único fallo (los demás pares cumplen los axiomas, comprobado por computadora), y
+$\tau_1^*=\tau_1\cup\{\{1,2\}\}$ \emph{sí} es una topología (de $10$ elementos). Se resuelve el problema con $\tau_1^*$. Todas las respuestas de (a) son las mismas si se
+usa la familia $\tau_1$ literal (las condiciones «preimagen en la familia», «imagen en la familia» se pueden comprobar igual); y (b) es falso con cualquiera de las dos.
+\end{cuidado}
+
+\paragraph{Datos.} Cerrados de $Y$: $c_0\tau_2=\{Y,\vacio,\{a,b,d\},\{a,b\},\{d\}\}$. Cerrados de $X$ con $\tau_1^*$:
+\[ c_0\tau_1^*=\{\vacio,\{1\},\{3\},\{4\},\{1,3\},\{1,4\},\{3,4\},\{1,2,4\},\{1,3,4\},X\}. \]
+(Complementos de $X,\{2,3,4\},\{1,2,4\},\{1,2,3\},\{2,4\},\{2,3\},\{1,2\},\{3\},\{2\},\vacio$, respectivamente.)
+
+\subsection*{La función \texorpdfstring{$f$}{f}}
+\begin{deduccion}
+\paso{$f^{-1}(\{c\})=\{4\}\notin\tau_1^*$.}{Solo $4\mapsto c$.}
+\paso{$f$ \textbf{no es continua}. (También $f^{-1}(\{c,d\})=\{3,4\}\notin\tau_1^*$.)}{Definición.}
+\paso{$f(\{2\})=\{a\}\notin\tau_2$: \textbf{no es abierta}.}{Imagen de un abierto.}
+\paso{$f(\{1\})=\{a\}$; $\{1\}$ es cerrado en $X$ y $\{a\}$ no es cerrado en $Y$: \textbf{no es cerrada}.}{Lista de cerrados.}
+\end{deduccion}
+
+\subsection*{La función \texorpdfstring{$g$}{g}}
+\begin{deduccion}
+\paso{$g^{-1}(\{c\})=\{2,3\}\in\tau_1^*$; $g^{-1}(\{c,d\})=\{2,3,4\}\in\tau_1^*$; $g^{-1}(\{a,b,c\})=\{1,2,3\}\in\tau_1^*$; $g^{-1}(Y)=X$, $g^{-1}(\vacio)=\vacio$.}{Cálculo con la tabla de $g$.}
+\paso{$g$ \textbf{es continua}.}{Todas las preimágenes de abiertos son abiertas.}
+\paso{Algunas imágenes son abiertas ($g(\{2\})=\{c\}$, $g(\{2,4\})=\{c,d\}$), pero $g(\{1,2,4\})=\{b,c,d\}\notin\tau_2$: \textbf{no es abierta}.}{Imagen de un abierto.}
+\paso{$g(\{1\})=\{b\}$, que no es cerrado en $Y$: \textbf{no es cerrada}.}{$\{1\}$ es cerrado en $X$.}
+\end{deduccion}
+
+\subsection*{La función \texorpdfstring{$h$}{h}}
+\begin{deduccion}
+\paso{$h^{-1}(\{2\})=\{a\}\notin\tau_2$.}{Solo $a\mapsto2$.}
+\paso{$h$ \textbf{no es continua}.}{Definición.}
+\paso{$h(\{c\})=\{4\}\notin\tau_1^*$: \textbf{no es abierta}.}{Imagen de un abierto.}
+\paso{$h(\{d\})=\{1\}$ es cerrado, pero $h(\{a,b\})=\{2,3\}$ no es cerrado en $X$ ($\{2,3\}\notin c_0\tau_1^*$): \textbf{no es cerrada}.}{$\{a,b\}$ es cerrado en $Y$.}
+\end{deduccion}
+
+\subsection*{La función \texorpdfstring{$k$}{k}}
+\begin{deduccion}
+\paso{$k^{-1}(\{2\})=\{a\}\notin\tau_2$: \textbf{no es continua}.}{Solo $a\mapsto2$.}
+\paso{Imágenes de los abiertos de $Y$: $k(\{c\})=\{3\}$, $k(\{c,d\})=\{3\}$, $k(\{a,b,c\})=\{2,3,4\}$, $k(Y)=\{2,3,4\}$, $k(\vacio)=\vacio$: todas en $\tau_1^*$.}{Cálculo.}
+\paso{$k$ \textbf{es abierta}.}{(2).}
+\paso{$k(\{a,b\})=\{2,4\}$, que no es cerrado en $X$: \textbf{no es cerrada}.}{$\{a,b\}\in c_0\tau_2$; $\{2,4\}\notin c_0\tau_1^*$.}
+\end{deduccion}
+
+\begin{respuesta}[ · IV.3(a)]
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & continua & abierta & cerrada\\\midrule
+$f$ & no ($f^{-1}\{c\}=\{4\}$) & no ($f\{2\}=\{a\}$) & no ($f\{1\}=\{a\}$)\\
+$g$ & \textbf{sí} & no ($g\{1,2,4\}=\{b,c,d\}$) & no ($g\{1\}=\{b\}$)\\
+$h$ & no ($h^{-1}\{2\}=\{a\}$) & no ($h\{c\}=\{4\}$) & no ($h\{a,b\}=\{2,3\}$)\\
+$k$ & no ($k^{-1}\{2\}=\{a\}$) & \textbf{sí} & no ($k\{a,b\}=\{2,4\}$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+$g$ muestra que continua no implica abierta; $k$, que abierta no implica continua.
+\end{respuesta}
+
+\begin{proof}[(b) $X$ \textbf{no} es homeomorfo a $Y$]
+\begin{deduccion}
+\paso{Si $\phi\colon X\to Y$ fuera un homeomorfismo, $U\mapsto\phi(U)$ sería una biyección de $\tau_1^*$ sobre $\tau_2$.}{Proposición~\ref{prop:homeo-finito}.}
+\paso{$\card{\tau_1^*}=10$ y $\card{\tau_2}=5$.}{Conteo.}
+\paso{No hay biyección entre conjuntos de $10$ y $5$ elementos: no existe $\phi$.}{(1), (2).}
+\paso{Con la familia literal $\tau_1$ ($9$ elementos) el argumento es el mismo. En particular, $h$, la única biyección de los diagramas, no es un homeomorfismo (ni siquiera es continua).}{Conteo; tabla anterior.}
+\end{deduccion}
+\end{proof}
+
+\begin{respuesta}[ · IV.3(b)]
+El enunciado «pruebe que $X\cong Y$» es \textbf{falso}: los espacios tienen distinto número de abiertos. Lo que se puede probar es $X\not\cong Y$. Otro invariante que
+lo confirma: en $Y$ hay un solo punto cuyo abierto minimal es él mismo ($U_c=\{c\}$), y en $X$ hay dos ($U_2=\{2\}$, $U_3=\{3\}$).
+\end{respuesta}
+
+\section{Problema 4: ¿qué espacios son homeomorfos?}
+
+\begin{enunciado}{2, IV.4}
+$X=\{a,b,c,d,e\}$ con $\tau_1=\{X,\vacio,\{a\},\{c,d\},\{a,c,d\},\{b,c,d,e\}\}$; $Y=\{v,w,x,y,z\}$ con $\tau_2=\{Y,\vacio,\{v\},\{w,z\},\{v,w,z\},\{w,x,y,z\}\}$;
+$Z=\{1,2,3,4,5\}$ con $\tau_3=\{Z,\vacio,\{1\},\{1,2\},\{1,3,4\},\{1,2,3,4\},\{1,2,5\}\}$. Verifique si (a) $X\cong X$; (b) $X\cong Y$; (c) $Y\cong Z$; (d) $Z\cong X$; (e) $Z\cong Z$.
+\end{enunciado}
+
+\paragraph{Son topologías.} $\tau_1$: capítulo~\ref{cap:12}. $\tau_2$ es $\tau_1$ con los nombres cambiados (se verá en (b)). $\tau_3$: pares no encajados $\{1,2\},\{1,3,4\}$ (unión
+$\{1,2,3,4\}$, intersección $\{1\}$); $\{1,3,4\},\{1,2,5\}$ (unión $Z$, intersección $\{1\}$); $\{1,2,3,4\},\{1,2,5\}$ (unión $Z$, intersección $\{1,2\}$): todo está en $\tau_3$.
+
+\paragraph{(a) y (e).}
+\begin{respuesta}[ · (a), (e)]
+$X\cong X$ y $Z\cong Z$ siempre: la identidad es un homeomorfismo (es biyectiva, y la preimagen de un abierto es él mismo). Más aún, hay otros: en $X$, intercambiar
+$c\leftrightarrow d$ y/o $b\leftrightarrow e$ deja $\tau_1$ fija ($4$ homeomorfismos de $X$ en sí mismo); en $Z$, intercambiar $3\leftrightarrow4$ ($2$ homeomorfismos).
+\end{respuesta}
+
+\paragraph{(b)} Se busca una biyección que lleve abiertos sobre abiertos. Los abiertos «de un punto» deben corresponderse ($\{a\}\leftrightarrow\{v\}$), los de dos
+puntos también ($\{c,d\}\leftrightarrow\{w,z\}$), y el resto ($\{b,e\}\leftrightarrow\{x,y\}$).
+\begin{proof}[$\phi\colon X\to Y$, $\phi(a)=v$, $\phi(c)=w$, $\phi(d)=z$, $\phi(b)=x$, $\phi(e)=y$, es un homeomorfismo]
+\begin{deduccion}
+\paso{$\phi$ es biyectiva.}{Imágenes distintas que agotan $Y$.}
+\paso{$\phi(\{a\})=\{v\}$, $\phi(\{c,d\})=\{w,z\}$, $\phi(\{a,c,d\})=\{v,w,z\}$, $\phi(\{b,c,d,e\})=\{x,w,z,y\}$, $\phi(X)=Y$, $\phi(\vacio)=\vacio$.}{Cálculo.}
+\paso{$\{\phi(U): U\in\tau_1\}=\tau_2$.}{(2): se obtienen exactamente los seis abiertos de $Y$.}
+\paso{$\phi$ es un homeomorfismo.}{Proposición~\ref{prop:homeo-finito}.}
+\end{deduccion}
+\end{proof}
+\begin{respuesta}[ · (b)]
+$X\cong Y$. Hay exactamente $4$ homeomorfismos $X\to Y$ (componiendo $\phi$ con los de (a)).
+\end{respuesta}
+
+\paragraph{(c) y (d).}
+\begin{proof}[$Y\not\cong Z$ y $Z\not\cong X$]
+\begin{deduccion}
+\paso{$\card{\tau_2}=6$, $\card{\tau_1}=6$, $\card{\tau_3}=7$.}{Conteo.}
+\paso{Un homeomorfismo induce una biyección entre las topologías.}{Proposición~\ref{prop:homeo-finito}.}
+\paso{No hay biyección entre $6$ y $7$ elementos: $Y\not\cong Z$ y $Z\not\cong X$.}{(1), (2).}
+\end{deduccion}
+\end{proof}
+\begin{respuesta}[ · (c), (d)]
+$Y\not\cong Z$ y $Z\not\cong X$. (Confirmación con otro invariante: tamaños de abiertos minimales, $\{1,4,2,2,4\}$ en $X$ y en $Y$, $\{1,2,3,3,3\}$ en $Z$, con
+$U_1=\{1\}$, $U_2=\{1,2\}$, $U_3=U_4=\{1,3,4\}$, $U_5=\{1,2,5\}$.)
+\end{respuesta}
+
+\section{Prácticas propuestas}
+
+\begin{ejercicio}\nivel{1}
+En IV.1, modifique un solo valor de $f$ para que $f$ sea continua.
+\pista{El problema es $f(c)=b$ con $U_c=\{b,c,d\}$. Con $f(c)=c$ (o $d$) queda $f(U_c)=\{b,c,d\}\subseteq U_{f(c)}=\{b,c,d\}$; compruebe los demás puntos.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Halle todas las funciones continuas de $(Y,\tau_2)$ de IV.3 en sí mismo que son biyectivas. ¿Cuáles son homeomorfismos?
+\pista{Deben llevar $\{c\}$ a $\{c\}$, $\{c,d\}$ a $\{c,d\}$ y $\{a,b,c\}$ a $\{a,b,c\}$: la identidad y el intercambio $a\leftrightarrow b$; ambos son homeomorfismos.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que una función constante entre espacios cualesquiera es continua, y estudie cuándo es abierta y cuándo cerrada.
+\pista{Es abierta si y solo si el punto imagen es un abierto (o el dominio es vacío); es cerrada si y solo si el punto imagen es cerrado.}
+\end{ejercicio}
+
+\begin{resumen}
+En espacios finitos, la continuidad se comprueba con preimágenes de los abiertos (o de los $U_y$) y la continuidad puntual con $f(U_x)\subseteq U_{f(x)}$. Continua,
+abierta y cerrada son propiedades independientes ($g$ es solo continua; $k$ es solo abierta). Para refutar un homeomorfismo basta un invariante: número de abiertos o
+tamaños de los abiertos minimales; para probarlo hay que exhibir la biyección y comprobar que lleva la lista de abiertos sobre la lista de abiertos.
+\end{resumen}
+
+\begin{video}{14}
+\texttt{Video/Cap14\_Taller2\_Parte\_IV.mp4}: continuidad global y puntual de IV.1, $x^2$ no abierta, el error de $\tau_1$ en IV.3 y el estudio de $f,g,h,k$, y los
+homeomorfismos de IV.4.
+\end{video}
