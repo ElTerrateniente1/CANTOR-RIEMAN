@@ -26,6 +26,7 @@ talleres de la Universidad de Panamá resueltos uno por uno, y prácticas propue
 | Archivo | Contenido |
 |---|---|
 | [`guia/Guia_Topologia_General.pdf`](guia/Guia_Topologia_General.pdf) | Guía de estudio (144 páginas, 16 capítulos + apéndice). Fuente LaTeX en `guia/` (`Guia_Topologia_General.tex`, `preambulo.tex`, `capitulos/`). |
+| [`guia/Hoja_de_formulas.pdf`](guia/Hoja_de_formulas.pdf) | Hoja de fórmulas (3 páginas): definiciones, caracterizaciones, teoremas y trucos de todos los capítulos (incluidos los radios con la desigualdad triangular), contraejemplos de referencia y resultados de los talleres. Fuente: `guia/Hoja_de_formulas.tex`. |
 | [`guia/verificar_talleres.py`](guia/verificar_talleres.py) | Comprueba por fuerza bruta todas las respuestas finitas de los talleres (topologías, cerrados, clausuras, continuidad, homeomorfismos, conteos: 29 topologías de 3 puntos, 163 pares comparables, 43 y 60 topologías de 4 y 5 elementos, 19 topologías $T_0$ de 3 puntos, etc.). |
 | `Video/CapNN_*.mp4` | Un video narrado por capítulo (1920×1080, H.264 + AAC, subtítulos incrustados desactivables y marcas de capítulo por diapositiva). |
 | `Video/subtitulos/*.srt`, `Video/guiones/*.md` | Subtítulos y guion completo de cada video. |
@@ -75,7 +76,7 @@ sudo apt-get install texlive-latex-extra texlive-fonts-extra texlive-lang-spanis
   texlive-pictures texlive-science texlive-plain-generic latexmk poppler-utils \
   libttspico-utils sox ffmpeg
 pip install pypdf
-python3 guia/compilar_guia.py                     # guía -> guia/Guia_Topologia_General.pdf
+python3 guia/compilar_guia.py                     # guía y hoja de fórmulas -> guia/*.pdf
 python3 guia/verificar_talleres.py                # comprobaciones de los talleres
 python3 Video/generar_videos.py --solo-pdf        # compila y verifica la narración
 python3 Video/generar_videos.py cap03 cap11       # renderiza solo esos capítulos

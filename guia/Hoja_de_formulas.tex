@@ -1,0 +1,379 @@
+% Hoja de fórmulas — complemento de la guía «Topología general: de Cantor y Riemann a los axiomas de separación»
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage[lining]{ebgaramond}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[ebgaramond,vvarbb]{newtxmath}
+\usepackage[scale=0.86]{plex-sans}
+\usepackage[a4paper,top=1.5cm,bottom=1.6cm,left=1.4cm,right=1.4cm,footskip=0.8cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{booktabs,array,tabularx}
+\usepackage{fancyhdr}
+\usepackage{ragged2e}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+
+\definecolor{tinta}{HTML}{1F2A36}
+\definecolor{texto}{HTML}{2A323C}
+\definecolor{gris}{HTML}{5F6773}
+\definecolor{regla}{HTML}{D9D3C7}
+\definecolor{tinte}{HTML}{F1ECE2}
+\definecolor{azul}{HTML}{2F5D8A}
+\definecolor{azulclaro}{HTML}{E3EBF3}
+\definecolor{naranja}{HTML}{9A4E1B}
+\definecolor{naranjarelleno}{HTML}{B5652B}
+\definecolor{naranjaclaro}{HTML}{F5E6D8}
+\definecolor{verde}{HTML}{3C6E47}
+\definecolor{verdeclaro}{HTML}{E2EDE3}
+\definecolor{rojo}{HTML}{A23B3B}
+\definecolor{rojoclaro}{HTML}{F4E1DF}
+\color{texto}
+
+\hypersetup{pdftitle={Hoja de fórmulas · Topología general},pdfauthor={Guía de topología general}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\sffamily\scriptsize\color{gris}Hoja de fórmulas · Topología general: de Cantor y Riemann a los axiomas de separación}
+\fancyfoot[R]{\sffamily\scriptsize\color{gris}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.18em}
+\setlength{\columnsep}{0.75cm}
+\setlength{\columnseprule}{0.4pt}
+\renewcommand{\columnseprulecolor}{\color{regla}}
+\setlist{itemsep=0.12em,topsep=0.2em,parsep=0pt,leftmargin=1.05em}
+\setlist[itemize]{label={\color{naranjarelleno}\scriptsize$\blacktriangleright$}}
+
+% Macros (las mismas de la guía)
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\Pa}{\mathcal{P}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\interior}[1]{#1^{\circ}}
+\newcommand{\fr}{\partial}
+\newcommand{\vacio}{\varnothing}
+\newcommand{\ent}{\mathcal{N}}
+\newcommand{\Cantor}{\mathcal{C}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\Rl}{\R_{\ell}}
+\newcommand{\RK}{\R_{K}}
+\DeclareMathOperator{\ext}{ext}
+\DeclareMathOperator{\diam}{diam}
+\newcommand{\clave}[1]{{\color{azul}\bfseries #1}}
+\newcommand{\nombre}[1]{{\sffamily\bfseries\color{tinta}#1}}
+
+% Encabezado de sección: barra con número de capítulo
+\newcommand{\seccion}[2]{\par\addvspace{0.6em}%
+  \noindent{\sffamily\bfseries\color{tinta}{\color{naranjarelleno}#1}\enspace #2}\par
+  \nointerlineskip\vspace{2.5pt}{\color{regla}\hrule height 0.6pt}\vspace{2.5pt}}
+\newcommand{\sub}[1]{\par\addvspace{0.25em}{\sffamily\small\bfseries\color{azul}#1}\par}
+
+\tcbset{hojabase/.style={enhanced,breakable,boxrule=0pt,arc=1.5pt,left=5pt,right=5pt,top=3pt,bottom=3pt,
+  before skip=0.45em,after skip=0.45em,fonttitle=\sffamily\bfseries\small}}
+\newtcolorbox{caja}[1]{hojabase,colback=naranjaclaro,borderline west={2.5pt}{0pt}{naranjarelleno},
+  title={#1},coltitle=naranja,colbacktitle=naranjaclaro,attach title to upper={\par\smallskip}}
+\newtcolorbox{cajaazul}[1]{hojabase,colback=azulclaro,borderline west={2.5pt}{0pt}{azul},
+  title={#1},coltitle=azul,colbacktitle=azulclaro,attach title to upper={\par\smallskip}}
+\newtcolorbox{cajaroja}[1]{hojabase,colback=rojoclaro,borderline west={2.5pt}{0pt}{rojo},
+  title={#1},coltitle=rojo,colbacktitle=rojoclaro,attach title to upper={\ }}
+
+\begin{document}
+\small
+
+\begin{tcolorbox}[enhanced,boxrule=0pt,arc=1.5pt,colback=tinta,left=10pt,right=10pt,top=8pt,bottom=8pt]
+{\color{naranjarelleno}\rule{2.2em}{2pt}}\par\smallskip
+{\sffamily\color{white}\scriptsize\bfseries TOPOLOGÍA GENERAL · CAPÍTULOS 0--15}\par\smallskip
+{\sffamily\color{white}\LARGE\bfseries Hoja de fórmulas}\par\smallskip
+{\color{white!85!tinta}\footnotesize Definiciones, caracterizaciones, teoremas y «trucos» de la guía \emph{De Cantor y Riemann a los axiomas de separación}, con los
+resultados de los talleres. Las demostraciones completas están en la guía y en los videos del mismo número de capítulo.}
+\end{tcolorbox}
+
+\begin{cajaroja}{Notación y convenio.}
+$\cl A$ clausura, $\interior A$ interior, $\fr A$ frontera, $\ext A$ exterior, $A'$ derivado, $c_0\tau$ familia de cerrados, $\ent_x$ entornos de $x$,
+$U_x$ abierto minimal de $x$ (espacio finito), $B(x,r)=\{y:d(x,y)<r\}$, $B[x,r]=\{y:d(x,y)\le r\}$. \textbf{Regular} y \textbf{normal} \emph{no} incluyen $T_1$;
+$T_3=$ regular $+\,T_1$, $T_4=$ normal $+\,T_1$ (en Munkres, regular y normal ya incluyen $T_1$).
+\end{cajaroja}
+
+\begin{multicols}{2}
+\RaggedRight
+
+%=====================================================================
+\seccion{0}{Lógica y demostración}
+\begin{itemize}
+  \item $\neg\forall x\,P(x)\equiv\exists x\,\neg P(x)$; \ $\neg\exists x\,P(x)\equiv\forall x\,\neg P(x)$.
+  \item $\neg(P\wedge Q)\equiv\neg P\vee\neg Q$; \ $\neg(P\vee Q)\equiv\neg P\wedge\neg Q$; \ $\neg(P\Rightarrow Q)\equiv P\wedge\neg Q$.
+  \item $P\Rightarrow Q\ \equiv\ \neg P\vee Q\ \equiv\ \neg Q\Rightarrow\neg P$ (\clave{contrarrecíproco}). El recíproco $Q\Rightarrow P$ \emph{no} es equivalente.
+  \item \nombre{Absurdo:} si $\neg P$ lleva a una contradicción, vale $P$.
+  \item \nombre{Inducción:} $P(n_0)$ y $\forall n\ge n_0\,(P(n)\Rightarrow P(n+1))$ $\Rightarrow$ $\forall n\ge n_0\,P(n)$.
+  \item \nombre{Doble inclusión:} $A=B\iff A\subseteq B\ \wedge\ B\subseteq A$.
+  \item \nombre{De Morgan:} $X\setminus\bigcup_iA_i=\bigcap_i(X\setminus A_i)$, \ $X\setminus\bigcap_iA_i=\bigcup_i(X\setminus A_i)$.
+  \item \nombre{No continuidad en $a$:} $\exists\eps>0\ \forall\delta>0\ \exists x$: $|x-a|<\delta$ y $|f(x)-f(a)|\ge\eps$.
+  \item $\card X=n\ \Rightarrow\ \card{\Pa(X)}=2^n$.
+  \item \nombre{Euler (Königsberg, 1736):} un grafo conexo admite un paseo que usa cada arista una vez $\iff$ tiene $0$ o $2$ vértices de grado impar.
+  Königsberg: grados $5,3,3,3$ $\Rightarrow$ imposible.
+\end{itemize}
+
+%=====================================================================
+\seccion{1}{Conjuntos, funciones y cardinalidad}
+\sub{Imagen y preimagen ($f\colon X\to Y$)}
+\begin{itemize}
+  \item $f^{-1}\big(\bigcup B_i\big)=\bigcup f^{-1}(B_i)$, \ $f^{-1}\big(\bigcap B_i\big)=\bigcap f^{-1}(B_i)$, \ $f^{-1}(Y\setminus B)=X\setminus f^{-1}(B)$.
+  \item $f\big(\bigcup A_i\big)=\bigcup f(A_i)$; \ $f\big(\bigcap A_i\big)\subseteq\bigcap f(A_i)$ ($=$ si $f$ es inyectiva).
+  \item $A\subseteq f^{-1}(f(A))$ ($=$ si $f$ inyectiva); \ $f(f^{-1}(B))=B\cap f(X)$ ($=B$ si $f$ sobre).
+  \item $(g\circ f)^{-1}(C)=f^{-1}\big(g^{-1}(C)\big)$.
+\end{itemize}
+\sub{Cardinalidad}
+\begin{itemize}
+  \item $\card A=\card B\iff$ existe una biyección $A\to B$. Numerable: finito o equipotente a $\N$.
+  \item $\pi\colon\N\times\N\to\N$, \ $\pi(m,n)=\dfrac{(m+n-1)(m+n-2)}{2}+m$ es biyección (recorrido por diagonales).
+  \item $\Z$, $\Q$, $\N\times\N$ y toda unión numerable de numerables son numerables.
+  \item $\R$ no es numerable (Cantor 1874; diagonal 1891). $\card\R=\card{\Pa(\N)}=2^{\aleph_0}=\mathfrak c$.
+  \item \nombre{Teorema de Cantor:} $\card X<\card{\Pa(X)}$: dada $f\colon X\to\Pa(X)$, $D=\{x: x\notin f(x)\}$ no está en la imagen.
+  \item \nombre{Cantor--Schröder--Bernstein:} inyecciones $A\to B$ y $B\to A$ $\Rightarrow$ $\card A=\card B$.
+  \item $\card{[0,1]}=\card{[0,1]^2}=\card{\R^n}=\mathfrak c$ (Cantor, 1877) $\Rightarrow$ la dimensión no es un invariante de cardinalidad.
+\end{itemize}
+
+%=====================================================================
+\seccion{2}{Espacios métricos}
+\begin{itemize}
+  \item (M1) $d(x,y)\ge0$ y $d(x,y)=0\iff x=y$; \ (M2) $d(x,y)=d(y,x)$; \ (M3) $d(x,z)\le d(x,y)+d(y,z)$.
+  \item \nombre{Triangular inversa:} $|d(x,z)-d(y,z)|\le d(x,y)$; \ $|d(x,y)-d(x',y')|\le d(x,x')+d(y,y')$.
+  \item En $\R^n$: $d_1=\sum|x_i-y_i|$, \ $d_2=\big(\sum(x_i-y_i)^2\big)^{1/2}$, \ $d_\infty=\max|x_i-y_i|$;
+  \[ d_\infty\le d_2\le d_1\le n\,d_\infty. \]
+  \item \nombre{Cauchy--Schwarz:} $\big|\sum u_iv_i\big|\le\|u\|_2\,\|v\|_2$ $\Rightarrow$ (M3) para $d_2$.
+  \item Discreta: $d(x,y)=1$ si $x\neq y$. Acotadas y equivalentes a $d$: $\min\{d,1\}$, \ $\dfrac{d}{1+d}$. En $C[a,b]$: $d_\infty(f,g)=\max|f-g|$.
+  \item \nombre{Abierto:} $\forall x\in U\ \exists r>0$: $B(x,r)\subseteq U$. \ $c\,d\le d'\le C\,d$ $\Rightarrow$ mismos abiertos.
+  \item \nombre{Convergencia:} $x_n\to x\iff\forall\eps\ \exists N$: $n\ge N\Rightarrow d(x_n,x)<\eps$. El límite es único.
+  \item \nombre{Cauchy:} $\forall\eps\ \exists N$: $m,n\ge N\Rightarrow d(x_m,x_n)<\eps$. Convergente $\Rightarrow$ Cauchy. \clave{Completo}: toda Cauchy converge
+  ($\R$, $\R^n$, $(C[a,b],d_\infty)$ sí; $\Q$ no: $\sqrt2$).
+  \item \nombre{Continuidad:} $\eps$--$\delta$ $\iff$ secuencial ($x_n\to a\Rightarrow f(x_n)\to f(a)$).
+  \item \nombre{Límite uniforme:} $\sup|f_n-f|\to0$ y $f_n$ continuas $\Rightarrow$ $f$ continua.
+  \item \nombre{Criterio M:} $|f_n(x)|\le M_n$, $\sum M_n<\infty$ $\Rightarrow$ $\sum f_n$ converge uniformemente.
+  \item \nombre{Weierstrass (1872):} $W(x)=\sum_{n\ge0}a^n\cos(b^n\pi x)$, $0<a<1$, $b$ entero impar: continua; si $ab>1+\frac{3\pi}2$, no es derivable en ningún punto.
+\end{itemize}
+
+\begin{caja}{Trucos con la desigualdad triangular}
+\textbf{1. La bola abierta es abierta.} Si $y\in B(x,r)$, sea $s=r-d(x,y)>0$. Para $z\in B(y,s)$:
+\[ d(x,z)\ \le\ d(x,y)+d(y,z)\ <\ d(x,y)+s\ =\ r. \]
+Luego $B(y,s)\subseteq B(x,r)$. ($s$ es «lo que le falta a $y$ para llegar al borde».)
+
+\textbf{2. Separar dos puntos.} $r=\frac{d(x,y)}2$: si $z\in B(x,r)\cap B(y,r)$, entonces $d(x,y)\le d(x,z)+d(z,y)<r+r=d(x,y)$: absurdo. Las bolas son
+disjuntas (métrico $\Rightarrow T_2$; límite único).
+
+\textbf{3. El complemento de la bola cerrada es abierto.} Si $d(x,y)>r$, sea $s=d(x,y)-r$. Para $z\in B(y,s)$:
+$d(x,z)\ge d(x,y)-d(y,z)>d(x,y)-s=r$.
+
+\textbf{4. Intersección:} $r=\min(r_1,r_2)$ $\Rightarrow$ $B(x,r)\subseteq B(x,r_1)\cap B(x,r_2)$.
+
+\textbf{5. $\eps/3$:} $|f(x)-f(a)|\le|f(x)-f_N(x)|+|f_N(x)-f_N(a)|+|f_N(a)-f(a)|<\frac\eps3+\frac\eps3+\frac\eps3$.
+
+\textbf{Regla de las cadenas:} $a\le b<c\Rightarrow a<c$ \ (si $a=b$, $a<c$; si $a<b$, $a<b<c$).
+\end{caja}
+
+%=====================================================================
+\seccion{3}{Espacios topológicos, bases y entornos}
+\begin{itemize}
+  \item (A1) $\vacio,X\in\tau$; \ (A2) uniones arbitrarias de abiertos; \ (A3) intersecciones finitas de abiertos.
+  En una familia finita basta revisar uniones e intersecciones \emph{de dos}.
+  \item \nombre{Ejemplos:} discreta $\Pa(X)$; indiscreta $\{\vacio,X\}$; Sierpiński $\{\vacio,\{a\},X\}$; cofinita $\{\vacio\}\cup\{U: X\setminus U\text{ finito}\}$;
+  punto particular $\{\vacio\}\cup\{A: p\in A\}$; partición: uniones de bloques; usual de $\R$ (base $(a,b)$);
+  Sorgenfrey $\Rl$ (base $[a,b)$); $K$-topología $\RK$ (base $(a,b)$ y $(a,b)\setminus K$, $K=\{\frac1n\}$).
+  \item $\tau\subseteq\tau'$: $\tau'$ \clave{más fina}. Usual $\subsetneq\Rl$, usual $\subsetneq\RK$; $\Rl$ y $\RK$ no son comparables.
+  \item \nombre{Base de $\tau$:} $\B\subseteq\tau$ y $\forall U\in\tau\ \forall x\in U\ \exists B\in\B$: $x\in B\subseteq U$.
+  \item \nombre{$\B$ es base de alguna topología} $\iff$ (B1) $\bigcup\B=X$; (B2) $x\in B_1\cap B_2\Rightarrow\exists B_3\in\B$: $x\in B_3\subseteq B_1\cap B_2$.
+  \item \nombre{Comparar bases:} $\tau_{\B'}\supseteq\tau_\B\iff\forall B\in\B\ \forall x\in B\ \exists B'\in\B'$: $x\in B'\subseteq B$.
+  \item \nombre{Subbase $\mathcal S$:} base $=$ intersecciones finitas de elementos de $\mathcal S$ (y $X$); topología $=$ uniones de esas intersecciones.
+  \item \nombre{Entornos:} $N\in\ent_x\iff\exists U\in\tau$: $x\in U\subseteq N$. \ $U$ abierto $\iff$ $U$ es entorno de todos sus puntos.
+  \item \nombre{Espacio finito:} $U_x=\bigcap\{U\in\tau:x\in U\}$ es el menor abierto que contiene a $x$; $\{U_x\}$ es base;
+  $U$ abierto $\iff U_x\subseteq U$ $\forall x\in U$; \ $\ent_x=\{N: U_x\subseteq N\}$.
+  \item $\{X,\vacio,A,B\}$ es topología $\iff$ $A\subseteq B$, o $B\subseteq A$, o ($A\cap B=\vacio$ y $A\cup B=X$).
+\end{itemize}
+
+%=====================================================================
+\seccion{4}{Clausura, interior, frontera y derivado}
+\begin{itemize}
+  \item $\cl A=\bigcap\{F\text{ cerrado}:A\subseteq F\}$ (menor cerrado que contiene a $A$); \ $\interior A=\bigcup\{U\text{ abierto}:U\subseteq A\}$.
+  \item $x\in\cl A\iff$ todo entorno (básico) de $x$ corta a $A$; \ $x\in\interior A\iff$ algún entorno de $x$ está en $A$.
+  \item \nombre{Dualidad:} $X\setminus\cl A=\interior{(X\setminus A)}$, \ $X\setminus\interior A=\cl{X\setminus A}$.
+  \item $\fr A=\cl A\setminus\interior A=\cl A\cap\cl{X\setminus A}$; \ $\ext A=\interior{(X\setminus A)}$; \ $X=\interior A\sqcup\fr A\sqcup\ext A$.
+  \item $A$ cerrado $\iff A=\cl A\iff\fr A\subseteq A$; \ $A$ abierto $\iff A=\interior A\iff A\cap\fr A=\vacio$.
+  \item $\cl{A\cup B}=\cl A\cup\cl B$; \ $\cl{A\cap B}\subseteq\cl A\cap\cl B$; \ $\interior{(A\cap B)}=\interior A\cap\interior B$; \ $\interior{(A\cup B)}\supseteq\interior A\cup\interior B$.
+  \item \nombre{Derivado:} $x\in A'\iff$ todo entorno de $x$ corta a $A\setminus\{x\}$. \ $\cl A=A\cup A'$; \ $A$ cerrado $\iff A'\subseteq A$; en $T_1$, $A'$ es cerrado.
+  \item \nombre{Denso:} $\cl D=X\iff D$ corta a todo abierto no vacío. En métricos: $x\in\cl A\iff\exists(a_n)\subseteq A$, $a_n\to x$.
+  \item En $\R$ usual: $\cl\Q=\R$, $\interior\Q=\vacio$, $\fr\Q=\R$; \ $\{\frac1n\}'=\{0\}$; \ $\{\frac1m+\frac1n\}'=\{\frac1n\}\cup\{0\}$, $''=\{0\}$, $'''=\vacio$.
+\end{itemize}
+\begin{cajaazul}{Cálculo en espacios finitos (con los $U_x$)}
+\[ \interior A=\{x: U_x\subseteq A\},\qquad \cl A=\{x: U_x\cap A\neq\vacio\}, \]
+\[ A'=\{x: (U_x\setminus\{x\})\cap A\neq\vacio\},\qquad \cl{\{x\}}=\{y: x\in U_y\}, \]
+$\fr A=\cl A\setminus\interior A$; cerrados $=$ complementos de los abiertos; topología relativa: $\tau_H=\{U\cap H\}$.
+\end{cajaazul}
+
+%=====================================================================
+\seccion{5}{Conjunto de Cantor y Cantor--Bendixson}
+\begin{itemize}
+  \item $C_0=[0,1]$, \ $C_{n+1}=\frac13C_n\cup\big(\frac23+\frac13C_n\big)$: $2^n$ intervalos de longitud $3^{-n}$; longitud $\big(\frac23\big)^n\to0$; quitado:
+  $\sum_{n\ge1}\frac{2^{n-1}}{3^n}=1$.
+  \item $\Cantor=\bigcap_nC_n=\Big\{\sum_{k\ge1}\dfrac{a_k}{3^k}: a_k\in\{0,2\}\Big\}$.
+  \item $\Cantor$ es compacto, perfecto ($\Cantor'=\Cantor$), denso en ninguna parte ($\interior{(\cl\Cantor)}=\vacio$), totalmente disconexo, $\card\Cantor=\mathfrak c$, medida $0$.
+  \item \nombre{Función de Cantor:} $\sum\frac{a_k}{3^k}\mapsto\sum\frac{a_k/2}{2^k}$ en $\Cantor$, constante en los huecos: continua, creciente, $f(0)=0$, $f(1)=1$, $f'=0$ fuera de $\Cantor$.
+  \item \nombre{Condensación:} todo entorno de $x$ contiene no numerables puntos de $A$.
+  \item \nombre{Cantor--Bendixson:} $F\subseteq\R$ cerrado $\Rightarrow F=P\sqcup N$, $P$ perfecto, $N$ numerable. Luego todo cerrado es numerable o tiene cardinal $\mathfrak c$
+  (hipótesis del continuo para cerrados).
+\end{itemize}
+
+%=====================================================================
+\seccion{6}{Continuidad y homeomorfismos}
+\begin{itemize}
+  \item $f$ continua $\iff f^{-1}(V)$ abierto $\forall V$ abierto $\iff f^{-1}(F)$ cerrado $\forall F$ cerrado $\iff f(\cl A)\subseteq\cl{f(A)}$ $\forall A$
+  $\iff f^{-1}$(básicos o subbásicos) abiertos $\iff$ continua en todo punto.
+  \item \nombre{En $x$:} $\forall V\in\ent_{f(x)}\ \exists U\in\ent_x$: $f(U)\subseteq V$. \ \nombre{Finito:} continua en $x\iff f(U_x)\subseteq U_{f(x)}$.
+  \item Composición, restricción, constantes, identidad e inclusión son continuas.
+  \item \nombre{Abierta:} $f(U)$ abierto $\forall U$ abierto. \ \nombre{Cerrada:} $f(F)$ cerrado $\forall F$ cerrado. Continua, abierta y cerrada son independientes
+  ($x^2$ en $\R$: continua y cerrada, no abierta: $(-1,1)\mapsto[0,1)$).
+  \item \nombre{Homeomorfismo:} biyectiva, continua, con inversa continua $\iff$ biyectiva, continua y abierta (o cerrada).
+  \item \nombre{Finitos:} $\phi$ biyectiva es homeomorfismo $\iff\{\phi(U):U\in\tau_X\}=\tau_Y$. Invariantes: $\card\tau$, número de abiertos de cada tamaño,
+  tamaños $\card{U_x}$ ($\phi(U_x)=U_{\phi(x)}$).
+  \item \nombre{Estereográfica:} $S^1\setminus\{N\}\cong\R$, \ $\sigma(x,y)=\dfrac{x}{1-y}$, \ $\sigma^{-1}(t)=\Big(\dfrac{2t}{t^2+1},\dfrac{t^2-1}{t^2+1}\Big)$.
+  \item Biyección continua que no es homeomorfismo: $[0,2\pi)\to S^1$, $t\mapsto(\cos t,\sin t)$.
+\end{itemize}
+
+%=====================================================================
+\seccion{7}{Subespacios, productos y cocientes}
+\begin{itemize}
+  \item \nombre{Relativa:} $\tau_H=\{U\cap H: U\in\tau\}$. Cerrados de $H$: $F\cap H$, $F$ cerrado en $X$. \ $\cl A^H=\cl A\cap H$ ($A\subseteq H$).
+  Si $H$ es abierto, los abiertos de $H$ son los abiertos de $X$ contenidos en $H$.
+  \item \nombre{Producto:} base $\{U\times V\}$; \ $\cl{A\times B}=\cl A\times\cl B$; \ $\interior{(A\times B)}=\interior A\times\interior B$; proyecciones continuas y abiertas;
+  $f=(f_1,f_2)$ continua $\iff f_1,f_2$ continuas.
+  \item \nombre{Cociente:} $q\colon X\to X/{\sim}$; $V$ abierto $\iff q^{-1}(V)$ abierto. \ $g\colon X/{\sim}\to Z$ continua $\iff g\circ q$ continua.
+  \item $[0,1]/(0\sim1)\cong S^1$; cuadrado $aba^{-1}b^{-1}$ $=$ toro; recta con dos orígenes: $T_1$, no $T_2$.
+  \item \nombre{Euler:} $\chi=V-E+F$; esfera $2$, toro $0$, doble toro $-2$; superficie orientable de género $p$: $\chi=2-2p$.
+\end{itemize}
+
+%=====================================================================
+\seccion{8}{Conexión}
+\begin{itemize}
+  \item $X$ conexo $\iff$ no hay $U,V$ abiertos disjuntos no vacíos con $X=U\cup V$ $\iff$ los únicos abiertos y cerrados son $\vacio,X$
+  $\iff$ toda $f\colon X\to\{0,1\}$ continua es constante.
+  \item $A\subseteq\R$ conexo $\iff$ $A$ es un intervalo.
+  \item La imagen continua de un conexo es conexa $\Rightarrow$ \nombre{valor intermedio}: $f\colon[a,b]\to\R$ continua, $c$ entre $f(a)$ y $f(b)$ $\Rightarrow\exists x$: $f(x)=c$.
+  \item $A$ conexo, $A\subseteq B\subseteq\cl A\Rightarrow B$ conexo. Unión de conexos con un punto común: conexa. Producto de conexos: conexo.
+  \item \nombre{Por caminos} ($\gamma\colon[0,1]\to X$ continua) $\Rightarrow$ conexo; el recíproco falla: seno del topólogo
+  $\{(x,\sin\frac1x):0<x\le1\}\cup\big(\{0\}\times[-1,1]\big)$. Abierto conexo de $\R^n$ $\Rightarrow$ por caminos.
+  \item \nombre{Finito:} si $U_p=X$ para algún $p$, $X$ es conexo. En general: $X$ finito es conexo $\iff$ el grafo con aristas $x$--$y$ cuando $x\in U_y$ o $y\in U_x$ es conexo.
+  \item \nombre{Invariante:} $[0,1]\not\cong[0,1]^2$ (quitar un punto interior desconecta el intervalo y no el cuadrado); $\R\not\cong\R^2$.
+  \item \nombre{Cantor:} un compacto métrico es conexo $\iff$ para todo $\eps>0$ dos puntos cualesquiera se unen por una cadena con saltos $<\eps$.
+\end{itemize}
+
+%=====================================================================
+\seccion{9}{Compacidad}
+\begin{itemize}
+  \item \nombre{Compacto:} todo cubrimiento abierto tiene un subcubrimiento finito.
+  \item Cerrado en compacto $\Rightarrow$ compacto; compacto en $T_2$ $\Rightarrow$ cerrado; imagen continua de compacto $\Rightarrow$ compacta;
+  producto de compactos $\Rightarrow$ compacto (Tychonoff).
+  \item $f\colon K\to Y$ biyectiva y continua, $K$ compacto, $Y$ de Hausdorff $\Rightarrow$ $f$ es homeomorfismo.
+  \item \nombre{Valor extremo:} $f\colon K\to\R$ continua, $K$ compacto $\Rightarrow$ alcanza máximo y mínimo.
+  \item \nombre{Heine--Borel:} $K\subseteq\R^n$ compacto $\iff$ cerrado y acotado. \nombre{Bolzano--Weierstrass:} toda sucesión acotada de $\R^n$ tiene una subsucesión convergente.
+  \item \nombre{Métricos:} compacto $\iff$ secuencialmente compacto $\iff$ completo y totalmente acotado. Todo cubrimiento abierto tiene \clave{número de Lebesgue}
+  $\delta$ (todo conjunto de diámetro $<\delta$ cabe en un elemento). Continua en compacto $\Rightarrow$ uniformemente continua.
+  \item \nombre{Compactificación por un punto:} $X^*=X\cup\{\infty\}$, abiertos: los de $X$ y $X^*\setminus K$ ($K$ compacto cerrado). Es $T_2\iff X$ localmente compacto $T_2$.
+  $\R^*\cong S^1$; \ $\C\cup\{\infty\}\cong S^2$ (esfera de Riemann).
+  \item Depende de la topología: $[0,1]$ es compacto en $\R$ y no en $\Rl$; en la cofinita todo subconjunto es compacto.
+\end{itemize}
+
+%=====================================================================
+\seccion{10}{Axiomas de numerabilidad}
+\begin{itemize}
+  \item \nombre{1.º numerable:} base de entornos numerable en cada punto. \nombre{2.º numerable:} base numerable. \nombre{Separable:} denso numerable.
+  \nombre{Lindelöf:} todo cubrimiento abierto tiene subcubrimiento numerable.
+  \item 2.º numerable $\Rightarrow$ 1.º numerable, separable y Lindelöf. Métrico $\Rightarrow$ 1.º; métrico: 2.º $\iff$ separable $\iff$ Lindelöf.
+  \item 1.º numerable: $x\in\cl A\iff$ hay una sucesión de $A$ que converge a $x$; $f$ continua $\iff$ secuencialmente continua.
+  \item $\R^n$: 2.º numerable (bolas de centro y radio racionales). $\Rl$: 1.º, separable, Lindelöf, \emph{no} 2.º ($x\mapsto[x,x+1)$ obliga a una base no numerable) $\Rightarrow$ no metrizable.
+  \item Discreto no numerable: 1.º, no separable, no Lindelöf, no 2.º.
+\end{itemize}
+
+%=====================================================================
+\seccion{11}{Axiomas de separación}
+\begin{itemize}
+  \item $T_0$: $x\neq y\Rightarrow$ un abierto contiene a uno y no al otro. \ $T_1$: cada uno tiene un abierto que no contiene al otro.
+  $T_2$: abiertos disjuntos $U\ni x$, $V\ni y$.
+  \item \nombre{Regular:} $x\notin F$ cerrado $\Rightarrow$ $U\ni x$, $V\supseteq F$ abiertos disjuntos. \ \nombre{Normal:} $F,G$ cerrados disjuntos $\Rightarrow$ $U\supseteq F$, $V\supseteq G$ disjuntos.
+  \item \nombre{Completamente regular:} $x\notin F\Rightarrow\exists f\colon X\to[0,1]$ continua, $f(x)=0$, $f|_F=1$; \ $T_{3\frac12}=$ completamente regular $+\,T_1$.
+  \item $T_1\iff\{x\}$ cerrado $\forall x\iff$ todo finito es cerrado $\iff\tau\supseteq$ cofinita. \ $T_2\iff$ la diagonal es cerrada en $X\times X$.
+  \item Regular $\iff\forall x\in U$ abierto $\exists V$: $x\in V\subseteq\cl V\subseteq U$. \ Normal $\iff\forall F\subseteq U$ $\exists V$: $F\subseteq V\subseteq\cl V\subseteq U$.
+  \item \nombre{Jerarquía:} $T_4\Rightarrow T_{3\frac12}\Rightarrow T_3\Rightarrow T_2\Rightarrow T_1\Rightarrow T_0$ (ninguna se invierte).
+  \item Regular $+\,T_0\Rightarrow T_2$; \ normal $+\,T_1\Rightarrow$ regular ($T_4\Rightarrow T_3$).
+  \item \nombre{Métrico $\Rightarrow T_4$:} $U=\{d(x,A)<d(x,B)\}$, $V=\{d(x,A)>d(x,B)\}$; \ $f(x)=\dfrac{d(x,A)}{d(x,A)+d(x,B)}$.
+  \item Compacto $T_2\Rightarrow T_4$; \ regular y Lindelöf $\Rightarrow$ normal.
+  \item \nombre{Urysohn:} $X$ normal, $A,B$ cerrados disjuntos $\Rightarrow\exists f\colon X\to[0,1]$ continua, $f|_A=0$, $f|_B=1$.
+  \item \nombre{Tietze:} $X$ normal, $A$ cerrado, $f\colon A\to[a,b]$ (o $\R$) continua $\Rightarrow$ se extiende a $X$.
+  \item \nombre{Metrización de Urysohn:} $T_3$ y 2.º numerable $\Rightarrow$ metrizable.
+  \item \nombre{Finitos:} $T_0\iff U_x\neq U_y$ si $x\neq y$; \ $T_1\iff T_2\iff$ discreto; \ regular $\iff$ todo abierto es cerrado $\iff\{U_x\}$ es partición.
+  \item Subespacios: heredan $T_0$, $T_1$, $T_2$, la regularidad y $T_3$; la normalidad pasa a los subespacios cerrados, pero no a todos.
+\end{itemize}
+\begin{cajaazul}{Contraejemplos de referencia}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{0.44\linewidth}>{\raggedright\arraybackslash}X@{}}
+Sierpiński $\{\vacio,\{a\},X\}$ & $T_0$, no $T_1$; normal, no regular\\
+Indiscreto ($\card X\ge2$) & regular y normal, no $T_0$\\
+Partición $\{\vacio,\{a\},\{b,c\},X\}$ & regular, no $T_1$\\
+Cofinita en un infinito & $T_1$, no $T_2$\\
+Recta con dos orígenes & $T_1$, no $T_2$\\
+$\RK$ & $T_2$, no regular (no separa $0$ de $K$)\\
+Plano de Sorgenfrey $\Rl^2$ & $T_{3\frac12}$, no normal\\
+Plano de Niemytzki & $T_{3\frac12}$, no normal\\
+Métricos; compactos $T_2$ & $T_4$
+\end{tabularx}
+\end{cajaazul}
+
+%=====================================================================
+\seccion{12--15}{Talleres: método y resultados}
+\sub{Método para un espacio finito}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.3em]
+  \item ¿Es topología? Revisar $\vacio,X$ y uniones e intersecciones de pares.
+  \item Abiertos minimales: $U_x=$ intersección de los abiertos que contienen a $x$.
+  \item Cerrados $=$ complementos; luego $\interior A$, $\cl A$, $A'$, $\fr A$, $\ext A$ con las fórmulas de la caja del capítulo 4.
+  \item Entornos: $\ent_x=\{N: U_x\subseteq N\}$. Densos: $D$ corta a todo $U_x$. Relativa: $\{U\cap H\}$.
+  \item Continuidad: $f(U_x)\subseteq U_{f(x)}$. Homeomorfismo: lleva la lista de abiertos sobre la lista de abiertos.
+\end{enumerate}
+\sub{Conteos (verificados por computadora)}
+\begin{itemize}
+  \item Topologías en $n=0,\dots,5$ puntos: $1,1,4,29,355,6942$.
+  \item De $4$ elementos en $n$ puntos: $\underbrace{3^n-3\cdot2^n+3}_{\text{cadenas}}+\underbrace{2^{n-1}-1}_{\text{particiones}}$: $9$ ($n=3$), $43$ ($n=4$).
+  \item De $5$ elementos en $4$ puntos: $60$.
+  \item En $\{a,b,c\}$: $29$ topologías; $163$ de los $406$ pares son comparables; $5$ regulares; $21$ normales no regulares; $19$ son $T_0$ ($16$ de ellas normales).
+\end{itemize}
+\sub{Topología generada por una subbase}
+Intersecciones finitas $\to$ base $\to$ uniones. Ejemplos: $\{[a,a+1]\}$ en $\R$ genera la discreta ($[x-1,x]\cap[x,x+1]=\{x\}$); $\{(a,a+1)\}$ genera la usual.
+\sub{Taller de axiomas de separación}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright}p{0.3\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Implicación & Respuesta y argumento\\\midrule
+1 & $T_0\Rightarrow T_1$ & \textcolor{rojo}{falsa}: Sierpiński\\
+2 & $\tau=\tau_X\Rightarrow T_1$ & \textcolor{verde}{verdadera} si $\tau_X$ es la discreta (falsa si es la indiscreta)\\
+3 & normal $\Rightarrow$ regular & \textcolor{rojo}{falsa}: Sierpiński (verdadera con Munkres)\\
+4 & $A\cap B=\vacio\Rightarrow\{X,\vacio,A,B\}$ top. & \textcolor{rojo}{falsa}: $\{1\},\{2\}$ en $\{1,2,3\}$\\
+5 & $T_4\Rightarrow T_3$ & \textcolor{verde}{verdadera}: $\{x\}$ cerrado $+$ normalidad\\
+6 & $T_2\Rightarrow T_3$ & \textcolor{rojo}{falsa}: $\RK$ (ningún finito sirve)\\
+7 & regular $\Rightarrow T_1$ & \textcolor{rojo}{falsa}: indiscreto o partición (verdadera con Munkres o Steen--Seebach)\\
+\bottomrule
+\end{tabularx}
+\sub{Taller 2, parte IV (resultados clave)}
+\begin{itemize}
+  \item IV.1: $f$ no es continua ($f^{-1}(\{b\})=\{a,c\}$); sí es continua en $d$; solo falla en $c$.
+  \item IV.2: $x^2$ no es abierta. \ IV.3: $\tau_1$ necesita $\{1,2\}$; $g$ solo continua, $k$ solo abierta; $X\not\cong Y$ ($10$ frente a $5$ abiertos).
+  \item IV.4: $X\cong Y$ ($4$ homeomorfismos); $Z\not\cong X,Y$ ($7$ frente a $6$ abiertos).
+\end{itemize}
+
+\end{multicols}
+\end{document}
