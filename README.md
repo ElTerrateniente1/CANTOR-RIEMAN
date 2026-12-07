@@ -53,6 +53,7 @@ talleres de la Universidad de Panamá resueltos uno por uno, y prácticas propue
 | 13 | Taller 2, parte III: construir, contar y comparar topologías | `Cap13_Taller2_Parte_III.mp4` | 21:34 |
 | 14 | Taller 2, parte IV: continuidad y homeomorfismos | `Cap14_Taller2_Parte_IV.mp4` | 21:35 |
 | 15 | Taller de axiomas de separación: demostrar o refutar | `Cap15_Taller_Axiomas_de_separacion.mp4` | 18:34 |
+| Repaso | Cómo verificar: topología, continuidad, homeomorfismos y axiomas de separación (listas de comprobación con ejemplos) | `Repaso_Como_verificar_topologia_continuidad_homeomorfismos_separacion.mp4` | 23:10 |
 
 La voz es sintética (Pico TTS, español de España): es inteligible pero plana; el guion `.md`
 de cada video permite leer o regrabar la narración.
