@@ -1,0 +1,389 @@
+% Solucionario del taller de axiomas de separación — complemento de la guía
+% «Topología general: de Cantor y Riemann a los axiomas de separación» (capítulo 15).
+% Compilar:  python3 guia/compilar_guia.py
+\documentclass[11pt,a4paper,oneside,openany]{book}
+\input{preambulo}
+\usepackage{colortbl}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thedefinicion}{\arabic{definicion}}
+\renewcommand{\theHsection}{sol.\arabic{section}}
+\renewcommand{\theHdefinicion}{sol.\arabic{definicion}}
+\hypersetup{pdftitle={Solucionario · Taller de axiomas de separación},pdfauthor={Guía de topología general}}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{gris}Solucionario · Taller de axiomas de separación}
+\fancyhead[R]{\sffamily\footnotesize\color{gris}\thepage}
+\newcommand{\V}{\textcolor{verde}{\textsf{\bfseries V}}}
+\newcommand{\Fa}{\textcolor{rojo}{\textsf{\bfseries F}}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% ------------------------------------------------------------------ Cabecera
+\begin{tcolorbox}[enhanced,colback=tinta,colframe=tinta,arc=2pt,left=12pt,right=12pt,top=10pt,bottom=10pt]
+{\color{naranjarelleno}\rule{2.4em}{2pt}}\par\smallskip
+{\sffamily\bfseries\small\color{regla}SOLUCIONARIO · TOPOLOGÍA GENERAL}\par\smallskip
+{\sffamily\bfseries\fontsize{22}{27}\selectfont\color{white}Taller de axiomas de separación}\par\smallskip
+{\itshape\large\color{naranjaclaro}Los siete ejercicios resueltos: demostración o contraejemplo, paso a paso}
+\end{tcolorbox}
+
+\begin{enunciado}{de axiomas de separación}
+Sea $\tau$ una topología definida sobre un conjunto $X\neq\vacio$. Si la implicación se verifica, presente una demostración; de lo contrario, presente un contraejemplo.
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+  \item Si $(X,\tau)$ es $T_0$, entonces es $T_1$.
+  \item Si $\tau=\tau_X$, entonces $(X,\tau)$ es un espacio $T_1$.
+  \item Si $(X,\tau)$ es normal, entonces es regular.
+  \item (Con $A,B\subseteq X$.) Si $A\cap B=\vacio$, entonces $\tau=\{X,\vacio,A,B\}$ es una topología sobre $X$.
+  \item Si $(X,\tau)$ es $T_4$, entonces es $T_3$.
+  \item Si $(X,\tau)$ es $T_2$, entonces es $T_3$.
+  \item Si $(X,\tau)$ es regular, entonces es $T_1$.
+\end{enumerate}
+\end{enunciado}
+
+\begin{center}\small
+\begin{tabular}{@{}c>{\raggedright}p{5.2cm}cl@{}}
+\toprule
+ & \textsf{Implicación} & \textsf{Respuesta} & \textsf{Argumento}\\\midrule
+1 & $T_0\Rightarrow T_1$ & \Fa & espacio de Sierpiński\\
+2 & $\tau=\tau_X\Rightarrow T_1$ & \V & $\tau_X$ discreta: los singuletes son abiertos\\
+3 & normal $\Rightarrow$ regular & \Fa & espacio de Sierpiński\\
+4 & $A\cap B=\vacio\Rightarrow\{X,\vacio,A,B\}$ es topología & \Fa & $X=\{1,2,3\}$, $A=\{1\}$, $B=\{2\}$\\
+5 & $T_4\Rightarrow T_3$ & \V & $\{x\}$ es cerrado y se aplica la normalidad\\
+6 & $T_2\Rightarrow T_3$ & \Fa & la $K$-topología $\RK$\\
+7 & regular $\Rightarrow T_1$ & \Fa & espacio indiscreto de dos puntos\\
+\bottomrule
+\end{tabular}
+\end{center}
+Las respuestas 2, 3, 5 y 7 dependen de cómo se lean $\tau_X$, «regular» y «normal»; la sección~\ref{sec:convenio} fija la lectura usada y la
+sección~\ref{sec:resumen} da las respuestas con los otros convenios. Todas las afirmaciones sobre espacios finitos se comprobaron además por computadora
+(\path{guia/verificar_talleres.py}, que recorre las $355$ topologías de un conjunto de cuatro puntos y las de menos puntos).
+
+% ------------------------------------------------------------------
+\section{Definiciones, convenio y dos resultados previos}\label{sec:convenio}
+
+\begin{definicion}[Axiomas de separación]
+Sea $(X,\tau)$ un espacio topológico.
+\begin{itemize}
+  \item $T_0$: si $x\neq y$, existe un abierto que contiene a uno de los dos puntos y no al otro.
+  \item $T_1$: si $x\neq y$, existe un abierto $U$ con $x\in U$, $y\notin U$ (y, cambiando los papeles, uno que contiene a $y$ y no a $x$).
+  \item $T_2$ (Hausdorff): si $x\neq y$, existen abiertos disjuntos $U\ni x$, $V\ni y$.
+  \item \emph{Regular}: si $F$ es cerrado y $x\notin F$, existen abiertos disjuntos $U\ni x$, $V\supseteq F$.
+  \item \emph{Normal}: si $F,G$ son cerrados disjuntos, existen abiertos disjuntos $U\supseteq F$, $V\supseteq G$.
+  \item $T_3$ = regular $+\;T_1$. \qquad $T_4$ = normal $+\;T_1$.
+\end{itemize}
+\end{definicion}
+
+\begin{cuidado}[Convenio usado]
+«Regular» y «normal» \emph{no} incluyen $T_1$; $T_3$ y $T_4$ sí. Es el convenio de Willard y de Lipschutz (Schaum), y el único con el que tiene sentido que el
+taller pregunte por separado «normal $\Rightarrow$ regular» (ejercicio 3), «$T_4\Rightarrow T_3$» (ejercicio 5) y «regular $\Rightarrow T_1$» (ejercicio 7). Otros
+libros usan otros convenios; la sección~\ref{sec:resumen} indica qué cambia con ellos.
+\end{cuidado}
+
+\begin{lema}\label{lem:T1}
+$(X,\tau)$ es $T_1$ si y solo si todo singulete $\{x\}$ es cerrado.
+\end{lema}
+\begin{proof}
+\begin{deduccion}
+\paso{($\Rightarrow$) Sea $x\in X$. Para cada $y\neq x$ hay un abierto $U_y$ con $y\in U_y$ y $x\notin U_y$.}{$T_1$ aplicado al par $y\neq x$.}
+\paso{$X\setminus\{x\}=\bigcup_{y\neq x}U_y$.}{$\subseteq$: cada $y$ está en su $U_y$; $\supseteq$: ningún $U_y$ contiene a $x$.}
+\paso{$X\setminus\{x\}$ es abierto, luego $\{x\}$ es cerrado.}{(2); unión de abiertos.}
+\paso{($\Leftarrow$) Sean $x\neq y$. $U=X\setminus\{y\}$ es abierto, $x\in U$ y $y\notin U$; análogamente $X\setminus\{x\}$.}{$\{y\}$ y $\{x\}$ son cerrados.}
+\end{deduccion}
+\end{proof}
+
+\begin{lema}\label{lem:finito}
+Si $X$ es finito y $T_1$, entonces $\tau$ es la topología discreta. En particular, un espacio finito $T_1$ (o $T_2$) es $T_3$ y $T_4$.
+\end{lema}
+\begin{proof}
+\begin{deduccion}
+\paso{Sea $A\subseteq X$. Entonces $A=\bigcup_{a\in A}\{a\}$ es unión \emph{finita} de singuletes.}{$X$ es finito.}
+\paso{Cada $\{a\}$ es cerrado, luego $A$ es cerrado.}{Lema~\ref{lem:T1}; unión finita de cerrados.}
+\paso{Todo subconjunto es cerrado; aplicado a $X\setminus A$: todo subconjunto es abierto. $\tau=\Pa(X)$.}{(2) para $X\setminus A$.}
+\paso{En la discreta, dos conjuntos disjuntos cualesquiera son abiertos y se separan a sí mismos; en particular $\{x\}$ y un cerrado $F\not\ni x$, y dos cerrados disjuntos. Es regular y normal, y con el lema~\ref{lem:T1} es $T_1$: es $T_3$ y $T_4$.}{Definiciones.}
+\paso{Como $T_2\Rightarrow T_1$ (si $U\ni x$, $V\ni y$ son disjuntos, $y\notin U$ y $x\notin V$), lo mismo vale para un finito $T_2$.}{Definiciones.}
+\end{deduccion}
+\end{proof}
+
+% ------------------------------------------------------------------
+\section{Ejercicio 1: \texorpdfstring{$T_0\Rightarrow T_1$}{T0 implica T1}}
+
+\begin{respuesta}[ · \textbf{falsa}]
+Contraejemplo: el espacio de Sierpiński, $X=\{a,b\}$ con $\tau=\{\vacio,\{a\},X\}$.
+\end{respuesta}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,scale=1.25]
+  \draw[regla,thick,rounded corners=12pt] (-0.6,-0.65) rectangle (2.6,0.65); \node[gris] at (2.4,0.9) {$X$};
+  \draw[azul,thick] (0,0) circle (0.4); \node[azul] at (-0.55,0.85) {$\{a\}$};
+  \fill (0,0) circle (1.6pt); \node[below=1pt] at (0,0) {$a$}; \fill (2,0) circle (1.6pt); \node[below=1pt] at (2,0) {$b$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}[Comprobación]
+\begin{deduccion}
+\paso{$\tau$ es topología: contiene a $\vacio$ y a $X$; $\{a\}\cup X=X$ y $\{a\}\cap X=\{a\}$ están en $\tau$ (las uniones e intersecciones con $\vacio$ son triviales).}{Axiomas de topología; en una familia finita bastan los pares.}
+\paso{Es $T_0$: el único par de puntos distintos es $a,b$, y el abierto $\{a\}$ contiene a $a$ y no a $b$.}{Definición de $T_0$.}
+\paso{No es $T_1$: haría falta un abierto que contenga a $b$ y no a $a$. Los abiertos que contienen a $b$ son solo $X$, y $a\in X$.}{Lista de abiertos.}
+\paso{(Otra forma) El singulete $\{a\}$ no es cerrado, porque su complemento $\{b\}$ no es abierto ($\{b\}\notin\tau$). (En cambio $\{b\}$ sí es cerrado: su complemento $\{a\}$ es abierto.)}{Lema~\ref{lem:T1}.}
+\end{deduccion}
+\end{proof}
+
+\begin{observacion}
+$T_0$ pide separar los dos puntos \emph{en una dirección}; $T_1$, \emph{en las dos}. La implicación contraria sí es cierta: $T_1\Rightarrow T_0$ (basta uno de los dos
+abiertos). En un conjunto de tres puntos hay $19$ topologías $T_0$, y $18$ de ellas no son $T_1$: por el lema~\ref{lem:finito}, la única $T_1$ es la discreta.
+\end{observacion}
+
+% ------------------------------------------------------------------
+\section{Ejercicio 2: \texorpdfstring{$\tau=\tau_X\Rightarrow T_1$}{tau = tau\_X implica T1}}
+
+\begin{cuidado}[Qué significa $\tau_X$]
+El taller no define $\tau_X$. La lectura más razonable ---la misma del problema III.10 del taller del módulo 2--- es la topología \emph{discreta} $\tau_X=\Pa(X)$. Como la respuesta
+cambia con la lectura, al final se analizan las demás.
+\end{cuidado}
+
+\begin{respuesta}[ · \textbf{verdadera} (con $\tau_X$ discreta)]
+Si $\tau=\Pa(X)$, entonces $(X,\tau)$ es $T_1$; de hecho es $T_4$.
+\end{respuesta}
+
+\begin{proof}
+\begin{deduccion}
+\paso{Sean $x,y\in X$ con $x\neq y$.}{Introducción del «para todo».}
+\paso{$\{x\}\subseteq X$, luego $\{x\}\in\Pa(X)=\tau$: es un abierto con $x\in\{x\}$ y $y\notin\{x\}$.}{Todo subconjunto es abierto; $y\neq x$.}
+\paso{Del mismo modo $\{y\}$ es un abierto que contiene a $y$ y no a $x$.}{Igual que (2).}
+\paso{$(X,\tau)$ es $T_1$.}{(2), (3); definición de $T_1$.}
+\paso{Además $\{x\}\cap\{y\}=\vacio$ ($T_2$), y dos cerrados disjuntos son abiertos y se separan a sí mismos: es normal y, con (4), $T_4$.}{Definiciones.}
+\end{deduccion}
+\end{proof}
+
+\begin{observacion}[Las otras lecturas de $\tau_X$]
+\begin{itemize}
+  \item \emph{Cofinita} $\tau_{cf}=\{\vacio\}\cup\{U: X\setminus U\text{ finito}\}$: también \textbf{verdadera}. Si $x\neq y$, el conjunto $X\setminus\{y\}$ tiene complemento
+  finito $\{y\}$, luego es abierto, contiene a $x$ y no a $y$. (Si $X$ es infinito, la cofinita es $T_1$ pero \emph{no} $T_2$: dos abiertos no vacíos siempre se cortan.)
+  \item \emph{Indiscreta} $\{\vacio,X\}$: \textbf{falsa} si $\card X\ge2$, porque el único abierto que contiene a $x$ es $X$, que también contiene a $y$. (Con $\card X=1$ es verdadera sin más.)
+  \item \emph{Punto particular} $\tau_p=\{\vacio\}\cup\{A\subseteq X: p\in A\}$: \textbf{falsa} si $\card X\ge2$; todo abierto no vacío contiene a $p$, así que no hay abierto que
+  contenga a $x\neq p$ y no a $p$.
+  \item Si «$\tau_X$» solo quisiera decir «una topología cualquiera sobre $X$», el enunciado diría «todo espacio es $T_1$», que es \textbf{falso} (Sierpiński, ejercicio 1).
+\end{itemize}
+\end{observacion}
+
+% ------------------------------------------------------------------
+\section{Ejercicio 3: normal \texorpdfstring{$\Rightarrow$}{implica} regular}
+
+\begin{respuesta}[ · \textbf{falsa}]
+Contraejemplo: otra vez el espacio de Sierpiński, $X=\{a,b\}$ con $\tau=\{\vacio,\{a\},X\}$.
+\end{respuesta}
+
+\begin{proof}[Comprobación]
+\begin{deduccion}
+\paso{Cerrados: $X$, $\{b\}=X\setminus\{a\}$ y $\vacio$.}{Complementos de los abiertos.}
+\paso{Los pares de cerrados disjuntos son $(\vacio,\vacio)$, $(\vacio,\{b\})$ y $(\vacio,X)$: siempre uno es $\vacio$ (pues $\{b\}\cap X=\{b\}\neq\vacio$).}{(1).}
+\paso{Un par $(F,\vacio)$ se separa con los abiertos $X\supseteq F$ y $\vacio\supseteq\vacio$, que son disjuntos. El espacio es normal.}{(2); definición de normal.}
+\paso{Tomemos el cerrado $F=\{b\}$ y el punto $a\notin F$.}{(1).}
+\paso{Todo abierto $V\supseteq F$ contiene a $b$; el único es $V=X$.}{Lista de abiertos.}
+\paso{Todo abierto $U\ni a$ corta a $V=X$: $U\cap V=U\neq\vacio$. No hay abiertos disjuntos que separen $a$ de $F$: no es regular.}{(5); definición de regular.}
+\end{deduccion}
+\end{proof}
+
+\begin{observacion}[Por qué falla y cuándo funciona]
+La normalidad separa \emph{cerrados}; para usarla con un punto, el punto tiene que ser un cerrado, y eso es exactamente $T_1$ (lema~\ref{lem:T1}). Por eso normal $+\,T_1\Rightarrow$
+regular, que es el ejercicio 5. Otro contraejemplo, en tres puntos: $\{\vacio,\{a\},X\}$ sobre $X=\{a,b,c\}$ (el cerrado $\{b,c\}$ y el punto $a$ no se separan). De las $29$
+topologías de un conjunto de tres puntos, $21$ son normales y no regulares.
+\end{observacion}
+
+% ------------------------------------------------------------------
+\section{Ejercicio 4: \texorpdfstring{$A\cap B=\vacio\Rightarrow\{X,\vacio,A,B\}$}{A∩B=∅ implica \{X,∅,A,B\}} es topología}
+
+\begin{respuesta}[ · \textbf{falsa}]
+Contraejemplo: $X=\{1,2,3\}$, $A=\{1\}$, $B=\{2\}$. Son disjuntos, pero $A\cup B=\{1,2\}\notin\{X,\vacio,\{1\},\{2\}\}$: falla el axioma de la unión.
+\end{respuesta}
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \draw[regla,thick,rounded corners=10pt] (-0.5,-0.6) rectangle (3.0,0.6); \node[gris] at (2.8,0.85) {$X$};
+  \draw[azul,thick] (0,0) circle (0.35); \draw[naranjarelleno,thick] (1.25,0) circle (0.35);
+  \fill (0,0) circle (1.6pt) node[below=1pt] {$1$}; \fill (1.25,0) circle (1.6pt) node[below=1pt] {$2$}; \fill (2.5,0) circle (1.6pt) node[below=1pt] {$3$};
+  \node[azul] at (0,0.6) {$A$}; \node[naranja] at (1.25,0.6) {$B$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}[Comprobación]
+\begin{deduccion}
+\paso{$A\cap B=\{1\}\cap\{2\}=\vacio$: se cumple la hipótesis.}{Cálculo.}
+\paso{$A\cup B=\{1,2\}$, y $\{1,2\}\neq X,\vacio,\{1\},\{2\}$.}{Cálculo; $3\notin\{1,2\}$.}
+\paso{$\tau$ no es cerrada para uniones: no es topología.}{(2); axioma de la unión.}
+\end{deduccion}
+\end{proof}
+
+El contraejemplo necesita tres puntos: en $X=\{1,2\}$, con $A=\{1\}$ y $B=\{2\}$, la familia $\{X,\vacio,\{1\},\{2\}\}$ es la discreta. El teorema siguiente dice
+exactamente cuándo la implicación funciona.
+
+\begin{teorema}\label{teo:cuatro}
+Sean $A,B\subseteq X$ con $A\cap B=\vacio$. Entonces $\tau=\{X,\vacio,A,B\}$ es una topología sobre $X$ si y solo si $A\cup B=X$, o $A=\vacio$, o $B=\vacio$.
+\end{teorema}
+\begin{proof}
+\begin{deduccion}
+\paso{($\Rightarrow$) Si $\tau$ es topología, $A\cup B\in\tau$, es decir, $A\cup B$ es $X$, $\vacio$, $A$ o $B$.}{Axioma de la unión.}
+\paso{Si $A\cup B=X$, ya está. Si $A\cup B=\vacio$, entonces $A=B=\vacio$.}{(1).}
+\paso{Si $A\cup B=A$, entonces $B\subseteq A$, y $B=B\cap A=\vacio$. Si $A\cup B=B$, igualmente $A=\vacio$.}{(1); $A\cap B=\vacio$.}
+\paso{($\Leftarrow$) Como $\tau$ es finita, basta comprobar $\vacio,X\in\tau$ y que la unión y la intersección de \emph{dos} elementos están en $\tau$.}{Inducción sobre el número de conjuntos.}
+\paso{Con $\vacio$ o con $X$ todo es trivial: $\vacio\cup C=C$, $\vacio\cap C=\vacio$, $X\cup C=X$, $X\cap C=C$.}{Álgebra de conjuntos.}
+\paso{Queda el par $A,B$: $A\cap B=\vacio\in\tau$ siempre, y $A\cup B$ es $X$ (primer caso), $B$ (si $A=\vacio$) o $A$ (si $B=\vacio$); en todos los casos está en $\tau$.}{Hipótesis.}
+\end{deduccion}
+\end{proof}
+
+\begin{observacion}
+Así, la versión correcta del enunciado es: «si $A\cap B=\vacio$ \emph{y} $A\cup B=X$, entonces $\{X,\vacio,A,B\}$ es topología»; en ese caso $A$ y $B$ son a la vez abiertos y
+cerrados ($B=X\setminus A$). Sin la hipótesis de disjuntos, el criterio general es: $\{X,\vacio,A,B\}$ es topología si y solo si $A$ y $B$ están encajados ($A\subseteq B$ o
+$B\subseteq A$) o son complementarios (problema III.13 del taller del módulo 2). El teorema se comprobó por computadora en todos los pares $A,B$ de conjuntos de hasta cuatro puntos.
+\end{observacion}
+
+% ------------------------------------------------------------------
+\section{Ejercicio 5: \texorpdfstring{$T_4\Rightarrow T_3$}{T4 implica T3}}
+
+\begin{respuesta}[ · \textbf{verdadera}]
+Todo espacio $T_4$ es $T_3$.
+\end{respuesta}
+
+\begin{proof}
+\begin{deduccion}
+\paso{Sea $(X,\tau)$ un espacio $T_4$, es decir, normal y $T_1$.}{Hipótesis; definición de $T_4$.}
+\paso{Ya es $T_1$; para ser $T_3$ falta probar que es regular.}{Definición de $T_3$.}
+\paso{Sean $F$ un cerrado y $x\in X$ con $x\notin F$.}{Introducción del «para todo».}
+\paso{$\{x\}$ es cerrado.}{(1): $T_1$; lema~\ref{lem:T1}.}
+\paso{$\{x\}\cap F=\vacio$.}{$x\notin F$.}
+\paso{Existen abiertos disjuntos $U\supseteq\{x\}$ y $V\supseteq F$.}{(1): normalidad, aplicada a los cerrados disjuntos $\{x\}$ y $F$ ---(4) y (5)---.}
+\paso{$U\ni x$, $V\supseteq F$, $U\cap V=\vacio$: $x$ y $F$ quedan separados.}{(6).}
+\paso{$(X,\tau)$ es regular y, por (2), $T_3$.}{(3)--(7); definición de regular.}
+\end{deduccion}
+\end{proof}
+
+\begin{observacion}
+Toda la demostración descansa en el paso (4): sin $T_1$ el punto no es un cerrado y la normalidad no se puede aplicar; eso es lo que ocurre en el ejercicio 3.
+Comprobación por computadora: en todos los espacios de hasta cuatro puntos, normal $+\,T_1$ implica regular.
+\end{observacion}
+
+% ------------------------------------------------------------------
+\section{Ejercicio 6: \texorpdfstring{$T_2\Rightarrow T_3$}{T2 implica T3}}
+
+\begin{respuesta}[ · \textbf{falsa}]
+Contraejemplo: la $K$-topología $\RK$ sobre $\R$, que es $T_2$ y no es regular (luego no es $T_3$).
+\end{respuesta}
+
+\begin{observacion}[No sirve un ejemplo finito ni métrico]
+Un espacio finito $T_2$ es discreto y, por tanto, $T_3$ (lema~\ref{lem:finito}): el contraejemplo tiene que ser infinito. Tampoco puede ser un espacio métrico, porque los
+métricos son $T_4$. Hay que salir de las topologías «usuales».
+\end{observacion}
+
+\paragraph{La $K$-topología.} Sea $K=\{\frac1n: n\in\N\}=\{1,\frac12,\frac13,\dots\}$. La $K$-topología de $\R$ es la generada por la base
+\[\B_K=\{(a,b): a<b\}\cup\{(a,b)\setminus K: a<b\}.\]
+Es una base: cubre $\R$ y la intersección de dos básicos es otro básico o vacía, porque $(a,b)\cap(c,d)$ es un intervalo abierto y quitar $K$ a uno de los dos
+conjuntos se lo quita a la intersección. Se escribe $\RK=(\R,\tau_K)$.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,x=7.5cm,y=1cm]
+  \draw[gris,thick,->] (-0.3,0) -- (1.12,0);
+  \foreach \n in {1,...,16}{\fill[naranjarelleno] ({1/\n},0) circle[radius=1.7pt];}
+  \node[naranja,above=2pt] at (1,0) {$1$}; \node[naranja,above=2pt] at (0.5,0) {$\frac12$}; \node[naranja,above=2pt] at (0.3333,0) {$\frac13$}; \node[naranja,above=2pt] at (0.25,0) {$\frac14$};
+  \node[naranja,above=2pt] at (0.06,0) {$K$};
+  \fill (0,0) circle[radius=1.7pt]; \node[below=2pt] at (0,0) {$0$};
+  \draw[azul,line width=3pt] (-0.22,-0.55) -- (0.62,-0.55);
+  \foreach \n in {2,...,16}{\fill[white] ({1/\n},-0.55) circle[radius=2.2pt];}
+  \node[azul,right=3pt] at (0.62,-0.55) {$(a,b)\setminus K$: básico que contiene a $0$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}[$\RK$ es $T_2$]
+\begin{deduccion}
+\paso{Todo intervalo $(a,b)$ está en $\B_K$, luego es abierto en $\RK$.}{Definición de $\B_K$.}
+\paso{Sean $x<y$ y $r=\frac{y-x}2>0$. Los intervalos $U=(x-r,x+r)$ y $V=(y-r,y+r)$ son abiertos de $\RK$ con $x\in U$, $y\in V$.}{(1).}
+\paso{$U\cap V=\vacio$, porque $x+r=\frac{x+y}2=y-r$: todo punto de $U$ es $<\frac{x+y}2$ y todo punto de $V$ es $>\frac{x+y}2$.}{Cálculo.}
+\paso{$\RK$ es $T_2$.}{(2), (3).}
+\end{deduccion}
+\end{proof}
+
+\begin{proof}[$\RK$ no es regular]
+\begin{deduccion}
+\paso{$K$ es cerrado en $\RK$: si $z\notin K$, entonces $z\in(z-1,z+1)\setminus K\subseteq\R\setminus K$; así $\R\setminus K$ es unión de básicos, luego abierto.}{Definición de cerrado; base.}
+\paso{$0\notin K$. Supongamos, por reducción al absurdo, que existen abiertos disjuntos $U\ni0$ y $V\supseteq K$.}{Hipótesis del absurdo.}
+\paso{Hay un básico $W_0$ con $0\in W_0\subseteq U$: $W_0=(a,b)$ o $W_0=(a,b)\setminus K$, con $a<0<b$. En los dos casos $(a,b)\setminus K\subseteq W_0\subseteq U$.}{Definición de base.}
+\paso{Elegimos $n\in\N$ con $\frac1n<b$.}{Propiedad arquimediana ($b>0$).}
+\paso{$\frac1n\in K\subseteq V$, luego hay un básico $W_1$ con $\frac1n\in W_1\subseteq V$. No puede ser de la forma $(c,d)\setminus K$, que no contiene a $\frac1n\in K$: es $W_1=(c,d)$ con $c<\frac1n<d$.}{Definición de base.}
+\paso{$I=(a,b)\cap(c,d)=(\max\{a,c\},\min\{b,d\})$ es un intervalo abierto no vacío: contiene a $\frac1n$, pues $a<0<\frac1n<b$ y $c<\frac1n<d$.}{(3), (4), (5).}
+\paso{$I$ contiene un número irracional $z$; como $K\subseteq\Q$, $z\notin K$.}{Densidad de los irracionales.}
+\paso{$z\in(a,b)\setminus K\subseteq U$ y $z\in(c,d)\subseteq V$, luego $z\in U\cap V$.}{(3), (5), (6), (7).}
+\paso{Contradicción con $U\cap V=\vacio$. El punto $0$ y el cerrado $K$ no se pueden separar: $\RK$ no es regular, y por tanto no es $T_3$.}{(2), (8); reducción al absurdo.}
+\end{deduccion}
+\end{proof}
+
+\begin{observacion}
+La idea geométrica: todo abierto que contiene a $0$ «llega» hasta los puntos $\frac1n$ con $n$ grande (solo pierde los puntos de $K$, no los de alrededor), y todo abierto
+que contiene a $K$ tiene que llevar un intervalo completo alrededor de cada $\frac1n$. Cerca de $0$ los dos se superponen. El ejemplo aparece en Munkres (§31).
+\end{observacion}
+
+% ------------------------------------------------------------------
+\section{Ejercicio 7: regular \texorpdfstring{$\Rightarrow T_1$}{implica T1}}
+
+\begin{respuesta}[ · \textbf{falsa}]
+Contraejemplo: el espacio indiscreto de dos puntos, $X=\{a,b\}$ con $\tau=\{\vacio,X\}$. Otro, con tres puntos: la topología de partición $\tau=\{\vacio,\{a\},\{b,c\},X\}$
+sobre $X=\{a,b,c\}$.
+\end{respuesta}
+
+\begin{proof}[Comprobación con el indiscreto]
+\begin{deduccion}
+\paso{Cerrados: $\vacio$ y $X$.}{Complementos de los abiertos.}
+\paso{Si $F$ es cerrado y $x\notin F$, entonces $F\neq X$, luego $F=\vacio$; los abiertos $X\ni x$ y $\vacio\supseteq F$ son disjuntos. Es regular.}{(1); definición de regular.}
+\paso{No es $T_1$: el único abierto que contiene a $a$ es $X$, que contiene a $b$.}{Lista de abiertos.}
+\end{deduccion}
+\end{proof}
+
+\begin{proof}[Comprobación con la topología de partición]
+\begin{deduccion}
+\paso{Cerrados: $X$, $\{b,c\}$, $\{a\}$, $\vacio$; todo abierto es cerrado.}{Complementos.}
+\paso{Regular: si $x\notin F$ con $F$ cerrado no vacío, $F$ es uno de los bloques $\{a\}$, $\{b,c\}$ y $x$ está en el otro; los dos bloques son abiertos disjuntos que separan. Si $F=\vacio$, sirven $X$ y $\vacio$.}{(1); definición de regular.}
+\paso{No es $T_1$: todo abierto que contiene a $b$ contiene a $c$.}{Lista de abiertos.}
+\end{deduccion}
+\end{proof}
+
+\begin{observacion}[Lo que sí es cierto]
+Regular $+\,T_0\Rightarrow T_2$ (y por tanto $T_1$ y $T_3$): dados $x\neq y$, $T_0$ da un abierto $U$ que contiene a uno y no al otro, digamos $x\in U\not\ni y$; entonces
+$y\in F=X\setminus U$, que es cerrado y no contiene a $x$, y la regularidad separa $x$ de $F$, en particular de $y$. Por eso los contraejemplos tienen que fallar ya $T_0$: en el
+indiscreto, $a$ y $b$ no se distinguen; en la partición, $b$ y $c$ tampoco. Comprobación por computadora en todos los espacios de hasta cuatro puntos: regular $+\,T_0\Rightarrow T_2$.
+\end{observacion}
+
+% ------------------------------------------------------------------
+\section{Resumen y respuestas con otros convenios}\label{sec:resumen}
+
+Los libros no coinciden en si «regular» y «normal» incluyen $T_1$, ni en qué se llama $T_3$ y $T_4$. Con el convenio de Munkres, «regular» y «normal» ya exigen que los
+puntos sean cerrados (y $T_3$, $T_4$ son sinónimos de ellos). En \emph{Counterexamples in Topology} de Steen y Seebach los nombres se invierten: $T_3$ y $T_4$ son las
+separaciones «desnudas» (sin $T_1$) y «regular» y «normal» añaden la condición de separar puntos: se toma «regular» $=T_3+T_0$ (para un espacio que separa
+puntos de cerrados, $T_0$, $T_1$ y $T_2$ son equivalentes, así que da igual cuál se añada) y «normal» $=T_4+T_1$. Esta descripción procede de fuentes secundarias; no pude
+consultar el libro. La tabla da la respuesta a cada ejercicio con los tres convenios.
+
+\begin{center}\small
+\begin{tabular}{@{}c>{\raggedright}p{4.6cm}ccc@{}}
+\toprule
+ & \textsf{Implicación} & \textsf{Este taller} & \textsf{Munkres} & \textsf{Steen--Seebach}\\\midrule
+1 & $T_0\Rightarrow T_1$ & \Fa & \Fa & \Fa\\
+2 & $\tau=\tau_X$ (discreta) $\Rightarrow T_1$ & \V & \V & \V\\
+3 & normal $\Rightarrow$ regular & \Fa & \V & \V\\
+4 & $A\cap B=\vacio\Rightarrow\{X,\vacio,A,B\}$ topología & \Fa & \Fa & \Fa\\
+5 & $T_4\Rightarrow T_3$ & \V & \V & \Fa\\
+6 & $T_2\Rightarrow T_3$ & \Fa & \Fa & \Fa\\
+7 & regular $\Rightarrow T_1$ & \Fa & \V & \V\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+  \item Con Munkres, 3 y 7 pasan a ser verdaderas: 7 por definición, y 3 con la misma demostración del ejercicio 5 (los puntos ya son cerrados).
+  \item Con Steen--Seebach, 5 pasa a ser falsa: Sierpiński separa cerrados (es «$T_4$» en ese sentido) y no separa punto y cerrado (no es «$T_3$»). En cambio, 3 y 7 son
+  verdaderas: «normal» lleva $T_1$, y «regular» lleva $T_0$, que junto con la separación punto--cerrado da $T_2$ (observación del ejercicio 7). Si «normal» solo añadiera $T_0$, el ejercicio 3 seguiría siendo falso: Sierpiński es $T_0$.
+  \item 1, 4 y 6 no dependen del convenio; 2 depende de la lectura de $\tau_X$ (verdadera con la discreta o la cofinita; falsa con la indiscreta o la del punto particular).
+\end{itemize}
+
+\begin{resumen}
+Con el convenio del taller, dos implicaciones son verdaderas ($\tau_X$ discreta $\Rightarrow T_1$; $T_4\Rightarrow T_3$) y cinco son falsas. Los contraejemplos son mínimos:
+Sierpiński (ejercicios 1 y 3), dos singuletes en tres puntos (ejercicio 4), el indiscreto de dos puntos o una partición (ejercicio 7); solo $T_2\not\Rightarrow T_3$
+necesita un espacio infinito, la $K$-topología $\RK$. La clave común de los ejercicios 3, 5 y 7 es el lema~\ref{lem:T1}: $T_1$ es lo que convierte los puntos en cerrados.
+\end{resumen}
+
+\end{document}

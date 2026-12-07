@@ -178,6 +178,10 @@ def T1(X, tau):
     return all(abierto_minimal(X, tau, x) == {x} for x in X)
 
 
+def T2(X, tau):
+    return all(any(x in U and y in V and not (U & V) for U in tau for V in tau) for x, y in combinations(X, 2))
+
+
 def regular(X, tau):  # sin exigir T1 (convención del curso)
     for K in cerrados(X, tau):
         for x in set(X) - K:
@@ -385,6 +389,34 @@ def taller_separacion():
     print(f"Topologías T0 de 3 puntos: {len(t0)}; de ellas normales: {len(t0n)}")
     for t in t0:
         print("  ", fmt_familia(t), "normal" if normal(X, t) else "NO normal")
+
+    # Comprobaciones citadas en el solucionario (guia/Solucionario_Taller_Axiomas_de_separacion.pdf)
+    print("\n--- Solucionario: comprobaciones en todas las topologías de 1 a 4 puntos ---")
+    cuenta = sum(1 for t in topologias(X) if T0(X, t) and not T1(X, t))
+    print(f"Ej. 1: topologías de 3 puntos T0 y no T1: {cuenta}")
+    disc = set(partes(X))
+    print("Ej. 2: discreta T1:", T1(X, disc), "| indiscreta T1:", T1(X, {X, F()}),
+          "| punto particular 1 T1:", T1(X, {F()} | {A for A in partes(X) if 1 in A}))
+    ok4 = ok_t0 = ok_t2 = ok_t4 = True
+    for n in range(1, 5):
+        Y = frozenset(range(1, n + 1))
+        for A in partes(Y):
+            for B in partes(Y):
+                if A & B:
+                    continue
+                pred = (A | B) == Y or not A or not B
+                ok4 &= es_topologia(Y, {Y, F(), A, B}) == pred
+        for t in topologias(Y):
+            if regular(Y, t) and T0(Y, t):
+                ok_t0 &= T2(Y, t)
+            if T2(Y, t):
+                ok_t2 &= t == set(partes(Y))
+            if normal(Y, t) and T1(Y, t):
+                ok_t4 &= regular(Y, t)
+    print("Ej. 4: con A∩B=∅, {X,∅,A,B} es topología ⇔ A∪B=X o A=∅ o B=∅:", ok4)
+    print("Ej. 5: normal + T1 ⇒ regular:", ok_t4)
+    print("Ej. 6: todo espacio finito T2 es discreto:", ok_t2)
+    print("Ej. 7: regular + T0 ⇒ T2:", ok_t0)
 
 
 if __name__ == "__main__":

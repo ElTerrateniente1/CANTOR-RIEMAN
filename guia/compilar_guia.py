@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compila la guía de estudio y la hoja de fórmulas (guia/Guia_Topologia_General.pdf, guia/Hoja_de_formulas.pdf).
+"""Compila la guía de estudio, la hoja de fórmulas y el solucionario del taller de separación (guia/*.pdf).
 
 Uso:  python3 guia/compilar_guia.py
 Requiere: latexmk y una instalación de TeX Live con los paquetes indicados en README.md.
@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 GUIA = Path(__file__).resolve().parent
-FUENTES = ["Guia_Topologia_General.tex", "Hoja_de_formulas.tex"]
+FUENTES = ["Guia_Topologia_General.tex", "Hoja_de_formulas.tex", "Solucionario_Taller_Axiomas_de_separacion.tex"]
 CONSTRUCCION = GUIA / ".construccion"
 
 
