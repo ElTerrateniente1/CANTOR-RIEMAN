@@ -1,0 +1,1549 @@
+1
+00:00:00,350 --> 00:00:01,514
+Capítulo tres:
+
+2
+00:00:01,564 --> 00:00:04,897
+espacios topológicos, bases y entornos.
+
+3
+00:00:04,947 --> 00:00:08,019
+Es el capítulo central de la teoría:
+
+4
+00:00:08,069 --> 00:00:14,871
+aquí las tres propiedades de los
+abiertos métricos se convierten en definición.
+
+5
+00:00:14,921 --> 00:00:21,202
+Veremos los ejemplos fundamentales, cómo
+verificar que una familia finita
+
+6
+00:00:21,252 --> 00:00:27,273
+es una topología, bases y subbases, el
+abierto minimal de los espacios
+
+7
+00:00:27,323 --> 00:00:33,605
+finitos, que es la herramienta clave de los
+talleres, y los entornos, que
+
+8
+00:00:33,655 --> 00:00:37,768
+fueron el punto de
+partida de Hausdorff en 1914.
+
+9
+00:00:38,918 --> 00:00:41,461
+El plan tiene seis partes.
+
+10
+00:00:41,511 --> 00:00:43,356
+Uno, la definición.
+
+11
+00:00:43,406 --> 00:00:46,547
+Dos, los ejemplos fundamentales:
+
+12
+00:00:46,597 --> 00:00:51,633
+discreta, indiscreta,
+Sierpiński, punto particular,
+
+13
+00:00:51,683 --> 00:00:56,519
+partición, cofinita, Sorgenfrey
+y la K topología.
+
+14
+00:00:56,569 --> 00:01:00,808
+Tres, el lema de verificación para familias
+
+15
+00:01:00,858 --> 00:01:04,996
+finitas, que se usa en todos los talleres.
+
+16
+00:01:06,146 --> 00:01:11,149
+Cuatro, comparación de
+topologías y bases y subbases, con el
+
+17
+00:01:11,199 --> 00:01:16,707
+procedimiento para generar una topología
+desde una subbase finita.
+
+18
+00:01:16,757 --> 00:01:19,570
+Cinco, el abierto minimal U sub x.
+
+19
+00:01:19,620 --> 00:01:24,286
+Seis, entornos o vecindades, el
+sistema de vecindades de
+
+20
+00:01:24,336 --> 00:01:28,244
+un punto y los axiomas
+originales de Hausdorff.
+
+21
+00:01:29,394 --> 00:01:33,850
+Una topología en un conjunto X es
+una familia tau de
+
+22
+00:01:33,900 --> 00:01:37,489
+subconjuntos de X que cumple tres axiomas.
+
+23
+00:01:37,539 --> 00:01:38,009
+A uno:
+
+24
+00:01:38,059 --> 00:01:40,262
+el vacío y X están en tau.
+
+25
+00:01:40,312 --> 00:01:40,782
+A dos:
+
+26
+00:01:40,832 --> 00:01:46,154
+la unión de cualquier familia
+de elementos de tau está en tau.
+
+27
+00:01:46,204 --> 00:01:46,760
+A tres:
+
+28
+00:01:46,810 --> 00:01:51,266
+la intersección de
+dos elementos de tau está en tau.
+
+29
+00:01:51,316 --> 00:01:54,732
+Los elementos de tau se llaman abiertos.
+
+30
+00:01:55,882 --> 00:01:59,537
+Por inducción, A
+tres da que la intersección de
+
+31
+00:01:59,587 --> 00:02:02,689
+un número finito de abiertos es abierta.
+
+32
+00:02:02,739 --> 00:02:06,946
+Y el teorema del capítulo dos dice
+exactamente que los
+
+33
+00:02:06,996 --> 00:02:11,044
+abiertos de un espacio métrico
+forman una topología.
+
+34
+00:02:11,094 --> 00:02:16,404
+Un espacio es metrizable si
+su topología proviene de alguna métrica.
+
+35
+00:02:17,554 --> 00:02:20,408
+Sobre la notación de los talleres.
+
+36
+00:02:20,458 --> 00:02:23,056
+Escriben tau para la topología;
+
+37
+00:02:23,106 --> 00:02:26,559
+tau sub H para la topología relativa a H;
+
+38
+00:02:26,609 --> 00:02:30,232
+N sub p para el sistema de vecindades de p;
+
+39
+00:02:30,282 --> 00:02:35,357
+y c cero tau, que interpretamos como
+la familia de cerrados.
+
+40
+00:02:35,407 --> 00:02:37,920
+Esa interpretación es nuestra:
+
+41
+00:02:37,970 --> 00:02:43,216
+el taller no la define,
+y la explicamos en el capítulo cuatro.
+
+42
+00:02:44,366 --> 00:02:48,560
+En cualquier conjunto hay dos
+topologías extremas:
+
+43
+00:02:48,610 --> 00:02:53,313
+la discreta, en la que
+todo subconjunto es abierto, y la
+
+44
+00:02:53,363 --> 00:02:57,302
+indiscreta, en la que solo el
+vacío y X lo son.
+
+45
+00:02:57,352 --> 00:03:01,036
+La discreta proviene de la métrica discreta.
+
+46
+00:03:02,186 --> 00:03:06,821
+La indiscreta, con al
+menos dos puntos, no es metrizable.
+
+47
+00:03:06,871 --> 00:03:11,669
+En un métrico, si x es
+distinto de y, la bola de centro x y
+
+48
+00:03:11,719 --> 00:03:16,190
+radio d de x y es un
+abierto que contiene a x y no a y.
+
+49
+00:03:16,240 --> 00:03:20,217
+En la indiscreta,
+el único abierto que contiene a
+
+50
+00:03:20,267 --> 00:03:23,504
+x es X entero, que también contiene a y.
+
+51
+00:03:24,654 --> 00:03:26,719
+El espacio de Sierpiński:
+
+52
+00:03:26,769 --> 00:03:32,640
+dos puntos, con abiertos el
+vacío, uno solo de los puntos, y el total.
+
+53
+00:03:32,690 --> 00:03:37,969
+En un conjunto de dos puntos
+hay exactamente cuatro topologías:
+
+54
+00:03:38,019 --> 00:03:42,368
+la indiscreta, la discreta, y las
+dos de Sierpiński,
+
+55
+00:03:42,418 --> 00:03:46,005
+que son iguales salvo renombrar los puntos.
+
+56
+00:03:46,055 --> 00:03:51,673
+Sierpiński será el contraejemplo
+estrella del taller de separación:
+
+57
+00:03:51,723 --> 00:03:53,872
+es te cero y no es te uno.
+
+58
+00:03:55,022 --> 00:03:58,053
+En los talleres siempre se pregunta:
+
+59
+00:03:58,103 --> 00:04:00,621
+¿es tau una topología sobre X?
+
+60
+00:04:00,671 --> 00:04:04,473
+Para familias finitas hay un criterio simple.
+
+61
+00:04:04,523 --> 00:04:04,900
+Lema:
+
+62
+00:04:04,950 --> 00:04:11,320
+si tau es finita y contiene al
+vacío y a X, entonces es topología si y solo
+
+63
+00:04:11,370 --> 00:04:16,284
+si es cerrada para uniones
+e intersecciones de dos en dos.
+
+64
+00:04:17,434 --> 00:04:21,664
+La ida es un caso
+particular de A dos y A tres.
+
+65
+00:04:22,814 --> 00:04:23,598
+La vuelta.
+
+66
+00:04:23,648 --> 00:04:27,853
+Una unión arbitraria
+de elementos de tau tiene a lo
+
+67
+00:04:27,903 --> 00:04:31,274
+sumo tantos elementos distintos como tau:
+
+68
+00:04:31,324 --> 00:04:35,362
+es en realidad una
+unión finita, U uno hasta U k,
+
+69
+00:04:35,412 --> 00:04:39,200
+porque repetir un conjunto no cambia la unión.
+
+70
+00:04:40,350 --> 00:04:46,712
+Y una unión de k conjuntos se
+obtiene por inducción, uniendo de dos en dos.
+
+71
+00:04:46,762 --> 00:04:51,671
+La unión de la familia
+vacía es el vacío, que está en tau.
+
+72
+00:04:51,721 --> 00:04:55,176
+Así vale A dos, y A tres es la hipótesis.
+
+73
+00:04:56,326 --> 00:05:00,378
+Cómo se demuestra
+que una familia no es topología:
+
+74
+00:05:00,428 --> 00:05:04,480
+basta un contraejemplo, dos
+elementos cuya unión o
+
+75
+00:05:04,530 --> 00:05:08,336
+intersección no
+está, o que falte el vacío o X.
+
+76
+00:05:08,386 --> 00:05:13,340
+Para demostrar que sí lo es, hay que
+revisar todos los pares.
+
+77
+00:05:13,390 --> 00:05:13,832
+Truco:
+
+78
+00:05:13,882 --> 00:05:17,770
+si U está contenido
+en V, el par no aporta nada,
+
+79
+00:05:17,820 --> 00:05:21,380
+porque la unión es V y la intersección es U.
+
+80
+00:05:22,530 --> 00:05:23,346
+Ejemplo.
+
+81
+00:05:23,396 --> 00:05:30,055
+En X igual a a b c, la familia vacío,
+a, b, X no es topología:
+
+82
+00:05:30,105 --> 00:05:33,301
+a unión b es a b, que no está.
+
+83
+00:05:33,351 --> 00:05:34,600
+Falla A dos.
+
+84
+00:05:35,750 --> 00:05:39,351
+En cambio, vacío, a, a b, X sí lo es:
+
+85
+00:05:39,401 --> 00:05:43,989
+es una cadena, todos los pares
+están encajados.
+
+86
+00:05:44,039 --> 00:05:47,147
+Ahora un ejemplo del taller dos:
+
+87
+00:05:47,197 --> 00:05:53,758
+X igual a a b c d e y tau
+igual a X, vacío, a, c d, a c d, b c d e.
+
+88
+00:05:53,808 --> 00:05:57,508
+Revisemos solo los pares no encajados.
+
+89
+00:05:58,658 --> 00:05:59,570
+a con c d:
+
+90
+00:05:59,620 --> 00:06:03,901
+la unión es a c d y la intersección es vacía;
+
+91
+00:06:03,951 --> 00:06:05,056
+ambas están.
+
+92
+00:06:06,206 --> 00:06:07,675
+a con b c d e:
+
+93
+00:06:07,725 --> 00:06:11,797
+la unión es X y la intersección vacía.
+
+94
+00:06:11,847 --> 00:06:12,448
+Están.
+
+95
+00:06:13,598 --> 00:06:15,140
+a c d con b c d e:
+
+96
+00:06:15,190 --> 00:06:18,589
+la unión es X y la intersección es c d.
+
+97
+00:06:18,639 --> 00:06:19,120
+Están.
+
+98
+00:06:19,170 --> 00:06:25,488
+Y c d está contenido en los otros, así que
+no hay más pares que revisar.
+
+99
+00:06:26,638 --> 00:06:27,578
+Conclusión:
+
+100
+00:06:27,628 --> 00:06:28,749
+es topología.
+
+101
+00:06:28,799 --> 00:06:34,601
+De las doscientas cincuenta
+y seis familias de subconjuntos de un
+
+102
+00:06:34,651 --> 00:06:39,733
+conjunto de tres puntos,
+solo veintinueve son topologías.
+
+103
+00:06:39,783 --> 00:06:43,784
+Las construiremos todas en el capítulo trece.
+
+104
+00:06:44,934 --> 00:06:47,464
+Topología del punto particular:
+
+105
+00:06:47,514 --> 00:06:53,458
+fijado p, son abiertos el vacío y todos los
+conjuntos que contienen a p.
+
+106
+00:06:53,508 --> 00:06:54,540
+Es topología:
+
+107
+00:06:54,590 --> 00:06:58,618
+una unión de conjuntos que
+contienen a p contiene
+
+108
+00:06:58,668 --> 00:07:01,781
+a p, y la intersección de dos también.
+
+109
+00:07:01,831 --> 00:07:02,530
+Atención:
+
+110
+00:07:02,580 --> 00:07:06,193
+si se omite el vacío, deja de ser topología.
+
+111
+00:07:06,243 --> 00:07:12,852
+Esa es exactamente la trampa del
+problema siete de la parte tres del taller dos.
+
+112
+00:07:14,002 --> 00:07:16,183
+Topología de una partición:
+
+113
+00:07:16,233 --> 00:07:21,966
+si partimos X en bloques, las
+uniones de bloques forman una topología.
+
+114
+00:07:22,016 --> 00:07:26,922
+La intersección de dos
+uniones de bloques es la unión de los
+
+115
+00:07:26,972 --> 00:07:31,053
+bloques comunes, porque los
+bloques son disjuntos.
+
+116
+00:07:31,103 --> 00:07:34,523
+Cada bloque es abierto y cerrado a la vez.
+
+117
+00:07:34,573 --> 00:07:38,984
+En los enteros con los bloques dos
+n menos uno, dos n,
+
+118
+00:07:39,034 --> 00:07:43,280
+obtenemos la topología
+del problema seis del taller.
+
+119
+00:07:44,430 --> 00:07:48,047
+Estas dos familias son también
+las que aparecen
+
+120
+00:07:48,097 --> 00:07:51,012
+en el taller de axiomas de separación:
+
+121
+00:07:51,062 --> 00:07:55,148
+la partición da espacios
+regulares que no son te uno.
+
+122
+00:07:56,298 --> 00:07:58,200
+La topología cofinita:
+
+123
+00:07:58,250 --> 00:08:03,877
+los abiertos son el vacío
+y los conjuntos de complemento finito.
+
+124
+00:08:03,927 --> 00:08:06,184
+Probemos que es topología.
+
+125
+00:08:07,334 --> 00:08:07,854
+A uno:
+
+126
+00:08:07,904 --> 00:08:15,080
+el vacío está por definición, y
+el complemento de X es vacío, que es finito.
+
+127
+00:08:16,230 --> 00:08:16,701
+A dos:
+
+128
+00:08:16,751 --> 00:08:20,785
+si todos los U i
+son vacíos, la unión es vacía.
+
+129
+00:08:20,835 --> 00:08:27,909
+Si no, hay un U j no vacío, y el complemento de
+la unión es la intersección de los
+
+130
+00:08:27,959 --> 00:08:34,772
+complementos, por De Morgan, contenida en el
+complemento de U j, que es finito.
+
+131
+00:08:35,922 --> 00:08:36,486
+A tres:
+
+132
+00:08:36,536 --> 00:08:40,430
+si alguno es vacío, la intersección es vacía.
+
+133
+00:08:40,480 --> 00:08:47,704
+Si no, el complemento de la intersección es la
+unión de dos finitos, que es finita.
+
+134
+00:08:48,854 --> 00:08:52,505
+Si X es finito, la cofinita es la discreta.
+
+135
+00:08:52,555 --> 00:08:56,894
+Si X es infinito,
+dos abiertos no vacíos siempre se
+
+136
+00:08:56,944 --> 00:09:00,680
+cortan, porque X no es unión de dos finitos.
+
+137
+00:09:00,730 --> 00:09:05,930
+Veremos que por eso la
+cofinita de un conjunto infinito es te
+
+138
+00:09:05,980 --> 00:09:10,405
+uno pero no Hausdorff,
+y por tanto no es metrizable.
+
+139
+00:09:10,455 --> 00:09:16,860
+La topología conumerable es análoga, con
+complementos a lo sumo numerables.
+
+140
+00:09:18,010 --> 00:09:20,523
+Tres topologías en los reales.
+
+141
+00:09:20,573 --> 00:09:21,292
+La usual:
+
+142
+00:09:21,342 --> 00:09:27,016
+U es abierto si cada punto
+tiene un intervalo centrado dentro de U.
+
+143
+00:09:28,166 --> 00:09:32,862
+La recta de Sorgenfrey, o topología
+del límite inferior:
+
+144
+00:09:32,912 --> 00:09:38,794
+generada por los intervalos
+semiabiertos a, b, cerrado a la izquierda.
+
+145
+00:09:38,844 --> 00:09:42,777
+Será una fuente
+inagotable de contraejemplos en
+
+146
+00:09:42,827 --> 00:09:45,912
+conexión, numerabilidad y separación.
+
+147
+00:09:47,062 --> 00:09:48,204
+La K topología:
+
+148
+00:09:48,254 --> 00:09:52,417
+con K el conjunto de
+los uno sobre n, la base son los
+
+149
+00:09:52,467 --> 00:09:56,709
+intervalos abiertos
+y los intervalos abiertos menos K.
+
+150
+00:09:56,759 --> 00:10:01,955
+Será el contraejemplo del
+ejercicio seis del taller de separación:
+
+151
+00:10:02,005 --> 00:10:04,260
+es Hausdorff pero no regular.
+
+152
+00:10:05,410 --> 00:10:11,039
+Si tau está contenida en tau
+prima, decimos que tau prima es más fina.
+
+153
+00:10:11,089 --> 00:10:15,664
+Dos topologías son comparables si
+una contiene a la otra.
+
+154
+00:10:15,714 --> 00:10:20,288
+La indiscreta es la menos fina y la
+discreta la más fina.
+
+155
+00:10:21,438 --> 00:10:23,180
+Ejemplo en los reales:
+
+156
+00:10:23,230 --> 00:10:27,499
+la cofinita está estrictamente
+contenida en la usual.
+
+157
+00:10:27,549 --> 00:10:35,076
+El complemento de un conjunto finito es
+una unión de intervalos abiertos, y el intervalo cero
+
+158
+00:10:35,126 --> 00:10:41,024
+uno es abierto usual pero no
+cofinito, porque su complemento es infinito.
+
+159
+00:10:42,174 --> 00:10:47,835
+Y en el taller dos, parte tres, problema
+cuatro, se compararán todas
+
+160
+00:10:47,885 --> 00:10:52,537
+las parejas de topologías de un
+conjunto de tres puntos:
+
+161
+00:10:52,587 --> 00:10:58,332
+de cuatrocientas seis parejas,
+ciento sesenta y tres son comparables.
+
+162
+00:10:59,482 --> 00:11:03,470
+Una familia B es una
+base si cumple dos condiciones.
+
+163
+00:11:03,520 --> 00:11:03,936
+B uno:
+
+164
+00:11:03,986 --> 00:11:06,965
+todo punto está en algún elemento de B.
+
+165
+00:11:07,015 --> 00:11:07,431
+B dos:
+
+166
+00:11:07,481 --> 00:11:11,936
+si x está en la intersección de dos
+básicos, hay un tercer
+
+167
+00:11:11,986 --> 00:11:16,362
+básico que contiene a
+x y está dentro de la intersección.
+
+168
+00:11:16,412 --> 00:11:20,867
+La topología generada
+por B son los U tales que cada punto
+
+169
+00:11:20,917 --> 00:11:24,672
+de U tiene un básico
+que lo contiene dentro de U.
+
+170
+00:11:25,822 --> 00:11:26,352
+A uno:
+
+171
+00:11:26,402 --> 00:11:29,833
+el vacío, vacuamente, y X por B uno.
+
+172
+00:11:29,883 --> 00:11:30,413
+A dos:
+
+173
+00:11:30,463 --> 00:11:38,148
+si x está en la unión, está en algún U j, que
+contiene un básico alrededor de x.
+
+174
+00:11:39,298 --> 00:11:39,846
+A tres:
+
+175
+00:11:39,896 --> 00:11:46,504
+si x está en U intersección V, hay básicos B
+uno y B dos alrededor de x dentro
+
+176
+00:11:46,554 --> 00:11:51,712
+de U y de V, y por B dos
+un B tres dentro de su intersección.
+
+177
+00:11:52,862 --> 00:11:57,548
+Finalmente, cada abierto es la
+unión de los básicos B
+
+178
+00:11:57,598 --> 00:12:01,212
+sub x elegidos en cada uno de sus puntos.
+
+179
+00:12:02,362 --> 00:12:02,698
+Lema:
+
+180
+00:12:02,748 --> 00:12:09,114
+tau está contenida en tau prima si
+y solo si, para cada básico B de tau y cada x en
+
+181
+00:12:09,164 --> 00:12:14,216
+B, hay un básico de tau prima
+que contiene a x y está dentro de B.
+
+182
+00:12:15,366 --> 00:12:15,649
+Uno:
+
+183
+00:12:15,699 --> 00:12:22,551
+si x está en a b, entonces x está
+en x b, cerrado a la izquierda, contenido en a b.
+
+184
+00:12:22,601 --> 00:12:26,210
+Luego la usual está contenida en Sorgenfrey.
+
+185
+00:12:26,260 --> 00:12:30,701
+Y cero uno semiabierto
+es de Sorgenfrey pero no usual:
+
+186
+00:12:30,751 --> 00:12:35,940
+todo intervalo abierto que contiene al
+cero contiene negativos.
+
+187
+00:12:37,090 --> 00:12:37,372
+Dos:
+
+188
+00:12:37,422 --> 00:12:44,171
+todo intervalo abierto es básico de
+la K topología, luego la usual está contenida.
+
+189
+00:12:44,221 --> 00:12:47,156
+Y menos uno uno menos K no es usual:
+
+190
+00:12:47,206 --> 00:12:52,380
+todo intervalo que contiene al cero
+contiene algún uno sobre n.
+
+191
+00:12:53,530 --> 00:12:53,896
+Tres:
+
+192
+00:12:53,946 --> 00:12:55,479
+no son comparables.
+
+193
+00:12:55,529 --> 00:13:01,724
+Diez once semiabierto es de Sorgenfrey y no
+de la K topología, porque cerca
+
+194
+00:13:01,774 --> 00:13:06,638
+de diez los básicos de
+K contienen puntos menores que diez.
+
+195
+00:13:06,688 --> 00:13:11,301
+Y menos uno uno menos
+K no es de Sorgenfrey, porque todo
+
+196
+00:13:11,351 --> 00:13:15,132
+cero c semiabierto contiene algún uno sobre n.
+
+197
+00:13:16,282 --> 00:13:20,532
+Una subbase es una familia
+cualquiera de subconjuntos.
+
+198
+00:13:20,582 --> 00:13:23,717
+La topología generada son las uniones de
+
+199
+00:13:23,767 --> 00:13:27,699
+intersecciones finitas
+de elementos de la subbase:
+
+200
+00:13:27,749 --> 00:13:31,123
+es la topología menos fina que la contiene.
+
+201
+00:13:31,173 --> 00:13:36,777
+Por ejemplo, las semirrectas
+abiertas generan la topología usual de los
+
+202
+00:13:36,827 --> 00:13:41,316
+reales, porque a b es
+la intersección de dos semirrectas.
+
+203
+00:13:42,466 --> 00:13:47,019
+Procedimiento en un
+conjunto finito, que usaremos en
+
+204
+00:13:47,069 --> 00:13:50,737
+los problemas nueve y diez del taller dos.
+
+205
+00:13:50,787 --> 00:13:51,534
+Paso uno:
+
+206
+00:13:51,584 --> 00:13:55,075
+formar todas las intersecciones finitas;
+
+207
+00:13:55,125 --> 00:13:59,944
+por convenio, la intersección de
+la familia vacía es X.
+
+208
+00:13:59,994 --> 00:14:02,069
+Así se obtiene una base.
+
+209
+00:14:02,119 --> 00:14:02,865
+Paso dos:
+
+210
+00:14:02,915 --> 00:14:06,760
+formar todas las uniones, incluida la vacía.
+
+211
+00:14:06,810 --> 00:14:07,646
+Paso tres:
+
+212
+00:14:07,696 --> 00:14:10,744
+verificar con el lema de los pares.
+
+213
+00:14:11,894 --> 00:14:12,701
+Ejemplo:
+
+214
+00:14:12,751 --> 00:14:16,879
+X igual a a b c d, S igual a a b y b c.
+
+215
+00:14:16,929 --> 00:14:18,486
+Intersecciones:
+
+216
+00:14:18,536 --> 00:14:22,021
+X, a b, b c, y su intersección b.
+
+217
+00:14:22,071 --> 00:14:22,878
+Uniones:
+
+218
+00:14:22,928 --> 00:14:26,091
+vacío, b, a b, b c, a b c y X.
+
+219
+00:14:26,141 --> 00:14:27,591
+Seis abiertos.
+
+220
+00:14:27,641 --> 00:14:30,376
+El punto d solo está en X.
+
+221
+00:14:31,526 --> 00:14:35,693
+Y una proposición que
+es el problema doce del taller:
+
+222
+00:14:35,743 --> 00:14:39,433
+si B es base de
+tau y B uno contiene a B y está
+
+223
+00:14:39,483 --> 00:14:43,332
+contenida en tau,
+entonces B uno también es base.
+
+224
+00:14:43,382 --> 00:14:45,162
+Basta el lema criterio:
+
+225
+00:14:45,212 --> 00:14:51,528
+todo abierto y todo punto suyo tienen un básico
+de B, que también está en B uno.
+
+226
+00:14:52,678 --> 00:14:56,686
+Llegamos a la herramienta más
+útil para los talleres.
+
+227
+00:14:56,736 --> 00:15:02,122
+En un espacio con un número
+finito de abiertos, el abierto minimal de x
+
+228
+00:15:02,172 --> 00:15:06,640
+es la intersección de
+todos los abiertos que contienen a x.
+
+229
+00:15:07,790 --> 00:15:07,906
+a:
+
+230
+00:15:07,956 --> 00:15:13,706
+U sub x es intersección de finitos
+abiertos, luego abierto por A tres;
+
+231
+00:15:13,756 --> 00:15:19,340
+contiene a x y está contenido
+en cualquier abierto que contenga a x.
+
+232
+00:15:20,490 --> 00:15:20,607
+b:
+
+233
+00:15:20,657 --> 00:15:26,625
+si y está en U sub x, entonces
+U sub x es un abierto que contiene a y, y
+
+234
+00:15:26,675 --> 00:15:31,640
+como U sub y es el menor,
+U sub y está contenido en U sub x.
+
+235
+00:15:32,790 --> 00:15:32,917
+c:
+
+236
+00:15:32,967 --> 00:15:37,691
+todo abierto U y x en U cumplen x
+en U sub x contenido
+
+237
+00:15:37,741 --> 00:15:41,581
+en U, así que los minimales forman una base.
+
+238
+00:15:41,631 --> 00:15:48,919
+Si B es otra base, hay un básico entre x y U sub
+x, que por minimalidad es U sub x.
+
+239
+00:15:48,969 --> 00:15:51,748
+Luego U sub x está en toda base.
+
+240
+00:15:52,898 --> 00:15:53,025
+d:
+
+241
+00:15:53,075 --> 00:15:58,243
+si cada punto de U tiene su minimal
+dentro de U, entonces U
+
+242
+00:15:58,293 --> 00:16:02,312
+es la unión de esos minimales, que es abierta.
+
+243
+00:16:03,462 --> 00:16:07,390
+Volvamos a la topología tau
+uno del taller dos.
+
+244
+00:16:07,440 --> 00:16:13,652
+Para cada punto listamos los abiertos que lo
+contienen y los intersecamos.
+
+245
+00:16:14,802 --> 00:16:17,945
+El punto a está en a, en a c d y en X:
+
+246
+00:16:17,995 --> 00:16:19,290
+su minimal es a.
+
+247
+00:16:19,340 --> 00:16:22,567
+El punto b está solo en b c d e y en X:
+
+248
+00:16:22,617 --> 00:16:24,416
+su minimal es b c d e.
+
+249
+00:16:25,566 --> 00:16:30,260
+Los puntos c y d están en c d, a
+c d, b c d e y X:
+
+250
+00:16:30,310 --> 00:16:31,968
+su minimal es c d.
+
+251
+00:16:32,018 --> 00:16:35,764
+Y e, igual que b, tiene minimal b c d e.
+
+252
+00:16:36,914 --> 00:16:43,729
+Con esta tabla haremos todos los
+cálculos de los capítulos cuatro, seis y doce:
+
+253
+00:16:43,779 --> 00:16:47,379
+clausura, interior, derivado, continuidad.
+
+254
+00:16:47,429 --> 00:16:51,550
+Por ejemplo, un conjunto es
+abierto si y solo si
+
+255
+00:16:51,600 --> 00:16:55,548
+contiene el minimal de cada uno de sus puntos.
+
+256
+00:16:56,698 --> 00:17:00,404
+Una observación de Alexandroff, de 1937:
+
+257
+00:17:00,454 --> 00:17:05,287
+en un espacio finito, la relación
+x precede a y si x
+
+258
+00:17:05,337 --> 00:17:09,231
+está en U sub y es reflexiva y transitiva.
+
+259
+00:17:09,281 --> 00:17:13,832
+Una topología finita
+es lo mismo que un preorden.
+
+260
+00:17:13,882 --> 00:17:17,964
+No la usaremos más allá de esta observación.
+
+261
+00:17:19,114 --> 00:17:23,029
+Un conjunto N es
+entorno, o vecindad, de x si hay
+
+262
+00:17:23,079 --> 00:17:26,184
+un abierto U con x en U contenido en N.
+
+263
+00:17:26,234 --> 00:17:31,201
+La familia de entornos de x se denota
+N sub x en los talleres:
+
+264
+00:17:31,251 --> 00:17:33,223
+el sistema de vecindades.
+
+265
+00:17:33,273 --> 00:17:40,020
+Una base de entornos es una subfamilia tal que
+todo entorno contiene alguno de ella.
+
+266
+00:17:41,170 --> 00:17:42,110
+Proposición:
+
+267
+00:17:42,160 --> 00:17:48,955
+en un espacio finito, los entornos
+de x son exactamente los superconjuntos de U sub
+
+268
+00:17:49,005 --> 00:17:54,480
+x, y hay dos elevado al cardinal de X
+menos el cardinal de U sub x.
+
+269
+00:17:54,530 --> 00:17:59,016
+Porque un superconjunto de U sub x
+se obtiene añadiendo
+
+270
+00:17:59,066 --> 00:18:02,892
+cualquier subconjunto de los
+puntos que faltan.
+
+271
+00:18:04,042 --> 00:18:08,247
+En el ejemplo, los entornos de
+e son b c d e y X:
+
+272
+00:18:08,297 --> 00:18:12,329
+dos elevado a cinco
+menos cuatro, dos entornos.
+
+273
+00:18:12,379 --> 00:18:16,932
+Los entornos de c son
+los ocho superconjuntos de c d.
+
+274
+00:18:18,082 --> 00:18:20,175
+Y una proposición básica:
+
+275
+00:18:20,225 --> 00:18:25,576
+U es abierto si y solo si
+es entorno de cada uno de sus puntos.
+
+276
+00:18:25,626 --> 00:18:28,148
+Si es abierto, él mismo sirve;
+
+277
+00:18:28,198 --> 00:18:34,664
+y si es entorno de cada punto,
+es la unión de los abiertos correspondientes.
+
+278
+00:18:35,814 --> 00:18:36,499
+Teorema.
+
+279
+00:18:36,549 --> 00:18:37,602
+Para todo x:
+
+280
+00:18:37,652 --> 00:18:41,463
+V uno, hay entornos y todos contienen a x.
+
+281
+00:18:41,513 --> 00:18:45,967
+V dos, un superconjunto de un
+entorno es entorno.
+
+282
+00:18:46,017 --> 00:18:50,655
+V tres, la intersección de dos
+entornos es entorno.
+
+283
+00:18:50,705 --> 00:18:54,883
+V cuatro, todo entorno N contiene un entorno M
+
+284
+00:18:54,933 --> 00:18:58,560
+tal que N es entorno de cada punto de M.
+
+285
+00:18:59,710 --> 00:19:02,939
+Las propiedades se prueban directamente:
+
+286
+00:19:02,989 --> 00:19:04,004
+X es entorno;
+
+287
+00:19:04,054 --> 00:19:07,693
+el mismo abierto sirve para el superconjunto;
+
+288
+00:19:07,743 --> 00:19:12,529
+la intersección de los
+abiertos sirve para la intersección;
+
+289
+00:19:12,579 --> 00:19:16,628
+y para V cuatro, M
+igual al abierto U entre x y N.
+
+290
+00:19:17,778 --> 00:19:19,927
+Lo notable es el recíproco:
+
+291
+00:19:19,977 --> 00:19:26,196
+si a cada punto se le asigna una familia que
+cumple V uno a V cuatro, hay una
+
+292
+00:19:26,246 --> 00:19:31,164
+única topología cuyos entornos son
+exactamente esas familias:
+
+293
+00:19:31,214 --> 00:19:37,108
+los abiertos son los conjuntos
+que son entorno de cada uno de sus puntos.
+
+294
+00:19:37,158 --> 00:19:43,052
+Por eso una topología se puede definir por
+entornos, como hizo Hausdorff.
+
+295
+00:19:44,202 --> 00:19:45,843
+Ejemplo histórico.
+
+296
+00:19:45,893 --> 00:19:50,448
+Hausdorff no partía
+de todos los entornos sino de
+
+297
+00:19:50,498 --> 00:19:54,300
+entornos abiertos asignados a cada punto.
+
+298
+00:19:54,350 --> 00:19:59,093
+Sus axiomas, como
+suelen transcribirse, son cuatro.
+
+299
+00:19:59,143 --> 00:19:59,281
+A:
+
+300
+00:19:59,331 --> 00:20:04,355
+cada punto tiene al
+menos un entorno, que lo contiene.
+
+301
+00:20:04,405 --> 00:20:04,543
+B:
+
+302
+00:20:04,593 --> 00:20:12,060
+si U x y V x son entornos de x, hay un entorno
+W x contenido en su intersección.
+
+303
+00:20:13,210 --> 00:20:13,358
+C:
+
+304
+00:20:13,408 --> 00:20:18,704
+si y está en U x, hay un entorno U
+y contenido en U x.
+
+305
+00:20:18,754 --> 00:20:18,902
+D:
+
+306
+00:20:18,952 --> 00:20:23,456
+si x es distinto de y, hay entornos disjuntos.
+
+307
+00:20:24,606 --> 00:20:25,864
+Lectura moderna.
+
+308
+00:20:25,914 --> 00:20:27,827
+A y B son B uno y B dos:
+
+309
+00:20:27,877 --> 00:20:32,161
+la familia de todos
+los entornos básicos es una base.
+
+310
+00:20:32,211 --> 00:20:36,986
+C dice que cada básico es abierto en
+la topología generada.
+
+311
+00:20:37,036 --> 00:20:42,302
+Y D no forma parte de la
+definición actual de espacio topológico:
+
+312
+00:20:42,352 --> 00:20:46,882
+es el axioma de separación te dos,
+y los espacios que lo
+
+313
+00:20:46,932 --> 00:20:50,480
+cumplen se llaman hoy espacios de Hausdorff.
+
+314
+00:20:50,530 --> 00:20:53,424
+Lo estudiaremos en el capítulo once.
+
+315
+00:20:54,574 --> 00:20:57,291
+Ejemplos de bases de entornos:
+
+316
+00:20:57,341 --> 00:21:03,378
+en un métrico, las bolas de
+radio uno sobre n, una base numerable;
+
+317
+00:21:03,428 --> 00:21:10,388
+en Sorgenfrey, los intervalos x,
+x más uno sobre n, cerrados a la izquierda.
+
+318
+00:21:11,538 --> 00:21:13,243
+Prácticas propuestas.
+
+319
+00:21:13,293 --> 00:21:13,577
+Uno:
+
+320
+00:21:13,627 --> 00:21:18,425
+liste las cuatro topologías de un
+conjunto de dos puntos y
+
+321
+00:21:18,475 --> 00:21:22,185
+compruebe que hay veintinueve en uno de tres.
+
+322
+00:21:22,235 --> 00:21:22,520
+Dos:
+
+323
+00:21:22,570 --> 00:21:26,448
+pruebe que la intersección de
+dos topologías es
+
+324
+00:21:26,498 --> 00:21:30,292
+topología, y que la unión no lo es en general.
+
+325
+00:21:31,442 --> 00:21:31,828
+Tres:
+
+326
+00:21:31,878 --> 00:21:36,013
+en un conjunto finito, defina x
+precede a y si x
+
+327
+00:21:36,063 --> 00:21:39,936
+está en U sub y, y pruebe que es un preorden.
+
+328
+00:21:39,986 --> 00:21:40,547
+Cuatro:
+
+329
+00:21:40,597 --> 00:21:45,342
+halle la topología generada por la
+subbase uno dos, dos
+
+330
+00:21:45,392 --> 00:21:49,614
+tres y cuatro en
+el conjunto uno dos tres cuatro:
+
+331
+00:21:49,664 --> 00:21:51,358
+tiene diez abiertos.
+
+332
+00:21:51,408 --> 00:21:54,148
+Las pistas están en el apéndice.
+
+333
+00:21:55,298 --> 00:21:55,976
+Resumen.
+
+334
+00:21:56,026 --> 00:22:01,531
+Una topología es una familia con el
+vacío y el total, cerrada
+
+335
+00:22:01,581 --> 00:22:05,993
+por uniones arbitrarias e
+intersecciones finitas.
+
+336
+00:22:06,043 --> 00:22:10,091
+En familias finitas, basta revisar los pares;
+
+337
+00:22:10,141 --> 00:22:13,460
+para refutar, basta un par que falle.
+
+338
+00:22:14,610 --> 00:22:18,482
+Las bases generan
+topologías por uniones, y las
+
+339
+00:22:18,532 --> 00:22:22,404
+subbases por uniones
+de intersecciones finitas.
+
+340
+00:22:22,454 --> 00:22:27,912
+En espacios finitos, el abierto minimal
+U sub x es la base mínima,
+
+341
+00:22:27,962 --> 00:22:32,418
+y los entornos de x
+son los superconjuntos de U sub x.
+
+342
+00:22:32,468 --> 00:22:33,587
+Próximo video:
+
+343
+00:22:33,637 --> 00:22:37,509
+clausura, interior y conjunto
+derivado, con las
+
+344
+00:22:37,559 --> 00:22:40,680
+reglas de cálculo en espacios finitos.

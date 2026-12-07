@@ -1,0 +1,1176 @@
+1
+00:00:00,350 --> 00:00:01,446
+Capítulo seis:
+
+2
+00:00:01,496 --> 00:00:03,818
+continuidad y homeomorfismos.
+
+3
+00:00:03,868 --> 00:00:10,691
+Tras la biyección de Cantor entre el
+segmento y el cuadrado, Dedekind propuso que la
+
+4
+00:00:10,741 --> 00:00:16,419
+dimensión debía conservarse
+por correspondencias biunívocas continuas.
+
+5
+00:00:16,469 --> 00:00:21,165
+Así quedó planteada la
+pregunta topológica por excelencia:
+
+6
+00:00:21,215 --> 00:00:26,729
+qué se conserva por transformaciones
+continuas con inversa continua.
+
+7
+00:00:26,779 --> 00:00:31,883
+En este video definimos
+continuidad entre espacios topológicos,
+
+8
+00:00:31,933 --> 00:00:37,775
+estudiamos homeomorfismos, funciones
+abiertas y cerradas, la continuidad
+
+9
+00:00:37,825 --> 00:00:42,684
+en espacios finitos que
+pide el taller, y la curva de Peano.
+
+10
+00:00:43,834 --> 00:00:44,438
+El plan:
+
+11
+00:00:44,488 --> 00:00:50,001
+definición y cinco caracterizaciones
+equivalentes de la continuidad;
+
+12
+00:00:50,051 --> 00:00:53,764
+continuidad topológica frente a épsilon delta;
+
+13
+00:00:53,814 --> 00:00:59,572
+ejemplos que muestran que la
+continuidad depende de las dos topologías;
+
+14
+00:00:59,622 --> 00:01:03,662
+homeomorfismos, la
+proyección estereográfica y una
+
+15
+00:01:03,712 --> 00:01:07,180
+biyección continua que no es homeomorfismo.
+
+16
+00:01:08,330 --> 00:01:14,276
+Después, funciones abiertas y cerradas, que
+el taller pregunta por separado;
+
+17
+00:01:14,326 --> 00:01:18,851
+la continuidad en espacios finitos
+con el abierto minimal;
+
+18
+00:01:18,901 --> 00:01:21,849
+homeomorfismos entre espacios finitos;
+
+19
+00:01:21,899 --> 00:01:27,924
+y el problema de la dimensión con la curva de
+Peano en la versión de Hilbert.
+
+20
+00:01:29,074 --> 00:01:33,416
+Una función f entre
+espacios topológicos es continua
+
+21
+00:01:33,466 --> 00:01:37,047
+si la preimagen de todo abierto es abierta.
+
+22
+00:01:37,097 --> 00:01:42,114
+Y es continua en un punto x si para
+todo entorno W de f de x
+
+23
+00:01:42,164 --> 00:01:46,168
+existe un entorno
+N de x con f de N dentro de W.
+
+24
+00:01:47,318 --> 00:01:48,007
+Teorema:
+
+25
+00:01:48,057 --> 00:01:51,146
+son equivalentes, uno, f continua;
+
+26
+00:01:51,196 --> 00:01:55,302
+dos, la preimagen de todo cerrado es cerrada;
+
+27
+00:01:55,352 --> 00:02:01,581
+tres, f de la clausura de A
+está contenida en la clausura de f de A;
+
+28
+00:02:01,631 --> 00:02:04,905
+cuatro, f es continua en cada punto;
+
+29
+00:02:04,955 --> 00:02:12,200
+cinco, la preimagen de cada elemento de una
+subbase, o de una base, es abierta.
+
+30
+00:02:13,350 --> 00:02:17,042
+La prueba de cinco es la clave en la práctica:
+
+31
+00:02:17,092 --> 00:02:22,087
+todo abierto es unión de
+intersecciones finitas de subbásicos,
+
+32
+00:02:22,137 --> 00:02:25,992
+y la preimagen respeta uniones
+e intersecciones.
+
+33
+00:02:26,042 --> 00:02:30,385
+Por eso basta comprobar
+la continuidad en una subbase.
+
+34
+00:02:30,435 --> 00:02:35,836
+En espacios finitos, bastará comprobarla
+en los abiertos minimales.
+
+35
+00:02:36,986 --> 00:02:39,809
+Veamos la cadena de implicaciones.
+
+36
+00:02:39,859 --> 00:02:41,162
+Uno implica dos:
+
+37
+00:02:41,212 --> 00:02:47,500
+la preimagen de un cerrado es
+el complemento de la preimagen de un abierto.
+
+38
+00:02:48,650 --> 00:02:49,896
+Dos implica tres:
+
+39
+00:02:49,946 --> 00:02:54,089
+la preimagen de la clausura de f
+de A es un cerrado que
+
+40
+00:02:54,139 --> 00:02:57,748
+contiene a A, luego contiene a
+la clausura de A.
+
+41
+00:02:58,898 --> 00:03:00,260
+Tres implica dos:
+
+42
+00:03:00,310 --> 00:03:03,916
+si F es cerrado y A es su preimagen, f de la
+
+43
+00:03:03,966 --> 00:03:07,987
+clausura de A está
+en la clausura de F, que es F.
+
+44
+00:03:08,037 --> 00:03:11,892
+Así la clausura
+de A está en A, y A es cerrado.
+
+45
+00:03:13,042 --> 00:03:14,837
+Uno implica cuatro:
+
+46
+00:03:14,887 --> 00:03:19,885
+si W es entorno de
+f de x, contiene un abierto V que
+
+47
+00:03:19,935 --> 00:03:25,224
+contiene a f de x, y
+N igual a la preimagen de V sirve.
+
+48
+00:03:26,374 --> 00:03:28,008
+Cuatro implica uno:
+
+49
+00:03:28,058 --> 00:03:31,996
+si V es abierto y x está en su preimagen, hay
+
+50
+00:03:32,046 --> 00:03:35,452
+un entorno de x dentro de la preimagen.
+
+51
+00:03:35,502 --> 00:03:41,212
+La preimagen es entorno de cada uno de
+sus puntos, luego abierta.
+
+52
+00:03:42,362 --> 00:03:48,612
+Y en espacios métricos, la continuidad
+topológica en un punto coincide con
+
+53
+00:03:48,662 --> 00:03:53,720
+la épsilon delta, porque
+las bolas forman bases de entornos.
+
+54
+00:03:54,870 --> 00:03:55,610
+Ejemplos.
+
+55
+00:03:55,660 --> 00:04:02,636
+Toda función con dominio discreto
+es continua, porque toda preimagen es abierta.
+
+56
+00:04:02,686 --> 00:04:06,852
+Y toda función con
+codominio indiscreto también,
+
+57
+00:04:06,902 --> 00:04:10,892
+porque solo hay que mirar el vacío y el total.
+
+58
+00:04:12,042 --> 00:04:16,465
+La identidad de X con
+tau prima en X con tau es continua
+
+59
+00:04:16,515 --> 00:04:20,059
+si y solo si tau está contenida en tau prima.
+
+60
+00:04:20,109 --> 00:04:24,132
+Más abiertos en el
+dominio facilita la continuidad.
+
+61
+00:04:25,282 --> 00:04:29,731
+La parte entera no es continua de
+R en R con la usual,
+
+62
+00:04:29,781 --> 00:04:33,480
+pero sí lo es de la recta de Sorgenfrey en R:
+
+63
+00:04:33,530 --> 00:04:38,646
+la preimagen de un abierto
+es una unión de intervalos n, n más
+
+64
+00:04:38,696 --> 00:04:42,812
+uno, semiabiertos,
+que son abiertos en Sorgenfrey.
+
+65
+00:04:43,962 --> 00:04:47,157
+La composición de continuas es continua.
+
+66
+00:04:47,208 --> 00:04:48,780
+Y el lema de pegado:
+
+67
+00:04:48,830 --> 00:04:52,350
+si X es la unión de dos cerrados A y B y las
+
+68
+00:04:52,400 --> 00:04:56,732
+restricciones a cada
+uno son continuas, f es continua.
+
+69
+00:04:56,782 --> 00:04:59,815
+La hipótesis de cerrados es necesaria:
+
+70
+00:04:59,865 --> 00:05:04,845
+la función que vale menos
+uno en los negativos y uno en los no
+
+71
+00:05:04,895 --> 00:05:09,876
+negativos tiene restricciones
+constantes, pero no es continua.
+
+72
+00:05:11,026 --> 00:05:16,636
+Un homeomorfismo es una biyección
+continua con inversa continua.
+
+73
+00:05:16,686 --> 00:05:19,554
+Si existe, X e Y son homeomorfos.
+
+74
+00:05:19,604 --> 00:05:23,711
+Una propiedad es
+topológica si, cuando la tiene
+
+75
+00:05:23,761 --> 00:05:27,248
+X, la tiene todo espacio homeomorfo a X.
+
+76
+00:05:28,398 --> 00:05:32,581
+Una biyección es
+homeomorfismo si y solo si U es
+
+77
+00:05:32,631 --> 00:05:36,549
+abierto exactamente cuando f de U es abierto:
+
+78
+00:05:36,599 --> 00:05:39,812
+identifica los puntos y los abiertos.
+
+79
+00:05:39,862 --> 00:05:45,456
+Por eso toda propiedad definida solo
+con abiertos es topológica:
+
+80
+00:05:45,506 --> 00:05:49,160
+ser discreto, Hausdorff, conexo, compacto.
+
+81
+00:05:50,310 --> 00:05:50,934
+Ejemplo:
+
+82
+00:05:50,984 --> 00:05:57,760
+el intervalo menos uno uno es homeomorfo a R
+con f de x igual a x sobre uno menos
+
+83
+00:05:57,810 --> 00:06:03,912
+valor absoluto de x, cuya inversa
+es y sobre uno más valor absoluto de y.
+
+84
+00:06:03,962 --> 00:06:05,598
+Ambas son continuas.
+
+85
+00:06:05,648 --> 00:06:06,356
+Moraleja:
+
+86
+00:06:06,406 --> 00:06:11,244
+ser acotado y ser completo no son
+propiedades topológicas.
+
+87
+00:06:12,394 --> 00:06:14,885
+La proyección estereográfica.
+
+88
+00:06:14,935 --> 00:06:20,316
+A cada punto P de la circunferencia,
+salvo el polo norte N, le
+
+89
+00:06:20,366 --> 00:06:25,748
+asociamos el punto donde
+la recta N P corta al eje horizontal.
+
+90
+00:06:26,898 --> 00:06:33,660
+La recta de N a P se parametriza como s
+x, uno más s por y menos uno.
+
+91
+00:06:34,810 --> 00:06:39,238
+Corta al eje cuando
+uno más s por y menos uno es cero,
+
+92
+00:06:39,288 --> 00:06:42,721
+es decir, s igual a uno sobre uno menos y.
+
+93
+00:06:42,771 --> 00:06:43,799
+Sustituyendo:
+
+94
+00:06:43,849 --> 00:06:46,784
+sigma de x y es x sobre uno menos y.
+
+95
+00:06:47,934 --> 00:06:48,806
+La inversa:
+
+96
+00:06:48,856 --> 00:06:52,409
+la recta de N a t cero es s t, uno menos s.
+
+97
+00:06:52,459 --> 00:06:58,190
+Está en la circunferencia si s cuadrado t
+cuadrado más uno menos s al
+
+98
+00:06:58,240 --> 00:07:03,720
+cuadrado es uno, lo que da s igual a dos
+sobre t cuadrado más uno.
+
+99
+00:07:04,870 --> 00:07:09,900
+Así sigma inversa de
+t es dos t sobre t cuadrado más uno,
+
+100
+00:07:09,950 --> 00:07:13,999
+t cuadrado menos uno sobre t cuadrado más uno.
+
+101
+00:07:14,049 --> 00:07:20,059
+Ambas funciones son cocientes
+de polinomios con denominador no nulo:
+
+102
+00:07:20,109 --> 00:07:20,950
+continuas.
+
+103
+00:07:21,000 --> 00:07:22,732
+Es un homeomorfismo.
+
+104
+00:07:23,882 --> 00:07:29,635
+En una dimensión más, la esfera menos un
+punto es homeomorfa al plano:
+
+105
+00:07:29,685 --> 00:07:32,536
+es la base de la esfera de Riemann.
+
+106
+00:07:33,686 --> 00:07:34,293
+Cuidado:
+
+107
+00:07:34,343 --> 00:07:39,053
+una biyección continua
+no tiene por qué ser homeomorfismo.
+
+108
+00:07:39,103 --> 00:07:45,373
+La función e de t igual a coseno de dos pi t,
+seno de dos pi t, del intervalo
+
+109
+00:07:45,423 --> 00:07:50,872
+cero uno semiabierto en la
+circunferencia, es continua y biyectiva.
+
+110
+00:07:52,022 --> 00:07:56,100
+Pero su inversa no
+es continua en el punto uno cero:
+
+111
+00:07:56,150 --> 00:08:02,451
+los puntos e de uno menos uno sobre n tienden a
+uno cero, que es e de cero, pero
+
+112
+00:08:02,501 --> 00:08:07,452
+sus preimágenes uno menos uno sobre n
+tienden a uno, no a cero.
+
+113
+00:08:08,602 --> 00:08:09,892
+Topológicamente:
+
+114
+00:08:09,942 --> 00:08:16,678
+cero, un medio, es abierto en cero
+uno semiabierto, pero su imagen es un arco que
+
+115
+00:08:16,728 --> 00:08:22,207
+incluye su extremo uno cero,
+y no es abierto en la circunferencia.
+
+116
+00:08:22,257 --> 00:08:23,296
+Otro ejemplo:
+
+117
+00:08:23,346 --> 00:08:29,160
+la identidad de los reales con la discreta
+en los reales con la usual.
+
+118
+00:08:30,310 --> 00:08:37,242
+f es abierta si lleva abiertos en abiertos, y
+cerrada si lleva cerrados en cerrados.
+
+119
+00:08:37,292 --> 00:08:38,239
+Proposición:
+
+120
+00:08:38,289 --> 00:08:44,640
+para una biyección continua, ser
+homeomorfismo, ser abierta y ser cerrada son
+
+121
+00:08:44,690 --> 00:08:49,876
+equivalentes, porque la
+preimagen por f inversa de U es f de U.
+
+122
+00:08:51,026 --> 00:08:55,633
+Pero en general las tres
+propiedades son independientes.
+
+123
+00:08:55,683 --> 00:08:55,799
+a:
+
+124
+00:08:55,849 --> 00:08:59,956
+x cuadrado es continua
+y cerrada, pero no abierta:
+
+125
+00:09:00,006 --> 00:09:05,777
+la imagen de menos uno uno es
+cero uno semiabierto, que no es abierto.
+
+126
+00:09:05,827 --> 00:09:10,600
+Este es el problema dos de la parte
+cuatro del taller dos.
+
+127
+00:09:11,750 --> 00:09:11,871
+b:
+
+128
+00:09:11,921 --> 00:09:15,976
+la proyección del
+plano en la primera coordenada
+
+129
+00:09:16,026 --> 00:09:19,311
+es continua y abierta, pero no cerrada:
+
+130
+00:09:19,361 --> 00:09:26,153
+la hipérbola x y igual a uno es cerrada y su
+proyección, R menos cero, no lo es.
+
+131
+00:09:26,203 --> 00:09:26,324
+c:
+
+132
+00:09:26,374 --> 00:09:30,856
+una constante es continua y
+cerrada, pero no abierta.
+
+133
+00:09:30,906 --> 00:09:31,027
+d:
+
+134
+00:09:31,077 --> 00:09:37,783
+la identidad de la usual en la discreta es
+abierta y cerrada, pero no continua.
+
+135
+00:09:37,833 --> 00:09:41,204
+Por eso el taller pregunta por separado.
+
+136
+00:09:42,354 --> 00:09:45,567
+Comprobemos que x cuadrado es cerrada.
+
+137
+00:09:45,617 --> 00:09:49,260
+Sea F cerrado y y en la clausura de f de F:
+
+138
+00:09:49,310 --> 00:09:53,296
+hay x n en F con
+x n al cuadrado tendiendo a y.
+
+139
+00:09:54,446 --> 00:09:59,832
+La sucesión x n está acotada, porque
+sus cuadrados convergen.
+
+140
+00:09:59,882 --> 00:10:05,892
+Por Bolzano Weierstrass tiene
+una subsucesión convergente a algún x.
+
+141
+00:10:07,042 --> 00:10:13,413
+Como F es cerrado, x está en
+F, y por continuidad x al cuadrado es y.
+
+142
+00:10:13,463 --> 00:10:17,508
+Luego y está en f de F, y f de F es cerrado.
+
+143
+00:10:18,658 --> 00:10:19,957
+Y no es abierta:
+
+144
+00:10:20,007 --> 00:10:24,256
+la imagen de menos
+uno uno es cero uno semiabierto.
+
+145
+00:10:24,306 --> 00:10:31,169
+Todo intervalo alrededor de cero contiene
+números negativos, que no son cuadrados.
+
+146
+00:10:31,219 --> 00:10:36,227
+Esto resuelve el problema dos de la
+parte cuatro del taller:
+
+147
+00:10:36,277 --> 00:10:38,672
+no, x cuadrado no es abierta.
+
+148
+00:10:39,822 --> 00:10:44,060
+Ahora la herramienta
+para la parte cuatro del taller.
+
+149
+00:10:44,110 --> 00:10:44,708
+Teorema:
+
+150
+00:10:44,758 --> 00:10:50,857
+si las topologías son finitas,
+f es continua en x si y solo si la imagen del
+
+151
+00:10:50,907 --> 00:10:56,359
+abierto minimal de x está contenida en el
+abierto minimal de f de x.
+
+152
+00:10:56,409 --> 00:11:00,728
+Y f es continua si y solo si lo es
+en todo punto, si y
+
+153
+00:11:00,778 --> 00:11:04,612
+solo si la preimagen de cada U
+sub y es abierta.
+
+154
+00:11:05,762 --> 00:11:06,713
+Ida en uno:
+
+155
+00:11:06,763 --> 00:11:09,807
+U sub f de x es entorno de f de x;
+
+156
+00:11:09,857 --> 00:11:15,996
+hay un entorno N de x con f
+de N dentro, y U sub x está dentro de N.
+
+157
+00:11:17,146 --> 00:11:17,814
+Vuelta:
+
+158
+00:11:17,864 --> 00:11:25,612
+todo entorno W de f de x contiene a U sub f
+de x, y N igual a U sub x sirve.
+
+159
+00:11:26,762 --> 00:11:27,467
+Para dos:
+
+160
+00:11:27,517 --> 00:11:33,927
+si cada preimagen de un minimal
+es abierta, la preimagen de un abierto V, que
+
+161
+00:11:33,977 --> 00:11:38,960
+es la unión de los U sub
+y con y en V, es unión de abiertos.
+
+162
+00:11:40,110 --> 00:11:40,837
+Ejemplo.
+
+163
+00:11:40,887 --> 00:11:45,693
+X igual a a b c, con tau igual a
+vacío, a, a b, X.
+
+164
+00:11:45,743 --> 00:11:47,052
+Los minimales:
+
+165
+00:11:47,102 --> 00:11:50,063
+U a es a, U b es a b, U c es X.
+
+166
+00:11:50,113 --> 00:11:53,656
+Sea f que intercambia a y b y fija c.
+
+167
+00:11:54,806 --> 00:11:55,194
+En a:
+
+168
+00:11:55,244 --> 00:11:59,046
+f de U a es b, contenido en U b, que es a b.
+
+169
+00:11:59,096 --> 00:12:00,272
+Continua en a.
+
+170
+00:12:01,422 --> 00:12:01,784
+En b:
+
+171
+00:12:01,834 --> 00:12:06,394
+f de U b es a b, que
+no está contenido en U a, que es a.
+
+172
+00:12:06,444 --> 00:12:08,040
+No es continua en b.
+
+173
+00:12:09,190 --> 00:12:09,680
+En c:
+
+174
+00:12:09,730 --> 00:12:13,997
+f de X es X, contenido en U c, que es X.
+
+175
+00:12:14,047 --> 00:12:15,508
+Continua en c.
+
+176
+00:12:16,658 --> 00:12:17,556
+Conclusión:
+
+177
+00:12:17,606 --> 00:12:21,692
+f no es continua,
+y la preimagen que falla es la
+
+178
+00:12:21,742 --> 00:12:25,224
+del abierto a, que es b, y no es abierto.
+
+179
+00:12:25,274 --> 00:12:27,120
+Observe la coherencia:
+
+180
+00:12:27,170 --> 00:12:32,376
+la preimagen falla exactamente en el
+punto de discontinuidad.
+
+181
+00:12:33,526 --> 00:12:34,479
+Proposición:
+
+182
+00:12:34,529 --> 00:12:39,576
+entre espacios finitos, una biyección
+h es homeomorfismo si y
+
+183
+00:12:39,626 --> 00:12:44,841
+solo si lleva la topología
+de X exactamente sobre la de Y, si y
+
+184
+00:12:44,891 --> 00:12:48,936
+solo si h de U sub x es U sub h
+de x para todo x.
+
+185
+00:12:50,086 --> 00:12:51,207
+Consecuencias:
+
+186
+00:12:51,257 --> 00:12:58,905
+si X e Y son homeomorfos, tienen el mismo número de
+puntos, el mismo número de abiertos, los
+
+187
+00:12:58,955 --> 00:13:05,181
+mismos tamaños de abiertos minimales, y el
+mismo número de puntos abiertos.
+
+188
+00:13:05,231 --> 00:13:11,624
+Estos invariantes resuelven el
+problema cuatro de la parte cuatro del taller.
+
+189
+00:13:12,774 --> 00:13:14,598
+Ejemplo del taller:
+
+190
+00:13:14,648 --> 00:13:20,024
+tau uno igual a X, vacío, a, c d,
+a c d, b c d e, y tau
+
+191
+00:13:20,074 --> 00:13:24,759
+cuatro igual a X,
+vacío, a, b e, a b e, b c d e.
+
+192
+00:13:24,809 --> 00:13:29,297
+Son distintas como familias, pero homeomorfas:
+
+193
+00:13:29,347 --> 00:13:34,032
+h fija a, manda c en b, d en e,
+b en c y e en d.
+
+194
+00:13:34,082 --> 00:13:41,924
+Comprobamos que h de c d es b e,
+h de a c d es a b e, y h de b c d e es b c d e.
+
+195
+00:13:43,074 --> 00:13:43,836
+Moraleja:
+
+196
+00:13:43,886 --> 00:13:46,814
+homeomorfas no significa iguales.
+
+197
+00:13:46,864 --> 00:13:53,042
+Tau uno y tau cuatro son familias
+distintas de subconjuntos del mismo
+
+198
+00:13:53,092 --> 00:13:58,276
+X, pero son la misma topología salvo
+renombrar los puntos.
+
+199
+00:13:59,426 --> 00:14:00,872
+Ejemplo histórico.
+
+200
+00:14:00,922 --> 00:14:05,942
+La biyección de Cantor
+entre el segmento y el cuadrado mostró
+
+201
+00:14:05,992 --> 00:14:09,932
+que el cardinal no distingue la
+recta del plano.
+
+202
+00:14:09,982 --> 00:14:12,924
+Dedekind propuso exigir continuidad.
+
+203
+00:14:12,974 --> 00:14:15,916
+En esta guía demostramos tres cosas.
+
+204
+00:14:17,066 --> 00:14:17,350
+Uno:
+
+205
+00:14:17,400 --> 00:14:22,021
+no existe homeomorfismo
+entre el segmento y el cuadrado.
+
+206
+00:14:22,071 --> 00:14:25,941
+Lo probaremos con conexión en
+el capítulo ocho:
+
+207
+00:14:25,991 --> 00:14:30,612
+quitar un punto desconecta
+el segmento y no el cuadrado.
+
+208
+00:14:31,762 --> 00:14:32,052
+Dos:
+
+209
+00:14:32,102 --> 00:14:38,084
+ni siquiera hay biyección continua, porque
+una biyección continua de un
+
+210
+00:14:38,134 --> 00:14:43,012
+compacto en un Hausdorff
+es homeomorfismo, capítulo nueve.
+
+211
+00:14:44,162 --> 00:14:44,551
+Tres:
+
+212
+00:14:44,601 --> 00:14:51,405
+en cambio, sí existe una sobreyección continua
+del segmento sobre el cuadrado:
+
+213
+00:14:51,455 --> 00:14:52,986
+la curva de Peano.
+
+214
+00:14:53,036 --> 00:14:58,082
+La invariancia general
+de la dimensión la probó Brouwer en
+
+215
+00:14:58,132 --> 00:15:02,212
+1911, con herramientas de
+topología algebraica.
+
+216
+00:15:03,362 --> 00:15:05,091
+La curva de Hilbert.
+
+217
+00:15:05,141 --> 00:15:11,049
+En el paso n, el cuadrado
+se divide en cuatro a la n cuadraditos, y
+
+218
+00:15:11,099 --> 00:15:15,851
+H n es una poligonal
+que los recorre en un orden fijo.
+
+219
+00:15:15,901 --> 00:15:17,718
+Primera aproximación:
+
+220
+00:15:17,768 --> 00:15:20,564
+H uno recorre cuatro cuadrantes.
+
+221
+00:15:21,714 --> 00:15:22,185
+H dos:
+
+222
+00:15:22,235 --> 00:15:27,999
+cada cuadrante se divide en cuatro, y se
+recorre en el mismo orden,
+
+223
+00:15:28,049 --> 00:15:33,032
+con las rotaciones adecuadas para
+que los trozos empalmen.
+
+224
+00:15:34,182 --> 00:15:36,045
+H tres y H cuatro.
+
+225
+00:15:36,095 --> 00:15:39,872
+La curva se va llenando el cuadrado.
+
+226
+00:15:41,022 --> 00:15:42,743
+Esquema de la prueba.
+
+227
+00:15:42,793 --> 00:15:49,744
+Si t está en el k ésimo intervalo
+de tiempo del nivel n, H n de t y H m de t, con m
+
+228
+00:15:49,794 --> 00:15:55,396
+mayor que n, están en el mismo
+cuadradito de lado dos a la menos n.
+
+229
+00:15:55,446 --> 00:15:59,529
+Así la distancia
+uniforme entre H n y H m es a lo
+
+230
+00:15:59,579 --> 00:16:02,734
+sumo raíz de dos por dos a la menos n:
+
+231
+00:16:02,784 --> 00:16:07,964
+la sucesión es de Cauchy
+uniforme y converge a una H continua.
+
+232
+00:16:09,114 --> 00:16:15,564
+La imagen de H es densa, porque
+todo punto está cerca de la imagen de H n.
+
+233
+00:16:15,614 --> 00:16:21,626
+Y es cerrada, por ser imagen continua de
+un compacto en un Hausdorff.
+
+234
+00:16:21,676 --> 00:16:23,910
+Luego es todo el cuadrado.
+
+235
+00:16:23,960 --> 00:16:25,491
+H no es inyectiva:
+
+236
+00:16:25,541 --> 00:16:29,268
+no podría serlo, por el punto dos anterior.
+
+237
+00:16:30,418 --> 00:16:32,308
+Prácticas propuestas.
+
+238
+00:16:32,358 --> 00:16:32,678
+Uno:
+
+239
+00:16:32,728 --> 00:16:39,976
+f a R es continua si y solo si las preimágenes
+de las semirrectas son abiertas.
+
+240
+00:16:40,026 --> 00:16:40,346
+Dos:
+
+241
+00:16:40,396 --> 00:16:45,612
+toda inyectiva de la
+cofinita en la cofinita es continua;
+
+242
+00:16:45,662 --> 00:16:47,644
+¿y si no es inyectiva?
+
+243
+00:16:48,794 --> 00:16:49,184
+Tres:
+
+244
+00:16:49,234 --> 00:16:54,461
+la identidad de Sorgenfrey en R es
+continua y la inversa no.
+
+245
+00:16:54,511 --> 00:16:58,244
+¿Es menos x un homeomorfismo de Sorgenfrey?
+
+246
+00:16:58,294 --> 00:16:58,859
+Cuatro:
+
+247
+00:16:58,909 --> 00:17:03,785
+generalice la estereográfica a la
+esfera de dimensión n.
+
+248
+00:17:03,835 --> 00:17:06,600
+Las pistas están en el apéndice.
+
+249
+00:17:07,750 --> 00:17:08,405
+Resumen.
+
+250
+00:17:08,455 --> 00:17:14,046
+Continua significa que las preimágenes
+de abiertos son abiertas;
+
+251
+00:17:14,096 --> 00:17:19,598
+equivale a cerrados, clausuras,
+continuidad puntual y subbases.
+
+252
+00:17:19,648 --> 00:17:24,622
+Homeomorfismo es biyección continua
+con inversa continua;
+
+253
+00:17:24,672 --> 00:17:28,323
+ser acotado o completo no son invariantes.
+
+254
+00:17:28,373 --> 00:17:33,964
+Abierta, cerrada y continua
+son tres propiedades independientes.
+
+255
+00:17:35,114 --> 00:17:36,814
+En espacios finitos:
+
+256
+00:17:36,864 --> 00:17:42,066
+continua en x si y solo
+si f de U x está dentro de U f de x;
+
+257
+00:17:42,116 --> 00:17:49,418
+y los homeomorfismos conservan el número
+de abiertos y los tamaños de los minimales.
+
+258
+00:17:49,468 --> 00:17:50,643
+Próximo video:
+
+259
+00:17:50,693 --> 00:17:57,032
+subespacios, productos y cocientes, con la
+topología relativa del taller.

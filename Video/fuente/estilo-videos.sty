@@ -72,10 +72,10 @@
       \fill[naranjarelleno] ($(current page.north west)+(1.1,-1.2)$) rectangle ++(0.9,-0.08);
       \node[anchor=north west,text=regla,font=\footnotesize\bfseries,align=left] at ($(current page.north west)+(1.1,-1.45)$)
         {TOPOLOGÍA GENERAL · GUÍA EN VIDEO};
-      \node[anchor=west,text=white,font=\fontsize{30}{34}\selectfont\bfseries,align=left,text width=13cm]
-        at ($(current page.west)+(1.1,0.55)$) {Capítulo #1\\[0.2em]#2};
+      \node[anchor=north west,text=white,font={\fontsize{28}{32}\selectfont\bfseries\hyphenpenalty=10000\exhyphenpenalty=10000},align=left,text width=13.5cm] (titulo)
+        at ($(current page.north west)+(1.1,-2.3)$) {Capítulo #1\\[0.2em]#2};
       \node[anchor=north west,text=naranjaclaro,font=\large,align=left,text width=13cm]
-        at ($(current page.west)+(1.1,-1.25)$) {#3};
+        at ($(titulo.south west)+(0,-0.35)$) {#3};
       \node[anchor=south west,text=regla,font=\scriptsize,align=left]
         at ($(current page.south west)+(1.1,0.8)$) {De Cantor y Riemann a los axiomas de separación};
     \end{tikzpicture}
@@ -83,14 +83,16 @@
 
 % ---------- Cajas ----------
 \tcbset{videobase/.style={enhanced,boxrule=0pt,arc=1.5pt,left=6pt,right=6pt,top=3pt,bottom=3pt,
-  fonttitle=\bfseries\small,coltitle=tinta,attach title to upper={\ },before skip=4pt,after skip=4pt}}
+  fonttitle=\bfseries\small,coltitle=tinta,attach title to upper={\ },before skip=4pt,after skip=4pt,halign upper=flush left}}
 \newtcolorbox{defi}[1][]{videobase,colback=azulclaro,borderline west={2.5pt}{0pt}{azul},title={\color{azul}Definición#1.}}
 \newtcolorbox{teo}[1][]{videobase,colback=naranjaclaro,borderline west={2.5pt}{0pt}{naranjarelleno},title={\color{naranja}Teorema#1.}}
 \newtcolorbox{lema}[1][]{videobase,colback=naranjaclaro,borderline west={2.5pt}{0pt}{naranjarelleno},title={\color{naranja}Lema#1.}}
 \newtcolorbox{prop}[1][]{videobase,colback=naranjaclaro,borderline west={2.5pt}{0pt}{naranjarelleno},title={\color{naranja}Proposición#1.}}
 \newtcolorbox{coro}[1][]{videobase,colback=naranjaclaro,borderline west={2.5pt}{0pt}{naranjarelleno},title={\color{naranja}Corolario#1.}}
 \newtcolorbox{ejem}[1][]{videobase,colback=tinte,borderline west={2.5pt}{0pt}{gris},title={\color{tinta}Ejemplo#1.}}
-\newtcolorbox{delpdf}[1][]{videobase,colback=tinte,borderline west={2.5pt}{0pt}{naranja},title={\color{naranja}Ejemplo del PDF#1.}}
+\newtcolorbox{delpdf}[1][]{videobase,colback=tinte,borderline west={2.5pt}{0pt}{naranja},title={\color{naranja}Ejemplo histórico#1.}}
+\newtcolorbox{taller}[1][]{videobase,colback=white,borderline={0.8pt}{0pt}{azul},title={\color{azul}Taller#1.}}
+\newtcolorbox{resp}[1][]{videobase,colback=verdeclaro,borderline west={2.5pt}{0pt}{verde},title={\color{verde}Respuesta#1.}}
 \newtcolorbox{nota}[1][]{videobase,colback=verdeclaro,borderline west={2.5pt}{0pt}{verde},title={\color{verde}Observación#1.}}
 \newtcolorbox{cuidado}[1][]{videobase,colback=rojoclaro,borderline west={2.5pt}{0pt}{rojo},title={\color{rojo}Cuidado#1.}}
 \newtcolorbox{historia}[1][]{videobase,colback=tinte,borderline west={2.5pt}{0pt}{azul},title={\color{azul}Historia#1.}}
@@ -103,7 +105,7 @@
 \newenvironment{deduccion}[1][0.56]{\setcounter{pasoded}{0}\small
   \renewcommand{\arraystretch}{1.22}%
   \begin{tabular}{@{}>{\color{azul}\bfseries}r@{\hspace{0.6em}}>{\raggedright\arraybackslash}p{#1\linewidth}@{\hspace{0.8em}}>{\leavevmode\color{gris}\footnotesize\raggedright\arraybackslash}p{\dimexpr0.9\linewidth-#1\linewidth\relax}@{}}}
-  {\end{tabular}}
+  {\end{tabular}\par}
 \newcommand{\paso}[2]{\stepcounter{pasoded}(\arabic{pasoded}) & #1 & #2\\}
 \newcommand{\qedv}{\hfill{\color{naranjarelleno}$\blacksquare$}}
 \newcommand{\dem}{{\color{azul}\bfseries Demostración.}\ }
@@ -125,7 +127,7 @@
 \newcommand{\Cantor}{\mathcal{C}}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\sii}{\iff}
-\newcommand{\resaltar}[1]{{\color{naranja}\bfseries #1}}
+\newcommand{\resaltar}[1]{\ifmmode{\color{naranja}\boldsymbol{#1}}\else\leavevmode{\color{naranja}\bfseries #1}\fi}
 \newcommand{\clave}[1]{{\color{azul}\bfseries #1}}
 
 % ---------- Dibujos recursivos (los mismos que en la guía) ----------
@@ -167,5 +169,9 @@
 \newcommand{\RK}{\R_{K}}
 \DeclareMathOperator{\id}{id}
 \newcommand{\diam}{\operatorname{diam}}
+\DeclareMathOperator{\ext}{ext}
+\newcommand{\cerr}{\mathcal{C}}
+\newcommand{\si}{{\color{verde}\checkmark}}
+\newcommand{\no}{{\color{rojo}$\times$}}
 
 \endinput

@@ -111,6 +111,17 @@ PRONUNCIACION = [
     (r"\bBaire\b", "Ber"),
     (r"\bPeano\b", "Peano"),
     (r"\bHeine–Borel\b", "Jáine Borél"),
+    (r"\bLipschutz\b", "Lípshuts"),
+    (r"\bGentzen\b", "Guéntsen"),
+    (r"\bKneiphof\b", "Knáipjof"),
+    (r"\bPregel\b", "Préguel"),
+    (r"\bSteen\b", "Stin"),
+    (r"\bSeebach\b", "Síbaj"),
+    (r"\bWillard\b", "Uílard"),
+    (r"\bDugundji\b", "Dugúndyi"),
+    (r"\bTrennungsaxiom\b", "Trénungs-axiom"),
+    (r"\bVarela Achurra\b", "Varela Achurra"),
+    (r"\bFACINET\b", "Fasinet"),
     (r"–", ", "),
     (r"—", ", "),
     (r"«|»|“|”", ""),
@@ -134,7 +145,7 @@ class Pagina:
 
 
 def ejecutar(cmd: list[str], **kw) -> subprocess.CompletedProcess:
-    res = subprocess.run(cmd, capture_output=True, text=True, **kw)
+    res = subprocess.run(cmd, capture_output=True, text=True, errors="replace", **kw)
     if res.returncode != 0:
         sys.stderr.write(res.stdout[-4000:] + res.stderr[-4000:])
         raise SystemExit(f"Falló: {' '.join(cmd[:4])} ...")
@@ -262,19 +273,28 @@ def tiempo_srt(t: float) -> str:
 
 
 def trozos_subtitulo(texto: str, maximo: int = 84) -> list[str]:
+    """Divide en frases y reparte cada frase larga en trozos de longitud parecida."""
     frases = [f for f in re.split(r"(?<=[.;:?!])\s+", texto) if f]
     trozos: list[str] = []
     for f in frases:
-        while len(f) > maximo:
-            corte = f.rfind(", ", 0, maximo)
-            if corte < maximo // 3:
-                corte = f.rfind(" ", 0, maximo)
-            if corte <= 0:
-                break
-            trozos.append(f[:corte + 1].strip())
-            f = f[corte + 1:].strip()
-        if f:
+        if len(f) <= maximo:
             trozos.append(f)
+            continue
+        palabras = f.split()
+        partes = -(-len(f) // maximo)              # techo de len/maximo
+        objetivo = len(f) / partes
+        actual: list[str] = []
+        for w in palabras:
+            if actual and len(" ".join(actual + [w])) > objetivo * 1.12 and len(trozos) >= 0:
+                trozos.append(" ".join(actual))
+                actual = [w]
+            else:
+                actual.append(w)
+        if actual:
+            if trozos and len(" ".join(actual)) < 18 and len(trozos[-1]) + len(" ".join(actual)) < maximo + 20:
+                trozos[-1] = trozos[-1] + " " + " ".join(actual)
+            else:
+                trozos.append(" ".join(actual))
     return trozos
 
 
@@ -389,7 +409,7 @@ def procesar(tex_path: Path, solo_pdf: bool) -> None:
               "-map", "0:v", "-map", "1:a", "-map", "2:s", "-map_metadata", "3", "-map_chapters", "3",
               "-vf", f"fps={FPS},format=yuv420p",
               "-c:v", "libx264", "-preset", "medium", "-tune", "stillimage", "-crf", "23",
-              "-g", str(FPS * 10),
+              "-g", str(FPS * 30),
               "-c:a", "aac", "-b:a", "56k", "-ac", "1",
               "-c:s", "mov_text", "-metadata:s:s:0", "language=spa", "-metadata:s:a:0", "language=spa",
               "-movflags", "+faststart", "-shortest", str(salida)])

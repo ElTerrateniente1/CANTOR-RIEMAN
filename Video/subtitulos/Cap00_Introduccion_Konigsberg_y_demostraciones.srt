@@ -1,0 +1,1536 @@
+1
+00:00:00,350 --> 00:00:04,570
+Bienvenidos a la guía en video de
+topología general.
+
+2
+00:00:04,620 --> 00:00:06,623
+Este es el capítulo cero:
+
+3
+00:00:06,673 --> 00:00:09,579
+una introducción que hace dos cosas.
+
+4
+00:00:09,629 --> 00:00:14,835
+Primero, sitúa la topología
+en su historia, desde los puentes de
+
+5
+00:00:14,885 --> 00:00:20,254
+Königsberg hasta la definición
+de espacio topológico de Hausdorff.
+
+6
+00:00:20,304 --> 00:00:24,442
+Segundo, repasa el
+lenguaje lógico y los métodos de
+
+7
+00:00:24,492 --> 00:00:27,973
+demostración que usaremos en todo el curso.
+
+8
+00:00:28,023 --> 00:00:32,572
+Terminaremos resolviendo con rigor
+el problema de Euler.
+
+9
+00:00:33,722 --> 00:00:34,972
+Este es el plan.
+
+10
+00:00:35,022 --> 00:00:39,195
+Empezamos con un mapa histórico
+en cinco hitos y con
+
+11
+00:00:39,245 --> 00:00:42,444
+la pregunta de qué estudia la topología.
+
+12
+00:00:43,594 --> 00:00:46,905
+Después repasamos el lenguaje lógico:
+
+13
+00:00:46,955 --> 00:00:52,355
+conectivos, tablas de verdad,
+cuantificadores y, sobre todo,
+
+14
+00:00:52,405 --> 00:00:56,988
+cómo se niega una
+frase con varios cuantificadores.
+
+15
+00:00:58,138 --> 00:01:04,916
+Luego presentamos un sistema de deducción
+natural y los métodos de demostración:
+
+16
+00:01:04,966 --> 00:01:11,487
+directa, doble inclusión, contrarrecíproco,
+reducción al absurdo e inducción.
+
+17
+00:01:11,537 --> 00:01:16,096
+Cada uno con un ejemplo completo
+en formato deductivo.
+
+18
+00:01:17,246 --> 00:01:21,619
+Y por último, el problema de los
+puentes de Königsberg:
+
+19
+00:01:21,669 --> 00:01:25,721
+el modelo como multigrafo, el
+lema de los apretones
+
+20
+00:01:25,771 --> 00:01:29,260
+de manos, el teorema de Euler y la solución.
+
+21
+00:01:30,410 --> 00:01:36,641
+La historia que acompaña
+a esta guía se resume en cinco hitos.
+
+22
+00:01:36,691 --> 00:01:37,046
+Uno:
+
+23
+00:01:37,096 --> 00:01:43,631
+Euler, en 1736, resuelve
+el problema de los puentes de Königsberg
+
+24
+00:01:43,681 --> 00:01:48,798
+atendiendo solo a
+qué regiones conecta cada puente.
+
+25
+00:01:48,848 --> 00:01:49,203
+Dos:
+
+26
+00:01:49,253 --> 00:01:55,889
+Cauchy y Weierstrass, entre 1821 y 1872,
+dan rigor al análisis, es
+
+27
+00:01:55,939 --> 00:02:01,056
+decir, precisan qué
+significa acercarse a un punto.
+
+28
+00:02:02,206 --> 00:02:02,696
+Tres:
+
+29
+00:02:02,746 --> 00:02:07,989
+Riemann y Cantor,
+entre 1851 y 1883, se preguntan
+
+30
+00:02:08,039 --> 00:02:12,633
+cómo es el espacio en el que uno se acerca.
+
+31
+00:02:12,683 --> 00:02:17,602
+Riemann piensa en la forma de las superficies;
+
+32
+00:02:17,652 --> 00:02:22,894
+Cantor, en la textura de los
+conjuntos de puntos.
+
+33
+00:02:22,944 --> 00:02:23,650
+Cuatro:
+
+34
+00:02:23,700 --> 00:02:29,915
+Fréchet, en 1906, define
+los espacios métricos abstractos.
+
+35
+00:02:29,965 --> 00:02:30,563
+Cinco:
+
+36
+00:02:30,613 --> 00:02:38,124
+Hausdorff, en 1914, define los
+espacios topológicos mediante entornos.
+
+37
+00:02:39,274 --> 00:02:44,413
+La guía recorre estos hitos en orden
+lógico, no cronológico.
+
+38
+00:02:44,463 --> 00:02:48,478
+Primero las herramientas,
+conjuntos y métricas.
+
+39
+00:02:48,528 --> 00:02:51,419
+Luego la abstracción de Hausdorff.
+
+40
+00:02:51,469 --> 00:02:57,559
+Y sobre ella, las nociones de
+Cantor y Riemann convertidas en teoremas.
+
+41
+00:02:57,609 --> 00:03:01,624
+La parte final resuelve los
+talleres del curso.
+
+42
+00:03:02,774 --> 00:03:08,876
+La geometría euclídea estudia
+lo que se conserva por movimientos rígidos:
+
+43
+00:03:08,926 --> 00:03:11,151
+longitudes, ángulos, áreas.
+
+44
+00:03:11,201 --> 00:03:15,954
+La topología estudia
+lo que se conserva por deformaciones
+
+45
+00:03:16,004 --> 00:03:20,674
+continuas con inversa
+continua, llamadas homeomorfismos.
+
+46
+00:03:20,724 --> 00:03:26,910
+Por ejemplo, una circunferencia
+y un cuadrado son topológicamente iguales:
+
+47
+00:03:26,960 --> 00:03:31,376
+se puede deformar una en el otro
+sin romper ni pegar.
+
+48
+00:03:32,526 --> 00:03:37,534
+En cambio, una circunferencia y un
+segmento no son homeomorfos.
+
+49
+00:03:37,584 --> 00:03:42,753
+Una forma de verlo, que demostraremos
+en el capítulo de conexión:
+
+50
+00:03:42,803 --> 00:03:48,856
+si a un segmento se le quita un
+punto interior, queda partido en dos piezas;
+
+51
+00:03:48,906 --> 00:03:54,476
+a una circunferencia se le quita cualquier
+punto y sigue en una pieza.
+
+52
+00:03:55,626 --> 00:03:59,914
+Las propiedades que
+sobreviven a toda deformación de
+
+53
+00:03:59,964 --> 00:04:03,501
+ese tipo se llaman invariantes topológicos.
+
+54
+00:04:03,551 --> 00:04:05,753
+En el curso veremos varios:
+
+55
+00:04:05,803 --> 00:04:09,090
+el número de piezas, que es la conexión;
+
+56
+00:04:09,140 --> 00:04:13,428
+la compacidad, que
+generaliza ser cerrado y acotado;
+
+57
+00:04:13,478 --> 00:04:16,180
+las propiedades de numerabilidad;
+
+58
+00:04:16,230 --> 00:04:21,019
+y la capacidad de separar puntos con
+abiertos, que son los
+
+59
+00:04:21,069 --> 00:04:25,440
+axiomas de separación, el punto
+de llegada del curso.
+
+60
+00:04:26,590 --> 00:04:29,205
+Pasamos al lenguaje lógico.
+
+61
+00:04:29,255 --> 00:04:34,536
+Si P y Q son proposiciones,
+tenemos la negación, no P;
+
+62
+00:04:34,586 --> 00:04:36,608
+la conjunción, P y Q;
+
+63
+00:04:36,658 --> 00:04:40,458
+la disyunción, P o Q, que es inclusiva;
+
+64
+00:04:40,508 --> 00:04:43,617
+la implicación, si P entonces Q;
+
+65
+00:04:43,667 --> 00:04:47,664
+y la doble implicación, P si y solo si Q.
+
+66
+00:04:48,814 --> 00:04:52,003
+Fíjese en la columna de la implicación:
+
+67
+00:04:52,053 --> 00:04:57,153
+es falsa en un único caso, cuando P es
+verdadera y Q es falsa.
+
+68
+00:04:57,203 --> 00:05:02,053
+Si P es falsa, la implicación es
+verdadera, sea cual sea Q.
+
+69
+00:05:02,103 --> 00:05:07,535
+Esto se llama verdad vacua,
+y aparece constantemente en topología:
+
+70
+00:05:07,585 --> 00:05:13,016
+por ejemplo, el conjunto vacío cumple
+cualquier propiedad del tipo
+
+71
+00:05:13,066 --> 00:05:17,252
+«para todo punto del conjunto,
+se cumple tal cosa».
+
+72
+00:05:18,402 --> 00:05:23,507
+De la tabla salen tres equivalencias
+que usaremos todo el tiempo.
+
+73
+00:05:23,557 --> 00:05:26,204
+La primera es el contrarrecíproco:
+
+74
+00:05:26,254 --> 00:05:29,456
+P implica Q equivale a no Q implica no P.
+
+75
+00:05:30,606 --> 00:05:34,176
+La segunda dice cómo se niega una implicación:
+
+76
+00:05:34,226 --> 00:05:40,235
+no es cierto que P implique Q exactamente
+cuando P es verdadera y Q es falsa.
+
+77
+00:05:40,285 --> 00:05:45,113
+Es decir, para refutar una implicación
+hay que exhibir un caso
+
+78
+00:05:45,163 --> 00:05:48,969
+en que la hipótesis se cumple y
+la conclusión no.
+
+79
+00:05:49,019 --> 00:05:55,500
+Eso es un contraejemplo, y es lo que haremos en
+el taller de axiomas de separación.
+
+80
+00:05:56,650 --> 00:05:57,513
+La tercera:
+
+81
+00:05:57,563 --> 00:06:01,580
+el si y solo si equivale a las
+dos implicaciones.
+
+82
+00:06:01,630 --> 00:06:05,149
+Por eso, para demostrar una equivalencia se
+
+83
+00:06:05,199 --> 00:06:08,552
+prueban las dos direcciones por separado.
+
+84
+00:06:09,702 --> 00:06:14,042
+Verifiquemos la
+segunda con la tabla de verdad.
+
+85
+00:06:14,092 --> 00:06:19,739
+En cada fila calculamos
+P implica Q, su negación, y P y no Q.
+
+86
+00:06:19,789 --> 00:06:24,129
+Las dos últimas
+columnas coinciden fila a fila:
+
+87
+00:06:24,179 --> 00:06:27,024
+falso, verdadero, falso, falso.
+
+88
+00:06:27,074 --> 00:06:29,172
+Luego son equivalentes.
+
+89
+00:06:30,322 --> 00:06:34,614
+Cuidado con no confundir el
+contrarrecíproco con el
+
+90
+00:06:34,664 --> 00:06:39,467
+recíproco, Q implica
+P, que en general no es equivalente.
+
+91
+00:06:39,517 --> 00:06:46,448
+Por ejemplo, todo espacio te cuatro es te tres,
+pero no todo te tres es te cuatro.
+
+92
+00:06:47,598 --> 00:06:49,843
+Los cuantificadores son dos:
+
+93
+00:06:49,893 --> 00:06:51,483
+para todo, y existe.
+
+94
+00:06:51,533 --> 00:06:54,598
+Sus reglas de negación son simétricas:
+
+95
+00:06:54,648 --> 00:07:00,173
+negar que todos cumplen P es afirmar que
+existe uno que no cumple P;
+
+96
+00:07:00,223 --> 00:07:05,748
+negar que existe uno que cumple
+P es afirmar que todos cumplen no P.
+
+97
+00:07:06,898 --> 00:07:11,417
+La regla práctica para
+frases con varios cuantificadores:
+
+98
+00:07:11,467 --> 00:07:17,750
+se recorre la frase de izquierda a derecha, se
+cambia cada para todo por existe
+
+99
+00:07:17,800 --> 00:07:22,720
+y cada existe por para todo,
+y al final se niega la condición.
+
+100
+00:07:23,870 --> 00:07:27,655
+Y el orden de los cuantificadores importa.
+
+101
+00:07:27,705 --> 00:07:33,133
+Para todo x existe y mayor que x es
+verdadera en los reales:
+
+102
+00:07:33,183 --> 00:07:36,238
+dado x, basta y igual a x más uno.
+
+103
+00:07:36,288 --> 00:07:41,899
+Pero existe y tal que para todo x, y
+es mayor que x, es falsa:
+
+104
+00:07:41,949 --> 00:07:48,108
+diría que hay un real mayor que todos los
+reales, incluido él mismo.
+
+105
+00:07:49,258 --> 00:07:53,294
+Apliquemos la regla
+a la definición de continuidad.
+
+106
+00:07:53,344 --> 00:08:00,343
+Una función f de los reales en los reales
+es continua en a si para todo épsilon positivo
+
+107
+00:08:00,393 --> 00:08:07,392
+existe delta positivo tal que, para todo x, si la
+distancia de x a a es menor que delta,
+
+108
+00:08:07,442 --> 00:08:12,359
+entonces la distancia de f de x a f de
+a es menor que épsilon.
+
+109
+00:08:12,409 --> 00:08:16,365
+Vamos a negarla paso a paso, en
+formato deductivo:
+
+110
+00:08:16,415 --> 00:08:21,892
+a la izquierda la afirmación,
+a la derecha la regla que la justifica.
+
+111
+00:08:23,042 --> 00:08:23,907
+Paso uno:
+
+112
+00:08:23,957 --> 00:08:27,976
+escribimos la negación de toda la frase.
+
+113
+00:08:29,126 --> 00:08:29,865
+Paso dos:
+
+114
+00:08:29,915 --> 00:08:35,736
+la negación atraviesa el primer para
+todo y lo convierte en existe.
+
+115
+00:08:36,886 --> 00:08:37,795
+Paso tres:
+
+116
+00:08:37,845 --> 00:08:43,836
+atraviesa el existe delta,
+que se convierte en para todo delta.
+
+117
+00:08:44,986 --> 00:08:46,089
+Paso cuatro:
+
+118
+00:08:46,139 --> 00:08:51,376
+atraviesa el para todo x, que se
+convierte en existe x.
+
+119
+00:08:52,526 --> 00:08:53,322
+Paso cinco:
+
+120
+00:08:53,372 --> 00:08:59,323
+la negación de una implicación es la hipótesis
+y la negación de la conclusión.
+
+121
+00:08:59,373 --> 00:09:00,093
+Resultado:
+
+122
+00:09:00,143 --> 00:09:07,017
+existe un épsilon positivo tal que para
+todo delta positivo hay un x a distancia menor que
+
+123
+00:09:07,067 --> 00:09:12,864
+delta de a cuya imagen está a distancia mayor
+o igual que épsilon de f de a.
+
+124
+00:09:12,914 --> 00:09:13,788
+En palabras:
+
+125
+00:09:13,838 --> 00:09:18,096
+hay una tolerancia que ningún delta
+consigue garantizar.
+
+126
+00:09:19,246 --> 00:09:20,893
+Usemos esa negación.
+
+127
+00:09:20,943 --> 00:09:27,848
+La función signo vale menos uno para negativos,
+cero en cero y uno para positivos.
+
+128
+00:09:27,898 --> 00:09:32,599
+Vamos a probar que no
+es continua en cero, exhibiendo el
+
+129
+00:09:32,649 --> 00:09:36,416
+épsilon que ningún delta consigue garantizar.
+
+130
+00:09:37,566 --> 00:09:40,952
+Tomamos épsilon igual a un medio.
+
+131
+00:09:42,102 --> 00:09:44,773
+Sea delta positivo arbitrario.
+
+132
+00:09:44,823 --> 00:09:47,675
+Esto es introducir un para todo:
+
+133
+00:09:47,725 --> 00:09:50,396
+no elegimos delta, nos lo dan.
+
+134
+00:09:51,546 --> 00:09:54,459
+Elegimos x igual a delta medios.
+
+135
+00:09:54,509 --> 00:10:01,312
+Entonces la distancia de x a cero es delta
+medios, que es menor que delta.
+
+136
+00:10:02,462 --> 00:10:06,829
+Y el signo de x es uno, el signo
+de cero es cero, y su
+
+137
+00:10:06,879 --> 00:10:11,083
+distancia es uno, que es mayor o
+igual que un medio.
+
+138
+00:10:11,133 --> 00:10:14,928
+Hemos verificado
+la negación de la continuidad:
+
+139
+00:10:14,978 --> 00:10:18,200
+la función signo no es continua en cero.
+
+140
+00:10:19,350 --> 00:10:24,474
+Un sistema de deducción
+es un conjunto de reglas para pasar
+
+141
+00:10:24,524 --> 00:10:28,596
+de afirmaciones
+ya establecidas a otras nuevas.
+
+142
+00:10:28,646 --> 00:10:33,946
+El de deducción natural, de Gentzen,
+de 1934, tiene para cada
+
+143
+00:10:33,996 --> 00:10:38,594
+conectivo una regla
+de introducción, que dice cómo se
+
+144
+00:10:38,644 --> 00:10:43,330
+demuestra, y una de
+eliminación, que dice cómo se usa.
+
+145
+00:10:43,380 --> 00:10:48,592
+Empecemos por la conjunción,
+la disyunción y la implicación.
+
+146
+00:10:49,742 --> 00:10:56,265
+Para demostrar una negación, no
+P, se supone P y se llega a una contradicción.
+
+147
+00:10:56,315 --> 00:11:01,658
+Para demostrar un para todo, se toma un
+elemento arbitrario, sin
+
+148
+00:11:01,708 --> 00:11:06,714
+propiedades especiales,
+y se demuestra la propiedad para él.
+
+149
+00:11:06,764 --> 00:11:12,108
+Para usar un para todo, se
+particulariza a un elemento concreto.
+
+150
+00:11:12,158 --> 00:11:16,068
+Para demostrar un
+existe, se exhibe un testigo.
+
+151
+00:11:16,118 --> 00:11:19,692
+Para usar un existe, se le pone nombre a un
+
+152
+00:11:19,742 --> 00:11:23,484
+elemento que cumple la propiedad, y se sigue.
+
+153
+00:11:24,634 --> 00:11:30,743
+Con estas seis parejas de reglas,
+más la reducción al absurdo y el principio
+
+154
+00:11:30,793 --> 00:11:35,767
+de inducción, se escriben
+todas las demostraciones de la guía.
+
+155
+00:11:35,817 --> 00:11:40,142
+En la columna de justificaciones
+del formato deductivo
+
+156
+00:11:40,192 --> 00:11:44,032
+diremos, cuando ayude, qué
+regla se está usando.
+
+157
+00:11:45,182 --> 00:11:46,266
+Primer método:
+
+158
+00:11:46,316 --> 00:11:49,911
+la demostración directa y la doble inclusión.
+
+159
+00:11:49,961 --> 00:11:53,557
+Para probar que dos conjuntos son iguales, se
+
+160
+00:11:53,607 --> 00:11:57,283
+prueba que cada uno está contenido en el otro.
+
+161
+00:11:57,333 --> 00:12:01,252
+Lo aplicamos a la
+ley de De Morgan para familias:
+
+162
+00:12:01,302 --> 00:12:06,680
+el complemento de una unión
+es la intersección de los complementos.
+
+163
+00:12:07,830 --> 00:12:08,648
+Paso uno:
+
+164
+00:12:08,698 --> 00:12:13,564
+tomamos x arbitrario
+en el complemento de la unión.
+
+165
+00:12:14,714 --> 00:12:15,487
+Paso dos:
+
+166
+00:12:15,537 --> 00:12:22,160
+por definición, x está en X y
+no existe ningún índice i con x en A sub i.
+
+167
+00:12:23,310 --> 00:12:24,190
+Paso tres:
+
+168
+00:12:24,240 --> 00:12:27,354
+no existe equivale a para todo no.
+
+169
+00:12:27,404 --> 00:12:31,168
+Luego, para todo i, x no está en A sub i.
+
+170
+00:12:32,318 --> 00:12:33,414
+Paso cuatro:
+
+171
+00:12:33,464 --> 00:12:39,906
+entonces x está en cada complemento, y
+por tanto en su intersección.
+
+172
+00:12:39,956 --> 00:12:42,388
+Esto prueba una inclusión.
+
+173
+00:12:43,538 --> 00:12:45,080
+Paso cinco y seis:
+
+174
+00:12:45,130 --> 00:12:49,945
+recíprocamente, si x está en todos
+los complementos, no
+
+175
+00:12:49,995 --> 00:12:54,368
+está en ningún A sub i, luego no
+está en la unión.
+
+176
+00:12:54,418 --> 00:12:57,552
+Las dos inclusiones dan la igualdad.
+
+177
+00:12:58,702 --> 00:13:04,692
+La segunda ley se obtiene aplicando
+la primera a la familia de complementos.
+
+178
+00:13:04,742 --> 00:13:11,685
+Esta proposición es la razón por la que los axiomas
+de los abiertos, uniones arbitrarias
+
+179
+00:13:11,735 --> 00:13:17,168
+e intersecciones finitas, se traducen en
+los axiomas de los cerrados:
+
+180
+00:13:17,218 --> 00:13:20,744
+intersecciones arbitrarias y uniones finitas.
+
+181
+00:13:21,894 --> 00:13:23,238
+Segundo método:
+
+182
+00:13:23,288 --> 00:13:25,096
+el contrarrecíproco.
+
+183
+00:13:25,146 --> 00:13:26,211
+Proposición:
+
+184
+00:13:26,261 --> 00:13:30,206
+si n al cuadrado es par, entonces n es par.
+
+185
+00:13:30,256 --> 00:13:38,010
+En vez de probarlo directamente, probamos que si
+n es impar, n al cuadrado es impar.
+
+186
+00:13:38,060 --> 00:13:43,678
+Si n es dos k más uno,
+n al cuadrado es cuatro k cuadrado más
+
+187
+00:13:43,728 --> 00:13:48,231
+cuatro k más uno,
+que es dos veces algo, más uno:
+
+188
+00:13:48,281 --> 00:13:48,788
+impar.
+
+189
+00:13:49,938 --> 00:13:51,271
+Tercer método:
+
+190
+00:13:51,321 --> 00:13:53,642
+la reducción al absurdo.
+
+191
+00:13:53,692 --> 00:13:54,433
+Teorema:
+
+192
+00:13:54,483 --> 00:13:58,780
+no existe un racional cuyo cuadrado sea dos.
+
+193
+00:13:59,930 --> 00:14:00,749
+Paso uno:
+
+194
+00:14:00,799 --> 00:14:02,968
+suponemos lo contrario.
+
+195
+00:14:03,018 --> 00:14:09,532
+q es m sobre n, con m y n enteros, n
+distinto de cero, y la fracción
+
+196
+00:14:09,582 --> 00:14:15,612
+irreducible, es decir, el máximo común
+divisor de m y n es uno.
+
+197
+00:14:16,762 --> 00:14:17,566
+Paso dos:
+
+198
+00:14:17,616 --> 00:14:24,300
+multiplicando por n cuadrado,
+m cuadrado es dos n cuadrado, que es par.
+
+199
+00:14:24,350 --> 00:14:27,905
+Por la proposición anterior, m es par:
+
+200
+00:14:27,955 --> 00:14:28,948
+m es dos k.
+
+201
+00:14:30,098 --> 00:14:31,042
+Paso tres:
+
+202
+00:14:31,092 --> 00:14:36,807
+sustituyendo, cuatro k
+cuadrado es dos n cuadrado, así que
+
+203
+00:14:36,857 --> 00:14:41,380
+n cuadrado es dos k cuadrado, par, y n es par.
+
+204
+00:14:42,530 --> 00:14:43,535
+Paso cuatro:
+
+205
+00:14:43,585 --> 00:14:49,161
+dos divide a m y a n, contra
+que el máximo común divisor es uno.
+
+206
+00:14:49,211 --> 00:14:51,183
+La suposición es falsa.
+
+207
+00:14:51,233 --> 00:14:54,699
+Este hecho reaparece en el capítulo dos:
+
+208
+00:14:54,749 --> 00:14:59,797
+la sucesión uno, uno coma cuatro,
+uno coma cuarenta y uno,
+
+209
+00:14:59,847 --> 00:15:04,896
+etcétera, es de Cauchy
+pero no converge en los racionales.
+
+210
+00:15:06,046 --> 00:15:07,383
+Cuarto método:
+
+211
+00:15:07,433 --> 00:15:08,670
+la inducción.
+
+212
+00:15:08,720 --> 00:15:09,859
+Proposición:
+
+213
+00:15:09,909 --> 00:15:17,584
+si X tiene n elementos, su conjunto de partes
+tiene dos elevado a n elementos.
+
+214
+00:15:18,734 --> 00:15:19,649
+Caso base:
+
+215
+00:15:19,699 --> 00:15:25,054
+si n es cero, X es vacío
+y sus partes son solo el vacío:
+
+216
+00:15:25,104 --> 00:15:28,336
+un elemento, que es dos a la cero.
+
+217
+00:15:29,486 --> 00:15:30,716
+Paso inductivo:
+
+218
+00:15:30,766 --> 00:15:35,322
+suponemos el resultado
+para conjuntos de n elementos y
+
+219
+00:15:35,372 --> 00:15:39,929
+tomamos X igual a Y
+unión un punto a que no está en Y.
+
+220
+00:15:39,979 --> 00:15:47,095
+Cada subconjunto de X, o no contiene
+a a, y entonces es un subconjunto de Y, o sí lo
+
+221
+00:15:47,145 --> 00:15:53,493
+contiene, y entonces es S unión
+a, con S subconjunto de Y, de manera única.
+
+222
+00:15:53,543 --> 00:15:55,882
+Hay dos a la n de cada tipo:
+
+223
+00:15:55,932 --> 00:15:58,356
+en total, dos a la n más uno.
+
+224
+00:15:59,506 --> 00:16:01,942
+Una conexión con lo que viene:
+
+225
+00:16:01,992 --> 00:16:06,499
+una topología es una
+familia de subconjuntos, es decir,
+
+226
+00:16:06,549 --> 00:16:10,228
+un elemento de las partes de las partes de X.
+
+227
+00:16:10,278 --> 00:16:15,034
+Si X tiene tres elementos,
+hay doscientas cincuenta y seis
+
+228
+00:16:15,084 --> 00:16:18,929
+familias, pero solo
+veintinueve son topologías.
+
+229
+00:16:18,979 --> 00:16:22,907
+Las contaremos una
+por una en el capítulo trece,
+
+230
+00:16:22,957 --> 00:16:26,304
+al resolver la parte tres del taller dos.
+
+231
+00:16:27,454 --> 00:16:30,063
+Llegamos al ejemplo histórico.
+
+232
+00:16:30,113 --> 00:16:35,825
+El río Pregel dividía la
+ciudad de Königsberg en cuatro regiones:
+
+233
+00:16:35,875 --> 00:16:38,750
+la isla Kneiphof, que llamamos A;
+
+234
+00:16:38,800 --> 00:16:41,498
+las orillas norte, B, y sur, C;
+
+235
+00:16:41,548 --> 00:16:46,019
+y la zona oriental entre los dos
+brazos del río, D.
+
+236
+00:16:46,069 --> 00:16:48,146
+Siete puentes las unían.
+
+237
+00:16:48,196 --> 00:16:49,210
+La pregunta:
+
+238
+00:16:49,260 --> 00:16:54,972
+¿se puede dar un paseo que
+cruce cada puente exactamente una vez?
+
+239
+00:16:56,122 --> 00:16:57,453
+La idea de Euler:
+
+240
+00:16:57,503 --> 00:17:01,758
+lo único que importa
+es qué regiones une cada puente.
+
+241
+00:17:01,808 --> 00:17:05,495
+Ni las longitudes, ni la forma de las orillas.
+
+242
+00:17:05,545 --> 00:17:10,938
+Cada región se convierte en un vértice y
+cada puente en una arista.
+
+243
+00:17:10,988 --> 00:17:14,106
+Deformar el mapa no cambia el problema.
+
+244
+00:17:14,156 --> 00:17:18,005
+Por eso este razonamiento se
+considera el germen
+
+245
+00:17:18,055 --> 00:17:21,336
+de la topología y de la teoría de grafos.
+
+246
+00:17:22,486 --> 00:17:23,525
+Formalicemos.
+
+247
+00:17:23,575 --> 00:17:29,554
+Un multigrafo es un conjunto
+finito de vértices y uno finito de aristas,
+
+248
+00:17:29,604 --> 00:17:34,244
+cada una con dos extremos,
+admitiendo aristas repetidas.
+
+249
+00:17:34,294 --> 00:17:39,687
+El grado de un vértice es
+el número de extremos de aristas en él.
+
+250
+00:17:39,737 --> 00:17:44,544
+Un camino euleriano es
+una sucesión que alterna vértices y
+
+251
+00:17:44,594 --> 00:17:48,396
+aristas y usa cada arista exactamente una vez.
+
+252
+00:17:49,546 --> 00:17:52,005
+Lema de los apretones de manos:
+
+253
+00:17:52,055 --> 00:17:56,538
+la suma de los grados
+es el doble del número de aristas.
+
+254
+00:17:56,588 --> 00:18:01,476
+En consecuencia, el número
+de vértices de grado impar es par.
+
+255
+00:18:02,626 --> 00:18:03,608
+Demostración:
+
+256
+00:18:03,658 --> 00:18:07,339
+cada arista tiene exactamente
+dos extremos, así
+
+257
+00:18:07,389 --> 00:18:10,434
+que aporta dos a la suma de los grados.
+
+258
+00:18:10,484 --> 00:18:15,753
+Sumando sobre las aristas
+obtenemos dos veces el número de aristas.
+
+259
+00:18:15,803 --> 00:18:20,436
+Y si hubiera un número
+impar de vértices de grado impar, la
+
+260
+00:18:20,486 --> 00:18:24,484
+suma de los grados
+sería impar, contra la igualdad.
+
+261
+00:18:24,534 --> 00:18:28,930
+Por eso, en cualquier
+reunión, el número de personas que
+
+262
+00:18:28,980 --> 00:18:33,216
+dieron la mano a un
+número impar de asistentes es par.
+
+263
+00:18:34,366 --> 00:18:36,495
+Ahora el teorema de Euler:
+
+264
+00:18:36,545 --> 00:18:40,853
+si un multigrafo tiene un camino
+euleriano, entonces
+
+265
+00:18:40,903 --> 00:18:44,289
+tiene cero o dos vértices de grado impar.
+
+266
+00:18:44,339 --> 00:18:47,306
+Si tiene cero, el camino es cerrado;
+
+267
+00:18:47,356 --> 00:18:51,496
+si tiene dos, empieza en uno y
+termina en el otro.
+
+268
+00:18:52,646 --> 00:18:53,477
+Paso uno:
+
+269
+00:18:53,527 --> 00:18:58,372
+sea un camino euleriano y v un
+vértice cualquiera.
+
+270
+00:18:59,522 --> 00:19:00,257
+Paso dos:
+
+271
+00:19:00,307 --> 00:19:04,530
+cada vez que el camino pasa por
+v en una posición
+
+272
+00:19:04,580 --> 00:19:08,279
+intermedia, usa dos aristas distintas en v:
+
+273
+00:19:08,329 --> 00:19:11,244
+una para llegar y otra para salir.
+
+274
+00:19:12,394 --> 00:19:13,206
+Paso tres:
+
+275
+00:19:13,256 --> 00:19:20,967
+como el camino usa cada arista una vez
+y las usa todas, el grado de v es dos por el número
+
+276
+00:19:21,017 --> 00:19:27,348
+de pasos intermedios, más uno
+si v es el inicio, más uno si v es el final.
+
+277
+00:19:28,498 --> 00:19:29,648
+Paso cuatro:
+
+278
+00:19:29,698 --> 00:19:34,948
+si v no es ni el inicio ni el
+final, su grado es par.
+
+279
+00:19:36,098 --> 00:19:37,032
+Paso cinco:
+
+280
+00:19:37,082 --> 00:19:41,239
+si el camino es
+cerrado, el inicio suma uno más
+
+281
+00:19:41,289 --> 00:19:44,729
+uno, dos, y todos los grados son pares.
+
+282
+00:19:44,779 --> 00:19:51,352
+Si no es cerrado, el inicio y
+el final tienen grado impar y los demás par:
+
+283
+00:19:51,402 --> 00:19:53,500
+exactamente dos impares.
+
+284
+00:19:54,650 --> 00:19:58,225
+Calculemos los grados en Königsberg.
+
+285
+00:19:58,275 --> 00:19:59,635
+A tiene cinco:
+
+286
+00:19:59,685 --> 00:20:03,159
+dos puentes a B, dos a C y uno a D.
+
+287
+00:20:03,209 --> 00:20:07,388
+B tiene tres, C tiene tres y D tiene tres.
+
+288
+00:20:08,538 --> 00:20:10,730
+Comprobación con el lema:
+
+289
+00:20:10,780 --> 00:20:17,724
+cinco más tres más tres más tres
+es catorce, que es el doble de siete puentes.
+
+290
+00:20:17,774 --> 00:20:18,352
+Cuadra.
+
+291
+00:20:19,502 --> 00:20:22,448
+Hay cuatro vértices de grado impar.
+
+292
+00:20:22,498 --> 00:20:28,183
+Por el teorema de Euler, en
+su forma contrarrecíproca, si el número
+
+293
+00:20:28,233 --> 00:20:32,805
+de impares no es cero
+ni dos, no hay camino euleriano.
+
+294
+00:20:32,855 --> 00:20:34,688
+El paseo es imposible.
+
+295
+00:20:35,838 --> 00:20:37,502
+Un matiz histórico.
+
+296
+00:20:37,552 --> 00:20:40,929
+Euler demostró la condición necesaria.
+
+297
+00:20:40,979 --> 00:20:48,685
+El recíproco, que un multigrafo conexo con cero o
+dos vértices impares sí tiene camino
+
+298
+00:20:48,735 --> 00:20:55,990
+euleriano, se atribuye a Hierholzer,
+cuya prueba se publicó póstumamente en 1873.
+
+299
+00:20:56,040 --> 00:20:58,425
+La palabra clave es conexo:
+
+300
+00:20:58,475 --> 00:21:03,836
+la conexión será uno de
+los invariantes centrales del curso.
+
+301
+00:21:04,986 --> 00:21:09,128
+¿Por qué decimos que
+este argumento es topológico?
+
+302
+00:21:09,178 --> 00:21:16,171
+Porque la respuesta no depende de longitudes,
+ángulos ni de la forma de las orillas.
+
+303
+00:21:16,221 --> 00:21:20,783
+Solo depende de un dato
+combinatorio, la paridad de los
+
+304
+00:21:20,833 --> 00:21:24,472
+grados, que no cambia si el mapa se deforma.
+
+305
+00:21:25,622 --> 00:21:29,091
+Ese es el germen de la noción de invariante:
+
+306
+00:21:29,141 --> 00:21:33,970
+un número o propiedad que no cambia
+bajo las transformaciones
+
+307
+00:21:34,020 --> 00:21:39,009
+permitidas, y que por eso
+sirve para demostrar imposibilidades.
+
+308
+00:21:39,059 --> 00:21:45,088
+Si dos situaciones tienen invariantes
+distintos, no pueden ser equivalentes.
+
+309
+00:21:46,238 --> 00:21:49,222
+Esta es la estrategia de todo el curso.
+
+310
+00:21:49,272 --> 00:21:54,978
+Por ejemplo, en el capítulo catorce
+probaremos que dos espacios finitos no
+
+311
+00:21:55,028 --> 00:21:59,878
+son homeomorfos porque uno tiene seis
+abiertos y el otro siete:
+
+312
+00:21:59,928 --> 00:22:02,912
+el número de abiertos es un invariante.
+
+313
+00:22:04,062 --> 00:22:09,082
+Antes del resumen, las
+prácticas propuestas del capítulo.
+
+314
+00:22:09,132 --> 00:22:09,438
+Uno:
+
+315
+00:22:09,488 --> 00:22:16,286
+niegue las frases para todo x existe y mayor
+que x, y existe y para todo x, y
+
+316
+00:22:16,336 --> 00:22:21,712
+mayor que x, y la definición
+de convergencia de una sucesión.
+
+317
+00:22:21,762 --> 00:22:22,068
+Dos:
+
+318
+00:22:22,118 --> 00:22:27,671
+pruebe por contrarrecíproco que si n
+al cuadrado es múltiplo de
+
+319
+00:22:27,721 --> 00:22:32,652
+tres, n lo es, y deduzca que raíz
+de tres es irracional.
+
+320
+00:22:33,802 --> 00:22:34,191
+Tres:
+
+321
+00:22:34,241 --> 00:22:36,297
+variantes de Königsberg.
+
+322
+00:22:36,347 --> 00:22:41,300
+¿Cuántos puentes hay
+que añadir para que exista el paseo?
+
+323
+00:22:41,350 --> 00:22:43,407
+¿Y para que sea cerrado?
+
+324
+00:22:43,457 --> 00:22:43,934
+Pista:
+
+325
+00:22:43,984 --> 00:22:48,498
+cada puente nuevo cambia
+la paridad de dos vértices.
+
+326
+00:22:48,548 --> 00:22:49,112
+Cuatro:
+
+327
+00:22:49,162 --> 00:22:55,695
+demuestre el recíproco del teorema de Euler
+con el algoritmo de Hierholzer.
+
+328
+00:22:55,745 --> 00:23:01,488
+Las pistas de todas las prácticas están
+en el apéndice de la guía.
+
+329
+00:23:02,638 --> 00:23:03,282
+Resumen.
+
+330
+00:23:03,332 --> 00:23:09,097
+La topología estudia lo que
+no cambia bajo deformaciones continuas.
+
+331
+00:23:09,147 --> 00:23:17,255
+Para trabajar con rigor hay que dominar
+la negación de frases con cuantificadores, la negación
+
+332
+00:23:17,305 --> 00:23:23,590
+de implicaciones, que produce
+contraejemplos, y un repertorio de métodos:
+
+333
+00:23:23,640 --> 00:23:29,144
+directo, doble inclusión,
+contrarrecíproco, absurdo e inducción.
+
+334
+00:23:30,294 --> 00:23:36,573
+Y el problema de Königsberg muestra en
+miniatura la estrategia del curso:
+
+335
+00:23:36,623 --> 00:23:40,475
+encontrar un invariante que demuestre que dos
+
+336
+00:23:40,525 --> 00:23:43,856
+situaciones no pueden ser equivalentes.
+
+337
+00:23:43,906 --> 00:23:47,064
+En el próximo video, el capítulo uno:
+
+338
+00:23:47,114 --> 00:23:53,480
+conjuntos, funciones y cardinalidad, con los
+resultados de Cantor de 1874.

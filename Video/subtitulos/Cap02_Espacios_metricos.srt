@@ -1,0 +1,1300 @@
+1
+00:00:00,350 --> 00:00:01,413
+Capítulo dos:
+
+2
+00:00:01,463 --> 00:00:02,954
+espacios métricos.
+
+3
+00:00:03,004 --> 00:00:09,205
+Fréchet, en 1906, llevó las nociones de
+distancia, límite y continuidad a
+
+4
+00:00:09,255 --> 00:00:14,685
+conjuntos cuyos elementos
+no son números, por ejemplo funciones.
+
+5
+00:00:14,735 --> 00:00:22,648
+En este capítulo vemos los ejemplos fundamentales,
+probamos que los abiertos métricos cumplen
+
+6
+00:00:22,698 --> 00:00:30,611
+los tres axiomas que Hausdorff tomará como definición
+de topología, y estudiamos completitud,
+
+7
+00:00:30,661 --> 00:00:35,920
+continuidad y la función
+continua sin derivada de Weierstrass.
+
+8
+00:00:37,070 --> 00:00:37,699
+El plan:
+
+9
+00:00:37,749 --> 00:00:41,008
+definición de métrica y cinco ejemplos;
+
+10
+00:00:41,058 --> 00:00:44,741
+bolas abiertas y el teorema de los abiertos,
+
+11
+00:00:44,791 --> 00:00:48,135
+que anticipa la definición de topología;
+
+12
+00:00:48,185 --> 00:00:54,838
+convergencia, sucesiones de Cauchy y el hueco
+de raíz de dos en los racionales;
+
+13
+00:00:54,888 --> 00:00:59,165
+continuidad épsilon
+delta y continuidad secuencial;
+
+14
+00:00:59,215 --> 00:01:04,680
+y, por último, convergencia uniforme y
+la función de Weierstrass.
+
+15
+00:01:05,830 --> 00:01:10,794
+Una métrica en un conjunto X es una
+función d de X por X en
+
+16
+00:01:10,844 --> 00:01:14,873
+los reales no negativos que
+cumple tres axiomas.
+
+17
+00:01:14,923 --> 00:01:15,213
+Uno:
+
+18
+00:01:15,263 --> 00:01:20,143
+la distancia de x a y
+es cero si y solo si x es igual a y.
+
+19
+00:01:20,193 --> 00:01:20,483
+Dos:
+
+20
+00:01:20,533 --> 00:01:21,247
+simetría.
+
+21
+00:01:21,297 --> 00:01:21,672
+Tres:
+
+22
+00:01:21,722 --> 00:01:26,007
+la desigualdad triangular, la
+distancia de x a z es
+
+23
+00:01:26,057 --> 00:01:29,916
+menor o igual que la de x a y más la de y a z.
+
+24
+00:01:31,066 --> 00:01:32,924
+Una consecuencia útil:
+
+25
+00:01:32,974 --> 00:01:35,872
+la desigualdad triangular inversa.
+
+26
+00:01:35,922 --> 00:01:40,122
+El valor absoluto
+de la diferencia entre d de x z
+
+27
+00:01:40,172 --> 00:01:43,677
+y d de y z es menor o igual que d de x y.
+
+28
+00:01:43,727 --> 00:01:44,284
+Prueba:
+
+29
+00:01:44,334 --> 00:01:50,615
+por la triangular, d de x z menos d de y z
+es menor o igual que d de x y;
+
+30
+00:01:50,665 --> 00:01:56,512
+intercambiando x e y y usando
+la simetría, sale la otra desigualdad.
+
+31
+00:01:57,662 --> 00:02:00,740
+En R n hay tres métricas clásicas:
+
+32
+00:02:00,790 --> 00:02:07,456
+d uno, la suma de las diferencias en valor
+absoluto, llamada del taxista;
+
+33
+00:02:07,506 --> 00:02:11,964
+d dos, la euclídea, raíz de la
+suma de cuadrados;
+
+34
+00:02:12,014 --> 00:02:15,920
+y d infinito, el máximo de las diferencias.
+
+35
+00:02:17,070 --> 00:02:21,110
+Sus bolas unidad
+en el plano son muy distintas:
+
+36
+00:02:21,160 --> 00:02:27,200
+un rombo para d uno, un disco para d dos,
+un cuadrado para d infinito.
+
+37
+00:02:27,250 --> 00:02:32,856
+Sin embargo, veremos que
+definen exactamente los mismos abiertos.
+
+38
+00:02:34,006 --> 00:02:40,489
+Para d uno y d infinito los axiomas
+salen directamente de los del valor absoluto.
+
+39
+00:02:40,539 --> 00:02:45,329
+Para la desigualdad triangular de la
+euclídea se necesita la
+
+40
+00:02:45,379 --> 00:02:50,088
+desigualdad de Cauchy
+Schwarz, que probamos a continuación.
+
+41
+00:02:51,238 --> 00:02:52,878
+Lema de Cauchy Schwarz:
+
+42
+00:02:52,928 --> 00:02:58,390
+el valor absoluto de la suma de a i por b i
+es menor o igual que la raíz de
+
+43
+00:02:58,440 --> 00:03:03,020
+la suma de a i cuadrado
+por la raíz de la suma de b i cuadrado.
+
+44
+00:03:04,170 --> 00:03:04,906
+Paso uno:
+
+45
+00:03:04,956 --> 00:03:08,052
+si b es cero no hay nada que probar.
+
+46
+00:03:08,102 --> 00:03:15,304
+Si no, definimos el polinomio p de
+t igual a la suma de a i más t b i, al cuadrado.
+
+47
+00:03:16,454 --> 00:03:17,240
+Paso dos:
+
+48
+00:03:17,290 --> 00:03:23,924
+p de t es mayor o igual que cero para todo
+t, por ser suma de cuadrados.
+
+49
+00:03:25,074 --> 00:03:25,910
+Paso tres:
+
+50
+00:03:25,960 --> 00:03:32,735
+desarrollando, p de t es A más
+dos B t más C t cuadrado, con A la suma de a i
+
+51
+00:03:32,785 --> 00:03:39,560
+cuadrado, B la suma de a i b i,
+y C la suma de b i cuadrado, que es positiva.
+
+52
+00:03:40,710 --> 00:03:41,637
+Paso cuatro:
+
+53
+00:03:41,687 --> 00:03:47,175
+un polinomio de segundo grado
+con coeficiente principal positivo que
+
+54
+00:03:47,225 --> 00:03:52,142
+nunca es negativo tiene discriminante
+menor o igual que cero.
+
+55
+00:03:52,192 --> 00:03:57,680
+Si fuera positivo, el polinomio sería
+negativo entre sus dos raíces.
+
+56
+00:03:58,830 --> 00:03:59,782
+Paso cinco:
+
+57
+00:03:59,832 --> 00:04:06,248
+B cuadrado es menor o igual
+que A por C, que es la desigualdad buscada.
+
+58
+00:04:07,398 --> 00:04:10,065
+Con esto, la triangular de d dos:
+
+59
+00:04:10,115 --> 00:04:15,498
+la norma de u más v al cuadrado es norma
+de u al cuadrado, más dos
+
+60
+00:04:15,548 --> 00:04:19,861
+veces la suma de u
+i v i, más norma de v al cuadrado;
+
+61
+00:04:19,911 --> 00:04:23,565
+por Cauchy Schwarz, esto es menor o igual que
+
+62
+00:04:23,615 --> 00:04:26,776
+norma de u más norma de v, al cuadrado.
+
+63
+00:04:27,926 --> 00:04:28,815
+Proposición:
+
+64
+00:04:28,865 --> 00:04:33,748
+d infinito es menor o igual que d dos,
+que es menor o igual que
+
+65
+00:04:33,798 --> 00:04:37,584
+d uno, que es menor o igual que
+n por d infinito.
+
+66
+00:04:37,634 --> 00:04:42,516
+Con c i igual a la diferencia en la
+coordenada i y M el máximo:
+
+67
+00:04:42,566 --> 00:04:46,665
+M cuadrado es menor
+o igual que la suma de cuadrados;
+
+68
+00:04:46,715 --> 00:04:51,754
+el cuadrado de la suma es mayor o igual
+que la suma de cuadrados;
+
+69
+00:04:51,804 --> 00:04:54,964
+y la suma es a lo sumo n veces el máximo.
+
+70
+00:04:56,114 --> 00:04:57,338
+Otros ejemplos.
+
+71
+00:04:57,388 --> 00:04:59,038
+La métrica discreta:
+
+72
+00:04:59,088 --> 00:05:03,965
+distancia uno entre puntos distintos
+y cero entre iguales.
+
+73
+00:05:04,015 --> 00:05:10,592
+La triangular se cumple porque si
+x es distinto de z, el punto intermedio y no
+
+74
+00:05:10,642 --> 00:05:16,284
+puede ser igual a ambos, así que el lado
+derecho vale al menos uno.
+
+75
+00:05:17,434 --> 00:05:23,001
+La métrica uniforme en las
+funciones continuas de a b en los reales:
+
+76
+00:05:23,051 --> 00:05:25,314
+el supremo de la diferencia.
+
+77
+00:05:25,364 --> 00:05:27,379
+Sus puntos son funciones:
+
+78
+00:05:27,429 --> 00:05:31,344
+este es el tipo de espacio que
+motivó a Fréchet.
+
+79
+00:05:31,394 --> 00:05:35,556
+Y todo subconjunto de un métrico
+hereda la métrica:
+
+80
+00:05:35,606 --> 00:05:40,760
+los racionales, el intervalo cero uno,
+o el conjunto de Cantor.
+
+81
+00:05:41,910 --> 00:05:45,105
+La bola abierta de centro x y radio r es el
+
+82
+00:05:45,155 --> 00:05:48,728
+conjunto de puntos a distancia
+menor que r de x.
+
+83
+00:05:48,778 --> 00:05:55,068
+Un conjunto U es abierto si cada punto suyo tiene
+una bola alrededor contenida en U.
+
+84
+00:05:56,218 --> 00:05:57,260
+Proposición:
+
+85
+00:05:57,310 --> 00:06:00,990
+toda bola abierta es un conjunto abierto.
+
+86
+00:06:01,040 --> 00:06:01,809
+Paso uno:
+
+87
+00:06:01,859 --> 00:06:08,724
+sea y en la bola y s igual a r
+menos la distancia de x a y, que es positivo.
+
+88
+00:06:09,874 --> 00:06:10,673
+Paso dos:
+
+89
+00:06:10,723 --> 00:06:14,352
+sea z en la bola de centro y y radio s.
+
+90
+00:06:15,502 --> 00:06:16,399
+Paso tres:
+
+91
+00:06:16,449 --> 00:06:23,880
+por la triangular, la distancia
+de x a z es menor que d de x y más s, que es r.
+
+92
+00:06:25,030 --> 00:06:25,923
+Paso cuatro:
+
+93
+00:06:25,973 --> 00:06:32,212
+z está en la bola grande, así que
+la bolita de y está contenida en la bola de x.
+
+94
+00:06:33,362 --> 00:06:36,836
+Este es el teorema central del capítulo.
+
+95
+00:06:36,886 --> 00:06:42,916
+La familia de abiertos de un
+espacio métrico cumple tres propiedades.
+
+96
+00:06:42,966 --> 00:06:43,445
+A uno:
+
+97
+00:06:43,495 --> 00:06:45,736
+el vacío y X son abiertos.
+
+98
+00:06:45,786 --> 00:06:46,264
+A dos:
+
+99
+00:06:46,314 --> 00:06:50,934
+la unión de cualquier familia de
+abiertos es abierta.
+
+100
+00:06:50,984 --> 00:06:51,551
+A tres:
+
+101
+00:06:51,601 --> 00:06:58,688
+la intersección de dos abiertos,
+y por inducción de un número finito, es abierta.
+
+102
+00:06:59,838 --> 00:07:00,434
+Prueba.
+
+103
+00:07:00,484 --> 00:07:00,988
+A uno:
+
+104
+00:07:01,038 --> 00:07:06,986
+el vacío cumple la definición
+vacuamente, porque no tiene puntos;
+
+105
+00:07:07,036 --> 00:07:09,663
+para X sirve cualquier radio.
+
+106
+00:07:09,713 --> 00:07:10,216
+A dos:
+
+107
+00:07:10,266 --> 00:07:15,200
+si x está en la unión,
+está en algún U j, que contiene
+
+108
+00:07:15,250 --> 00:07:19,168
+una bola de x, y esa bola está en la unión.
+
+109
+00:07:20,318 --> 00:07:20,838
+A tres:
+
+110
+00:07:20,888 --> 00:07:27,438
+si x está en U y en V, hay radios r uno y r dos
+con las bolas dentro de U y de V.
+
+111
+00:07:27,488 --> 00:07:31,920
+El mínimo de los dos
+radios sirve para la intersección.
+
+112
+00:07:33,070 --> 00:07:33,709
+Cuidado:
+
+113
+00:07:33,759 --> 00:07:37,070
+las intersecciones infinitas no sirven.
+
+114
+00:07:37,120 --> 00:07:41,896
+La intersección de los
+intervalos menos uno sobre n, uno
+
+115
+00:07:41,946 --> 00:07:45,688
+sobre n, es solo el cero, que no es abierto.
+
+116
+00:07:45,738 --> 00:07:49,824
+El mínimo de finitos positivos
+es positivo, pero
+
+117
+00:07:49,874 --> 00:07:53,099
+el ínfimo de infinitos puede ser cero.
+
+118
+00:07:53,149 --> 00:07:56,890
+Hausdorff tomará estas tres propiedades como
+
+119
+00:07:56,940 --> 00:08:00,768
+definición de topología, en el capítulo tres.
+
+120
+00:08:01,918 --> 00:08:08,127
+Dos métricas son topológicamente
+equivalentes si definen los mismos abiertos, y
+
+121
+00:08:08,177 --> 00:08:14,228
+fuertemente equivalentes si cada
+una está acotada por un múltiplo de la otra.
+
+122
+00:08:15,378 --> 00:08:16,339
+Proposición:
+
+123
+00:08:16,389 --> 00:08:21,565
+fuertemente equivalentes
+implica topológicamente equivalentes.
+
+124
+00:08:21,615 --> 00:08:26,622
+Si d prima es menor o igual que beta
+d, la d bola de radio r
+
+125
+00:08:26,672 --> 00:08:31,089
+sobre beta está dentro de la d
+prima bola de radio r.
+
+126
+00:08:31,139 --> 00:08:37,495
+En particular, d uno, d dos y d
+infinito definen los mismos abiertos en R n:
+
+127
+00:08:37,545 --> 00:08:39,096
+la topología usual.
+
+128
+00:08:40,246 --> 00:08:42,206
+Un ejemplo instructivo:
+
+129
+00:08:42,256 --> 00:08:47,710
+la métrica acotada, el mínimo entre d
+y uno, es topológicamente
+
+130
+00:08:47,760 --> 00:08:53,564
+equivalente a d, porque las
+bolas de radio menor que uno coinciden.
+
+131
+00:08:53,614 --> 00:08:58,545
+Pero si d no es acotada,
+no son fuertemente equivalentes.
+
+132
+00:08:58,595 --> 00:08:59,331
+Moraleja:
+
+133
+00:08:59,381 --> 00:09:03,088
+ser acotado no es una propiedad topológica.
+
+134
+00:09:04,238 --> 00:09:09,875
+Una sucesión converge a x si
+para todo épsilon existe N tal que a partir
+
+135
+00:09:09,925 --> 00:09:14,535
+de N los términos están a distancia
+menor que épsilon de x.
+
+136
+00:09:14,585 --> 00:09:20,617
+Equivalentemente, cada bola de
+x contiene a todos los términos salvo finitos.
+
+137
+00:09:20,667 --> 00:09:25,672
+Es de Cauchy si a partir
+de N los términos están cerca entre sí.
+
+138
+00:09:26,822 --> 00:09:28,431
+Unicidad del límite:
+
+139
+00:09:28,481 --> 00:09:34,404
+si una sucesión convergiera a
+x y a y distintos, con épsilon la mitad de
+
+140
+00:09:34,454 --> 00:09:40,459
+su distancia, para n grande x
+n estaría a menos de épsilon de ambos, y la
+
+141
+00:09:40,509 --> 00:09:44,773
+triangular daría que d de x y es
+menor que d de x y.
+
+142
+00:09:44,823 --> 00:09:49,170
+Observe que las bolas
+de radio épsilon son disjuntas:
+
+143
+00:09:49,220 --> 00:09:54,064
+es, en germen, la propiedad
+de Hausdorff del capítulo once.
+
+144
+00:09:55,214 --> 00:10:01,651
+Además, toda convergente es de
+Cauchy, y toda sucesión de Cauchy es acotada.
+
+145
+00:10:01,701 --> 00:10:07,200
+Un espacio es completo si toda sucesión
+de Cauchy converge en él.
+
+146
+00:10:08,350 --> 00:10:09,852
+Ejemplo histórico.
+
+147
+00:10:09,902 --> 00:10:16,144
+Sea x uno igual a dos y x n más uno igual a
+x n medios más uno sobre x n:
+
+148
+00:10:16,194 --> 00:10:20,281
+el método de Newton
+para x cuadrado igual a dos.
+
+149
+00:10:20,331 --> 00:10:26,660
+Veamos que es de Cauchy en los
+racionales y no converge en los racionales.
+
+150
+00:10:27,810 --> 00:10:28,165
+Uno:
+
+151
+00:10:28,215 --> 00:10:34,144
+todos los términos son
+racionales positivos, por inducción.
+
+152
+00:10:35,294 --> 00:10:35,629
+Dos:
+
+153
+00:10:35,679 --> 00:10:40,245
+x n más uno al cuadrado menos
+dos es un cuadrado
+
+154
+00:10:40,295 --> 00:10:45,439
+perfecto, x n medios
+menos uno sobre x n, al cuadrado.
+
+155
+00:10:45,489 --> 00:10:48,420
+Luego es mayor o igual que dos.
+
+156
+00:10:49,570 --> 00:10:50,030
+Tres:
+
+157
+00:10:50,080 --> 00:10:54,929
+x n menos x n más
+uno es x n cuadrado menos dos,
+
+158
+00:10:54,979 --> 00:10:59,521
+sobre dos x n, que es mayor o igual que cero.
+
+159
+00:10:59,571 --> 00:11:02,276
+La sucesión es decreciente.
+
+160
+00:11:03,426 --> 00:11:04,010
+Cuatro:
+
+161
+00:11:04,060 --> 00:11:10,897
+decreciente y acotada inferiormente, converge
+en los reales a un L positivo.
+
+162
+00:11:10,947 --> 00:11:15,428
+Pasando al límite
+en la recurrencia, L es L medios
+
+163
+00:11:15,478 --> 00:11:19,324
+más uno sobre L, así que L cuadrado es dos.
+
+164
+00:11:20,474 --> 00:11:20,944
+Cinco:
+
+165
+00:11:20,994 --> 00:11:24,929
+es convergente en los reales, luego de Cauchy,
+
+166
+00:11:24,979 --> 00:11:28,481
+también con la métrica de los racionales.
+
+167
+00:11:28,531 --> 00:11:33,506
+Si convergiera a un racional q, por
+unicidad q sería L y q
+
+168
+00:11:33,556 --> 00:11:37,924
+cuadrado sería dos,
+imposible por el capítulo cero.
+
+169
+00:11:39,074 --> 00:11:43,284
+Cantor construyó los
+reales precisamente con estas
+
+170
+00:11:43,334 --> 00:11:47,117
+sucesiones, que llamaba series fundamentales.
+
+171
+00:11:47,167 --> 00:11:47,884
+Paso uno:
+
+172
+00:11:47,934 --> 00:11:53,251
+sea S el conjunto de sucesiones de
+Cauchy de racionales, con la
+
+173
+00:11:53,301 --> 00:11:58,533
+relación a n equivalente
+a b n si a n menos b n tiende a cero.
+
+174
+00:11:58,583 --> 00:12:00,237
+Es una equivalencia;
+
+175
+00:12:00,287 --> 00:12:04,156
+la transitividad es la desigualdad triangular.
+
+176
+00:12:05,306 --> 00:12:06,083
+Paso dos:
+
+177
+00:12:06,133 --> 00:12:08,749
+se define R como el cociente.
+
+178
+00:12:08,799 --> 00:12:14,816
+Cada racional se identifica con la clase
+de la sucesión constante.
+
+179
+00:12:15,966 --> 00:12:16,813
+Paso tres:
+
+180
+00:12:16,863 --> 00:12:20,941
+suma y producto término a término, comprobando
+
+181
+00:12:20,991 --> 00:12:24,351
+que no dependen de los representantes.
+
+182
+00:12:24,401 --> 00:12:25,428
+Paso cuatro:
+
+183
+00:12:25,478 --> 00:12:30,183
+con esto, R es un cuerpo
+ordenado, los racionales son
+
+184
+00:12:30,233 --> 00:12:33,952
+densos y toda sucesión de Cauchy converge.
+
+185
+00:12:35,102 --> 00:12:39,822
+La clase de la sucesión
+del ejemplo anterior es raíz de dos:
+
+186
+00:12:39,872 --> 00:12:44,593
+el hueco se rellena con
+la propia sucesión que lo detectaba.
+
+187
+00:12:44,643 --> 00:12:47,455
+Aquí solo esbozamos la construcción;
+
+188
+00:12:47,505 --> 00:12:51,112
+la verificación completa es larga y rutinaria.
+
+189
+00:12:51,162 --> 00:12:56,916
+La misma idea aplicada a cualquier espacio
+métrico produce su completado.
+
+190
+00:12:58,066 --> 00:13:02,920
+f de X en Y, entre espacios métricos, es
+continua en a si para todo
+
+191
+00:13:02,970 --> 00:13:07,970
+épsilon existe delta tal que la imagen de
+la bola de radio delta en a
+
+192
+00:13:08,020 --> 00:13:11,556
+cae dentro de la
+bola de radio épsilon en f de a.
+
+193
+00:13:12,706 --> 00:13:14,265
+La ida es directa.
+
+194
+00:13:14,315 --> 00:13:18,018
+La vuelta, por contrarrecíproco, usando la
+
+195
+00:13:18,068 --> 00:13:22,040
+negación de la continuidad del capítulo cero.
+
+196
+00:13:23,190 --> 00:13:23,926
+Paso uno:
+
+197
+00:13:23,976 --> 00:13:29,518
+si f no es continua en a,
+existe épsilon tal que para todo delta
+
+198
+00:13:29,568 --> 00:13:34,236
+hay un x a distancia
+menor que delta con imagen lejos.
+
+199
+00:13:35,386 --> 00:13:36,234
+Paso dos:
+
+200
+00:13:36,284 --> 00:13:41,520
+particularizamos delta
+en uno sobre n y elegimos x n.
+
+201
+00:13:42,670 --> 00:13:43,524
+Paso tres:
+
+202
+00:13:43,574 --> 00:13:49,126
+x n tiende a a, pero f de
+x n no tiende a f de a, porque todos
+
+203
+00:13:49,176 --> 00:13:53,916
+sus términos están
+fuera de la bola de radio épsilon.
+
+204
+00:13:55,066 --> 00:13:58,498
+Una función que usaremos al final del curso:
+
+205
+00:13:58,548 --> 00:14:00,792
+la distancia a un conjunto A.
+
+206
+00:14:00,842 --> 00:14:05,144
+Cumple que la diferencia
+de valores está acotada por la
+
+207
+00:14:05,194 --> 00:14:08,943
+distancia entre los puntos, así
+que es continua.
+
+208
+00:14:08,993 --> 00:14:13,532
+Con ella demostraremos
+que todo espacio métrico es normal.
+
+209
+00:14:14,682 --> 00:14:20,797
+Una sucesión de funciones converge
+puntualmente si converge en cada punto, y
+
+210
+00:14:20,847 --> 00:14:25,745
+uniformemente si el supremo de las
+diferencias tiende a cero:
+
+211
+00:14:25,795 --> 00:14:28,908
+el mismo N sirve para todos los puntos.
+
+212
+00:14:30,058 --> 00:14:30,657
+Ejemplo:
+
+213
+00:14:30,707 --> 00:14:36,176
+x a la n en el intervalo cero
+uno converge puntualmente a la función
+
+214
+00:14:36,226 --> 00:14:40,964
+que vale cero para x menor que uno,
+y uno en x igual a uno.
+
+215
+00:14:41,014 --> 00:14:45,752
+El límite es discontinuo,
+y la convergencia no es uniforme:
+
+216
+00:14:45,802 --> 00:14:50,784
+el supremo de x a la n en
+cero uno abierto es uno para todo n.
+
+217
+00:14:51,934 --> 00:14:52,681
+Teorema:
+
+218
+00:14:52,731 --> 00:15:00,153
+si f n son continuas y convergen
+uniformemente a f, entonces f es continua.
+
+219
+00:15:00,203 --> 00:15:03,640
+Es el argumento de épsilon tercios.
+
+220
+00:15:04,790 --> 00:15:05,586
+Paso uno:
+
+221
+00:15:05,636 --> 00:15:09,816
+por convergencia uniforme, hay un N con f N a
+
+222
+00:15:09,866 --> 00:15:13,952
+menos de épsilon tercios de f en todo punto.
+
+223
+00:15:15,102 --> 00:15:15,843
+Paso dos:
+
+224
+00:15:15,893 --> 00:15:20,239
+f N es continua en
+a, así que hay delta con f N de
+
+225
+00:15:20,289 --> 00:15:23,844
+x a menos de épsilon tercios de f N de a.
+
+226
+00:15:24,994 --> 00:15:25,870
+Paso tres:
+
+227
+00:15:25,920 --> 00:15:32,071
+si x está a menos de delta
+de a, la desigualdad triangular parte la
+
+228
+00:15:32,121 --> 00:15:37,810
+diferencia en tres trozos,
+cada uno menor que épsilon tercios.
+
+229
+00:15:37,860 --> 00:15:38,366
+Total:
+
+230
+00:15:38,416 --> 00:15:40,032
+menor que épsilon.
+
+231
+00:15:41,182 --> 00:15:43,157
+La clave es el paso uno:
+
+232
+00:15:43,207 --> 00:15:45,688
+usamos el mismo N en x y en a.
+
+233
+00:15:45,738 --> 00:15:50,159
+Con convergencia solo puntual, N
+dependería de x y el
+
+234
+00:15:50,209 --> 00:15:54,884
+argumento se rompería, como muestra
+el ejemplo x a la n.
+
+235
+00:15:56,034 --> 00:15:58,101
+Criterio M de Weierstrass:
+
+236
+00:15:58,151 --> 00:16:02,499
+si cada g k está acotada por M k y
+la serie de los M k
+
+237
+00:16:02,549 --> 00:16:06,816
+converge, la serie
+de las g k converge uniformemente.
+
+238
+00:16:06,866 --> 00:16:10,969
+La cola de la serie está acotada
+por la cola de los
+
+239
+00:16:11,019 --> 00:16:14,308
+M k, que no depende de x y tiende a cero.
+
+240
+00:16:15,458 --> 00:16:21,488
+La función de Weierstrass,
+presentada el dieciocho de julio de 1872:
+
+241
+00:16:21,538 --> 00:16:26,406
+W de x es la suma de
+a a la n por coseno de b a la n pi
+
+242
+00:16:26,456 --> 00:16:30,251
+x, con a entre cero y uno y b entero impar.
+
+243
+00:16:30,301 --> 00:16:33,112
+Es continua en todos los reales;
+
+244
+00:16:33,162 --> 00:16:39,192
+y bajo la condición de Weierstrass, no es
+derivable en ningún punto.
+
+245
+00:16:40,342 --> 00:16:42,275
+Prueba de la continuidad:
+
+246
+00:16:42,325 --> 00:16:46,480
+cada término es continuo y está
+acotado por a a la n;
+
+247
+00:16:46,530 --> 00:16:49,733
+la serie geométrica de a a la n converge;
+
+248
+00:16:49,783 --> 00:16:53,700
+por el criterio M
+la serie converge uniformemente;
+
+249
+00:16:53,750 --> 00:16:57,508
+y por el teorema
+anterior el límite es continuo.
+
+250
+00:16:58,658 --> 00:17:04,136
+Aquí ve dos sumas parciales con a igual a
+un medio y b igual a tres.
+
+251
+00:17:04,186 --> 00:17:10,640
+Cada término añade oscilaciones tres veces más
+rápidas y dos veces más pequeñas.
+
+252
+00:17:10,690 --> 00:17:16,168
+En el límite, la curva es continua pero
+tiene picos en todas partes.
+
+253
+00:17:17,318 --> 00:17:19,184
+Lo que no demostramos:
+
+254
+00:17:19,234 --> 00:17:25,891
+la no derivabilidad requiere un análisis fino
+de los cocientes incrementales.
+
+255
+00:17:25,941 --> 00:17:29,287
+Weierstrass la probó bajo su condición;
+
+256
+00:17:29,337 --> 00:17:36,516
+Hardy, en 1916, la extendió a a por
+b mayor o igual que uno, que cubre este dibujo.
+
+257
+00:17:36,566 --> 00:17:39,913
+El mensaje histórico es epistemológico:
+
+258
+00:17:39,963 --> 00:17:47,142
+continuo no implica liso, y la intuición
+geométrica deja de ser criterio de verdad.
+
+259
+00:17:47,192 --> 00:17:50,800
+Por eso hacen falta definiciones precisas.
+
+260
+00:17:51,950 --> 00:17:54,929
+Prácticas propuestas del capítulo.
+
+261
+00:17:54,979 --> 00:17:55,285
+Uno:
+
+262
+00:17:55,335 --> 00:18:01,165
+en un espacio métrico discreto, todo
+subconjunto es abierto, y una
+
+263
+00:18:01,215 --> 00:18:06,065
+sucesión converge si
+y solo si es finalmente constante.
+
+264
+00:18:06,115 --> 00:18:06,421
+Dos:
+
+265
+00:18:06,471 --> 00:18:12,033
+la función valor absoluto
+de x menos y, sobre uno más ese valor
+
+266
+00:18:12,083 --> 00:18:17,824
+absoluto, es una métrica
+acotada por uno, equivalente a la usual.
+
+267
+00:18:18,974 --> 00:18:19,351
+Tres:
+
+268
+00:18:19,401 --> 00:18:24,646
+en las funciones continuas
+de cero uno, x a la n tiende a cero
+
+269
+00:18:24,696 --> 00:18:28,830
+con la métrica integral, pero
+no con la uniforme;
+
+270
+00:18:28,880 --> 00:18:32,587
+luego esas dos métricas no son equivalentes.
+
+271
+00:18:32,637 --> 00:18:33,185
+Cuatro:
+
+272
+00:18:33,235 --> 00:18:37,455
+el intervalo abierto cero uno no
+es completo, pero
+
+273
+00:18:37,505 --> 00:18:41,042
+es homeomorfo a los reales, que sí lo son.
+
+274
+00:18:41,092 --> 00:18:46,080
+¿Qué dice esto de la completitud
+como propiedad topológica?
+
+275
+00:18:46,130 --> 00:18:49,752
+Las pistas están en el apéndice de la guía.
+
+276
+00:18:50,902 --> 00:18:51,580
+Resumen.
+
+277
+00:18:51,630 --> 00:18:56,130
+Una métrica tiene
+tres axiomas, y d uno, d dos y d
+
+278
+00:18:56,180 --> 00:19:00,043
+infinito definen la misma topología en R n.
+
+279
+00:19:00,093 --> 00:19:06,321
+Los abiertos métricos cumplen
+los tres axiomas A uno, A dos y A tres:
+
+280
+00:19:06,371 --> 00:19:12,236
+el vacío y el total, uniones
+arbitrarias, intersecciones finitas.
+
+281
+00:19:13,386 --> 00:19:16,681
+Los racionales no son completos, y Cantor
+
+282
+00:19:16,731 --> 00:19:20,270
+construyó los reales rellenando esos huecos.
+
+283
+00:19:20,320 --> 00:19:27,531
+La continuidad épsilon delta equivale
+a la secuencial, el límite uniforme de continuas es
+
+284
+00:19:27,581 --> 00:19:33,650
+continuo, y la función de Weierstrass
+muestra que continuo no implica liso.
+
+285
+00:19:33,700 --> 00:19:34,792
+Próximo video:
+
+286
+00:19:34,842 --> 00:19:38,789
+espacios topológicos, bases y
+entornos, donde las
+
+287
+00:19:38,839 --> 00:19:43,276
+propiedades A uno a
+A tres se convierten en definición.

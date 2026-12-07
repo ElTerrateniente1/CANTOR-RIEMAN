@@ -1,0 +1,2254 @@
+1
+00:00:00,350 --> 00:00:01,473
+Capítulo once:
+
+2
+00:00:01,523 --> 00:00:03,317
+axiomas de separación.
+
+3
+00:00:03,367 --> 00:00:09,770
+El cuarto axioma de entornos de Hausdorff, de
+mil novecientos catorce, decía:
+
+4
+00:00:09,820 --> 00:00:13,961
+si x es distinto de
+y, existen entornos disjuntos.
+
+5
+00:00:14,011 --> 00:00:18,403
+Formaba parte de su definición de
+espacio topológico.
+
+6
+00:00:18,453 --> 00:00:22,928
+La topología posterior lo separó
+de la definición y lo
+
+7
+00:00:22,978 --> 00:00:27,035
+convirtió en el primero de una
+escala de axiomas.
+
+8
+00:00:27,085 --> 00:00:31,896
+Varios hechos anteriores dependían,
+sin decirlo, de ellos:
+
+9
+00:00:31,946 --> 00:00:36,254
+la unicidad del límite, o que una
+biyección continua
+
+10
+00:00:36,304 --> 00:00:40,109
+del segmento en el cuadrado sea homeomorfismo.
+
+11
+00:00:40,159 --> 00:00:45,892
+Este capítulo es la base teórica del
+taller de axiomas de separación.
+
+12
+00:00:47,042 --> 00:00:47,715
+El plan.
+
+13
+00:00:47,765 --> 00:00:54,948
+Definiciones y dibujos de los axiomas, y el
+convenio del taller, que es crucial.
+
+14
+00:00:54,998 --> 00:01:01,277
+Luego T cero y T uno, los espacios de
+Hausdorff, los regulares, qué se
+
+15
+00:01:01,327 --> 00:01:07,244
+pierde sin T uno, y la clasificación
+completa en espacios finitos.
+
+16
+00:01:08,394 --> 00:01:11,041
+Después, los espacios normales:
+
+17
+00:01:11,091 --> 00:01:18,087
+métricos, compactos de Hausdorff,
+regulares de Lindelöf y la recta de Sorgenfrey;
+
+18
+00:01:18,137 --> 00:01:23,741
+y el plano de Sorgenfrey,
+que no es normal, con el lema de Jones.
+
+19
+00:01:23,791 --> 00:01:28,700
+Finalmente, el lema de
+Urysohn completo, la jerarquía, el
+
+20
+00:01:28,750 --> 00:01:33,136
+teorema de Tietze,
+la metrización y la tabla final.
+
+21
+00:01:34,286 --> 00:01:38,733
+Un espacio es T cero
+si para cada par de puntos distintos
+
+22
+00:01:38,783 --> 00:01:42,442
+hay un abierto que contiene a
+uno y no al otro.
+
+23
+00:01:42,492 --> 00:01:47,018
+Es T uno si para cada
+par x, y hay un abierto que contiene
+
+24
+00:01:47,068 --> 00:01:50,726
+a x y no a y, y
+otro que contiene a y y no a x.
+
+25
+00:01:50,776 --> 00:01:54,434
+Es T dos, o de Hausdorff, si
+cada par de puntos
+
+26
+00:01:54,484 --> 00:01:58,616
+distintos tiene abiertos
+disjuntos que los contienen.
+
+27
+00:01:59,766 --> 00:02:00,417
+Regular:
+
+28
+00:02:00,467 --> 00:02:04,182
+para cada cerrado F y cada x fuera de F hay
+
+29
+00:02:04,232 --> 00:02:07,947
+abiertos disjuntos que contienen a x y a F.
+
+30
+00:02:07,997 --> 00:02:08,560
+T tres:
+
+31
+00:02:08,610 --> 00:02:09,961
+regular y T uno.
+
+32
+00:02:10,011 --> 00:02:11,888
+Completamente regular:
+
+33
+00:02:11,938 --> 00:02:18,630
+hay una función continua al intervalo cero
+uno que vale cero en x y uno en F;
+
+34
+00:02:18,680 --> 00:02:23,096
+T tres y medio, o
+de Tychonoff, si además es T uno.
+
+35
+00:02:24,246 --> 00:02:24,878
+Normal:
+
+36
+00:02:24,928 --> 00:02:31,404
+dos cerrados disjuntos tienen abiertos
+disjuntos que los contienen.
+
+37
+00:02:31,454 --> 00:02:32,475
+Y T cuatro:
+
+38
+00:02:32,525 --> 00:02:33,936
+normal y T uno.
+
+39
+00:02:35,086 --> 00:02:39,627
+En T uno, cada punto
+tiene un abierto que evita al
+
+40
+00:02:39,677 --> 00:02:43,299
+otro, pero los abiertos pueden cortarse.
+
+41
+00:02:43,349 --> 00:02:46,697
+En T dos, los abiertos son disjuntos.
+
+42
+00:02:46,747 --> 00:02:50,645
+En T tres se separa un punto de un cerrado.
+
+43
+00:02:50,695 --> 00:02:53,032
+En T cuatro, dos cerrados.
+
+44
+00:02:54,182 --> 00:02:56,062
+Veremos la jerarquía:
+
+45
+00:02:56,112 --> 00:03:01,209
+T cuatro implica T tres
+y medio, que implica T tres, que
+
+46
+00:03:01,259 --> 00:03:06,080
+implica T dos, que
+implica T uno, que implica T cero.
+
+47
+00:03:06,130 --> 00:03:08,561
+Ninguna flecha se invierte.
+
+48
+00:03:08,611 --> 00:03:12,973
+Y, muy importante, sin T uno la
+escala se rompe:
+
+49
+00:03:13,023 --> 00:03:17,936
+normal no implica regular, y
+regular no implica T uno.
+
+50
+00:03:19,086 --> 00:03:19,686
+Cuidado:
+
+51
+00:03:19,736 --> 00:03:23,668
+los libros no coinciden, y la
+respuesta a algunas
+
+52
+00:03:23,718 --> 00:03:27,082
+preguntas del taller depende del convenio.
+
+53
+00:03:27,132 --> 00:03:31,470
+En el convenio de esta guía y del
+taller, que es el de
+
+54
+00:03:31,520 --> 00:03:36,021
+Lipschutz y Willard,
+regular y normal no incluyen T uno;
+
+55
+00:03:36,071 --> 00:03:40,897
+T tres es regular más T
+uno, y T cuatro es normal más T uno.
+
+56
+00:03:40,947 --> 00:03:46,017
+El taller pregunta por separado si
+normal implica regular, si T
+
+57
+00:03:46,067 --> 00:03:50,081
+cuatro implica T tres,
+y si regular implica T uno:
+
+58
+00:03:50,131 --> 00:03:54,388
+esas preguntas solo
+tienen interés con este convenio.
+
+59
+00:03:55,538 --> 00:03:59,377
+En el convenio de Munkres, regular y normal ya
+
+60
+00:03:59,427 --> 00:04:02,590
+incluyen que los puntos sean cerrados;
+
+61
+00:04:02,640 --> 00:04:08,508
+con él, regular implica T uno
+y normal implica regular son verdaderas.
+
+62
+00:04:09,658 --> 00:04:13,647
+Steen y Seebach
+llaman T tres a separar punto y
+
+63
+00:04:13,697 --> 00:04:17,857
+cerrado sin T uno, y regular a
+T tres más T cero.
+
+64
+00:04:17,907 --> 00:04:22,240
+Con él, regular implica T uno
+también es verdadera.
+
+65
+00:04:23,390 --> 00:04:24,108
+Moraleja:
+
+66
+00:04:24,158 --> 00:04:30,683
+al consultar otra fuente, compruebe
+su convenio antes de comparar enunciados.
+
+67
+00:04:30,733 --> 00:04:34,696
+En este video y
+en el taller usamos el primero.
+
+68
+00:04:35,846 --> 00:04:37,033
+Proposición:
+
+69
+00:04:37,083 --> 00:04:38,786
+son equivalentes:
+
+70
+00:04:38,836 --> 00:04:40,230
+a, X es T uno;
+
+71
+00:04:40,280 --> 00:04:43,323
+b, todo unipuntual es cerrado;
+
+72
+00:04:43,373 --> 00:04:46,003
+c, todo finito es cerrado;
+
+73
+00:04:46,053 --> 00:04:50,540
+d, la topología es más fina que la cofinita.
+
+74
+00:04:51,690 --> 00:04:52,680
+a implica b:
+
+75
+00:04:52,730 --> 00:04:59,181
+para cada y distinto de x hay
+un abierto U sub y que contiene a y y no a x;
+
+76
+00:04:59,231 --> 00:05:04,035
+el complemento de x es la unión de
+los U sub y, abierto.
+
+77
+00:05:04,085 --> 00:05:05,075
+b implica c:
+
+78
+00:05:05,125 --> 00:05:08,196
+un finito es unión finita de puntos.
+
+79
+00:05:09,346 --> 00:05:10,355
+c implica d:
+
+80
+00:05:10,405 --> 00:05:16,441
+los abiertos cofinitos son
+complementos de finitos, que son cerrados.
+
+81
+00:05:16,491 --> 00:05:17,500
+d implica a:
+
+82
+00:05:17,550 --> 00:05:22,704
+X menos y es un abierto cofinito que
+contiene a x y no a y.
+
+83
+00:05:23,854 --> 00:05:24,588
+Ejemplos.
+
+84
+00:05:24,638 --> 00:05:28,682
+Un indiscreto de
+dos o más puntos no es T cero.
+
+85
+00:05:28,732 --> 00:05:34,518
+El espacio de Sierpiński es
+T cero, porque el abierto uno distingue
+
+86
+00:05:34,568 --> 00:05:39,309
+los puntos, pero no
+es T uno, porque uno no es cerrado.
+
+87
+00:05:39,359 --> 00:05:44,100
+Y la cofinita es la
+menos fina de las topologías T uno.
+
+88
+00:05:45,250 --> 00:05:48,302
+Consecuencia clave para el taller:
+
+89
+00:05:48,352 --> 00:05:51,769
+todo espacio T uno finito es discreto.
+
+90
+00:05:51,819 --> 00:05:57,973
+Todo subconjunto es finito,
+luego cerrado, y su complemento también:
+
+91
+00:05:58,023 --> 00:06:00,528
+todo subconjunto es abierto.
+
+92
+00:06:01,678 --> 00:06:03,097
+Ejemplo histórico:
+
+93
+00:06:03,147 --> 00:06:07,995
+el axioma D de Hausdorff
+es literalmente la condición T dos.
+
+94
+00:06:08,045 --> 00:06:11,586
+Por eso Hausdorff obtenía la unicidad de los
+
+95
+00:06:11,636 --> 00:06:15,096
+límites dentro de su definición de espacio.
+
+96
+00:06:16,246 --> 00:06:17,229
+Proposición.
+
+97
+00:06:17,279 --> 00:06:23,081
+a, X es de Hausdorff si y solo
+si la diagonal es cerrada en X por X.
+
+98
+00:06:23,131 --> 00:06:28,158
+b, en un Hausdorff toda
+sucesión tiene a lo sumo un límite.
+
+99
+00:06:28,208 --> 00:06:32,806
+c, subespacios y productos de
+Hausdorff son Hausdorff.
+
+100
+00:06:32,856 --> 00:06:36,506
+d, si f y g son continuas con valores en un
+
+101
+00:06:36,556 --> 00:06:40,809
+Hausdorff, el conjunto donde
+coinciden es cerrado;
+
+102
+00:06:40,859 --> 00:06:44,768
+si coinciden en un denso, coinciden en todo X.
+
+103
+00:06:45,918 --> 00:06:46,050
+a:
+
+104
+00:06:46,100 --> 00:06:51,319
+un punto x, y fuera de
+la diagonal tiene un básico U por V
+
+105
+00:06:51,369 --> 00:06:56,497
+disjunto de la diagonal si y solo
+si U y V son disjuntos.
+
+106
+00:06:56,547 --> 00:06:56,679
+b:
+
+107
+00:06:56,729 --> 00:07:01,131
+si x sub n tiende
+a x y a y distintos, y U, V los
+
+108
+00:07:01,181 --> 00:07:05,764
+separan, casi todos los términos
+estarían en ambos.
+
+109
+00:07:06,914 --> 00:07:07,036
+c:
+
+110
+00:07:07,086 --> 00:07:10,210
+en un subespacio se intersecan U y V;
+
+111
+00:07:10,260 --> 00:07:15,785
+en un producto, si x e y
+difieren en la coordenada i, se usan las
+
+112
+00:07:15,835 --> 00:07:20,332
+preimágenes de abiertos
+que separan esas coordenadas.
+
+113
+00:07:20,382 --> 00:07:20,503
+d:
+
+114
+00:07:20,553 --> 00:07:27,452
+el conjunto donde f y g coinciden
+es la preimagen de la diagonal por el par f, g;
+
+115
+00:07:27,502 --> 00:07:31,312
+y un cerrado que contiene a un denso es todo.
+
+116
+00:07:32,462 --> 00:07:33,296
+Ejemplo a:
+
+117
+00:07:33,346 --> 00:07:37,538
+un conjunto infinito
+con la cofinita es T uno, y
+
+118
+00:07:37,588 --> 00:07:41,161
+dos abiertos no vacíos siempre se cortan:
+
+119
+00:07:41,211 --> 00:07:42,222
+no es T dos.
+
+120
+00:07:42,272 --> 00:07:48,408
+En ella, una sucesión de puntos distintos
+converge a todos los puntos.
+
+121
+00:07:49,558 --> 00:07:50,391
+Ejemplo b:
+
+122
+00:07:50,441 --> 00:07:52,686
+la recta con dos orígenes.
+
+123
+00:07:52,736 --> 00:07:57,807
+Los puntos son cerrados, porque cada
+clase tiene preimagen
+
+124
+00:07:57,857 --> 00:08:01,780
+cerrada, pero los dos orígenes no se separan.
+
+125
+00:08:01,830 --> 00:08:06,194
+Es localmente homeomorfa a R y
+no es de Hausdorff:
+
+126
+00:08:06,244 --> 00:08:11,580
+por eso la definición de
+variedad exige T dos explícitamente.
+
+127
+00:08:12,730 --> 00:08:13,898
+Y la historia:
+
+128
+00:08:13,948 --> 00:08:19,291
+la unicidad del límite de
+Cauchy y Weierstrass necesita T dos.
+
+129
+00:08:19,341 --> 00:08:24,424
+En la cofinita, sin T
+dos, los límites dejan de ser únicos.
+
+130
+00:08:25,574 --> 00:08:26,485
+Proposición:
+
+131
+00:08:26,535 --> 00:08:32,173
+X es regular si y solo si para
+todo x y todo abierto U que contiene a x
+
+132
+00:08:32,223 --> 00:08:36,900
+hay un abierto V con x
+en V y la clausura de V dentro de U.
+
+133
+00:08:38,050 --> 00:08:39,489
+Hacia la derecha:
+
+134
+00:08:39,539 --> 00:08:45,008
+se separa x del cerrado
+X menos U con abiertos disjuntos V y W.
+
+135
+00:08:45,058 --> 00:08:49,564
+V está en el complemento de W,
+que es cerrado, luego
+
+136
+00:08:49,614 --> 00:08:53,506
+la clausura de V también, y está dentro de U.
+
+137
+00:08:53,556 --> 00:08:55,170
+Hacia la izquierda:
+
+138
+00:08:55,220 --> 00:09:00,339
+dado x fuera de F, se
+aplica a U igual al complemento de F;
+
+139
+00:09:00,389 --> 00:09:04,456
+V y el complemento
+de la clausura de V separan.
+
+140
+00:09:05,606 --> 00:09:06,590
+Proposición:
+
+141
+00:09:06,640 --> 00:09:12,017
+los subespacios y los productos de dos
+regulares son regulares.
+
+142
+00:09:12,067 --> 00:09:17,185
+En un subespacio, si x
+no está en F igual a la clausura de F
+
+143
+00:09:17,235 --> 00:09:21,406
+intersecada con Y, x no está en
+la clausura de F;
+
+144
+00:09:21,456 --> 00:09:23,990
+se separa en X y se interseca.
+
+145
+00:09:24,040 --> 00:09:28,900
+En el producto, se usan
+las clausuras de los rectángulos.
+
+146
+00:09:30,050 --> 00:09:31,180
+Proposición.
+
+147
+00:09:31,230 --> 00:09:38,457
+a, un indiscreto es regular y
+normal, y con dos o más puntos no es T cero.
+
+148
+00:09:38,507 --> 00:09:43,768
+b, todo regular y T
+cero es T dos, y por tanto T tres.
+
+149
+00:09:44,918 --> 00:09:45,954
+Prueba de a.
+
+150
+00:09:46,004 --> 00:09:50,206
+En el indiscreto
+los cerrados son el vacío y X.
+
+151
+00:09:50,256 --> 00:09:54,821
+Si x no está en F, F es vacío, y
+X y vacío separan.
+
+152
+00:09:54,871 --> 00:09:56,902
+Dos cerrados disjuntos:
+
+153
+00:09:56,952 --> 00:09:58,078
+uno es vacío;
+
+154
+00:09:58,128 --> 00:09:59,616
+se separan igual.
+
+155
+00:09:59,666 --> 00:10:03,688
+Y si x es distinto de y, el único abierto que
+
+156
+00:10:03,738 --> 00:10:07,488
+contiene a uno es X, que contiene a ambos:
+
+157
+00:10:07,538 --> 00:10:08,664
+no es T cero.
+
+158
+00:10:09,814 --> 00:10:10,811
+Prueba de b.
+
+159
+00:10:10,861 --> 00:10:12,643
+Sean x distinto de y.
+
+160
+00:10:12,693 --> 00:10:17,966
+Por T cero, hay un abierto
+U que contiene a uno y no al otro;
+
+161
+00:10:18,016 --> 00:10:20,060
+digamos x en U, y fuera.
+
+162
+00:10:20,110 --> 00:10:25,120
+F, el complemento de U, es cerrado,
+contiene a y y no a x.
+
+163
+00:10:25,170 --> 00:10:32,013
+Por regularidad hay abiertos disjuntos V con x
+y W que contiene a F, luego a y:
+
+164
+00:10:32,063 --> 00:10:34,020
+x e y quedan separados.
+
+165
+00:10:35,170 --> 00:10:35,909
+Moraleja:
+
+166
+00:10:35,959 --> 00:10:40,117
+en presencia de T cero, regular
+ya fuerza T dos.
+
+167
+00:10:40,167 --> 00:10:44,589
+Por eso un regular
+que no es T uno tiene que fallar
+
+168
+00:10:44,639 --> 00:10:49,060
+incluso T cero, como
+el indiscreto o una partición.
+
+169
+00:10:50,210 --> 00:10:53,598
+c, todo normal y T uno es regular;
+
+170
+00:10:53,648 --> 00:10:57,037
+es decir, T cuatro implica T tres.
+
+171
+00:10:57,087 --> 00:11:00,172
+Si X es T uno, x es un cerrado;
+
+172
+00:11:00,222 --> 00:11:07,756
+dados x fuera de F, se separan
+los cerrados disjuntos x y F por normalidad.
+
+173
+00:11:08,906 --> 00:11:11,501
+d, el espacio de Sierpiński:
+
+174
+00:11:11,551 --> 00:11:14,902
+X cero uno, abiertos vacío, uno y X;
+
+175
+00:11:14,952 --> 00:11:17,263
+cerrados vacío, cero y X.
+
+176
+00:11:17,313 --> 00:11:24,820
+No hay dos cerrados disjuntos no
+vacíos, porque cero solo es disjunto del vacío:
+
+177
+00:11:24,870 --> 00:11:26,804
+es normal vacuamente.
+
+178
+00:11:27,954 --> 00:11:32,708
+Pero uno no está en
+el cerrado cero, y el único abierto
+
+179
+00:11:32,758 --> 00:11:36,638
+que contiene a cero es X, que contiene a uno:
+
+180
+00:11:36,688 --> 00:11:37,861
+no es regular.
+
+181
+00:11:37,911 --> 00:11:42,228
+Así, normal no implica regular
+cuando falta T uno.
+
+182
+00:11:43,378 --> 00:11:46,413
+Resumen de lo que falla sin T uno:
+
+183
+00:11:46,463 --> 00:11:50,223
+normal no implica regular, por Sierpiński;
+
+184
+00:11:50,273 --> 00:11:54,215
+regular no implica T uno, por el indiscreto.
+
+185
+00:11:54,265 --> 00:11:57,209
+Con T uno todo vuelve a su sitio:
+
+186
+00:11:57,259 --> 00:12:00,656
+T cuatro implica T tres implica T dos.
+
+187
+00:12:01,806 --> 00:12:04,845
+Proposición sobre espacios finitos.
+
+188
+00:12:04,895 --> 00:12:10,404
+a, X es T uno si y solo
+si es discreto, y entonces es T cuatro.
+
+189
+00:12:10,454 --> 00:12:15,963
+b, X es regular si y solo
+si todo abierto es cerrado, si y solo
+
+190
+00:12:16,013 --> 00:12:20,552
+si los abiertos minimales forman
+una partición de X.
+
+191
+00:12:21,702 --> 00:12:24,250
+Prueba de b hacia la derecha.
+
+192
+00:12:24,300 --> 00:12:25,056
+Paso uno:
+
+193
+00:12:25,106 --> 00:12:29,804
+por la caracterización, con U
+igual a U sub x, hay un
+
+194
+00:12:29,854 --> 00:12:34,552
+abierto V con x en
+V y su clausura dentro de U sub x.
+
+195
+00:12:34,602 --> 00:12:35,359
+Paso dos:
+
+196
+00:12:35,409 --> 00:12:39,390
+V contiene a U sub x por minimalidad, así que
+
+197
+00:12:39,440 --> 00:12:42,884
+la clausura de U sub x está en U sub x:
+
+198
+00:12:42,934 --> 00:12:44,586
+U sub x es cerrado.
+
+199
+00:12:44,636 --> 00:12:45,482
+Paso tres:
+
+200
+00:12:45,532 --> 00:12:50,588
+todo abierto es unión
+finita de minimales, luego cerrado.
+
+201
+00:12:51,738 --> 00:12:52,807
+Paso cuatro:
+
+202
+00:12:52,857 --> 00:12:56,539
+si y está en U sub x, x está en U sub y;
+
+203
+00:12:56,589 --> 00:13:02,043
+si no, x estaría en el
+complemento de U sub y, abierto, y U
+
+204
+00:13:02,093 --> 00:13:06,334
+sub x estaría dentro de él, contra y en ambos.
+
+205
+00:13:06,384 --> 00:13:07,360
+Paso cinco:
+
+206
+00:13:07,410 --> 00:13:09,972
+entonces U sub x es U sub y:
+
+207
+00:13:10,022 --> 00:13:13,704
+dos minimales coinciden o son disjuntos.
+
+208
+00:13:14,854 --> 00:13:16,541
+Hacia la izquierda:
+
+209
+00:13:16,591 --> 00:13:20,748
+si los minimales son bloques de una partición,
+
+210
+00:13:20,798 --> 00:13:24,680
+todo abierto, unión de bloques, es cerrado.
+
+211
+00:13:24,730 --> 00:13:31,447
+Dados x fuera de un cerrado F, F es unión de
+bloques que no contienen a x:
+
+212
+00:13:31,497 --> 00:13:33,276
+U sub x y F separan.
+
+213
+00:13:34,426 --> 00:13:38,866
+En X igual a a, b,
+c hay veintinueve topologías.
+
+214
+00:13:38,916 --> 00:13:43,823
+Las regulares son exactamente las
+cinco de partición:
+
+215
+00:13:43,873 --> 00:13:50,184
+la discreta, la indiscreta, y las tres de
+la forma vacío, x, y z, X.
+
+216
+00:13:50,234 --> 00:13:52,615
+Solo la discreta es T uno;
+
+217
+00:13:52,665 --> 00:13:56,544
+las otras cuatro son regulares y no T uno.
+
+218
+00:13:57,694 --> 00:14:00,565
+Clasifiquemos tres topologías.
+
+219
+00:14:00,615 --> 00:14:02,902
+La primera, vacío, a, X:
+
+220
+00:14:02,952 --> 00:14:05,336
+cerrados vacío, b c, y X.
+
+221
+00:14:05,386 --> 00:14:09,231
+No hay dos cerrados disjuntos no vacíos:
+
+222
+00:14:09,281 --> 00:14:10,205
+es normal.
+
+223
+00:14:10,255 --> 00:14:11,568
+No es regular:
+
+224
+00:14:11,618 --> 00:14:17,508
+a no está en b c, y el
+único abierto que contiene a b c es X.
+
+225
+00:14:17,558 --> 00:14:18,968
+Y no es T cero:
+
+226
+00:14:19,018 --> 00:14:21,208
+b y c no se distinguen.
+
+227
+00:14:22,358 --> 00:14:25,135
+La segunda, vacío, a, a b, X:
+
+228
+00:14:25,185 --> 00:14:30,691
+es T cero, porque a se
+distingue con a, y b de c con a b.
+
+229
+00:14:30,741 --> 00:14:31,569
+Cerrados:
+
+230
+00:14:31,619 --> 00:14:33,226
+vacío, c, b c, X;
+
+231
+00:14:33,276 --> 00:14:38,392
+todos los no vacíos
+contienen a c, así que es normal.
+
+232
+00:14:38,442 --> 00:14:39,757
+No es regular:
+
+233
+00:14:39,807 --> 00:14:45,996
+a no está en b c, pero el único abierto
+que contiene a b c es X.
+
+234
+00:14:47,146 --> 00:14:51,370
+La tercera, la partición vacío, a, b c, X:
+
+235
+00:14:51,420 --> 00:14:57,680
+es regular y normal, porque
+los abiertos son también cerrados.
+
+236
+00:14:57,730 --> 00:14:59,003
+No es T cero:
+
+237
+00:14:59,053 --> 00:15:01,344
+b y c no se distinguen.
+
+238
+00:15:02,494 --> 00:15:09,150
+Todo esto se comprobó exhaustivamente
+con el programa verificar talleres de la guía:
+
+239
+00:15:09,200 --> 00:15:13,780
+de las veintinueve, veintiuna son
+normales y no regulares.
+
+240
+00:15:14,930 --> 00:15:21,173
+La topología K en R tiene por
+base los intervalos abiertos y los intervalos
+
+241
+00:15:21,223 --> 00:15:26,207
+abiertos menos K, donde
+K es el conjunto de los uno sobre n.
+
+242
+00:15:26,257 --> 00:15:30,318
+Es de Hausdorff,
+porque es más fina que la usual.
+
+243
+00:15:30,368 --> 00:15:31,912
+Pero no es regular.
+
+244
+00:15:33,062 --> 00:15:33,827
+Paso uno:
+
+245
+00:15:33,877 --> 00:15:38,899
+K es cerrado, porque
+su complemento es unión de básicos.
+
+246
+00:15:38,949 --> 00:15:39,714
+Paso dos:
+
+247
+00:15:39,764 --> 00:15:41,344
+cero no está en K;
+
+248
+00:15:41,394 --> 00:15:47,956
+supongamos abiertos disjuntos
+U que contiene a K y V que contiene a cero.
+
+249
+00:15:49,106 --> 00:15:49,902
+Paso tres:
+
+250
+00:15:49,952 --> 00:15:53,965
+V contiene un básico con cero,
+que contiene a, b
+
+251
+00:15:54,015 --> 00:15:57,097
+menos K, con a negativo y b positivo.
+
+252
+00:15:57,147 --> 00:15:58,113
+Paso cuatro:
+
+253
+00:15:58,163 --> 00:16:01,414
+elegimos n con uno sobre n menor que b.
+
+254
+00:16:01,464 --> 00:16:05,476
+Como uno sobre n
+está en U, hay un intervalo c d
+
+255
+00:16:05,526 --> 00:16:08,608
+alrededor de uno sobre n dentro de U.
+
+256
+00:16:09,758 --> 00:16:10,717
+Paso cinco:
+
+257
+00:16:10,767 --> 00:16:18,240
+la intersección de c d con a b es
+un intervalo abierto que contiene a uno sobre n,
+
+258
+00:16:18,290 --> 00:16:24,111
+y contiene puntos z fuera
+de K, porque K no contiene intervalos.
+
+259
+00:16:24,161 --> 00:16:25,029
+Paso seis:
+
+260
+00:16:25,079 --> 00:16:26,772
+z está en U y en V:
+
+261
+00:16:26,822 --> 00:16:28,056
+contradicción.
+
+262
+00:16:29,206 --> 00:16:30,047
+Proposición:
+
+263
+00:16:30,097 --> 00:16:35,097
+X es normal si y solo si para
+todo cerrado A y todo abierto U que lo
+
+264
+00:16:35,147 --> 00:16:39,627
+contiene hay un abierto
+V con A en V y la clausura de V en U.
+
+265
+00:16:39,677 --> 00:16:45,568
+La prueba es la misma que en el caso regular,
+cambiando el punto por el cerrado.
+
+266
+00:16:46,718 --> 00:16:47,442
+Teorema:
+
+267
+00:16:47,492 --> 00:16:50,830
+tres familias de espacios normales.
+
+268
+00:16:50,880 --> 00:16:53,541
+a, todo métrico es T cuatro.
+
+269
+00:16:53,591 --> 00:16:57,606
+b, todo compacto de Hausdorff es T cuatro.
+
+270
+00:16:57,656 --> 00:17:01,284
+c, todo regular de Lindelöf es normal;
+
+271
+00:17:01,334 --> 00:17:05,640
+en particular todo regular segundo numerable.
+
+272
+00:17:06,790 --> 00:17:07,674
+Prueba de a.
+
+273
+00:17:07,724 --> 00:17:10,009
+Sean A y B cerrados disjuntos.
+
+274
+00:17:10,059 --> 00:17:16,314
+U es el conjunto de puntos más cerca de A que
+de B, y V el de los más cerca de B.
+
+275
+00:17:16,364 --> 00:17:21,918
+Son abiertos, por ser preimágenes por la
+función continua d A menos d B;
+
+276
+00:17:21,968 --> 00:17:22,696
+disjuntos;
+
+277
+00:17:22,746 --> 00:17:26,199
+y A está en U porque la distancia de a a B es
+
+278
+00:17:26,249 --> 00:17:29,468
+positiva, al ser B cerrado y a fuera de B.
+
+279
+00:17:30,618 --> 00:17:31,503
+Prueba de b.
+
+280
+00:17:31,553 --> 00:17:36,025
+Sean A y B cerrados disjuntos de un
+compacto de Hausdorff;
+
+281
+00:17:36,075 --> 00:17:37,116
+son compactos.
+
+282
+00:17:37,166 --> 00:17:43,508
+Para cada a en A hay abiertos disjuntos U sub a
+con a, y V sub a que contiene a B.
+
+283
+00:17:43,558 --> 00:17:45,457
+Finitos U sub a cubren A;
+
+284
+00:17:45,507 --> 00:17:49,120
+la intersección
+de los V correspondientes es un
+
+285
+00:17:49,170 --> 00:17:52,784
+abierto que contiene
+a B, disjunto de la unión.
+
+286
+00:17:53,934 --> 00:17:56,136
+Prueba de c, con un truco.
+
+287
+00:17:56,186 --> 00:18:01,333
+Por regularidad, cada a en A tiene un
+abierto U con clausura
+
+288
+00:18:01,383 --> 00:18:06,702
+disjunta de B, y cada b
+en B uno V con clausura disjunta de A.
+
+289
+00:18:06,752 --> 00:18:09,474
+Por Lindelöf, bastan numerables:
+
+290
+00:18:09,524 --> 00:18:10,340
+U n y V n.
+
+291
+00:18:11,490 --> 00:18:14,032
+El truco de quitar lo anterior:
+
+292
+00:18:14,082 --> 00:18:19,217
+U n prima es U n menos las clausuras
+de V uno hasta V n, y V n
+
+293
+00:18:19,267 --> 00:18:23,565
+prima es V n menos
+las clausuras de U uno hasta U n.
+
+294
+00:18:23,615 --> 00:18:24,652
+Son abiertos.
+
+295
+00:18:24,702 --> 00:18:29,168
+Su unión U prima contiene a A, y V
+prima contiene a B.
+
+296
+00:18:30,318 --> 00:18:37,301
+Finalmente, si x estuviera en U
+j prima y en V k prima con j menor o igual que
+
+297
+00:18:37,351 --> 00:18:42,981
+k, x estaría en U j, pero
+V k prima excluye la clausura de U j.
+
+298
+00:18:43,031 --> 00:18:46,858
+El caso k menor o igual que j es simétrico.
+
+299
+00:18:46,908 --> 00:18:50,104
+Así U prima y V prima son disjuntos.
+
+300
+00:18:51,254 --> 00:18:52,240
+Proposición:
+
+301
+00:18:52,290 --> 00:18:55,088
+la recta de Sorgenfrey es normal.
+
+302
+00:18:55,138 --> 00:18:58,541
+Es T uno, por ser más fina que la usual.
+
+303
+00:18:58,591 --> 00:19:01,130
+Sean A y B cerrados disjuntos.
+
+304
+00:19:01,180 --> 00:19:08,295
+Para cada a en A hay x sub a mayor
+que a con el intervalo a, x sub a disjunto de B;
+
+305
+00:19:08,345 --> 00:19:10,280
+igual para cada b en B.
+
+306
+00:19:11,430 --> 00:19:17,533
+Si un intervalo de A cortara
+a uno de B y, por ejemplo, a fuera menor
+
+307
+00:19:17,583 --> 00:19:22,706
+que b, entonces b estaría en a, x
+sub a, que no corta a B.
+
+308
+00:19:22,756 --> 00:19:23,954
+Contradicción.
+
+309
+00:19:24,004 --> 00:19:27,076
+El caso b menor que a es simétrico.
+
+310
+00:19:27,126 --> 00:19:29,216
+Así U y V son disjuntos.
+
+311
+00:19:30,366 --> 00:19:31,498
+Lema de Jones.
+
+312
+00:19:31,548 --> 00:19:37,832
+Si X es separable y normal, y
+D es cerrado y discreto, entonces dos elevado
+
+313
+00:19:37,882 --> 00:19:43,068
+al cardinal de D es menor o igual que
+dos elevado a alef cero.
+
+314
+00:19:44,218 --> 00:19:44,931
+Paso uno:
+
+315
+00:19:44,981 --> 00:19:46,795
+sea S denso numerable.
+
+316
+00:19:46,845 --> 00:19:52,895
+Todo subconjunto E de D es cerrado en X,
+porque D es discreto y cerrado.
+
+317
+00:19:52,945 --> 00:19:53,657
+Paso dos:
+
+318
+00:19:53,707 --> 00:19:57,894
+por normalidad, hay
+abiertos disjuntos U sub E que
+
+319
+00:19:57,944 --> 00:20:01,960
+contiene a E y V
+sub E que contiene a D menos E.
+
+320
+00:20:02,010 --> 00:20:02,808
+Paso tres:
+
+321
+00:20:02,858 --> 00:20:07,044
+definimos Phi de E
+como U sub E intersecado con S.
+
+322
+00:20:08,194 --> 00:20:09,164
+Paso cuatro:
+
+323
+00:20:09,214 --> 00:20:13,924
+si E es distinto de E
+prima, sea p en E y no en E prima.
+
+324
+00:20:13,974 --> 00:20:19,365
+Entonces p está en U sub
+E y en V sub E prima, abierto no vacío.
+
+325
+00:20:19,415 --> 00:20:20,300
+Paso cinco:
+
+326
+00:20:20,350 --> 00:20:23,445
+ese abierto contiene un punto s de S;
+
+327
+00:20:23,495 --> 00:20:29,906
+como V sub E prima es disjunto
+de U sub E prima, s no está en U sub E prima:
+
+328
+00:20:29,956 --> 00:20:33,476
+s está en Phi de E y no en Phi de E prima.
+
+329
+00:20:34,626 --> 00:20:35,412
+Paso seis:
+
+330
+00:20:35,462 --> 00:20:41,177
+Phi es inyectiva de partes
+de D en partes de S, así que dos a la D es
+
+331
+00:20:41,227 --> 00:20:45,856
+menor o igual que dos
+a la S, que es dos a la alef cero.
+
+332
+00:20:47,006 --> 00:20:47,661
+Teorema.
+
+333
+00:20:47,711 --> 00:20:54,444
+El plano de Sorgenfrey es T tres, de hecho T
+tres y medio, pero no es normal.
+
+334
+00:20:54,494 --> 00:21:01,140
+Es regular por ser producto de
+regulares, y T uno por ser producto de T uno.
+
+335
+00:21:01,190 --> 00:21:08,276
+Es separable, y la antidiagonal L
+es cerrada, discreta y de cardinal el continuo.
+
+336
+00:21:09,426 --> 00:21:13,111
+Si fuera normal, el
+lema de Jones daría dos a la c
+
+337
+00:21:13,161 --> 00:21:16,622
+menor o igual que
+dos a la alef cero, que es c.
+
+338
+00:21:16,672 --> 00:21:21,178
+Pero el teorema de Cantor
+dice que dos a la c es mayor que c.
+
+339
+00:21:21,228 --> 00:21:22,224
+Contradicción.
+
+340
+00:21:23,374 --> 00:21:24,289
+Observación:
+
+341
+00:21:24,339 --> 00:21:29,756
+la prueba no exhibe dos cerrados
+concretos que no se puedan separar:
+
+342
+00:21:29,806 --> 00:21:30,319
+cuenta.
+
+343
+00:21:30,369 --> 00:21:36,912
+Hay demasiados pares de cerrados para tan pocos
+abiertos distintos sobre el denso.
+
+344
+00:21:36,962 --> 00:21:41,576
+Es un argumento de cardinalidad en
+la tradición de Cantor.
+
+345
+00:21:42,726 --> 00:21:43,992
+Lema de Urysohn.
+
+346
+00:21:44,042 --> 00:21:49,336
+Si X es normal y A y B son
+cerrados disjuntos, existe una función
+
+347
+00:21:49,386 --> 00:21:54,516
+continua f de X en cero
+uno con f igual a cero en A y uno en B.
+
+348
+00:21:55,666 --> 00:21:59,412
+Sea D el conjunto de los racionales diádicos k
+
+349
+00:21:59,462 --> 00:22:02,712
+sobre dos a la n del intervalo cero uno.
+
+350
+00:22:02,762 --> 00:22:03,455
+Paso uno:
+
+351
+00:22:03,505 --> 00:22:10,386
+construimos abiertos U sub r, para
+r diádico, con A dentro de U cero, U uno igual al
+
+352
+00:22:10,436 --> 00:22:17,152
+complemento de B, y si p es menor
+que q, la clausura de U sub p dentro de U sub q.
+
+353
+00:22:18,302 --> 00:22:22,792
+U uno es el complemento
+de B, un abierto que contiene a A.
+
+354
+00:22:22,842 --> 00:22:26,940
+Elegimos U cero con
+A dentro, y su clausura dentro de
+
+355
+00:22:26,990 --> 00:22:30,384
+U uno, por la caracterización de normalidad.
+
+356
+00:22:31,534 --> 00:22:36,055
+Supongamos definidos
+los U r para denominador dos a la n.
+
+357
+00:22:36,105 --> 00:22:41,508
+Cada nuevo r, dos k más uno
+sobre dos a la n más uno, está entre dos
+
+358
+00:22:41,558 --> 00:22:46,080
+consecutivos p y q, con la clausura
+de U p dentro de U q.
+
+359
+00:22:46,130 --> 00:22:49,849
+Elegimos U r con
+la clausura de U p dentro de U
+
+360
+00:22:49,899 --> 00:22:52,816
+r y la clausura de U r dentro de U q.
+
+361
+00:22:53,966 --> 00:22:56,419
+La figura muestra la familia:
+
+362
+00:22:56,469 --> 00:23:02,548
+abiertos encajados entre A y
+el complemento de B, como curvas de nivel.
+
+363
+00:23:02,598 --> 00:23:06,692
+f de x será el primer nivel r
+en el que x entra.
+
+364
+00:23:07,842 --> 00:23:08,555
+Paso dos:
+
+365
+00:23:08,605 --> 00:23:13,221
+f de x es el ínfimo
+de los diádicos r con x en U sub r.
+
+366
+00:23:13,271 --> 00:23:15,088
+Vale entre cero y uno;
+
+367
+00:23:15,138 --> 00:23:18,481
+vale cero en A, porque A está en U cero;
+
+368
+00:23:18,531 --> 00:23:24,504
+y uno en B, porque B no corta a ningún U r
+con r menor o igual que uno.
+
+369
+00:23:25,654 --> 00:23:28,279
+Paso tres, dos desigualdades.
+
+370
+00:23:28,329 --> 00:23:28,648
+Uno:
+
+371
+00:23:28,698 --> 00:23:34,460
+si x está en la clausura
+de U r, f de x es menor o igual que r,
+
+372
+00:23:34,510 --> 00:23:38,980
+porque x está en
+todos los U s con s mayor que r.
+
+373
+00:23:39,030 --> 00:23:39,349
+Dos:
+
+374
+00:23:39,399 --> 00:23:45,068
+si x no está en U r, f de x es mayor o
+igual que r, porque los
+
+375
+00:23:45,118 --> 00:23:49,680
+U s con s menor o
+igual que r están dentro de U r.
+
+376
+00:23:50,830 --> 00:23:52,880
+Paso cuatro, continuidad.
+
+377
+00:23:52,930 --> 00:23:57,500
+Sea x cero y un intervalo c d
+alrededor de f de x cero.
+
+378
+00:23:57,550 --> 00:24:01,448
+Elegimos diádicos p y q con c
+menor que p menor
+
+379
+00:24:01,498 --> 00:24:04,808
+que f de x cero menor que q menor que d.
+
+380
+00:24:04,858 --> 00:24:08,420
+Sea W igual a U q menos la clausura de U p.
+
+381
+00:24:09,570 --> 00:24:14,506
+x cero está en U q y
+no en la clausura de U p, por los
+
+382
+00:24:14,556 --> 00:24:18,476
+contrarrecíprocos de las dos desigualdades.
+
+383
+00:24:18,526 --> 00:24:21,892
+Así x cero está en W, que es abierto.
+
+384
+00:24:23,042 --> 00:24:24,301
+Si x está en W:
+
+385
+00:24:24,351 --> 00:24:31,459
+x está en U q, luego en su clausura, y f de x es
+menor o igual que q, menor que d.
+
+386
+00:24:31,509 --> 00:24:36,348
+Y x no está en la clausura de U p,
+luego tampoco en U p,
+
+387
+00:24:36,398 --> 00:24:40,276
+y f de x es mayor o igual que p, mayor que c.
+
+388
+00:24:41,426 --> 00:24:45,441
+En un métrico, la
+función de Urysohn es explícita:
+
+389
+00:24:45,491 --> 00:24:51,051
+f de x es la distancia a A
+sobre la suma de las distancias a A y a B.
+
+390
+00:24:51,101 --> 00:24:52,677
+Y el recíproco vale:
+
+391
+00:24:52,727 --> 00:24:59,181
+si existe tal f, las preimágenes
+de cero a un medio y de un medio a uno separan.
+
+392
+00:24:59,231 --> 00:25:03,896
+Así, el lema de Urysohn caracteriza
+los espacios normales.
+
+393
+00:25:05,046 --> 00:25:05,938
+Corolario:
+
+394
+00:25:05,988 --> 00:25:11,215
+T cuatro implica T tres
+y medio, que implica T tres, que
+
+395
+00:25:11,265 --> 00:25:16,209
+implica T dos, que
+implica T uno, que implica T cero.
+
+396
+00:25:16,259 --> 00:25:19,224
+T cuatro implica T tres y medio:
+
+397
+00:25:19,274 --> 00:25:21,674
+en un T uno, x es cerrado;
+
+398
+00:25:21,724 --> 00:25:24,124
+se aplica Urysohn a x y F.
+
+399
+00:25:25,274 --> 00:25:27,893
+T tres y medio implica T tres:
+
+400
+00:25:27,943 --> 00:25:32,786
+si f de x es cero y
+f vale uno en F, las preimágenes de
+
+401
+00:25:32,836 --> 00:25:36,700
+cero a un medio y de un medio a uno separan.
+
+402
+00:25:36,750 --> 00:25:38,569
+T tres implica T dos:
+
+403
+00:25:38,619 --> 00:25:40,882
+se separa x del cerrado y.
+
+404
+00:25:40,932 --> 00:25:45,508
+Y T dos implica T uno implica T
+cero son inmediatas.
+
+405
+00:25:46,658 --> 00:25:48,555
+Ninguna se invierte.
+
+406
+00:25:48,605 --> 00:25:50,113
+T cero no T uno:
+
+407
+00:25:50,163 --> 00:25:51,184
+Sierpiński.
+
+408
+00:25:51,234 --> 00:25:52,644
+T uno no T dos:
+
+409
+00:25:52,694 --> 00:25:56,539
+la cofinita y la recta con dos orígenes.
+
+410
+00:25:56,589 --> 00:25:58,097
+T dos no T tres:
+
+411
+00:25:58,147 --> 00:25:58,486
+R K.
+
+412
+00:25:58,536 --> 00:26:01,115
+T tres y medio no T cuatro:
+
+413
+00:26:01,165 --> 00:26:03,354
+el plano de Sorgenfrey.
+
+414
+00:26:03,404 --> 00:26:10,656
+Y T tres no T tres y medio existe,
+con ejemplos delicados que no incluimos.
+
+415
+00:26:11,806 --> 00:26:13,375
+Teorema de Tietze.
+
+416
+00:26:13,425 --> 00:26:18,503
+Si X es normal, A es
+cerrado y f de A en menos uno uno es
+
+417
+00:26:18,553 --> 00:26:23,991
+continua, existe F en todo
+X, continua, con F igual a f en A.
+
+418
+00:26:24,041 --> 00:26:27,680
+Lo mismo con R en lugar de menos uno uno.
+
+419
+00:26:28,830 --> 00:26:30,576
+Lema de aproximación.
+
+420
+00:26:30,626 --> 00:26:37,505
+Si g de A en menos r, r es continua, hay h en X
+con valores entre menos r tercios
+
+421
+00:26:37,555 --> 00:26:42,980
+y r tercios, con g menos
+h menor o igual que dos r tercios en A.
+
+422
+00:26:43,030 --> 00:26:47,171
+Se aplica Urysohn
+a los cerrados donde g es menor
+
+423
+00:26:47,221 --> 00:26:50,764
+que menos r tercios y mayor que r tercios.
+
+424
+00:26:51,914 --> 00:26:52,825
+Iteración.
+
+425
+00:26:52,875 --> 00:26:54,844
+Con f y r uno, h uno.
+
+426
+00:26:54,894 --> 00:26:58,592
+Con f menos h uno y dos tercios, h dos.
+
+427
+00:26:58,642 --> 00:27:05,704
+Inductivamente, h n está acotada
+por un tercio de dos tercios a la n menos
+
+428
+00:27:05,754 --> 00:27:12,048
+uno, y f menos la suma de
+los h k es menor que dos tercios a la n.
+
+429
+00:27:13,198 --> 00:27:17,292
+La serie de los h
+k converge uniformemente por el
+
+430
+00:27:17,342 --> 00:27:21,605
+criterio M de Weierstrass, y su
+suma F es continua.
+
+431
+00:27:21,655 --> 00:27:27,948
+Además F está acotada por la serie
+geométrica, que suma uno, y F es f en A.
+
+432
+00:27:29,098 --> 00:27:32,055
+La hipótesis A cerrado es necesaria:
+
+433
+00:27:32,105 --> 00:27:36,899
+seno de uno sobre x en
+el intervalo de cero a uno, abierto
+
+434
+00:27:36,949 --> 00:27:40,992
+en cero, no se extiende
+continuamente a cero uno.
+
+435
+00:27:42,142 --> 00:27:48,098
+Teorema de metrización de Urysohn,
+que enunciamos sin demostración completa:
+
+436
+00:27:48,148 --> 00:27:52,207
+todo espacio T tres
+segundo numerable es metrizable.
+
+437
+00:27:52,257 --> 00:27:52,839
+La idea:
+
+438
+00:27:52,889 --> 00:27:55,842
+es normal por ser regular de Lindelöf;
+
+439
+00:27:55,892 --> 00:28:01,532
+con Urysohn se construye una
+sucesión de funciones que separan puntos de
+
+440
+00:28:01,582 --> 00:28:06,747
+cerrados, y la función que manda x en la
+sucesión de valores es un
+
+441
+00:28:06,797 --> 00:28:12,516
+homeomorfismo sobre un subespacio del cubo
+de Hilbert, que es metrizable.
+
+442
+00:28:13,666 --> 00:28:16,851
+La hipótesis T uno no se puede quitar:
+
+443
+00:28:16,901 --> 00:28:23,833
+un indiscreto de dos puntos es regular y segundo
+numerable, pero no es metrizable.
+
+444
+00:28:23,883 --> 00:28:25,876
+Para segundo numerables:
+
+445
+00:28:25,926 --> 00:28:28,516
+metrizable si y solo si T tres.
+
+446
+00:28:28,566 --> 00:28:33,198
+Y la recta de Sorgenfrey, normal
+pero no metrizable, no
+
+447
+00:28:33,248 --> 00:28:37,796
+contradice el teorema, porque no
+es segundo numerable.
+
+448
+00:28:38,946 --> 00:28:45,322
+En particular, todo compacto de
+Hausdorff segundo numerable es metrizable:
+
+449
+00:28:45,372 --> 00:28:49,924
+el conjunto de Cantor, el toro,
+la esfera de Riemann.
+
+450
+00:28:51,074 --> 00:28:52,369
+La tabla final.
+
+451
+00:28:52,419 --> 00:28:58,285
+El indiscreto y la partición
+son regulares y normales, sin T cero.
+
+452
+00:28:58,335 --> 00:29:02,049
+Sierpiński es T cero y normal, no regular.
+
+453
+00:29:02,099 --> 00:29:08,324
+La cofinita infinita y la recta con dos
+orígenes son T uno y no T dos.
+
+454
+00:29:09,474 --> 00:29:11,951
+R K es Hausdorff y no regular.
+
+455
+00:29:12,001 --> 00:29:16,415
+El plano de Sorgenfrey es T tres
+y medio y no normal.
+
+456
+00:29:16,465 --> 00:29:21,132
+Y la recta de Sorgenfrey,
+los métricos, los compactos de
+
+457
+00:29:21,182 --> 00:29:25,344
+Hausdorff y el conjunto
+de Cantor lo cumplen todo.
+
+458
+00:29:26,494 --> 00:29:33,255
+Justificación de las columnas de regular y
+normal para los T uno que no son T tres:
+
+459
+00:29:33,305 --> 00:29:37,030
+si fueran regulares serían T tres, y si fueran
+
+460
+00:29:37,080 --> 00:29:40,887
+normales serían
+T cuatro, luego T tres y T dos.
+
+461
+00:29:40,937 --> 00:29:42,282
+Y sobre herencia:
+
+462
+00:29:42,332 --> 00:29:48,354
+T cero hasta T tres y medio pasan
+a subespacios y a productos arbitrarios;
+
+463
+00:29:48,404 --> 00:29:52,293
+T cuatro no pasa
+a productos ni a subespacios en
+
+464
+00:29:52,343 --> 00:29:55,740
+general, aunque sí a subespacios cerrados.
+
+465
+00:29:56,890 --> 00:29:58,729
+Prácticas propuestas.
+
+466
+00:29:58,779 --> 00:29:59,088
+Uno:
+
+467
+00:29:59,138 --> 00:30:05,294
+X es T cero si y solo si puntos distintos
+tienen clausuras distintas;
+
+468
+00:30:05,344 --> 00:30:09,071
+halle las topologías T cero en dos puntos.
+
+469
+00:30:09,121 --> 00:30:09,431
+Dos:
+
+470
+00:30:09,481 --> 00:30:15,817
+el conjunto de puntos fijos
+de una continua en un Hausdorff es cerrado.
+
+471
+00:30:15,867 --> 00:30:16,266
+Tres:
+
+472
+00:30:16,316 --> 00:30:19,504
+todo cerrado de un normal es normal.
+
+473
+00:30:20,654 --> 00:30:23,739
+Cuatro, al estilo del taller:
+
+474
+00:30:23,789 --> 00:30:26,226
+clasifique vacío, a, X;
+
+475
+00:30:26,276 --> 00:30:28,064
+vacío, a, a b, X;
+
+476
+00:30:28,114 --> 00:30:31,091
+y vacío, a, b c, X en a b c.
+
+477
+00:30:31,141 --> 00:30:31,740
+Cinco:
+
+478
+00:30:31,790 --> 00:30:39,524
+en un normal, cerrados disjuntos
+tienen entornos de clausuras disjuntas.
+
+479
+00:30:40,674 --> 00:30:41,076
+Seis:
+
+480
+00:30:41,126 --> 00:30:46,046
+la recta de Sorgenfrey
+es de Tychonoff, de dos maneras.
+
+481
+00:30:46,096 --> 00:30:46,589
+Siete:
+
+482
+00:30:46,639 --> 00:30:51,469
+todo localmente compacto
+de Hausdorff es de Tychonoff.
+
+483
+00:30:51,519 --> 00:30:51,921
+Ocho:
+
+484
+00:30:51,971 --> 00:30:55,445
+en R K, uno sobre n no converge a cero.
+
+485
+00:30:55,495 --> 00:30:55,987
+Nueve:
+
+486
+00:30:56,037 --> 00:31:01,048
+los racionales y los
+irracionales de la antidiagonal son
+
+487
+00:31:01,098 --> 00:31:04,934
+cerrados disjuntos del plano de Sorgenfrey.
+
+488
+00:31:04,984 --> 00:31:05,386
+Diez:
+
+489
+00:31:05,436 --> 00:31:07,736
+la versión real de Tietze.
+
+490
+00:31:08,886 --> 00:31:09,556
+Resumen.
+
+491
+00:31:09,606 --> 00:31:15,499
+Los axiomas de separación
+miden qué se puede separar con abiertos:
+
+492
+00:31:15,549 --> 00:31:18,470
+puntos, en T cero, T uno y T dos;
+
+493
+00:31:18,520 --> 00:31:23,783
+un punto y un cerrado, en regular, T
+tres y T tres y medio;
+
+494
+00:31:23,833 --> 00:31:27,114
+o dos cerrados, en normal y T cuatro.
+
+495
+00:31:27,164 --> 00:31:29,726
+Sin T uno la escala se rompe:
+
+496
+00:31:29,776 --> 00:31:33,957
+hay normales no
+regulares y regulares no T uno.
+
+497
+00:31:34,007 --> 00:31:39,540
+En espacios finitos, T uno es discreto
+y regular es partición.
+
+498
+00:31:40,690 --> 00:31:45,712
+El axioma D de Hausdorff
+es T dos y garantiza límites únicos.
+
+499
+00:31:45,762 --> 00:31:52,530
+Los métricos, los compactos de Hausdorff y los
+regulares de Lindelöf son normales.
+
+500
+00:31:52,580 --> 00:31:55,190
+Ninguna implicación se invierte.
+
+501
+00:31:55,240 --> 00:32:00,012
+El lema de Urysohn convierte la
+separación por abiertos en
+
+502
+00:32:00,062 --> 00:32:04,585
+separación por funciones, y da
+Tietze y la metrización.
+
+503
+00:32:04,635 --> 00:32:08,576
+En los próximos cuatro videos
+resolvemos, paso a
+
+504
+00:32:08,626 --> 00:32:12,484
+paso, todos los
+ejercicios de los dos talleres.

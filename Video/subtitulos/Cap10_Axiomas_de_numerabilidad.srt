@@ -1,0 +1,871 @@
+1
+00:00:00,350 --> 00:00:01,440
+Capítulo diez:
+
+2
+00:00:01,490 --> 00:00:03,476
+axiomas de numerabilidad.
+
+3
+00:00:03,526 --> 00:00:09,259
+La demostración de Cantor Bendixson usó un
+hecho aparentemente técnico:
+
+4
+00:00:09,309 --> 00:00:14,960
+los intervalos con extremos
+racionales forman una base numerable de R.
+
+5
+00:00:15,010 --> 00:00:19,358
+Hausdorff, en mil novecientos
+catorce, formuló axiomas
+
+6
+00:00:19,408 --> 00:00:23,022
+de este tipo junto a sus axiomas de entornos.
+
+7
+00:00:23,072 --> 00:00:26,687
+Los estudiamos porque son el puente hacia los
+
+8
+00:00:26,737 --> 00:00:30,108
+axiomas de separación y la metrizabilidad.
+
+9
+00:00:31,258 --> 00:00:31,873
+El plan.
+
+10
+00:00:31,923 --> 00:00:35,363
+Definiciones de primer y segundo axioma de
+
+11
+00:00:35,413 --> 00:00:39,767
+numerabilidad, separabilidad y
+propiedad de Lindelöf;
+
+12
+00:00:39,817 --> 00:00:42,426
+el teorema de la base numerable;
+
+13
+00:00:42,476 --> 00:00:47,080
+y el caso métrico, donde tres de
+ellas son equivalentes.
+
+14
+00:00:48,230 --> 00:00:53,811
+Después, cuándo bastan las
+sucesiones para describir la topología.
+
+15
+00:00:53,861 --> 00:00:58,333
+Y el análisis completo
+de la recta de Sorgenfrey, que
+
+16
+00:00:58,383 --> 00:01:02,087
+no es metrizable, y del plano de Sorgenfrey.
+
+17
+00:01:02,137 --> 00:01:05,244
+Terminamos con una tabla de ejemplos.
+
+18
+00:01:06,394 --> 00:01:10,050
+Un espacio X es
+primero numerable si cada punto
+
+19
+00:01:10,100 --> 00:01:12,967
+tiene una base de entornos numerable.
+
+20
+00:01:13,017 --> 00:01:17,855
+Es segundo numerable si
+la topología tiene una base numerable.
+
+21
+00:01:17,905 --> 00:01:22,822
+Es separable si tiene un
+subconjunto denso a lo sumo numerable.
+
+22
+00:01:22,872 --> 00:01:26,922
+Y es de Lindelöf si
+todo recubrimiento abierto tiene
+
+23
+00:01:26,972 --> 00:01:30,076
+un subrecubrimiento a lo sumo numerable.
+
+24
+00:01:31,226 --> 00:01:32,668
+Ejemplos rápidos.
+
+25
+00:01:32,718 --> 00:01:35,564
+R con la usual cumple los cuatro:
+
+26
+00:01:35,614 --> 00:01:41,006
+los intervalos con extremos racionales
+son una base numerable.
+
+27
+00:01:41,056 --> 00:01:47,589
+Y todo espacio finito, como los del taller,
+cumple los cuatro trivialmente:
+
+28
+00:01:47,639 --> 00:01:50,924
+su topología misma es una base finita.
+
+29
+00:01:52,074 --> 00:01:52,727
+Teorema:
+
+30
+00:01:52,777 --> 00:01:59,137
+si X es segundo numerable, es
+primero numerable, separable y de Lindelöf.
+
+31
+00:01:59,187 --> 00:02:01,859
+Sea B sub n una base numerable.
+
+32
+00:02:01,909 --> 00:02:02,650
+Paso uno:
+
+33
+00:02:02,700 --> 00:02:09,060
+los B sub n que contienen a x
+forman una base de entornos numerable de x.
+
+34
+00:02:10,210 --> 00:02:11,013
+Paso dos:
+
+35
+00:02:11,063 --> 00:02:15,844
+elegimos un punto
+d sub n en cada B sub n no vacío.
+
+36
+00:02:15,894 --> 00:02:16,791
+Paso tres:
+
+37
+00:02:16,841 --> 00:02:23,517
+todo abierto no vacío contiene algún B sub
+n no vacío, luego corta a D:
+
+38
+00:02:23,567 --> 00:02:25,696
+D es denso y numerable.
+
+39
+00:02:26,846 --> 00:02:27,880
+Paso cuatro:
+
+40
+00:02:27,930 --> 00:02:34,925
+dado un recubrimiento U, sea J el conjunto de
+índices n tales que B sub n está
+
+41
+00:02:34,975 --> 00:02:41,066
+dentro de algún elemento del
+recubrimiento, y elegimos uno, U sub n.
+
+42
+00:02:41,116 --> 00:02:42,060
+Paso cinco:
+
+43
+00:02:42,110 --> 00:02:43,956
+los U sub n cubren X:
+
+44
+00:02:44,006 --> 00:02:51,272
+si x está en U, hay un B sub n con
+x dentro, contenido en U, así que n está en J.
+
+45
+00:02:52,422 --> 00:02:53,067
+Teorema:
+
+46
+00:02:53,117 --> 00:02:59,844
+todo espacio métrico es primero
+numerable, con las bolas de radio uno sobre n.
+
+47
+00:02:59,894 --> 00:03:02,885
+Y para un métrico son equivalentes:
+
+48
+00:03:02,935 --> 00:03:06,360
+segundo numerable, separable y Lindelöf.
+
+49
+00:03:07,510 --> 00:03:10,303
+Separable implica segundo numerable:
+
+50
+00:03:10,353 --> 00:03:14,014
+si D es denso numerable, las
+bolas de centro en
+
+51
+00:03:14,064 --> 00:03:17,014
+D y radio uno sobre n forman una base.
+
+52
+00:03:17,064 --> 00:03:21,910
+Si la bola de x y radio
+r está en U, tomamos dos sobre n menor
+
+53
+00:03:21,960 --> 00:03:26,174
+que r y q en D a distancia menor
+que uno sobre n de x:
+
+54
+00:03:26,224 --> 00:03:30,280
+entonces x está en
+la bola de q y radio uno sobre n,
+
+55
+00:03:30,330 --> 00:03:33,596
+que está dentro de la bola de x y radio r.
+
+56
+00:03:34,746 --> 00:03:36,926
+Lindelöf implica separable:
+
+57
+00:03:36,976 --> 00:03:41,883
+para cada n, el recubrimiento por
+bolas de radio uno sobre n
+
+58
+00:03:41,933 --> 00:03:46,509
+tiene un subrecubrimiento
+numerable, de centros D sub n.
+
+59
+00:03:46,559 --> 00:03:51,879
+La unión de los D sub n es numerable y
+densa, porque toda bola de
+
+60
+00:03:51,929 --> 00:03:56,092
+radio uno sobre n
+contiene algún centro de D sub n.
+
+61
+00:03:57,242 --> 00:04:02,585
+Y segundo numerable implica Lindelöf
+es el teorema anterior.
+
+62
+00:04:02,635 --> 00:04:04,652
+Así se cierra el ciclo.
+
+63
+00:04:05,802 --> 00:04:09,888
+El diagrama resume
+las implicaciones generales.
+
+64
+00:04:09,938 --> 00:04:16,400
+Las flechas que faltan son falsas
+en general, como mostrarán los ejemplos.
+
+65
+00:04:17,550 --> 00:04:17,944
+Lema:
+
+66
+00:04:17,994 --> 00:04:23,359
+si x tiene base de entornos
+numerable, tiene una decreciente:
+
+67
+00:04:23,409 --> 00:04:27,088
+V n es la intersección de U uno hasta U n.
+
+68
+00:04:28,238 --> 00:04:28,880
+Teorema.
+
+69
+00:04:28,930 --> 00:04:31,129
+Si X es primero numerable:
+
+70
+00:04:31,179 --> 00:04:38,223
+a, x está en la clausura de A si y
+solo si hay una sucesión en A que converge a x.
+
+71
+00:04:38,273 --> 00:04:43,500
+b, f es continua si y solo
+si conserva límites de sucesiones.
+
+72
+00:04:44,650 --> 00:04:47,011
+Prueba de a hacia la derecha:
+
+73
+00:04:47,061 --> 00:04:53,413
+tomamos una base decreciente V
+n y elegimos a sub n en V n intersecado con A.
+
+74
+00:04:53,463 --> 00:04:59,398
+Todo entorno N contiene algún
+V m, y por decrecer, todos los siguientes:
+
+75
+00:04:59,448 --> 00:05:02,558
+a sub n está en N desde m en adelante.
+
+76
+00:05:02,608 --> 00:05:05,800
+El recíproco vale en cualquier espacio.
+
+77
+00:05:06,950 --> 00:05:07,837
+Prueba de b:
+
+78
+00:05:07,887 --> 00:05:10,179
+hacia la derecha vale siempre.
+
+79
+00:05:10,229 --> 00:05:13,303
+Hacia la izquierda basta ver que f de la
+
+80
+00:05:13,353 --> 00:05:16,738
+clausura de A está en la clausura de f de A:
+
+81
+00:05:16,788 --> 00:05:20,330
+si x está en la clausura, hay a sub n en A que
+
+82
+00:05:20,380 --> 00:05:24,000
+converge a x, y
+f de a sub n converge a f de x.
+
+83
+00:05:25,150 --> 00:05:28,635
+Recordemos la topología conumerable de R:
+
+84
+00:05:28,685 --> 00:05:34,584
+los abiertos son el vacío y
+los complementos de conjuntos numerables.
+
+85
+00:05:34,634 --> 00:05:40,016
+Allí, las sucesiones convergentes son
+eventualmente constantes.
+
+86
+00:05:41,166 --> 00:05:42,792
+Sea A, R menos cero.
+
+87
+00:05:42,842 --> 00:05:47,906
+Su clausura es R, porque los cerrados
+son los numerables y R.
+
+88
+00:05:47,956 --> 00:05:54,444
+Así cero está en la clausura de
+A, pero ninguna sucesión de A converge a cero.
+
+89
+00:05:54,494 --> 00:05:56,120
+Falla el apartado a.
+
+90
+00:05:57,270 --> 00:06:00,965
+Por tanto, el espacio no es primero numerable.
+
+91
+00:06:01,015 --> 00:06:02,024
+Directamente:
+
+92
+00:06:02,074 --> 00:06:07,723
+si U n fuera base de entornos
+de x, la intersección de los U n tendría
+
+93
+00:06:07,773 --> 00:06:12,120
+complemento numerable y contendría
+un y distinto de x.
+
+94
+00:06:12,170 --> 00:06:17,656
+Entonces R menos y sería un
+entorno de x que no contiene ningún U n.
+
+95
+00:06:18,806 --> 00:06:19,480
+Teorema.
+
+96
+00:06:19,530 --> 00:06:23,463
+La recta de Sorgenfrey es primero numerable,
+
+97
+00:06:23,513 --> 00:06:28,080
+separable y de Lindelöf, pero no
+segundo numerable;
+
+98
+00:06:28,130 --> 00:06:31,158
+en consecuencia, no es metrizable.
+
+99
+00:06:31,208 --> 00:06:32,787
+Primero numerable:
+
+100
+00:06:32,837 --> 00:06:36,408
+los intervalos de x a x más uno sobre n.
+
+101
+00:06:36,458 --> 00:06:37,313
+Separable:
+
+102
+00:06:37,363 --> 00:06:41,568
+todo intervalo semiabierto
+contiene racionales.
+
+103
+00:06:42,718 --> 00:06:44,801
+No segundo numerable.
+
+104
+00:06:44,851 --> 00:06:45,715
+Paso uno:
+
+105
+00:06:45,765 --> 00:06:47,238
+sea B una base.
+
+106
+00:06:47,288 --> 00:06:54,145
+Para cada x, el abierto de
+x a x más uno contiene a x, así que hay B
+
+107
+00:06:54,195 --> 00:07:00,035
+sub x en la base con x
+en B sub x, dentro de x, x más uno.
+
+108
+00:07:00,085 --> 00:07:00,949
+Paso dos:
+
+109
+00:07:00,999 --> 00:07:04,504
+entonces x es el mínimo de B sub x.
+
+110
+00:07:05,654 --> 00:07:06,519
+Paso tres:
+
+111
+00:07:06,569 --> 00:07:10,821
+si x es distinto de y, B sub x
+es distinto de B
+
+112
+00:07:10,871 --> 00:07:14,390
+sub y, porque tienen mínimos distintos.
+
+113
+00:07:14,440 --> 00:07:15,488
+Paso cuatro:
+
+114
+00:07:15,538 --> 00:07:19,332
+x en B sub x es inyectiva de R en la base:
+
+115
+00:07:19,382 --> 00:07:25,464
+la base tiene al menos el
+cardinal del continuo, y no es numerable.
+
+116
+00:07:26,614 --> 00:07:27,878
+No metrizable:
+
+117
+00:07:27,928 --> 00:07:32,009
+si lo fuera, por ser separable sería segundo
+
+118
+00:07:32,059 --> 00:07:36,046
+numerable, por el teorema del caso métrico.
+
+119
+00:07:36,096 --> 00:07:37,360
+Contradicción.
+
+120
+00:07:38,510 --> 00:07:42,520
+Basta considerar recubrimientos por básicos,
+
+121
+00:07:42,570 --> 00:07:47,226
+intervalos a alfa,
+b alfa, cerrados a la izquierda.
+
+122
+00:07:47,276 --> 00:07:48,056
+Paso uno:
+
+123
+00:07:48,106 --> 00:07:55,438
+sea C la unión de los intervalos
+abiertos correspondientes, abierta en la usual.
+
+124
+00:07:55,488 --> 00:07:56,269
+Paso dos:
+
+125
+00:07:56,319 --> 00:08:01,436
+una subfamilia numerable cubre C,
+porque C es subespacio
+
+126
+00:08:01,486 --> 00:08:05,404
+de R, segundo numerable, luego de Lindelöf.
+
+127
+00:08:06,554 --> 00:08:07,376
+Paso tres:
+
+128
+00:08:07,426 --> 00:08:14,264
+si x no está en C, x está en algún intervalo
+semiabierto pero no en el abierto:
+
+129
+00:08:14,314 --> 00:08:17,141
+x es un extremo izquierdo a alfa.
+
+130
+00:08:17,191 --> 00:08:21,152
+Elegimos un racional q sub x entre x y b alfa.
+
+131
+00:08:21,202 --> 00:08:22,199
+Paso cuatro:
+
+132
+00:08:22,249 --> 00:08:27,953
+si x menor que y están fuera de C, q sub
+x es menor o igual que y,
+
+133
+00:08:28,003 --> 00:08:33,272
+porque si no, y estaría
+en el intervalo abierto, dentro de C.
+
+134
+00:08:34,422 --> 00:08:35,371
+Paso cinco:
+
+135
+00:08:35,421 --> 00:08:42,454
+entonces q sub x es menor que q
+sub y, y la función x en q sub x es inyectiva:
+
+136
+00:08:42,504 --> 00:08:45,451
+el complemento de C es numerable.
+
+137
+00:08:45,501 --> 00:08:46,359
+Paso seis:
+
+138
+00:08:46,409 --> 00:08:50,990
+los intervalos del paso dos, más
+uno por cada punto
+
+139
+00:08:51,040 --> 00:08:55,440
+fuera de C, forman
+un subrecubrimiento numerable.
+
+140
+00:08:56,590 --> 00:09:01,348
+El producto de la recta
+de Sorgenfrey consigo misma es
+
+141
+00:09:01,398 --> 00:09:06,334
+separable, porque Q por Q es denso,
+pero no de Lindelöf.
+
+142
+00:09:06,384 --> 00:09:12,210
+La antidiagonal L, de los
+puntos x, menos x, es cerrada, porque su
+
+143
+00:09:12,260 --> 00:09:18,620
+complemento es abierto incluso
+en la topología usual, que es menos fina.
+
+144
+00:09:19,770 --> 00:09:24,762
+Cada básico, x, x
+más uno, por menos x, menos x más
+
+145
+00:09:24,812 --> 00:09:29,014
+uno, corta a L solo en el punto x, menos x.
+
+146
+00:09:29,064 --> 00:09:36,132
+En efecto, t debe cumplir t mayor o igual
+que x y t menor o igual que x.
+
+147
+00:09:37,282 --> 00:09:42,878
+El recubrimiento formado por
+el complemento de L y esos básicos, uno
+
+148
+00:09:42,928 --> 00:09:47,278
+por cada x real, no
+tiene subrecubrimiento numerable:
+
+149
+00:09:47,328 --> 00:09:53,256
+cada punto de L está solo en
+su básico, y hay una cantidad no numerable.
+
+150
+00:09:53,306 --> 00:09:57,905
+En particular, L es un
+subespacio discreto no numerable:
+
+151
+00:09:57,955 --> 00:10:02,472
+la separabilidad no
+se hereda por subespacios cerrados.
+
+152
+00:10:02,522 --> 00:10:09,280
+Este ejemplo reaparece en el capítulo once como
+espacio regular y T uno no normal.
+
+153
+00:10:10,430 --> 00:10:12,910
+La tabla resume los ejemplos.
+
+154
+00:10:12,960 --> 00:10:17,185
+R n, el conjunto
+de Cantor y cualquier subespacio
+
+155
+00:10:17,235 --> 00:10:20,500
+de R n cumplen las cuatro propiedades.
+
+156
+00:10:20,550 --> 00:10:26,607
+Un discreto no numerable es
+primero numerable, pero no las otras tres.
+
+157
+00:10:26,657 --> 00:10:31,405
+La cofinita en un no
+numerable es separable y Lindelöf,
+
+158
+00:10:31,455 --> 00:10:35,244
+por ser compacta, pero no primero numerable.
+
+159
+00:10:36,394 --> 00:10:40,865
+La conumerable en R es
+Lindelöf, pero no las otras tres.
+
+160
+00:10:40,915 --> 00:10:45,305
+La recta de Sorgenfrey
+es todo salvo segundo numerable.
+
+161
+00:10:45,355 --> 00:10:50,310
+El plano de Sorgenfrey pierde además
+la propiedad de Lindelöf.
+
+162
+00:10:50,360 --> 00:10:57,010
+Y el espacio de funciones continuas con la norma
+del supremo cumple las cuatro, por
+
+163
+00:10:57,060 --> 00:11:02,580
+el teorema de aproximación
+de Weierstrass, que citamos sin demostrar.
+
+164
+00:11:03,730 --> 00:11:05,648
+Algunas verificaciones.
+
+165
+00:11:05,698 --> 00:11:11,466
+En la cofinita de un no numerable, todo
+numerable infinito es denso,
+
+166
+00:11:11,516 --> 00:11:16,428
+porque su clausura es
+un cerrado infinito, es decir, todo.
+
+167
+00:11:16,478 --> 00:11:23,443
+En la conumerable, los numerables
+son cerrados, así que ningún numerable es denso;
+
+168
+00:11:23,493 --> 00:11:29,860
+y es Lindelöf porque un abierto
+no vacío deja fuera solo numerables puntos.
+
+169
+00:11:31,010 --> 00:11:32,804
+Prácticas propuestas.
+
+170
+00:11:32,854 --> 00:11:33,155
+Uno:
+
+171
+00:11:33,205 --> 00:11:37,809
+un discreto es separable si y
+solo si es numerable, y
+
+172
+00:11:37,859 --> 00:11:41,673
+segundo numerable si y solo si es numerable.
+
+173
+00:11:41,723 --> 00:11:42,024
+Dos:
+
+174
+00:11:42,074 --> 00:11:46,502
+subespacios de segundo y primero
+numerables lo son;
+
+175
+00:11:46,552 --> 00:11:49,487
+cerrados de Lindelöf son Lindelöf.
+
+176
+00:11:49,537 --> 00:11:49,926
+Tres:
+
+177
+00:11:49,976 --> 00:11:56,512
+en un separable, toda familia
+de abiertos disjuntos no vacíos es numerable.
+
+178
+00:11:57,662 --> 00:11:58,239
+Cuatro:
+
+179
+00:11:58,289 --> 00:12:04,066
+si X es segundo numerable,
+toda base contiene una base numerable.
+
+180
+00:12:04,116 --> 00:12:04,604
+Cinco:
+
+181
+00:12:04,654 --> 00:12:11,775
+Cantor Bendixson generalizado a espacios
+segundo numerables con puntos cerrados.
+
+182
+00:12:11,825 --> 00:12:12,223
+Seis:
+
+183
+00:12:12,273 --> 00:12:17,512
+R a la R con la topología producto
+no es primero numerable.
+
+184
+00:12:18,662 --> 00:12:19,312
+Resumen.
+
+185
+00:12:19,362 --> 00:12:24,908
+Los axiomas de numerabilidad
+miden cuántos abiertos hacen falta.
+
+186
+00:12:24,958 --> 00:12:30,680
+Segundo numerable implica
+primero numerable, separable y Lindelöf;
+
+187
+00:12:30,730 --> 00:12:34,790
+en métricos, las
+tres últimas son equivalentes.
+
+188
+00:12:34,840 --> 00:12:38,201
+En los espacios primero numerables, las
+
+189
+00:12:38,251 --> 00:12:42,136
+sucesiones describen clausuras y continuidad.
+
+190
+00:12:43,286 --> 00:12:47,065
+La recta de Sorgenfrey es primero numerable,
+
+191
+00:12:47,115 --> 00:12:51,242
+separable y Lindelöf, pero no
+segundo numerable;
+
+192
+00:12:51,292 --> 00:12:53,417
+por eso no es metrizable.
+
+193
+00:12:53,467 --> 00:12:59,509
+Y su plano no es Lindelöf, con
+una antidiagonal discreta no numerable.
+
+194
+00:12:59,559 --> 00:13:03,860
+En el próximo capítulo, los
+axiomas de separación.

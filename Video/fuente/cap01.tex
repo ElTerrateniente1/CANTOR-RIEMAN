@@ -1,0 +1,339 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{estilo-videos}
+% ARCHIVO: Cap01_Conjuntos_y_cardinalidad
+% TITULO: Capítulo 1. Conjuntos, funciones y cardinalidad
+\fijarcapitulo{1}{Conjuntos, funciones y cardinalidad}
+
+\begin{document}
+
+%@portada
+%@ Capítulo uno: conjuntos, funciones y cardinalidad. Aquí reunimos las herramientas conjuntistas del curso: imagen e imagen inversa, que serán la base de la continuidad; relaciones de equivalencia, base de los cocientes; y cardinalidad, con los tres resultados de Cantor que citan los documentos históricos del repositorio.
+\portada{1}{Conjuntos, funciones y cardinalidad}{Preimágenes, cocientes, numerabilidad y los resultados de Cantor de 1874 y 1877.}
+
+\begin{frame}{Plan del video}
+%@ El plan tiene cinco partes. Primero, imagen e imagen inversa, y por qué la preimagen se porta mejor que la imagen. Segundo, relaciones de equivalencia y particiones. Tercero, cardinalidad: finito, numerable, no numerable.
+\begin{enumerate}
+  \item Imagen e imagen inversa.
+  \item Relaciones de equivalencia y cocientes.
+  \item Cardinalidad: $\N\times\N$, $\Z$, $\Q$.
+\pause
+%@ Cuarto, los resultados de Cantor de 1874: los números algebraicos son numerables y los reales no, con dos demostraciones. Quinto, el teorema de Cantor sobre el conjunto de partes, el teorema de Cantor Schröder Bernstein y la sorprendente equipotencia entre el segmento y el cuadrado.
+  \item Cantor, 1874: algebraicos numerables; $\R$ no numerable.
+  \item Teorema de Cantor, Cantor--Schröder--Bernstein y el segmento $\sim$ cuadrado (1877).
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Imagen e imagen inversa}
+%@ Sea f una función de X en Y. Para A contenido en X, la imagen f de A es el conjunto de los f de a con a en A. Para B contenido en Y, la imagen inversa, o preimagen, f a la menos uno de B, es el conjunto de los x de X cuya imagen cae en B.
+\[ f(A)=\{f(a): a\in A\}\subseteq Y,\qquad f^{-1}(B)=\{x\in X: f(x)\in B\}\subseteq X. \]
+\pause
+%@ Atención: la preimagen está definida para cualquier función, aunque no sea biyectiva. No es la imagen por una función inversa. Por ejemplo, para f de x igual a x al cuadrado en los reales, la preimagen del intervalo de uno a cuatro, cerrado, es la unión de menos dos a menos uno con uno a dos.
+\begin{cuidado}
+$f^{-1}(B)$ existe aunque $f$ no sea biyectiva. Ej.: $f(x)=x^2$: $f^{-1}([1,4])=[-2,-1]\cup[1,2]$, $f^{-1}(\{-1\})=\vacio$.
+\end{cuidado}
+\pause
+%@ En el capítulo seis definiremos la continuidad así: f es continua si la preimagen de todo abierto es abierta. En los talleres calcularemos muchas preimágenes en espacios finitos; por eso conviene dominar las propiedades que vienen a continuación.
+\begin{nota}
+Capítulo 6: $f$ es \clave{continua} si $f^{-1}(V)$ es abierto para todo abierto $V$. En el taller 2, parte IV, se calculan preimágenes en espacios finitos.
+\end{nota}
+\end{frame}
+
+\begin{frame}{La preimagen respeta todas las operaciones}
+%@ Proposición: la preimagen de una unión es la unión de las preimágenes; la de una intersección es la intersección de las preimágenes; y la del complemento es el complemento de la preimagen.
+\begin{prop}
+$f^{-1}\big(\bigcup_iB_i\big)=\bigcup_if^{-1}(B_i)$,\quad $f^{-1}\big(\bigcap_iB_i\big)=\bigcap_if^{-1}(B_i)$,\quad $f^{-1}(Y\setminus B)=X\setminus f^{-1}(B)$.
+\end{prop}
+\begin{deduccion}[0.6]
+\pause
+%@ Demostración por cadena de equivalencias, para un x cualquiera. x está en la preimagen de la unión si y solo si f de x está en la unión.
+\paso{$x\in f^{-1}(\bigcup_iB_i)\iff f(x)\in\bigcup_iB_i$}{Def. de preimagen.}
+\pause
+%@ Esto pasa si y solo si existe un i con f de x en B sub i, es decir, existe i con x en la preimagen de B sub i.
+\paso{$\iff\exists i:\ f(x)\in B_i\iff\exists i:\ x\in f^{-1}(B_i)$}{Def. de unión y preimagen.}
+\pause
+%@ Y eso es exactamente que x esté en la unión de las preimágenes.
+\paso{$\iff x\in\bigcup_if^{-1}(B_i)$.}{Def. de unión.}
+\pause
+%@ Para la intersección, la misma cadena con para todo i en lugar de existe i. Y para el complemento: x está en la preimagen del complemento si y solo si f de x no está en B, si y solo si x no está en la preimagen de B.
+\paso{Intersección: igual con $\forall i$.}{Def. de intersección.}
+\paso{$x\in f^{-1}(Y\setminus B)\iff f(x)\notin B\iff x\notin f^{-1}(B)$.}{Complemento.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{La imagen directa solo respeta uniones}
+%@ La imagen directa se porta peor. Respeta uniones, pero para intersecciones solo hay una inclusión: la imagen de la intersección está contenida en la intersección de las imágenes.
+\begin{prop}
+$f(\bigcup_iA_i)=\bigcup_if(A_i)$, pero solo $f(A_1\cap A_2)\subseteq f(A_1)\cap f(A_2)$.
+Además $A\subseteq f^{-1}(f(A))$ y $f(f^{-1}(B))\subseteq B$.
+\end{prop}
+\pause
+%@ Un contraejemplo de la igualdad: f de x igual a x al cuadrado, A uno igual a menos uno y A dos igual a uno. La intersección es vacía, así que su imagen es vacía. Pero las imágenes son ambas el conjunto uno, y su intersección es uno. La inclusión es estricta.
+\begin{ejem}
+$f(x)=x^2$, $A_1=\{-1\}$, $A_2=\{1\}$: $f(A_1\cap A_2)=f(\vacio)=\vacio$, pero $f(A_1)\cap f(A_2)=\{1\}$.
+\end{ejem}
+\pause
+%@ Las dos últimas inclusiones son igualdades si f es inyectiva, en el primer caso, o sobreyectiva, en el segundo. Esto se usará al estudiar funciones abiertas y homeomorfismos: una función biyectiva es abierta si y solo si su inversa es continua.
+\begin{nota}
+$A=f^{-1}(f(A))$ si $f$ es inyectiva; $f(f^{-1}(B))=B$ si $f$ es sobreyectiva. Por eso la continuidad se define con \emph{preimágenes}.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Relaciones de equivalencia y particiones}
+%@ Una relación es de equivalencia si es reflexiva, simétrica y transitiva. La clase de x es el conjunto de los elementos relacionados con x; el conjunto cociente es el conjunto de las clases; y la proyección canónica manda cada x a su clase.
+\begin{defi}
+$\sim$ reflexiva, simétrica y transitiva. Clase $[x]=\{y: y\sim x\}$; cociente $X/{\sim}$; proyección $\pi(x)=[x]$.
+\end{defi}
+\pause
+%@ Proposición: las clases forman una partición: son no vacías, cubren X, y dos clases distintas son disjuntas. Prueba: x está en su clase por reflexividad. Si z está en la clase de x y en la de y, por simetría y transitividad x está relacionado con y, y entonces las dos clases coinciden. Recíprocamente, toda partición define una equivalencia: estar en el mismo bloque.
+\begin{prop}
+Las clases forman una \clave{partición} de $X$. Recíprocamente, toda partición define una equivalencia («estar en el mismo bloque»).
+\end{prop}
+\dem $x\in[x]$. Si $z\in[x]\cap[y]$: $x\sim z\sim y$, luego $[x]=[y]$.\qedv
+\pause
+%@ Tres ejemplos que reaparecerán. Los enteros módulo tres. El intervalo cero uno con cero identificado con uno, que da una circunferencia. Y las sucesiones de Cauchy de racionales módulo tener diferencia que tiende a cero: son los reales de Cantor. Y en el capítulo trece, la topología de las parejas del problema seis del taller es la topología de una partición.
+\begin{ejem}
+$\Z/3\Z$; \ $[0,1]$ con $0\sim1$ (circunferencia, cap.~7); \ sucesiones de Cauchy en $\Q$ con $a_n-b_n\to0$ (los reales de Cantor, cap.~2).
+\end{ejem}
+\end{frame}
+
+\begin{frame}{Cardinalidad}
+%@ Dos conjuntos son equipotentes si hay una biyección entre ellos, y A tiene cardinal menor o igual que B si hay una inyección de A en B. Un conjunto es finito si es vacío o equipotente a uno, dos, hasta n; numerable si es equipotente a los naturales; y no numerable si no es finito ni numerable. El cardinal de los naturales es álef cero; el de los reales, el continuo.
+\begin{defi}
+$\card A=\card B$ si hay biyección; $\card A\le\card B$ si hay inyección. \clave{Numerable}: equipotente a $\N$. $\card\N=\aleph_0$, $\card\R=\mathfrak c$.
+\end{defi}
+\pause
+%@ Proposición: todo subconjunto de un numerable es a lo sumo numerable. Si S es un subconjunto infinito de los naturales, lo enumeramos en orden creciente: s uno es el mínimo de S, s dos el mínimo de lo que queda, y así. Por el principio del buen orden esto está bien definido, y cada elemento de S aparece en alguna posición.
+\begin{prop}
+Todo subconjunto de un numerable es a lo sumo numerable.
+\end{prop}
+\dem $s_1=\min S$, $s_{k+1}=\min(S\setminus\{s_1,\dots,s_k\})$: enumeración creciente (buen orden).\qedv
+\end{frame}
+
+\begin{frame}{\texorpdfstring{$\N\times\N$}{NxN} es numerable}
+%@ Proposición: el producto de los naturales por sí mismo es numerable. La idea es recorrerlo por diagonales, y la fórmula de la biyección es pi de m n igual a m más n menos uno, por m más n menos dos, sobre dos, más m.
+\begin{prop}
+$\displaystyle\pi(m,n)=\frac{(m+n-1)(m+n-2)}{2}+m$ \ es una biyección $\N\times\N\to\N$.
+\end{prop}
+\begin{columns}[c]
+\begin{column}{0.3\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.62,font=\scriptsize]
+  \foreach \m in {1,...,4} \foreach \n in {1,...,4} \fill[gris] (\m,\n) circle (2pt);
+  \draw[naranjarelleno,thick,-{Stealth}] (1,1) -- (1,2) -- (2,1) -- (3,1) -- (2,2) -- (1,3) -- (1,4) -- (2,3) -- (3,2) -- (4,1);
+  \node at (2.5,0.3) {$m$}; \node at (0.3,2.5) {$n$};
+  \node[text=azul] at (1.3,0.7) {1};
+  \node[text=azul] at (0.7,2) {2};
+  \node[text=azul] at (2,0.6) {3};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.68\textwidth}
+\pause
+%@ La diagonal k está formada por los pares con m más n igual a k más uno, y tiene k puntos. Antes de la diagonal k hay uno más dos más hasta k menos uno puntos, es decir, k por k menos uno sobre dos. Dentro de la diagonal, el par m n ocupa el lugar m. Con k igual a m más n menos uno se obtiene la fórmula, y cada natural cae en una única diagonal y un único lugar.
+\begin{deduccion}[0.58]
+\paso{Diagonal $D_k=\{(m,n): m+n=k+1\}$: $k$ puntos.}{Contar.}
+\paso{Antes de $D_k$ hay $1+\dots+(k-1)=\frac{k(k-1)}2$ puntos.}{Suma aritmética.}
+\paso{En $D_k$, $(m,n)$ ocupa el lugar $m$; con $k=m+n-1$ sale $\pi$.}{Sustituir.}
+\paso{Cada $N$ está en una única diagonal y lugar: $\pi$ biyectiva.}{$\frac{k(k-1)}2<N\le\frac{k(k+1)}2$.}
+\end{deduccion}
+\end{column}
+\end{columns}
+\pause
+%@ Corolario: los enteros y los racionales son numerables, y la unión numerable de numerables es numerable. Los enteros se enumeran cero, uno, menos uno, dos, menos dos. Los racionales son la unión, para cada denominador q, de las fracciones p sobre q. Un matiz: elegir a la vez las enumeraciones de infinitos conjuntos usa el axioma de elección numerable; en nuestros ejemplos las enumeraciones son explícitas.
+\begin{coro}
+$\Z$ y $\Q$ son numerables; la unión numerable de numerables es numerable.
+\end{coro}
+\end{frame}
+
+\begin{frame}{Cantor, 1874: los algebraicos son numerables}
+%@ Primer resultado histórico. Un real es algebraico si es raíz de un polinomio no nulo con coeficientes enteros. Cantor probó en 1874 que los algebraicos son numerables. Usamos la altura de un polinomio: su grado más la suma de los valores absolutos de sus coeficientes.
+\begin{delpdf}[ (Cantor, 1874)]
+El conjunto $\mathbb A$ de los algebraicos reales es numerable. \ Altura: $h(p)=n+|a_0|+\dots+|a_n|$.
+\end{delpdf}
+\begin{deduccion}[0.52]
+\pause
+%@ Paso uno: para cada altura hay finitos polinomios, porque el grado y cada coeficiente están acotados por la altura.
+\paso{Para cada $h$ hay finitos polinomios de altura $h$.}{$n\le h$, $|a_i|\le h$.}
+\pause
+%@ Paso dos: cada polinomio de grado n tiene a lo sumo n raíces.
+\paso{Un polinomio de grado $n$ tiene $\le n$ raíces.}{Teorema del factor.}
+\pause
+%@ Paso tres: el conjunto R sub h de raíces de polinomios de altura h es finito, unión finita de finitos.
+\paso{$R_h$ (raíces de altura $h$) es finito.}{(1), (2).}
+\pause
+%@ Paso cuatro: los algebraicos son la unión de los R sub h, una unión numerable de finitos, luego a lo sumo numerables. Como contienen a los enteros, son numerables.
+\paso{$\mathbb A=\bigcup_hR_h$ es numerable.}{Corolario; $\Z\subseteq\mathbb A$.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{Cantor, 1874: \texorpdfstring{$\R$}{R} no es numerable}
+%@ Segundo resultado: ninguna sucesión contiene a todos los números del intervalo cero uno. Primera demostración, con intervalos encajados, la de 1874 en versión simplificada.
+\begin{delpdf}
+Ninguna sucesión $(x_n)$ contiene a todos los puntos de $[0,1]$.
+\end{delpdf}
+\begin{columns}[c]
+\begin{column}{0.36\textwidth}
+\centering
+\begin{tikzpicture}[x=4cm,font=\scriptsize]
+  \draw[gris,thick] (0,0) -- (1,0); \node[left] at (0,0) {$I_0$};
+  \fill[rojo] (0.22,0) circle (1.5pt) node[above]{$x_1$};
+  \draw[azul,very thick] (2/3,-0.45) -- (1,-0.45); \node[left] at (0,-0.45) {$I_1$};
+  \fill[rojo] (0.95,-0.45) circle (1.5pt) node[above]{$x_2$};
+  \draw[azul,very thick] (2/3,-0.9) -- (7/9,-0.9); \node[left] at (0,-0.9) {$I_2$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.62\textwidth}
+\begin{deduccion}[0.55]
+\pause
+%@ Paso uno: dividimos el intervalo en tres tercios. El tercio izquierdo y el derecho son disjuntos, así que uno de ellos no contiene a x uno. Lo llamamos I uno.
+\paso{Un tercio extremo $I_1$ de $[0,1]$ no contiene a $x_1$.}{Los extremos son disjuntos.}
+\pause
+%@ Paso dos: repetimos. Dentro de I n menos uno elegimos un tercio cerrado I n que no contenga a x n. Las longitudes son tres a la menos n.
+\paso{$I_n\subseteq I_{n-1}$, $x_n\notin I_n$, longitud $3^{-n}$.}{Mismo argumento.}
+\pause
+%@ Paso tres: por la propiedad de los intervalos encajados, consecuencia de la completitud de los reales, existe x en la intersección de todos.
+\paso{Existe $x\in\bigcap_nI_n$.}{Completitud de $\R$.}
+\pause
+%@ Paso cuatro: para cada n, x está en I n y x n no, así que x es distinto de x n. Luego x no aparece en la sucesión.
+\paso{$x\neq x_n$ para todo $n$.}{$x\in I_n\not\ni x_n$.}
+\end{deduccion}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Segunda prueba: el argumento diagonal (1891)}
+%@ La segunda demostración es el argumento diagonal de 1891. Suponemos que los números del intervalo abierto cero uno forman una lista, y escribimos cada uno en decimal sin colas de nueves.
+\[
+\begin{array}{l}
+x_1=0{,}\,\textcolor{naranja}{\boldsymbol{d_{11}}}\,d_{12}\,d_{13}\dots\\
+x_2=0{,}\,d_{21}\,\textcolor{naranja}{\boldsymbol{d_{22}}}\,d_{23}\dots\\
+x_3=0{,}\,d_{31}\,d_{32}\,\textcolor{naranja}{\boldsymbol{d_{33}}}\dots
+\end{array}
+\]
+\pause
+%@ Construimos y, cuya cifra n es cinco si la cifra diagonal d n n no es cinco, y es cuatro si lo es. Así y difiere de x n en la cifra n.
+\[ y=0{,}e_1e_2e_3\dots,\qquad e_n=\begin{cases}5 & d_{nn}\neq5\\ 4 & d_{nn}=5\end{cases} \]
+\pause
+%@ Como y no tiene ceros ni nueves, su desarrollo decimal es único, y entonces y es distinto de cada x n. Contradicción: la lista no estaba completa. Corolario: existen números trascendentes, de hecho no numerables, porque si los trascendentes fueran numerables, los reales serían unión de dos numerables.
+\begin{coro}
+Existen trascendentes: $\R\setminus\mathbb A$ es no numerable (si no, $\R=\mathbb A\cup(\R\setminus\mathbb A)$ sería numerable).
+\end{coro}
+\end{frame}
+
+\begin{frame}{El teorema de Cantor: \texorpdfstring{$\card X<\card{\Pa(X)}$}{|X|<|P(X)|}}
+%@ El teorema de Cantor dice que ningún conjunto se puede aplicar sobreyectivamente sobre su conjunto de partes.
+\begin{teo}[ (Cantor)]
+No existe una sobreyección $X\to\Pa(X)$. Por tanto $\card X<\card{\Pa(X)}$.
+\end{teo}
+\begin{deduccion}[0.58]
+\pause
+%@ Sea g cualquier función de X en las partes de X. Definimos D como el conjunto de los x que no pertenecen a su propia imagen g de x.
+\paso{Sea $g\colon X\to\Pa(X)$ y $D=\{x\in X: x\notin g(x)\}$.}{Definición.}
+\pause
+%@ Supongamos que D es g de a para algún a.
+\paso{Supongamos $D=g(a)$.}{Hipótesis del absurdo.}
+\pause
+%@ Entonces a está en D si y solo si a no está en g de a, si y solo si a no está en D. Contradicción.
+\paso{$a\in D\iff a\notin g(a)\iff a\notin D$.}{Def. de $D$; (2).}
+\pause
+%@ Luego D no está en la imagen de g, y g no es sobreyectiva. Y la inyección x va al singulete x da la otra desigualdad.
+\paso{$D\notin g(X)$; y $x\mapsto\{x\}$ es inyectiva.}{Absurdo; $\card X\le\card{\Pa(X)}$.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{Cantor--Schröder--Bernstein}
+%@ Teorema de Cantor Schröder Bernstein: si hay inyecciones de A en B y de B en A, hay una biyección. Es la herramienta que convierte dos inyecciones, fáciles de construir, en una biyección.
+\begin{teo}
+Si $f\colon A\to B$ y $g\colon B\to A$ son inyectivas, existe una biyección $h\colon A\to B$.
+\end{teo}
+\begin{deduccion}[0.55]
+\pause
+%@ Construcción: C cero son los puntos de A que no están en la imagen de g. C n más uno es g de f de C n. C es la unión de todos.
+\paso{$C_0=A\setminus g(B)$, $C_{n+1}=g(f(C_n))$, $C=\bigcup_nC_n$.}{Definición.}
+\pause
+%@ Definimos h igual a f en C, e igual a g a la menos uno fuera de C. Fuera de C estamos en la imagen de g, así que g a la menos uno existe y es único.
+\paso{$h=f$ en $C$; \ $h=g^{-1}$ fuera de $C$.}{Fuera de $C$: $x\in g(B)$.}
+\pause
+%@ Inyectividad: en cada trozo, h es inyectiva. Si x en C y x prima fuera de C tuvieran la misma imagen, aplicando g, x prima sería g de f de x, que está en C n más uno, contradicción.
+\paso{Inyectiva: si $f(x)=g^{-1}(x')$ con $x\in C_n$, $x'=g(f(x))\in C_{n+1}$: absurdo.}{(1), (2).}
+\pause
+%@ Sobreyectividad: dado y en B, si g de y no está en C, h de g de y es y. Si g de y está en C, no está en C cero, luego está en algún C n más uno: g de y es g de f de x con x en C n, y por inyectividad de g, y es f de x, que es h de x.
+\paso{Sobre: si $g(y)\notin C$, $h(g(y))=y$; si $g(y)\in C_{n+1}$, $g(y)=g(f(x))$, $y=h(x)$.}{Inyectividad de $g$.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{El segmento y el cuadrado tienen tantos puntos (1877)}
+%@ Tercer resultado histórico. En 1877 Cantor encontró que el segmento y el cuadrado tienen el mismo cardinal, y escribió a Dedekind: lo veo, pero no lo creo. Lo probamos con Cantor Schröder Bernstein: basta una inyección en cada sentido.
+\begin{delpdf}[ (Cantor, 1877)]
+$\card{[0,1)}=\card{[0,1)^2}$, y en general $\card{\R^n}=\card\R$.
+\end{delpdf}
+\begin{deduccion}[0.6]
+\pause
+%@ Paso uno: cada x en el intervalo cero uno, semiabierto, tiene un único desarrollo decimal que no termina en una cola de nueves.
+\paso{Desarrollo decimal único sin colas de nueves.}{Convención.}
+\pause
+%@ Paso dos: F entrelaza las cifras. F de cero coma x uno x dos etcétera, y cero coma y uno y dos etcétera, es cero coma x uno y uno x dos y dos, y así.
+\paso{$F(0{,}x_1x_2\dots,\,0{,}y_1y_2\dots)=0{,}x_1y_1x_2y_2\dots$}{Entrelazar cifras.}
+\pause
+%@ Paso tres: F es inyectiva, porque el desarrollo entrelazado no termina en nueves y es único, así que determina las cifras de x y de y.
+\paso{$F$ es inyectiva.}{Unicidad del desarrollo.}
+\pause
+%@ Paso cuatro: G de x igual al par x cero es una inyección en el otro sentido. Por Cantor Schröder Bernstein, hay una biyección.
+\paso{$G(x)=(x,0)$ inyectiva $\Rightarrow$ biyección.}{Cantor--Schröder--Bernstein.}
+\end{deduccion}
+\pause
+%@ Cuidado: F no es sobreyectiva. El número cero coma uno nueve cero nueve cero, y así, exigiría y igual a cero coma nueve periódico, desarrollo excluido. Según los historiadores Dauben y Gouvêa, fue Dedekind quien señaló este problema, y Cantor lo resolvió con otra técnica. Gouvêa sostiene además que el lo veo pero no lo creo expresaba duda sobre la prueba, más que asombro; es una interpretación, no un hecho indiscutido.
+\begin{cuidado}
+$F$ no es sobreyectiva ($0{,}1909\ldots$ exigiría $y=0{,}999\ldots$): por eso hace falta CSB. La lectura del «je le vois, mais je ne le crois pas» es discutida (Dauben; Gouvêa).
+\end{cuidado}
+\end{frame}
+
+\begin{frame}{La pregunta de Dedekind: ¿qué es la dimensión?}
+%@ Si el segmento y el cuadrado tienen tantos puntos, ¿qué distingue la recta del plano? La respuesta de Dedekind: la biyección de Cantor no puede ser continua. En el capítulo ocho probaremos que no hay biyección continua del segmento sobre el cuadrado.
+\begin{itemize}
+  \item La biyección de Cantor \emph{no es continua}; no existe biyección continua $[0,1]\to[0,1]^2$ (cap.~8).
+\pause
+%@ Conclusión: la dimensión no es una cuestión de número de puntos, sino de cómo están organizados, es decir, de topología. Brouwer probó en 1911 la invariancia de la dimensión: R m es homeomorfo a R n solo si m es igual a n. Ese resultado excede este curso.
+  \item La dimensión depende de \emph{cómo se organizan} los puntos: es topológica (Brouwer, 1911).
+\pause
+%@ Un último resultado de cardinalidad: los reales tienen el cardinal de las partes de los naturales, dos elevado a álef cero. Una inyección manda un subconjunto S de los naturales al número de desarrollo ternario con cifras dos en las posiciones de S: en germen, el conjunto de Cantor del capítulo cinco.
+  \item $\card\R=\card{\Pa(\N)}=2^{\aleph_0}$: $S\mapsto\sum_{n\in S}2\cdot3^{-n}$ (germen del conjunto de Cantor, cap.~5).
+\pause
+%@ La hipótesis del continuo, que no hay cardinales entre álef cero y el continuo, fue planteada por Cantor y es independiente de los axiomas usuales, por los trabajos de Gödel en 1940 y Cohen en 1963.
+  \item Hipótesis del continuo: independiente de ZFC (Gödel 1940, Cohen 1963).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Prácticas propuestas}
+%@ Prácticas propuestas. Uno: pruebe que la imagen respeta intersecciones para todo par de conjuntos si y solo si f es inyectiva. Dos: dé biyecciones explícitas entre intervalos, por ejemplo de menos uno uno en los reales con x sobre uno menos valor absoluto de x.
+\small
+\begin{practica}[ 1]
+$f(A\cap B)=f(A)\cap f(B)$ para todos $A,B$ $\iff$ $f$ inyectiva.
+\end{practica}
+\begin{practica}[ 2]
+Biyecciones explícitas: $(0,1)\to(a,b)$; $(-1,1)\to\R$ (pista: $\frac{x}{1-|x|}$); $[0,1]\to(0,1)$.
+\end{practica}
+\pause
+%@ Tres: decida si son numerables los subconjuntos finitos de los naturales, todos los subconjuntos, las sucesiones de ceros y unos, los intervalos de extremos racionales y los polinomios con coeficientes racionales. Cuatro: pruebe que toda familia de intervalos abiertos disjuntos en los reales es a lo sumo numerable. Pista: elija un racional en cada uno.
+\begin{practica}[ 3]
+¿Numerables? Subconjuntos finitos de $\N$; $\Pa(\N)$; sucesiones de $0$ y $1$; intervalos de extremos racionales; $\Q[x]$.
+\end{practica}
+\begin{practica}[ 4]
+Toda familia de intervalos abiertos disjuntos de $\R$ es a lo sumo numerable.
+\end{practica}
+\end{frame}
+
+\begin{frame}{Resumen}
+%@ Resumen. La preimagen respeta uniones, intersecciones y complementos; la imagen directa no. Las relaciones de equivalencia son lo mismo que las particiones.
+\begin{itemize}
+  \item Preimagen: respeta todo. Imagen: solo uniones.
+  \item Equivalencias $=$ particiones.
+\pause
+%@ Los naturales, los enteros, los racionales y los algebraicos son numerables; los reales no. Cantor Schröder Bernstein reduce una biyección a dos inyecciones, y permite probar que el segmento y el cuadrado son equipotentes. Esa equipotencia muestra que la dimensión es una cuestión de topología. Próximo video: espacios métricos.
+  \item $\N,\Z,\Q,\mathbb A$ numerables; $\R$ no. CSB: dos inyecciones $\Rightarrow$ biyección.
+  \item Segmento $\sim$ cuadrado: la dimensión es topológica, no de cantidad.
+\end{itemize}
+\vspace{0.8em}
+\centering\color{gris}\small Siguiente: Capítulo 2 · Espacios métricos.
+\end{frame}
+
+\end{document}
