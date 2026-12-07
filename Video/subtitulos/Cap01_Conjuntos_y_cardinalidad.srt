@@ -1,0 +1,1188 @@
+1
+00:00:00,350 --> 00:00:01,383
+Capítulo uno:
+
+2
+00:00:01,433 --> 00:00:04,382
+conjuntos, funciones y cardinalidad.
+
+3
+00:00:04,432 --> 00:00:08,880
+Aquí reunimos las herramientas
+conjuntistas del curso:
+
+4
+00:00:08,930 --> 00:00:13,961
+imagen e imagen inversa, que serán la
+base de la continuidad;
+
+5
+00:00:14,011 --> 00:00:18,127
+relaciones de equivalencia, base
+de los cocientes;
+
+6
+00:00:18,177 --> 00:00:22,542
+y cardinalidad, con
+los tres resultados de Cantor que
+
+7
+00:00:22,592 --> 00:00:26,540
+citan los documentos históricos
+del repositorio.
+
+8
+00:00:27,690 --> 00:00:30,224
+El plan tiene cinco partes.
+
+9
+00:00:30,274 --> 00:00:34,625
+Primero, imagen e imagen inversa, y por qué la
+
+10
+00:00:34,675 --> 00:00:38,357
+preimagen se porta mejor que la imagen.
+
+11
+00:00:38,407 --> 00:00:43,141
+Segundo, relaciones
+de equivalencia y particiones.
+
+12
+00:00:43,191 --> 00:00:45,246
+Tercero, cardinalidad:
+
+13
+00:00:45,296 --> 00:00:48,308
+finito, numerable, no numerable.
+
+14
+00:00:49,458 --> 00:00:52,974
+Cuarto, los resultados de Cantor de 1874:
+
+15
+00:00:53,024 --> 00:00:59,845
+los números algebraicos son numerables y los
+reales no, con dos demostraciones.
+
+16
+00:00:59,895 --> 00:01:07,411
+Quinto, el teorema de Cantor sobre el conjunto de
+partes, el teorema de Cantor Schröder
+
+17
+00:01:07,461 --> 00:01:13,760
+Bernstein y la sorprendente equipotencia
+entre el segmento y el cuadrado.
+
+18
+00:01:14,910 --> 00:01:17,185
+Sea f una función de X en Y.
+
+19
+00:01:17,235 --> 00:01:23,829
+Para A contenido en X, la imagen
+f de A es el conjunto de los f de a con a en A.
+
+20
+00:01:23,879 --> 00:01:29,725
+Para B contenido en Y, la imagen inversa,
+o preimagen, f a la menos uno
+
+21
+00:01:29,775 --> 00:01:34,376
+de B, es el conjunto
+de los x de X cuya imagen cae en B.
+
+22
+00:01:35,526 --> 00:01:36,231
+Atención:
+
+23
+00:01:36,281 --> 00:01:42,525
+la preimagen está definida para
+cualquier función, aunque no sea biyectiva.
+
+24
+00:01:42,575 --> 00:01:45,882
+No es la imagen por una función inversa.
+
+25
+00:01:45,932 --> 00:01:53,518
+Por ejemplo, para f de x igual a x al
+cuadrado en los reales, la preimagen del intervalo de
+
+26
+00:01:53,568 --> 00:01:59,728
+uno a cuatro, cerrado, es la unión de menos
+dos a menos uno con uno a dos.
+
+27
+00:02:00,878 --> 00:02:04,857
+En el capítulo seis definiremos
+la continuidad así:
+
+28
+00:02:04,907 --> 00:02:09,360
+f es continua si la preimagen de
+todo abierto es abierta.
+
+29
+00:02:09,410 --> 00:02:14,731
+En los talleres calcularemos
+muchas preimágenes en espacios finitos;
+
+30
+00:02:14,781 --> 00:02:20,024
+por eso conviene dominar las propiedades
+que vienen a continuación.
+
+31
+00:02:21,174 --> 00:02:22,067
+Proposición:
+
+32
+00:02:22,117 --> 00:02:26,546
+la preimagen de una unión es la
+unión de las preimágenes;
+
+33
+00:02:26,596 --> 00:02:31,338
+la de una intersección
+es la intersección de las preimágenes;
+
+34
+00:02:31,388 --> 00:02:35,660
+y la del complemento
+es el complemento de la preimagen.
+
+35
+00:02:36,810 --> 00:02:42,045
+Demostración por cadena
+de equivalencias, para un x cualquiera.
+
+36
+00:02:42,095 --> 00:02:48,084
+x está en la preimagen de la
+unión si y solo si f de x está en la unión.
+
+37
+00:02:49,234 --> 00:02:54,217
+Esto pasa si y solo si
+existe un i con f de x en B sub i, es
+
+38
+00:02:54,267 --> 00:02:58,328
+decir, existe i con
+x en la preimagen de B sub i.
+
+39
+00:02:59,478 --> 00:03:05,064
+Y eso es exactamente que
+x esté en la unión de las preimágenes.
+
+40
+00:03:06,214 --> 00:03:11,789
+Para la intersección, la misma
+cadena con para todo i en lugar de existe i.
+
+41
+00:03:11,839 --> 00:03:13,439
+Y para el complemento:
+
+42
+00:03:13,489 --> 00:03:18,015
+x está en la preimagen
+del complemento si y solo si f de x no
+
+43
+00:03:18,065 --> 00:03:22,140
+está en B, si y solo
+si x no está en la preimagen de B.
+
+44
+00:03:23,290 --> 00:03:25,859
+La imagen directa se porta peor.
+
+45
+00:03:25,909 --> 00:03:31,179
+Respeta uniones, pero para
+intersecciones solo hay una inclusión:
+
+46
+00:03:31,229 --> 00:03:37,644
+la imagen de la intersección está contenida en
+la intersección de las imágenes.
+
+47
+00:03:38,794 --> 00:03:41,468
+Un contraejemplo de la igualdad:
+
+48
+00:03:41,518 --> 00:03:47,768
+f de x igual a x al cuadrado,
+A uno igual a menos uno y A dos igual a uno.
+
+49
+00:03:47,818 --> 00:03:52,280
+La intersección es
+vacía, así que su imagen es vacía.
+
+50
+00:03:52,330 --> 00:03:58,240
+Pero las imágenes son ambas
+el conjunto uno, y su intersección es uno.
+
+51
+00:03:58,290 --> 00:04:00,368
+La inclusión es estricta.
+
+52
+00:04:01,518 --> 00:04:06,484
+Las dos últimas inclusiones
+son igualdades si f es inyectiva,
+
+53
+00:04:06,534 --> 00:04:10,513
+en el primer caso,
+o sobreyectiva, en el segundo.
+
+54
+00:04:10,563 --> 00:04:15,611
+Esto se usará al estudiar
+funciones abiertas y homeomorfismos:
+
+55
+00:04:15,661 --> 00:04:21,284
+una función biyectiva es abierta si y
+solo si su inversa es continua.
+
+56
+00:04:22,434 --> 00:04:28,504
+Una relación es de equivalencia
+si es reflexiva, simétrica y transitiva.
+
+57
+00:04:28,554 --> 00:04:34,029
+La clase de x es el conjunto
+de los elementos relacionados con x;
+
+58
+00:04:34,079 --> 00:04:38,279
+el conjunto cociente
+es el conjunto de las clases;
+
+59
+00:04:38,329 --> 00:04:42,444
+y la proyección canónica manda
+cada x a su clase.
+
+60
+00:04:43,594 --> 00:04:44,626
+Proposición:
+
+61
+00:04:44,676 --> 00:04:47,513
+las clases forman una partición:
+
+62
+00:04:47,563 --> 00:04:53,105
+son no vacías, cubren X,
+y dos clases distintas son disjuntas.
+
+63
+00:04:53,155 --> 00:04:53,737
+Prueba:
+
+64
+00:04:53,787 --> 00:04:56,984
+x está en su clase por reflexividad.
+
+65
+00:04:57,034 --> 00:05:03,388
+Si z está en la clase de x y
+en la de y, por simetría y transitividad x
+
+66
+00:05:03,438 --> 00:05:08,800
+está relacionado con y,
+y entonces las dos clases coinciden.
+
+67
+00:05:08,850 --> 00:05:13,761
+Recíprocamente, toda
+partición define una equivalencia:
+
+68
+00:05:13,811 --> 00:05:16,016
+estar en el mismo bloque.
+
+69
+00:05:17,166 --> 00:05:19,660
+Tres ejemplos que reaparecerán.
+
+70
+00:05:19,710 --> 00:05:21,629
+Los enteros módulo tres.
+
+71
+00:05:21,679 --> 00:05:28,111
+El intervalo cero uno con cero identificado
+con uno, que da una circunferencia.
+
+72
+00:05:28,161 --> 00:05:34,921
+Y las sucesiones de Cauchy de racionales módulo
+tener diferencia que tiende a cero:
+
+73
+00:05:34,971 --> 00:05:36,972
+son los reales de Cantor.
+
+74
+00:05:37,022 --> 00:05:41,485
+Y en el capítulo trece,
+la topología de las parejas del
+
+75
+00:05:41,535 --> 00:05:46,244
+problema seis del taller
+es la topología de una partición.
+
+76
+00:05:47,394 --> 00:05:53,254
+Dos conjuntos son equipotentes
+si hay una biyección entre ellos, y A tiene
+
+77
+00:05:53,304 --> 00:05:58,046
+cardinal menor o igual
+que B si hay una inyección de A en B.
+
+78
+00:05:58,096 --> 00:06:03,477
+Un conjunto es finito si es
+vacío o equipotente a uno, dos, hasta n;
+
+79
+00:06:03,527 --> 00:06:06,991
+numerable si es equipotente a los naturales;
+
+80
+00:06:07,041 --> 00:06:10,506
+y no numerable si no es finito ni numerable.
+
+81
+00:06:10,556 --> 00:06:13,860
+El cardinal de los naturales es álef cero;
+
+82
+00:06:13,910 --> 00:06:16,256
+el de los reales, el continuo.
+
+83
+00:06:17,406 --> 00:06:18,372
+Proposición:
+
+84
+00:06:18,422 --> 00:06:23,112
+todo subconjunto de un numerable es
+a lo sumo numerable.
+
+85
+00:06:23,162 --> 00:06:30,138
+Si S es un subconjunto infinito de
+los naturales, lo enumeramos en orden creciente:
+
+86
+00:06:30,188 --> 00:06:35,556
+s uno es el mínimo de S,
+s dos el mínimo de lo que queda, y así.
+
+87
+00:06:35,606 --> 00:06:40,466
+Por el principio del buen orden esto
+está bien definido, y
+
+88
+00:06:40,516 --> 00:06:44,360
+cada elemento de S aparece en alguna posición.
+
+89
+00:06:45,510 --> 00:06:46,480
+Proposición:
+
+90
+00:06:46,530 --> 00:06:51,155
+el producto de los naturales por
+sí mismo es numerable.
+
+91
+00:06:51,205 --> 00:06:57,869
+La idea es recorrerlo por diagonales, y la
+fórmula de la biyección es pi de m n
+
+92
+00:06:57,919 --> 00:07:03,564
+igual a m más n menos uno,
+por m más n menos dos, sobre dos, más m.
+
+93
+00:07:04,714 --> 00:07:08,365
+La diagonal k está formada por los pares con m
+
+94
+00:07:08,415 --> 00:07:11,743
+más n igual a k más uno, y tiene k puntos.
+
+95
+00:07:11,793 --> 00:07:16,249
+Antes de la diagonal
+k hay uno más dos más hasta k menos
+
+96
+00:07:16,299 --> 00:07:20,271
+uno puntos, es decir, k por k
+menos uno sobre dos.
+
+97
+00:07:20,321 --> 00:07:24,374
+Dentro de la diagonal, el par m
+n ocupa el lugar m.
+
+98
+00:07:24,424 --> 00:07:29,281
+Con k igual a m más n menos uno se
+obtiene la fórmula, y cada
+
+99
+00:07:29,331 --> 00:07:33,384
+natural cae en una
+única diagonal y un único lugar.
+
+100
+00:07:34,534 --> 00:07:35,326
+Corolario:
+
+101
+00:07:35,376 --> 00:07:39,451
+los enteros y los
+racionales son numerables, y la
+
+102
+00:07:39,501 --> 00:07:43,071
+unión numerable de numerables es numerable.
+
+103
+00:07:43,121 --> 00:07:48,207
+Los enteros se enumeran
+cero, uno, menos uno, dos, menos dos.
+
+104
+00:07:48,257 --> 00:07:55,111
+Los racionales son la unión, para
+cada denominador q, de las fracciones p sobre q.
+
+105
+00:07:55,161 --> 00:07:55,868
+Un matiz:
+
+106
+00:07:55,918 --> 00:07:59,741
+elegir a la vez las enumeraciones de infinitos
+
+107
+00:07:59,791 --> 00:08:03,614
+conjuntos usa el axioma de elección numerable;
+
+108
+00:08:03,664 --> 00:08:08,160
+en nuestros ejemplos
+las enumeraciones son explícitas.
+
+109
+00:08:09,310 --> 00:08:11,704
+Primer resultado histórico.
+
+110
+00:08:11,754 --> 00:08:19,128
+Un real es algebraico si es raíz de un polinomio
+no nulo con coeficientes enteros.
+
+111
+00:08:19,178 --> 00:08:24,198
+Cantor probó en 1874
+que los algebraicos son numerables.
+
+112
+00:08:24,248 --> 00:08:27,185
+Usamos la altura de un polinomio:
+
+113
+00:08:27,235 --> 00:08:33,160
+su grado más la suma de los
+valores absolutos de sus coeficientes.
+
+114
+00:08:34,310 --> 00:08:35,028
+Paso uno:
+
+115
+00:08:35,078 --> 00:08:39,976
+para cada altura hay finitos
+polinomios, porque el grado y
+
+116
+00:08:40,026 --> 00:08:43,900
+cada coeficiente están acotados por la altura.
+
+117
+00:08:45,050 --> 00:08:45,913
+Paso dos:
+
+118
+00:08:45,963 --> 00:08:51,088
+cada polinomio de
+grado n tiene a lo sumo n raíces.
+
+119
+00:08:52,238 --> 00:08:53,144
+Paso tres:
+
+120
+00:08:53,194 --> 00:08:57,539
+el conjunto R sub h de raíces de polinomios de
+
+121
+00:08:57,589 --> 00:09:01,744
+altura h es finito, unión finita de finitos.
+
+122
+00:09:02,894 --> 00:09:03,931
+Paso cuatro:
+
+123
+00:09:03,981 --> 00:09:08,820
+los algebraicos son
+la unión de los R sub h, una unión
+
+124
+00:09:08,870 --> 00:09:13,257
+numerable de finitos, luego a
+lo sumo numerables.
+
+125
+00:09:13,307 --> 00:09:17,332
+Como contienen a los enteros, son numerables.
+
+126
+00:09:18,482 --> 00:09:20,164
+Segundo resultado:
+
+127
+00:09:20,214 --> 00:09:26,802
+ninguna sucesión contiene a
+todos los números del intervalo cero uno.
+
+128
+00:09:26,852 --> 00:09:34,788
+Primera demostración, con intervalos encajados,
+la de 1874 en versión simplificada.
+
+129
+00:09:35,938 --> 00:09:36,693
+Paso uno:
+
+130
+00:09:36,743 --> 00:09:40,181
+dividimos el intervalo en tres tercios.
+
+131
+00:09:40,231 --> 00:09:44,384
+El tercio izquierdo
+y el derecho son disjuntos,
+
+132
+00:09:44,434 --> 00:09:48,050
+así que uno de ellos no contiene a x uno.
+
+133
+00:09:48,100 --> 00:09:49,660
+Lo llamamos I uno.
+
+134
+00:09:50,810 --> 00:09:51,559
+Paso dos:
+
+135
+00:09:51,609 --> 00:09:52,447
+repetimos.
+
+136
+00:09:52,497 --> 00:09:59,283
+Dentro de I n menos uno elegimos
+un tercio cerrado I n que no contenga a x n.
+
+137
+00:09:59,333 --> 00:10:02,568
+Las longitudes son tres a la menos n.
+
+138
+00:10:03,718 --> 00:10:04,544
+Paso tres:
+
+139
+00:10:04,594 --> 00:10:10,150
+por la propiedad de los intervalos
+encajados, consecuencia de la
+
+140
+00:10:10,200 --> 00:10:15,756
+completitud de los reales, existe x en
+la intersección de todos.
+
+141
+00:10:16,906 --> 00:10:18,061
+Paso cuatro:
+
+142
+00:10:18,111 --> 00:10:24,687
+para cada n, x está en I n y x n no, así
+que x es distinto de x n.
+
+143
+00:10:24,737 --> 00:10:28,100
+Luego x no aparece en la sucesión.
+
+144
+00:10:29,250 --> 00:10:34,302
+La segunda demostración
+es el argumento diagonal de 1891.
+
+145
+00:10:34,352 --> 00:10:40,298
+Suponemos que los números
+del intervalo abierto cero uno forman una
+
+146
+00:10:40,348 --> 00:10:45,668
+lista, y escribimos cada
+uno en decimal sin colas de nueves.
+
+147
+00:10:46,818 --> 00:10:51,164
+Construimos y, cuya cifra n es
+cinco si la cifra
+
+148
+00:10:51,214 --> 00:10:55,651
+diagonal d n n no
+es cinco, y es cuatro si lo es.
+
+149
+00:10:55,701 --> 00:10:58,856
+Así y difiere de x n en la cifra n.
+
+150
+00:11:00,006 --> 00:11:04,830
+Como y no tiene ceros ni nueves, su
+desarrollo decimal es
+
+151
+00:11:04,880 --> 00:11:08,592
+único, y entonces y es distinto de cada x n.
+
+152
+00:11:08,642 --> 00:11:09,788
+Contradicción:
+
+153
+00:11:09,838 --> 00:11:12,182
+la lista no estaba completa.
+
+154
+00:11:12,232 --> 00:11:13,038
+Corolario:
+
+155
+00:11:13,088 --> 00:11:18,852
+existen números trascendentes, de hecho
+no numerables, porque si los
+
+156
+00:11:18,902 --> 00:11:25,264
+trascendentes fueran numerables, los reales
+serían unión de dos numerables.
+
+157
+00:11:26,414 --> 00:11:30,746
+El teorema de Cantor
+dice que ningún conjunto se puede
+
+158
+00:11:30,796 --> 00:11:35,128
+aplicar sobreyectivamente sobre su
+conjunto de partes.
+
+159
+00:11:36,278 --> 00:11:39,981
+Sea g cualquier función de X en
+las partes de X.
+
+160
+00:11:40,031 --> 00:11:46,392
+Definimos D como el conjunto de los
+x que no pertenecen a su propia imagen g de x.
+
+161
+00:11:47,542 --> 00:11:50,564
+Supongamos que D es g de a para algún a.
+
+162
+00:11:51,714 --> 00:11:58,010
+Entonces a está en D si y solo si
+a no está en g de a, si y solo si a no está en D.
+
+163
+00:11:58,060 --> 00:11:59,080
+Contradicción.
+
+164
+00:12:00,230 --> 00:12:05,156
+Luego D no está en la
+imagen de g, y g no es sobreyectiva.
+
+165
+00:12:05,206 --> 00:12:10,132
+Y la inyección x va al
+singulete x da la otra desigualdad.
+
+166
+00:12:11,282 --> 00:12:14,323
+Teorema de Cantor Schröder Bernstein:
+
+167
+00:12:14,373 --> 00:12:19,336
+si hay inyecciones de A
+en B y de B en A, hay una biyección.
+
+168
+00:12:19,386 --> 00:12:23,346
+Es la herramienta que convierte
+dos inyecciones,
+
+169
+00:12:23,396 --> 00:12:26,604
+fáciles de construir, en una biyección.
+
+170
+00:12:27,754 --> 00:12:28,801
+Construcción:
+
+171
+00:12:28,851 --> 00:12:33,696
+C cero son los puntos
+de A que no están en la imagen de g.
+
+172
+00:12:33,746 --> 00:12:36,143
+C n más uno es g de f de C n.
+
+173
+00:12:36,193 --> 00:12:38,084
+C es la unión de todos.
+
+174
+00:12:39,234 --> 00:12:44,597
+Definimos h igual a f en C, e igual a g
+a la menos uno fuera de C.
+
+175
+00:12:44,647 --> 00:12:51,240
+Fuera de C estamos en la imagen de g, así que g
+a la menos uno existe y es único.
+
+176
+00:12:52,390 --> 00:12:53,602
+Inyectividad:
+
+177
+00:12:53,652 --> 00:12:56,514
+en cada trozo, h es inyectiva.
+
+178
+00:12:56,564 --> 00:13:03,407
+Si x en C y x prima fuera de C tuvieran la
+misma imagen, aplicando g, x
+
+179
+00:13:03,457 --> 00:13:09,620
+prima sería g de f de x,
+que está en C n más uno, contradicción.
+
+180
+00:13:10,770 --> 00:13:12,115
+Sobreyectividad:
+
+181
+00:13:12,165 --> 00:13:16,823
+dado y en B, si g de
+y no está en C, h de g de y es y.
+
+182
+00:13:16,873 --> 00:13:23,099
+Si g de y está en C, no está
+en C cero, luego está en algún C n más uno:
+
+183
+00:13:23,149 --> 00:13:26,674
+g de y es g de f de x con x en C n, y por
+
+184
+00:13:26,724 --> 00:13:30,684
+inyectividad de g, y es f de x, que es h de x.
+
+185
+00:13:31,834 --> 00:13:34,322
+Tercer resultado histórico.
+
+186
+00:13:34,372 --> 00:13:39,305
+En 1877 Cantor encontró que el
+segmento y el cuadrado
+
+187
+00:13:39,355 --> 00:13:43,818
+tienen el mismo cardinal, y
+escribió a Dedekind:
+
+188
+00:13:43,868 --> 00:13:46,075
+lo veo, pero no lo creo.
+
+189
+00:13:46,125 --> 00:13:50,023
+Lo probamos con Cantor Schröder Bernstein:
+
+190
+00:13:50,073 --> 00:13:53,408
+basta una inyección en cada sentido.
+
+191
+00:13:54,558 --> 00:13:55,298
+Paso uno:
+
+192
+00:13:55,348 --> 00:14:00,565
+cada x en el intervalo
+cero uno, semiabierto, tiene un único
+
+193
+00:14:00,615 --> 00:14:05,480
+desarrollo decimal que
+no termina en una cola de nueves.
+
+194
+00:14:06,630 --> 00:14:07,475
+Paso dos:
+
+195
+00:14:07,525 --> 00:14:09,763
+F entrelaza las cifras.
+
+196
+00:14:09,813 --> 00:14:15,732
+F de cero coma x uno x
+dos etcétera, y cero coma y uno y dos
+
+197
+00:14:15,782 --> 00:14:21,104
+etcétera, es cero coma x uno y uno
+x dos y dos, y así.
+
+198
+00:14:22,254 --> 00:14:23,019
+Paso tres:
+
+199
+00:14:23,069 --> 00:14:28,075
+F es inyectiva, porque el
+desarrollo entrelazado no termina en
+
+200
+00:14:28,125 --> 00:14:32,968
+nueves y es único, así
+que determina las cifras de x y de y.
+
+201
+00:14:34,118 --> 00:14:35,175
+Paso cuatro:
+
+202
+00:14:35,225 --> 00:14:40,987
+G de x igual al par x cero
+es una inyección en el otro sentido.
+
+203
+00:14:41,037 --> 00:14:45,508
+Por Cantor Schröder Bernstein,
+hay una biyección.
+
+204
+00:14:46,658 --> 00:14:47,267
+Cuidado:
+
+205
+00:14:47,317 --> 00:14:48,997
+F no es sobreyectiva.
+
+206
+00:14:49,047 --> 00:14:54,271
+El número cero coma uno nueve
+cero nueve cero, y así, exigiría y
+
+207
+00:14:54,321 --> 00:14:58,803
+igual a cero coma nueve periódico,
+desarrollo excluido.
+
+208
+00:14:58,853 --> 00:15:04,241
+Según los historiadores Dauben y Gouvêa,
+fue Dedekind quien señaló
+
+209
+00:15:04,291 --> 00:15:08,608
+este problema, y Cantor
+lo resolvió con otra técnica.
+
+210
+00:15:08,658 --> 00:15:12,892
+Gouvêa sostiene además que el lo
+veo pero no lo creo
+
+211
+00:15:12,942 --> 00:15:16,847
+expresaba duda sobre la prueba,
+más que asombro;
+
+212
+00:15:16,897 --> 00:15:20,720
+es una interpretación, no un
+hecho indiscutido.
+
+213
+00:15:21,870 --> 00:15:25,286
+Si el segmento y el cuadrado tienen tantos
+
+214
+00:15:25,336 --> 00:15:28,751
+puntos, ¿qué distingue la recta del plano?
+
+215
+00:15:28,801 --> 00:15:30,814
+La respuesta de Dedekind:
+
+216
+00:15:30,864 --> 00:15:34,527
+la biyección de Cantor no puede ser continua.
+
+217
+00:15:34,577 --> 00:15:38,735
+En el capítulo ocho
+probaremos que no hay biyección
+
+218
+00:15:38,785 --> 00:15:42,036
+continua del segmento sobre el cuadrado.
+
+219
+00:15:43,186 --> 00:15:44,142
+Conclusión:
+
+220
+00:15:44,192 --> 00:15:49,632
+la dimensión no es una
+cuestión de número de puntos, sino de
+
+221
+00:15:49,682 --> 00:15:53,932
+cómo están organizados, es
+decir, de topología.
+
+222
+00:15:53,982 --> 00:15:58,780
+Brouwer probó en 1911
+la invariancia de la dimensión:
+
+223
+00:15:58,830 --> 00:16:03,080
+R m es homeomorfo
+a R n solo si m es igual a n.
+
+224
+00:16:03,130 --> 00:16:06,008
+Ese resultado excede este curso.
+
+225
+00:16:07,158 --> 00:16:09,972
+Un último resultado de cardinalidad:
+
+226
+00:16:10,022 --> 00:16:13,632
+los reales tienen el cardinal de las partes de
+
+227
+00:16:13,682 --> 00:16:16,734
+los naturales, dos elevado a álef cero.
+
+228
+00:16:16,784 --> 00:16:21,985
+Una inyección manda un subconjunto S de
+los naturales al número de
+
+229
+00:16:22,035 --> 00:16:26,599
+desarrollo ternario con
+cifras dos en las posiciones de S:
+
+230
+00:16:26,649 --> 00:16:30,736
+en germen, el conjunto de Cantor
+del capítulo cinco.
+
+231
+00:16:31,886 --> 00:16:38,301
+La hipótesis del continuo,
+que no hay cardinales entre álef cero y el
+
+232
+00:16:38,351 --> 00:16:44,672
+continuo, fue planteada por
+Cantor y es independiente de los axiomas
+
+233
+00:16:44,722 --> 00:16:50,200
+usuales, por los trabajos de Gödel
+en 1940 y Cohen en 1963.
+
+234
+00:16:51,350 --> 00:16:53,034
+Prácticas propuestas.
+
+235
+00:16:53,084 --> 00:16:53,364
+Uno:
+
+236
+00:16:53,414 --> 00:16:57,741
+pruebe que la imagen
+respeta intersecciones para todo
+
+237
+00:16:57,791 --> 00:17:01,456
+par de conjuntos si y solo si f es inyectiva.
+
+238
+00:17:01,506 --> 00:17:01,787
+Dos:
+
+239
+00:17:01,837 --> 00:17:07,732
+dé biyecciones explícitas entre intervalos,
+por ejemplo de menos uno uno
+
+240
+00:17:07,782 --> 00:17:12,356
+en los reales con x sobre uno menos
+valor absoluto de x.
+
+241
+00:17:13,506 --> 00:17:13,883
+Tres:
+
+242
+00:17:13,933 --> 00:17:20,462
+decida si son numerables los subconjuntos
+finitos de los naturales, todos los
+
+243
+00:17:20,512 --> 00:17:26,613
+subconjuntos, las sucesiones
+de ceros y unos, los intervalos de extremos
+
+244
+00:17:26,663 --> 00:17:31,397
+racionales y los polinomios con
+coeficientes racionales.
+
+245
+00:17:31,447 --> 00:17:31,995
+Cuatro:
+
+246
+00:17:32,045 --> 00:17:35,925
+pruebe que toda familia de intervalos abiertos
+
+247
+00:17:35,975 --> 00:17:39,940
+disjuntos en los
+reales es a lo sumo numerable.
+
+248
+00:17:39,990 --> 00:17:40,453
+Pista:
+
+249
+00:17:40,503 --> 00:17:43,016
+elija un racional en cada uno.
+
+250
+00:17:44,166 --> 00:17:44,848
+Resumen.
+
+251
+00:17:44,898 --> 00:17:50,338
+La preimagen respeta uniones,
+intersecciones y complementos;
+
+252
+00:17:50,388 --> 00:17:52,260
+la imagen directa no.
+
+253
+00:17:52,310 --> 00:17:58,116
+Las relaciones de equivalencia son lo
+mismo que las particiones.
+
+254
+00:17:59,266 --> 00:18:05,697
+Los naturales, los enteros, los
+racionales y los algebraicos son numerables;
+
+255
+00:18:05,747 --> 00:18:06,891
+los reales no.
+
+256
+00:18:06,941 --> 00:18:12,605
+Cantor Schröder Bernstein
+reduce una biyección a dos inyecciones, y
+
+257
+00:18:12,655 --> 00:18:17,892
+permite probar que el segmento y el
+cuadrado son equipotentes.
+
+258
+00:18:17,942 --> 00:18:23,947
+Esa equipotencia muestra que
+la dimensión es una cuestión de topología.
+
+259
+00:18:23,997 --> 00:18:25,141
+Próximo video:
+
+260
+00:18:25,191 --> 00:18:26,676
+espacios métricos.

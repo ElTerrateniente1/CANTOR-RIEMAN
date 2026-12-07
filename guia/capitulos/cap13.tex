@@ -1,0 +1,356 @@
+\chapter{Taller 2, parte III: construir, contar y comparar topologías}
+\label{cap:13}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Resolver los trece problemas de la parte III del taller 2.
+  \item Empezar por el problema 13 ---cuándo $\{X,\vacio,A,B\}$ es topología---, que da el método para los problemas 1 y 2.
+  \item Clasificar las topologías de cuatro y de cinco elementos, comparar las $29$ topologías de un conjunto de tres puntos y construir topologías a partir de subbases.
+\end{itemize}
+\end{objetivos}
+
+\begin{historia}
+Contar topologías en conjuntos finitos es un problema clásico sin fórmula cerrada conocida: hay $1, 1, 4, 29, 355, 6942,\dots$ topologías en conjuntos de
+$0,1,2,3,4,5,\dots$ puntos (sucesión A000798 de la OEIS). Los problemas 1--4 piden recorrer a mano una parte de esa enumeración; las cifras completas que se
+citan aquí se han obtenido con el programa \path{guia/verificar_talleres.py}.
+\end{historia}
+
+\begin{enunciado}{2, parte III}
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+  \item Sea $X=\{2,4,6\}$. Encuentre todas las topologías sobre $X$ que constan de $4$ términos. En cada caso busque $c_0\tau$.
+  \item Sea $Y=\{1,2,3,4\}$. Encuentre diez topologías sobre $Y$ que constan de $4$ términos. En cada caso busque $c_0\tau$.
+  \item Sea $Z=\{2,4,5,6\}$. Encuentre diez topologías sobre $Z$ que constan de $5$ términos. En cada caso busque $c_0\tau$.
+  \item Considere todas las topologías sobre $X=\{a,b,c\}$. Compárelas de dos en dos e indique si son comparables o no.
+  \item Sea $X=\{a,b,c,d,e,f\}$ y $\tau=\{X,\vacio,\{a\},\{c,d\},\{a,c,d\},\{b,c,d,e,f\}\}$. Pruebe que $\tau$ es una topología.
+  \item En $\Z$, $\tau=\{A\subseteq\Z: 2n\in A\iff 2n-1\in A,\ \text{para todo }n\in\Z\}$. (a) Pruebe que $\tau$ es una topología. (b) Encuentre $N_5$.
+  \item En $\R$, $\tau^0=\{A\subseteq\R: 0\in A\}$. (a) Pruebe que $\tau^0$ es una topología. (b) Encuentre $N_1$.
+  \item $X=\{a,b,c,d,e\}$, $\mathfrak C=\{\{a,b,c\},\{c,d\},\{d,e\}\}$: encuentre la topología generada por $\mathfrak C$ y verifique que lo es.
+  \item $X=\{a,b,c,d,e\}$, $\mathfrak C=\{\{a\},\{a,b,c\},\{c,d\}\}$: ídem.
+  \item Dado $X=\{a,b,c,d,e\}$ y $\tau_X$, encuentre dos subbases de $\tau_X$.
+  \item En $X=\R$, sea $\mathfrak C=\{[a,a+1]: a\in\R\}$. Encuentre la topología generada por $\mathfrak C$.
+  \item Sea $(X,\tau)$ un espacio, $\B$ una base de $\tau$ y $\B_1$ una colección con $\B\subseteq\B_1\subseteq\tau$. Entonces $\B$ (léase $\B_1$) es base de $\tau$.
+  \item Sea $\tau=\{X,\vacio,A,B\}$ sobre $X\neq\vacio$. ¿Bajo qué condiciones es $\tau$ una topología?
+\end{enumerate}
+\end{enunciado}
+
+\section{Problema 13: la familia \texorpdfstring{$\{X,\vacio,A,B\}$}{\{X, vacío, A, B\}}}
+
+\begin{teorema}\label{teo:cuatro-elementos}
+Sean $A,B\subseteq X$. La familia $\tau=\{X,\vacio,A,B\}$ es una topología si y solo si se cumple una de estas condiciones:
+\begin{enumerate}[label=(\roman*)]
+  \item $A\subseteq B$ o $B\subseteq A$ (los dos conjuntos están encajados), o
+  \item $A\cap B=\vacio$ y $A\cup B=X$ (cada uno es el complemento del otro).
+\end{enumerate}
+\end{teorema}
+\begin{proof}
+Por el lema~\ref{lem:verificacion-finita}, $\tau$ es topología si y solo si $A\cup B\in\tau$ y $A\cap B\in\tau$ (los pares que incluyen a $X$ o a $\vacio$ siempre funcionan).
+\begin{deduccion}
+\paso{($\Leftarrow$, caso i) Si $A\subseteq B$: $A\cup B=B\in\tau$ y $A\cap B=A\in\tau$. Igual si $B\subseteq A$.}{Cálculo.}
+\paso{($\Leftarrow$, caso ii) $A\cup B=X\in\tau$ y $A\cap B=\vacio\in\tau$.}{Hipótesis.}
+\paso{($\Rightarrow$) Supongamos que $\tau$ es topología y que $A$, $B$ no están encajados: $A\not\subseteq B$ y $B\not\subseteq A$.}{Si están encajados, vale (i).}
+\paso{$A\cap B\in\{X,\vacio,A,B\}$. No es $A$ (sería $A\subseteq B$), ni $B$, ni $X$ (sería $A=B=X$, encajados). Luego $A\cap B=\vacio$.}{(A3) y (3).}
+\paso{$A\cup B\in\{X,\vacio,A,B\}$. No es $A$ (sería $B\subseteq A$), ni $B$, ni $\vacio$ (serían $A=B=\vacio$). Luego $A\cup B=X$.}{(A2) y (3).}
+\paso{Se cumple (ii).}{(4), (5).}
+\end{deduccion}
+\end{proof}
+
+\begin{respuesta}[ · problema 13]
+$\{X,\vacio,A,B\}$ es topología exactamente cuando $A$ y $B$ están encajados o son complementarios. Si $A,B$ son propios, distintos y no vacíos, la topología tiene
+$4$ elementos y es de uno de dos tipos: \emph{cadena} $\vacio\subsetneq A\subsetneq B\subsetneq X$ o \emph{partición} $\{A,X\setminus A\}$. (Comprobado por computadora para
+todos los pares $A,B$ de un conjunto de $4$ puntos.)
+\end{respuesta}
+
+\begin{observacion}
+Esto responde también al ejercicio 4 del taller de axiomas de separación: si $A\cap B=\vacio$, la familia es topología si y solo si $A\cup B=X$ o alguno de los
+dos es vacío (capítulo~\ref{cap:15}).
+\end{observacion}
+
+\section{Problemas 1 y 2: topologías de cuatro elementos}
+
+\paragraph{Problema 1.} Con $X=\{2,4,6\}$, por el teorema~\ref{teo:cuatro-elementos} una topología de $4$ elementos es $\{\vacio,A,B,X\}$ con $A,B$ propios, distintos, no vacíos, y
+\begin{itemize}
+  \item \emph{cadena}: $A=\{x\}\subsetneq B=\{x,y\}$: $3$ elecciones de $x$ por $2$ de $y$, total $6$;
+  \item \emph{partición}: $A=\{x\}$, $B=X\setminus\{x\}$: $3$ elecciones.
+\end{itemize}
+No hay más: dos conjuntos propios de $X$ con $\card A=\card B$ no pueden estar encajados, y si ambos tienen $2$ elementos se cortan sin ser complementarios.
+\begin{respuesta}[ · problema 1: las $9$ topologías]
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+ & $\tau$ & $c_0\tau$ (cerrados)\\\midrule
+1 & $\{\vacio,\{2\},\{2,4\},X\}$ & $\{\vacio,\{6\},\{4,6\},X\}$\\
+2 & $\{\vacio,\{2\},\{2,6\},X\}$ & $\{\vacio,\{4\},\{4,6\},X\}$\\
+3 & $\{\vacio,\{4\},\{2,4\},X\}$ & $\{\vacio,\{6\},\{2,6\},X\}$\\
+4 & $\{\vacio,\{4\},\{4,6\},X\}$ & $\{\vacio,\{2\},\{2,6\},X\}$\\
+5 & $\{\vacio,\{6\},\{2,6\},X\}$ & $\{\vacio,\{4\},\{2,4\},X\}$\\
+6 & $\{\vacio,\{6\},\{4,6\},X\}$ & $\{\vacio,\{2\},\{2,4\},X\}$\\\midrule
+7 & $\{\vacio,\{2\},\{4,6\},X\}$ & $\{\vacio,\{2\},\{4,6\},X\}$\\
+8 & $\{\vacio,\{4\},\{2,6\},X\}$ & $\{\vacio,\{4\},\{2,6\},X\}$\\
+9 & $\{\vacio,\{6\},\{2,4\},X\}$ & $\{\vacio,\{6\},\{2,4\},X\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Las seis primeras son cadenas; en ellas $c_0\tau$ es otra cadena (la «invertida»). En las tres de partición, $c_0\tau=\tau$: todo abierto es cerrado.
+\end{respuesta}
+
+\paragraph{Problema 2.} En $Y=\{1,2,3,4\}$ el mismo teorema da $36$ cadenas ($12$ con $\card A=1,\card B=2$; $12$ con $\card A=1,\card B=3$; $12$ con $\card A=2,\card B=3$) y $7$
+particiones en dos bloques; en total $43$ topologías de cuatro elementos. Diez de ellas, con representantes de cada tipo:
+\begin{respuesta}[ · problema 2]
+\begin{center}\small
+\begin{tabular}{@{}cllc@{}}
+\toprule
+ & $\tau$ & $c_0\tau$ & tipo\\\midrule
+1 & $\{\vacio,\{1\},\{1,2\},Y\}$ & $\{\vacio,\{3,4\},\{2,3,4\},Y\}$ & cadena $1\subset2$\\
+2 & $\{\vacio,\{2\},\{2,3\},Y\}$ & $\{\vacio,\{1,4\},\{1,3,4\},Y\}$ & cadena $1\subset2$\\
+3 & $\{\vacio,\{1\},\{1,2,3\},Y\}$ & $\{\vacio,\{4\},\{2,3,4\},Y\}$ & cadena $1\subset3$\\
+4 & $\{\vacio,\{4\},\{1,2,4\},Y\}$ & $\{\vacio,\{3\},\{1,2,3\},Y\}$ & cadena $1\subset3$\\
+5 & $\{\vacio,\{1,2\},\{1,2,3\},Y\}$ & $\{\vacio,\{4\},\{3,4\},Y\}$ & cadena $2\subset3$\\
+6 & $\{\vacio,\{3,4\},\{2,3,4\},Y\}$ & $\{\vacio,\{1\},\{1,2\},Y\}$ & cadena $2\subset3$\\
+7 & $\{\vacio,\{1\},\{2,3,4\},Y\}$ & $\{\vacio,\{1\},\{2,3,4\},Y\}$ & partición $1+3$\\
+8 & $\{\vacio,\{4\},\{1,2,3\},Y\}$ & $\{\vacio,\{4\},\{1,2,3\},Y\}$ & partición $1+3$\\
+9 & $\{\vacio,\{1,2\},\{3,4\},Y\}$ & $\{\vacio,\{1,2\},\{3,4\},Y\}$ & partición $2+2$\\
+10 & $\{\vacio,\{1,3\},\{2,4\},Y\}$ & $\{\vacio,\{1,3\},\{2,4\},Y\}$ & partición $2+2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Cada una es topología por el teorema~\ref{teo:cuatro-elementos}; los cerrados son los complementos.
+\end{respuesta}
+
+\section{Problema 3: topologías de cinco elementos}
+
+Una topología de $5$ elementos en $Z=\{2,4,5,6\}$ es $\{\vacio,A,B,C,Z\}$ con tres abiertos propios. La computadora encuentra $60$, que se reparten en cinco tipos
+(se escribe $x,y,z,w$ para los cuatro puntos en algún orden):
+\begin{center}\small
+\begin{tabular}{@{}llc@{}}
+\toprule
+\textsf{tipo} & \textsf{forma} & \textsf{cantidad}\\\midrule
+A & $\{\vacio,\{x\},\{y\},\{x,y\},Z\}$ & $6$\\
+B & cadena $\{\vacio,\{x\},\{x,y\},\{x,y,z\},Z\}$ & $24$\\
+C & $\{\vacio,\{x\},\{x,y\},\{x,z,w\},Z\}$ (dos abiertos que se cortan en $\{x\}$ y cubren $Z$) & $12$\\
+D & $\{\vacio,\{x\},\{y,z\},\{x,y,z\},Z\}$ (dos disjuntos y su unión) & $12$\\
+E & $\{\vacio,\{x,y\},\{x,y,z\},\{x,y,w\},Z\}$ & $6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Cada tipo se verifica con el lema~\ref{lem:verificacion-finita}. Por ejemplo, en el tipo C: $\{x,y\}\cup\{x,z,w\}=Z$ y $\{x,y\}\cap\{x,z,w\}=\{x\}$; los demás pares están encajados.
+\begin{respuesta}[ · problema 3: diez topologías, dos de cada tipo]
+\begin{center}\small
+\begin{tabular}{@{}cllc@{}}
+\toprule
+ & $\tau$ & $c_0\tau$ & tipo\\\midrule
+1 & $\{\vacio,\{2\},\{4\},\{2,4\},Z\}$ & $\{\vacio,\{5,6\},\{2,5,6\},\{4,5,6\},Z\}$ & A\\
+2 & $\{\vacio,\{5\},\{6\},\{5,6\},Z\}$ & $\{\vacio,\{2,4\},\{2,4,5\},\{2,4,6\},Z\}$ & A\\
+3 & $\{\vacio,\{2\},\{2,4\},\{2,4,5\},Z\}$ & $\{\vacio,\{6\},\{5,6\},\{4,5,6\},Z\}$ & B\\
+4 & $\{\vacio,\{6\},\{5,6\},\{4,5,6\},Z\}$ & $\{\vacio,\{2\},\{2,4\},\{2,4,5\},Z\}$ & B\\
+5 & $\{\vacio,\{2\},\{2,4\},\{2,5,6\},Z\}$ & $\{\vacio,\{4\},\{5,6\},\{4,5,6\},Z\}$ & C\\
+6 & $\{\vacio,\{4\},\{4,5\},\{2,4,6\},Z\}$ & $\{\vacio,\{5\},\{2,6\},\{2,5,6\},Z\}$ & C\\
+7 & $\{\vacio,\{2\},\{4,5\},\{2,4,5\},Z\}$ & $\{\vacio,\{6\},\{2,6\},\{4,5,6\},Z\}$ & D\\
+8 & $\{\vacio,\{6\},\{2,4\},\{2,4,6\},Z\}$ & $\{\vacio,\{5\},\{5,6\},\{2,4,5\},Z\}$ & D\\
+9 & $\{\vacio,\{2,4\},\{2,4,5\},\{2,4,6\},Z\}$ & $\{\vacio,\{5\},\{6\},\{5,6\},Z\}$ & E\\
+10 & $\{\vacio,\{5,6\},\{2,5,6\},\{4,5,6\},Z\}$ & $\{\vacio,\{2\},\{4\},\{2,4\},Z\}$ & E\\
+\bottomrule
+\end{tabular}
+\end{center}
+Curiosidad: los cerrados de una topología finita forman otra topología (la «dual»): los cerrados del tipo A son del tipo E, los del tipo C son del tipo D, y
+los de una cadena forman otra cadena.
+\end{respuesta}
+
+\begin{proof}[Por qué los cerrados de una topología finita forman una topología]
+Los cerrados son cerrados por intersecciones arbitrarias y uniones finitas (teorema~\ref{teo:cerrados}); en una familia finita toda unión es finita.
+Así, $c_0\tau$ contiene a $\vacio$ y a $X$ y es cerrada por uniones e intersecciones: es una topología.
+\end{proof}
+
+\section{Problema 4: las 29 topologías de \texorpdfstring{$\{a,b,c\}$}{\{a,b,c\}} y su comparación}
+
+Dos topologías $\tau,\tau'$ son comparables si $\tau\subseteq\tau'$ o $\tau'\subseteq\tau$ (capítulo~\ref{cap:3}, «Comparación de topologías»). En
+la práctica: $\tau\subseteq\tau'$ si cada abierto propio de $\tau$ aparece en $\tau'$. La tabla lista las $29$ topologías por número de elementos (se omiten
+$\vacio$ y $X$), las que son \emph{estrictamente más finas} que cada una y cuántas no son comparables con ella.
+
+{\scriptsize
+\begin{longtable}{@{}clp{4.3cm}p{5.2cm}c@{}}
+\toprule
+ & $\card\tau$ & \textsf{abiertos propios} & \textsf{estrictamente más finas} & \textsf{no compar.}\\\midrule\endhead
+$\tau_{1}$ & 2 & --- & todas (2--29) & 0\\
+$\tau_{2}$ & 3 & $\{a\}$ & 8, 9, 10, 17, 18, 19, 23, 24, 25, 26, 29 & 16\\
+$\tau_{3}$ & 3 & $\{a,b\}$ & 8, 11, 12, 17, 18, 20, 23, 24, 25, 27, 29 & 16\\
+$\tau_{4}$ & 3 & $\{a,c\}$ & 9, 13, 14, 17, 19, 21, 23, 24, 26, 28, 29 & 16\\
+$\tau_{5}$ & 3 & $\{b\}$ & 11, 13, 15, 18, 20, 22, 23, 25, 27, 28, 29 & 16\\
+$\tau_{6}$ & 3 & $\{b,c\}$ & 10, 15, 16, 20, 21, 22, 25, 26, 27, 28, 29 & 16\\
+$\tau_{7}$ & 3 & $\{c\}$ & 12, 14, 16, 19, 21, 22, 24, 26, 27, 28, 29 & 16\\
+$\tau_{8}$ & 4 & $\{a\}, \{a,b\}$ & 17, 18, 23, 24, 25, 29 & 19\\
+$\tau_{9}$ & 4 & $\{a\}, \{a,c\}$ & 17, 19, 23, 24, 26, 29 & 19\\
+$\tau_{10}$ & 4 & $\{a\}, \{b,c\}$ & 25, 26, 29 & 22\\
+$\tau_{11}$ & 4 & $\{b\}, \{a,b\}$ & 18, 20, 23, 25, 27, 29 & 19\\
+$\tau_{12}$ & 4 & $\{c\}, \{a,b\}$ & 24, 27, 29 & 22\\
+$\tau_{13}$ & 4 & $\{b\}, \{a,c\}$ & 23, 28, 29 & 22\\
+$\tau_{14}$ & 4 & $\{c\}, \{a,c\}$ & 19, 21, 24, 26, 28, 29 & 19\\
+$\tau_{15}$ & 4 & $\{b\}, \{b,c\}$ & 20, 22, 25, 27, 28, 29 & 19\\
+$\tau_{16}$ & 4 & $\{c\}, \{b,c\}$ & 21, 22, 26, 27, 28, 29 & 19\\
+$\tau_{17}$ & 5 & $\{a\}, \{a,b\}, \{a,c\}$ & 23, 24, 29 & 19\\
+$\tau_{18}$ & 5 & $\{a\}, \{b\}, \{a,b\}$ & 23, 25, 29 & 19\\
+$\tau_{19}$ & 5 & $\{a\}, \{c\}, \{a,c\}$ & 24, 26, 29 & 19\\
+$\tau_{20}$ & 5 & $\{b\}, \{a,b\}, \{b,c\}$ & 25, 27, 29 & 19\\
+$\tau_{21}$ & 5 & $\{c\}, \{a,c\}, \{b,c\}$ & 26, 28, 29 & 19\\
+$\tau_{22}$ & 5 & $\{b\}, \{c\}, \{b,c\}$ & 27, 28, 29 & 19\\
+$\tau_{23}$ & 6 & $\{a\}, \{b\}, \{a,b\}, \{a,c\}$ & 29 & 16\\
+$\tau_{24}$ & 6 & $\{a\}, \{c\}, \{a,b\}, \{a,c\}$ & 29 & 16\\
+$\tau_{25}$ & 6 & $\{a\}, \{b\}, \{a,b\}, \{b,c\}$ & 29 & 16\\
+$\tau_{26}$ & 6 & $\{a\}, \{c\}, \{a,c\}, \{b,c\}$ & 29 & 16\\
+$\tau_{27}$ & 6 & $\{b\}, \{c\}, \{a,b\}, \{b,c\}$ & 29 & 16\\
+$\tau_{28}$ & 6 & $\{b\}, \{c\}, \{a,c\}, \{b,c\}$ & 29 & 16\\
+$\tau_{29}$ & 8 & $\{a\}, \{b\}, \{c\}, \{a,b\}, \{a,c\}, \{b,c\}$ & ninguna & 0\\
+\bottomrule
+\end{longtable}}
+
+\begin{respuesta}[ · problema 4]
+\begin{itemize}
+  \item Hay $29$ topologías y $\binom{29}{2}=406$ pares; de ellos, $163$ son comparables y $243$ no lo son.
+  \item La indiscreta $\tau_1$ es menos fina que todas y la discreta $\tau_{29}$ más fina que todas: ambas son comparables con todas.
+  \item Dos topologías con el \emph{mismo} número de elementos solo son comparables si son iguales; por eso dentro de cada grupo de la tabla ningún par es comparable.
+  \item Ejemplos: $\tau_2=\{\vacio,\{a\},X\}\subsetneq\tau_8=\{\vacio,\{a\},\{a,b\},X\}$: comparables. $\tau_2$ y $\tau_5=\{\vacio,\{b\},X\}$: no comparables ($\{a\}\notin\tau_5$ y $\{b\}\notin\tau_2$).
+        $\tau_{10}=\{\vacio,\{a\},\{b,c\},X\}$ y $\tau_{17}=\{\vacio,\{a\},\{a,b\},\{a,c\},X\}$: no comparables, aunque $\tau_{10}$ tiene menos elementos ($\{b,c\}\notin\tau_{17}$).
+\end{itemize}
+\end{respuesta}
+
+\section{Problemas 5, 6 y 7: tres familias concretas}
+
+\paragraph{Problema 5.}
+\begin{proof}[$\tau=\{X,\vacio,\{a\},\{c,d\},\{a,c,d\},\{b,c,d,e,f\}\}$ es topología en $\{a,b,c,d,e,f\}$]
+\begin{deduccion}
+\paso{Pares encajados: $\{a\}\subseteq\{a,c,d\}$, $\{c,d\}\subseteq\{a,c,d\}$, $\{c,d\}\subseteq\{b,c,d,e,f\}$.}{No aportan.}
+\paso{$\{a\}\cup\{c,d\}=\{a,c,d\}$; $\{a\}\cap\{c,d\}=\vacio$.}{En $\tau$.}
+\paso{$\{a\}\cup\{b,c,d,e,f\}=X$; intersección $\vacio$.}{En $\tau$.}
+\paso{$\{a,c,d\}\cup\{b,c,d,e,f\}=X$; $\{a,c,d\}\cap\{b,c,d,e,f\}=\{c,d\}$.}{En $\tau$.}
+\paso{$\tau$ es topología.}{Lema~\ref{lem:verificacion-finita}.}
+\end{deduccion}
+Es la topología $\tau_1$ del capítulo~\ref{cap:12} con el punto $e$ «desdoblado» en $e$ y $f$.
+\end{proof}
+
+\paragraph{Problema 6.} Sea $\tau=\{A\subseteq\Z:\ \forall n\ (2n\in A\iff2n-1\in A)\}$. Para cada $n$ sea $P_n=\{2n-1,2n\}$; los $P_n$ forman una partición de $\Z$ en parejas
+$\{\dots,\{-1,0\},\{1,2\},\{3,4\},\{5,6\},\dots\}$, y la condición dice que \emph{$A$ contiene a los dos elementos de cada pareja o a ninguno}: $A$ es unión de parejas.
+\begin{proof}[(a) $\tau$ es topología]
+\begin{deduccion}
+\paso{$\vacio\in\tau$ y $\Z\in\tau$: la equivalencia $2n\in A\iff2n-1\in A$ se cumple trivialmente (ambos lados falsos, o ambos verdaderos).}{(A1).}
+\paso{Sea $\{A_i\}\subseteq\tau$ y $A=\bigcup_iA_i$. Si $2n\in A$, hay $i$ con $2n\in A_i$; entonces $2n-1\in A_i\subseteq A$. Igual al revés.}{Definición de unión; $A_i\in\tau$.}
+\paso{$A\in\tau$.}{(A2).}
+\paso{Sea $A=A_1\cap A_2$. $2n\in A\iff(2n\in A_1\wedge2n\in A_2)\iff(2n-1\in A_1\wedge2n-1\in A_2)\iff2n-1\in A$.}{$A_1,A_2\in\tau$.}
+\paso{$A\in\tau$ (de hecho, la misma cuenta vale para intersecciones arbitrarias).}{(A3).}
+\end{deduccion}
+\end{proof}
+\begin{respuesta}[ · problema 6(b)]
+$5=2\cdot3-1$ forma pareja con $6$. El menor abierto que contiene a $5$ es $U_5=\{5,6\}$ (cualquier abierto que contenga a $5$ contiene a $6$, y $\{5,6\}\in\tau$). Por tanto
+$N_5=\{N\subseteq\Z:\ \{5,6\}\subseteq N\}$: los subconjuntos de $\Z$ que contienen a $5$ y a $6$. (Es la topología de una partición, ejemplo~\ref{ej:particion}: cada pareja es
+abierta y cerrada.)
+\end{respuesta}
+
+\paragraph{Problema 7.} Sea $\tau^0=\{A\subseteq\R: 0\in A\}$.
+\begin{respuesta}[ · problema 7(a)]
+Tal como está escrita, $\tau^0$ \textbf{no} es topología: $\vacio\notin\tau^0$ porque $0\notin\vacio$, y (A1) exige $\vacio\in\tau^0$. Lo que sí es topología es
+$\tau^0\cup\{\vacio\}$, la \emph{topología del punto particular} $0$ (ejemplo~\ref{ej:punto-particular}).
+\end{respuesta}
+\begin{proof}[$\tau^0\cup\{\vacio\}$ es topología]
+\begin{deduccion}
+\paso{$\vacio$ está por construcción; $\R\in\tau^0$ porque $0\in\R$.}{(A1).}
+\paso{Una unión de elementos de $\tau^0\cup\{\vacio\}$: si todos son vacíos, es $\vacio$; si alguno contiene a $0$, la unión contiene a $0$.}{Por casos: (A2).}
+\paso{La intersección de dos: si uno es vacío, es $\vacio$; si no, ambos contienen a $0$ y la intersección también.}{Por casos: (A3).}
+\end{deduccion}
+\end{proof}
+\begin{respuesta}[ · problema 7(b)]
+El menor abierto que contiene a $1$ es $\{0,1\}$ (todo abierto no vacío contiene a $0$, y $\{0,1\}$ es abierto). Así $N_1=\{N\subseteq\R: \{0,1\}\subseteq N\}$. En cambio,
+$N_0=\{N: 0\in N\}$ y $\{0\}$ es abierto: $0$ es el «punto particular».
+\end{respuesta}
+
+\section{Problemas 8, 9, 10 y 11: topologías generadas}
+
+Se sigue el procedimiento de la observación~\ref{obs:procedimiento-subbase}: intersecciones finitas (base), luego uniones.
+
+\paragraph{Problema 8.} $\mathfrak C=\{\{a,b,c\},\{c,d\},\{d,e\}\}$.
+\begin{deduccion}
+\paso{Intersecciones de dos: $\{a,b,c\}\cap\{c,d\}=\{c\}$; $\{a,b,c\}\cap\{d,e\}=\vacio$; $\{c,d\}\cap\{d,e\}=\{d\}$. De tres: $\vacio$.}{Cálculo.}
+\paso{Base: $\B=\{X,\{a,b,c\},\{c,d\},\{d,e\},\{c\},\{d\},\vacio\}$ ($X$ por la intersección vacía).}{(1).}
+\paso{Uniones nuevas: $\{c\}\cup\{d\}=\{c,d\}$ (ya estaba); $\{a,b,c\}\cup\{d\}=\{a,b,c,d\}$; $\{c\}\cup\{d,e\}=\{c,d,e\}$; $\{a,b,c\}\cup\{d,e\}=X$.}{Cálculo.}
+\paso{No aparecen más: cualquier otra unión coincide con una de las anteriores (por ejemplo $\{a,b,c\}\cup\{c,d\}=\{a,b,c,d\}$, $\{c,d\}\cup\{d,e\}=\{c,d,e\}$).}{Revisión de todos los casos.}
+\end{deduccion}
+\begin{respuesta}[ · problema 8]
+$\tau(\mathfrak C)=\{\vacio,\{c\},\{d\},\{c,d\},\{d,e\},\{a,b,c\},\{c,d,e\},\{a,b,c,d\},X\}$ ($9$ abiertos). Verificación (pares no encajados):
+$\{c\}\cup\{d\}=\{c,d\}$, $\{c\}\cup\{d,e\}=\{c,d,e\}$, $\{d\}\cup\{a,b,c\}=\{a,b,c,d\}$, $\{d,e\}\cap\{a,b,c,d\}=\{d\}$, $\{a,b,c\}\cap\{c,d,e\}=\{c\}$,
+$\{c,d,e\}\cap\{a,b,c,d\}=\{c,d\}$, $\{c,d\}\cup\{a,b,c\}=\{a,b,c,d\}$, $\{d,e\}\cup\{a,b,c\}=X$, $\{c,d,e\}\cup\{a,b,c,d\}=X$\dots: todas las uniones e intersecciones
+quedan en la familia (comprobado exhaustivamente por computadora).
+\end{respuesta}
+
+\paragraph{Problema 9.} $\mathfrak C=\{\{a\},\{a,b,c\},\{c,d\}\}$.
+\begin{deduccion}
+\paso{Intersecciones: $\{a\}\cap\{a,b,c\}=\{a\}$; $\{a\}\cap\{c,d\}=\vacio$; $\{a,b,c\}\cap\{c,d\}=\{c\}$; de tres, $\vacio$.}{Cálculo.}
+\paso{Base: $\{X,\{a\},\{a,b,c\},\{c,d\},\{c\},\vacio\}$.}{(1).}
+\paso{Uniones nuevas: $\{a\}\cup\{c\}=\{a,c\}$; $\{a\}\cup\{c,d\}=\{a,c,d\}$; $\{a,b,c\}\cup\{c,d\}=\{a,b,c,d\}$.}{Cálculo.}
+\end{deduccion}
+\begin{respuesta}[ · problema 9]
+$\tau(\mathfrak C)=\{\vacio,\{a\},\{c\},\{a,c\},\{c,d\},\{a,b,c\},\{a,c,d\},\{a,b,c,d\},X\}$ ($9$ abiertos). Abiertos minimales: $U_a=\{a\}$, $U_b=\{a,b,c\}$, $U_c=\{c\}$, $U_d=\{c,d\}$,
+$U_e=X$. El punto $e$ no está en ningún elemento de $\mathfrak C$; solo está en $X$, que entra por el convenio de la intersección vacía.
+\end{respuesta}
+
+\paragraph{Problema 10.} Se interpreta $\tau_X$ como la topología discreta $\Pa(X)$ en $X=\{a,b,c,d,e\}$.
+\begin{respuesta}[ · problema 10]
+Dos subbases de la discreta:
+\begin{itemize}
+  \item $\mathcal S_1=\{\{a\},\{b\},\{c\},\{d\},\{e\}\}$: todo subconjunto es unión de singuletes. (Es incluso una base.)
+  \item $\mathcal S_2=\{X\setminus\{x\}: x\in X\}=\{\{b,c,d,e\},\{a,c,d,e\},\{a,b,d,e\},\{a,b,c,e\},\{a,b,c,d\}\}$: cada singulete es intersección de cuatro de ellos,
+        $\{a\}=\bigcap_{x\neq a}(X\setminus\{x\})$, y luego se toman uniones. No es una base (sus elementos no dan $\{a\}$ como unión).
+\end{itemize}
+Otra: $\mathcal S_3=\{\{a,b\},\{b,c\},\{c,d\},\{d,e\},\{a,e\}\}$, pues $\{b\}=\{a,b\}\cap\{b,c\}$, etc. Si $\tau_X$ fuera la indiscreta $\{\vacio,X\}$, dos subbases
+serían $\{X\}$ y la familia vacía (que, por el convenio de la intersección vacía, genera $\{\vacio,X\}$).
+\end{respuesta}
+
+\paragraph{Problema 11.} $\mathfrak C=\{[a,a+1]: a\in\R\}$ en $\R$.
+\begin{deduccion}
+\paso{Para todo $x\in\R$: $[x-1,x]\in\mathfrak C$ y $[x,x+1]\in\mathfrak C$.}{Tomar $a=x-1$ y $a=x$.}
+\paso{$[x-1,x]\cap[x,x+1]=\{x\}$.}{Cálculo.}
+\paso{Todo singulete $\{x\}$ es abierto en la topología generada.}{Intersección finita de elementos de la subbase.}
+\paso{Todo $A\subseteq\R$ es abierto: $A=\bigcup_{x\in A}\{x\}$.}{(A2).}
+\end{deduccion}
+\begin{respuesta}[ · problema 11]
+La topología generada por los intervalos cerrados de longitud $1$ es la \textbf{discreta} $\Pa(\R)$. Moraleja: una subbase de conjuntos «grandes» puede generar la
+topología más fina posible si sus intersecciones son pequeñas.
+\end{respuesta}
+
+\section{Problema 12: ampliar una base}
+
+\begin{respuesta}[ · problema 12]
+La conclusión correcta es «$\B_1$ es base de $\tau$» (que $\B$ es base ya es hipótesis). Es la proposición~\ref{prop:base-ampliada}:
+\begin{deduccion}
+\paso{Sea $U\in\tau$ y $x\in U$.}{Introducción de $\forall$.}
+\paso{Existe $B\in\B$ con $x\in B\subseteq U$.}{$\B$ es base de $\tau$.}
+\paso{$B\in\B_1$.}{$\B\subseteq\B_1$.}
+\paso{$\B_1\subseteq\tau$ y todo abierto es unión de elementos de $\B_1$.}{Hipótesis; (1)--(3) para cada $x$.}
+\paso{$\B_1$ es base de $\tau$.}{Lema~\ref{lem:criterio-base}.}
+\end{deduccion}
+La hipótesis $\B_1\subseteq\tau$ es imprescindible: si $\B_1$ tuviera un conjunto no abierto, generaría una topología mayor.
+\end{respuesta}
+
+\section{Prácticas propuestas}
+
+\begin{ejercicio}\nivel{1}
+¿Cuántas topologías de $4$ elementos hay en un conjunto de $n$ puntos? Compruebe la fórmula con $n=3$ y $n=4$.
+\pista{Cadenas $\vacio\subsetneq A\subsetneq B\subsetneq X$: equivalen a repartir $X$ en tres bloques ordenados no vacíos $A$, $B\setminus A$, $X\setminus B$, y hay $3^n-3\cdot2^n+3$. Particiones en dos bloques: $2^{n-1}-1$. Con $n=3$: $6+3=9$; con $n=4$: $36+7=43$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que si $\tau$ es una topología finita, $c_0\tau$ es una topología y que sus abiertos minimales son las clausuras de los puntos en $\tau$.
+\pista{El menor cerrado que contiene a $x$ es $\cl{\{x\}}$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Halle la topología generada en $\Z$ por $\{\{n,n+1\}: n\in\Z\}$ y en $\R$ por $\{(a,a+1): a\in\R\}$.
+\pista{En $\Z$: $\{n\}=\{n-1,n\}\cap\{n,n+1\}$, discreta. En $\R$: los intervalos de longitud $\le1$ se obtienen como intersecciones; es la usual.}
+\end{ejercicio}
+
+\begin{resumen}
+La parte III enseña a fabricar topologías. El teorema de las familias $\{X,\vacio,A,B\}$ (encajadas o complementarias) organiza los problemas 1 y 2; los de cinco
+elementos se agrupan en cinco tipos; las $29$ topologías de tres puntos dan $163$ pares comparables. Las topologías generadas se obtienen con intersecciones finitas y
+uniones, y pueden ser sorprendentemente finas (problema 11). Hay dos erratas que se corrigen: falta $\vacio$ en $\tau^0$ (problema 7) y $\B$ debe ser $\B_1$ (problema 12).
+\end{resumen}
+
+\begin{video}{13}
+\texttt{Video/Cap13\_Taller2\_Parte\_III.mp4}: el teorema de las familias de cuatro elementos, los problemas 1--3 con sus cerrados, la comparación de las $29$
+topologías, las familias de $\Z$ y $\R$ y las topologías generadas.
+\end{video}

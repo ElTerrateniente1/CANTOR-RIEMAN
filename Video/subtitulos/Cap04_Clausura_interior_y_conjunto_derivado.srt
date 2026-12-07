@@ -1,0 +1,1299 @@
+1
+00:00:00,350 --> 00:00:01,555
+Capítulo cuatro:
+
+2
+00:00:01,605 --> 00:00:05,400
+clausura, interior, frontera y
+conjunto derivado.
+
+3
+00:00:05,450 --> 00:00:11,206
+Son los operadores con los que se trabaja en
+cualquier espacio topológico,
+
+4
+00:00:11,256 --> 00:00:15,914
+y son los que piden los talleres para
+cada topología finita.
+
+5
+00:00:15,964 --> 00:00:21,327
+Al final del capítulo tendremos reglas
+mecánicas para calcularlos con
+
+6
+00:00:21,377 --> 00:00:26,584
+el abierto minimal, y veremos
+los derivados sucesivos de Cantor que
+
+7
+00:00:26,634 --> 00:00:30,664
+dieron origen a la
+topología de conjuntos de puntos.
+
+8
+00:00:31,814 --> 00:00:32,457
+El plan:
+
+9
+00:00:32,507 --> 00:00:38,689
+primero los conjuntos cerrados
+y la notación c cero tau de los talleres.
+
+10
+00:00:38,739 --> 00:00:45,874
+Luego interior, clausura, frontera
+y exterior, con su caracterización por entornos.
+
+11
+00:00:45,924 --> 00:00:51,068
+Después los axiomas de
+clausura de Kuratowski y la densidad.
+
+12
+00:00:52,218 --> 00:00:57,172
+A continuación, puntos
+de acumulación y el conjunto derivado.
+
+13
+00:00:57,222 --> 00:01:00,208
+Luego, lo más útil para los talleres:
+
+14
+00:01:00,258 --> 00:01:05,705
+las reglas de cálculo con
+el abierto minimal y un ejemplo completo.
+
+15
+00:01:05,755 --> 00:01:12,432
+Y por último, los ejemplos históricos
+de derivados sucesivos y la tabla de Cantor.
+
+16
+00:01:13,582 --> 00:01:18,199
+Un conjunto es cerrado
+si su complemento es abierto.
+
+17
+00:01:18,249 --> 00:01:22,328
+La familia de cerrados la denotamos C sub tau.
+
+18
+00:01:23,478 --> 00:01:28,888
+Los talleres piden buscar
+c cero tau antes de calcular clausuras.
+
+19
+00:01:28,938 --> 00:01:35,104
+Lo interpretamos como la familia
+de cerrados, también llamada cotopología:
+
+20
+00:01:35,154 --> 00:01:40,900
+la notación sugiere co tau,
+los complementos de los elementos de tau.
+
+21
+00:01:40,950 --> 00:01:43,420
+Es una interpretación nuestra;
+
+22
+00:01:43,470 --> 00:01:49,636
+si en el curso significa otra
+cosa, conviene confirmarlo con la profesora.
+
+23
+00:01:50,786 --> 00:01:51,404
+Teorema:
+
+24
+00:01:51,454 --> 00:01:53,576
+el vacío y X son cerrados;
+
+25
+00:01:53,626 --> 00:01:58,589
+la intersección de cualquier familia
+de cerrados es cerrada;
+
+26
+00:01:58,639 --> 00:02:01,596
+la unión de dos cerrados es cerrada.
+
+27
+00:02:01,646 --> 00:02:06,776
+Es la traducción de los
+axiomas de los abiertos por De Morgan.
+
+28
+00:02:07,926 --> 00:02:08,554
+Cuidado:
+
+29
+00:02:08,604 --> 00:02:11,772
+cerrado no es lo contrario de abierto.
+
+30
+00:02:11,822 --> 00:02:16,176
+En los reales, cero
+uno semiabierto no es ni abierto
+
+31
+00:02:16,226 --> 00:02:19,818
+ni cerrado, y el vacío y R son ambas cosas.
+
+32
+00:02:19,868 --> 00:02:26,424
+En la recta de Sorgenfrey, cero
+uno semiabierto es abierto y cerrado a la vez.
+
+33
+00:02:27,574 --> 00:02:34,244
+Calculemos la familia de cerrados
+de la topología del taller dos, parte uno:
+
+34
+00:02:34,294 --> 00:02:36,720
+complementamos cada abierto.
+
+35
+00:02:37,870 --> 00:02:39,983
+El complemento de a es b c d e.
+
+36
+00:02:40,033 --> 00:02:41,309
+El de c d es a b e.
+
+37
+00:02:41,359 --> 00:02:42,635
+El de a c d es b e.
+
+38
+00:02:42,685 --> 00:02:44,100
+Y el de b c d e es a.
+
+39
+00:02:45,250 --> 00:02:46,069
+Resultado:
+
+40
+00:02:46,119 --> 00:02:50,500
+c cero tau es el vacío, X, b c d
+e, a b e, b e y a.
+
+41
+00:02:50,550 --> 00:02:56,060
+Observe que a es abierto
+y cerrado a la vez, y lo mismo b c d e.
+
+42
+00:02:56,110 --> 00:03:02,576
+Eso indica que este espacio no
+es conexo, como veremos en el capítulo ocho.
+
+43
+00:03:03,726 --> 00:03:04,614
+Definiciones.
+
+44
+00:03:04,664 --> 00:03:09,447
+El interior de A es la unión
+de todos los abiertos contenidos en A:
+
+45
+00:03:09,497 --> 00:03:11,540
+el mayor abierto dentro de A.
+
+46
+00:03:11,590 --> 00:03:16,662
+La clausura es la intersección
+de todos los cerrados que contienen a A:
+
+47
+00:03:16,712 --> 00:03:19,114
+el menor cerrado que contiene a A.
+
+48
+00:03:19,164 --> 00:03:24,525
+La frontera es la clausura de
+A intersección la clausura de su complemento.
+
+49
+00:03:24,575 --> 00:03:27,772
+Y el exterior es el interior del complemento:
+
+50
+00:03:27,822 --> 00:03:30,008
+el mayor abierto disjunto de A.
+
+51
+00:03:31,158 --> 00:03:32,289
+Consecuencias:
+
+52
+00:03:32,339 --> 00:03:36,592
+A es abierto si y
+solo si es igual a su interior, y
+
+53
+00:03:36,642 --> 00:03:40,304
+cerrado si y solo si es igual a su clausura.
+
+54
+00:03:41,454 --> 00:03:44,711
+Sobre la notación sigma de los talleres.
+
+55
+00:03:44,761 --> 00:03:48,846
+Piden, después del
+interior, encontrar sigma de J.
+
+56
+00:03:48,896 --> 00:03:53,476
+No encontramos esa notación en los
+textos de referencia.
+
+57
+00:03:53,526 --> 00:03:58,107
+Por su posición en la
+lista, es el único operador básico
+
+58
+00:03:58,157 --> 00:04:01,828
+que falta, la interpretamos como la frontera.
+
+59
+00:04:01,878 --> 00:04:05,300
+Para cubrir otra lectura razonable, en los
+
+60
+00:04:05,350 --> 00:04:09,352
+capítulos de prácticas damos
+también el exterior.
+
+61
+00:04:10,502 --> 00:04:11,075
+Teorema:
+
+62
+00:04:11,125 --> 00:04:12,242
+sea B una base.
+
+63
+00:04:12,292 --> 00:04:16,755
+x está en el interior
+de A si y solo si A es entorno de x.
+
+64
+00:04:16,805 --> 00:04:21,968
+Y x está en la clausura de
+A si y solo si todo entorno de x corta a
+
+65
+00:04:22,018 --> 00:04:26,248
+A, si y solo si todo
+básico que contiene a x corta a A.
+
+66
+00:04:27,398 --> 00:04:30,020
+Probamos dos por contrarrecíproco.
+
+67
+00:04:30,070 --> 00:04:36,384
+x no está en la clausura si y solo
+si hay un cerrado F que contiene a A y no a x.
+
+68
+00:04:37,534 --> 00:04:39,313
+Pasando a complementos:
+
+69
+00:04:39,363 --> 00:04:44,244
+si y solo si hay un abierto
+U que contiene a x y no corta a A.
+
+70
+00:04:45,394 --> 00:04:49,130
+Si y solo si hay un entorno de x
+que no corta a A;
+
+71
+00:04:49,180 --> 00:04:54,657
+y si y solo si hay un básico
+que contiene a x y no corta a A, porque todo
+
+72
+00:04:54,707 --> 00:04:59,276
+abierto que contiene a
+x contiene un básico que contiene a x.
+
+73
+00:05:00,426 --> 00:05:02,739
+Corolario en espacios métricos:
+
+74
+00:05:02,789 --> 00:05:07,618
+x está en la clausura de
+A si y solo si la distancia de x a A es
+
+75
+00:05:07,668 --> 00:05:12,040
+cero, si y solo si hay
+una sucesión de A que converge a x.
+
+76
+00:05:13,190 --> 00:05:15,019
+Proposición de dualidad:
+
+77
+00:05:15,069 --> 00:05:20,576
+el complemento de la clausura
+de A es el interior del complemento, y el
+
+78
+00:05:20,626 --> 00:05:24,959
+complemento del interior
+es la clausura del complemento.
+
+79
+00:05:25,009 --> 00:05:30,908
+En consecuencia, la frontera es
+la clausura menos el interior, y es cerrada.
+
+80
+00:05:32,058 --> 00:05:33,016
+Proposición:
+
+81
+00:05:33,066 --> 00:05:38,893
+interior, frontera y exterior
+son disjuntos dos a dos y su unión es X.
+
+82
+00:05:38,943 --> 00:05:43,259
+Además la clausura
+es el interior unión la frontera.
+
+83
+00:05:43,309 --> 00:05:48,548
+Esta partición es una comprobación
+excelente en los ejercicios.
+
+84
+00:05:49,698 --> 00:05:50,218
+Prueba:
+
+85
+00:05:50,268 --> 00:05:55,024
+el exterior es el complemento de la
+clausura, por dualidad.
+
+86
+00:05:55,074 --> 00:05:59,096
+Como el interior está dentro de
+A y A dentro de la
+
+87
+00:05:59,146 --> 00:06:02,680
+clausura, interior y exterior son disjuntos.
+
+88
+00:06:03,830 --> 00:06:07,129
+La frontera es clausura menos interior:
+
+89
+00:06:07,179 --> 00:06:13,913
+disjunta del interior, y disjunta del exterior
+por estar dentro de la clausura.
+
+90
+00:06:13,963 --> 00:06:20,868
+Y X es la clausura unión su complemento, es
+decir, interior, frontera y exterior.
+
+91
+00:06:22,018 --> 00:06:23,736
+Teorema de Kuratowski:
+
+92
+00:06:23,786 --> 00:06:26,228
+la clausura del vacío es vacía;
+
+93
+00:06:26,278 --> 00:06:28,800
+A está contenido en su clausura;
+
+94
+00:06:28,850 --> 00:06:32,175
+la clausura de la clausura es la clausura;
+
+95
+00:06:32,225 --> 00:06:36,676
+y la clausura de una
+unión es la unión de las clausuras.
+
+96
+00:06:37,826 --> 00:06:38,845
+Para K cuatro:
+
+97
+00:06:38,895 --> 00:06:44,573
+la clausura de A y la de B están
+en la clausura de la unión, por monotonía.
+
+98
+00:06:44,623 --> 00:06:49,995
+Y la unión de las clausuras
+es un cerrado que contiene a A unión B, así
+
+99
+00:06:50,045 --> 00:06:54,272
+que contiene a la clausura de la
+unión, que es el menor.
+
+100
+00:06:55,422 --> 00:06:56,052
+Cuidado:
+
+101
+00:06:56,102 --> 00:06:59,624
+con intersecciones solo hay una inclusión.
+
+102
+00:06:59,674 --> 00:07:06,428
+Los racionales y los irracionales
+son disjuntos, pero sus clausuras son ambas R.
+
+103
+00:07:07,578 --> 00:07:14,098
+A es denso si su clausura es X, es decir, si
+corta a todo abierto no vacío;
+
+104
+00:07:14,148 --> 00:07:18,740
+y nunca denso si el
+interior de su clausura es vacío.
+
+105
+00:07:18,790 --> 00:07:22,244
+Los racionales son densos en los reales;
+
+106
+00:07:22,294 --> 00:07:24,784
+los enteros son nunca densos.
+
+107
+00:07:25,934 --> 00:07:28,095
+Un ejemplo en los reales:
+
+108
+00:07:28,145 --> 00:07:32,075
+A igual a cero uno semiabierto, unión el dos,
+
+109
+00:07:32,125 --> 00:07:35,701
+unión los racionales entre tres y cuatro.
+
+110
+00:07:35,751 --> 00:07:38,531
+Su interior es cero uno abierto;
+
+111
+00:07:38,581 --> 00:07:44,722
+su clausura es cero uno cerrado, unión
+dos, unión tres cuatro cerrado;
+
+112
+00:07:44,772 --> 00:07:49,056
+su frontera es cero, uno, dos,
+unión tres cuatro.
+
+113
+00:07:50,206 --> 00:07:51,228
+Justificación:
+
+114
+00:07:51,278 --> 00:07:57,427
+un intervalo alrededor de uno contiene puntos
+mayores que uno, que no están en A;
+
+115
+00:07:57,477 --> 00:08:01,790
+alrededor de dos o de
+un punto de tres cuatro siempre hay
+
+116
+00:08:01,840 --> 00:08:05,158
+puntos fuera de A, por ejemplo irracionales;
+
+117
+00:08:05,208 --> 00:08:08,908
+y cero, tres y cuatro
+son límites de puntos de A.
+
+118
+00:08:10,058 --> 00:08:15,026
+La misma pregunta en otras
+topologías da otras respuestas.
+
+119
+00:08:15,076 --> 00:08:19,612
+En Sorgenfrey, la clausura de a b
+es a b semiabierto:
+
+120
+00:08:19,662 --> 00:08:24,371
+a está porque todo a,
+a más épsilon corta al intervalo,
+
+121
+00:08:24,421 --> 00:08:28,091
+pero b no, porque b, b más uno no lo corta.
+
+122
+00:08:28,141 --> 00:08:33,542
+En la cofinita de un infinito, todo
+conjunto infinito es denso.
+
+123
+00:08:33,592 --> 00:08:37,436
+En Sierpiński con abiertos vacío, uno y X, la
+
+124
+00:08:37,486 --> 00:08:41,416
+clausura de uno es todo, y la de cero es cero.
+
+125
+00:08:42,566 --> 00:08:46,344
+x es punto de acumulación de A
+si todo entorno de
+
+126
+00:08:46,394 --> 00:08:49,390
+x contiene un punto de A distinto de x.
+
+127
+00:08:49,440 --> 00:08:55,093
+El conjunto derivado A prima
+es el conjunto de los puntos de acumulación.
+
+128
+00:08:55,143 --> 00:08:58,999
+Un punto de A que
+no es de acumulación es aislado.
+
+129
+00:08:59,049 --> 00:09:02,436
+Los derivados sucesivos se definen iterando.
+
+130
+00:09:03,586 --> 00:09:04,195
+Prueba.
+
+131
+00:09:04,245 --> 00:09:09,182
+A está en su clausura, y si x es
+de acumulación, todo
+
+132
+00:09:09,232 --> 00:09:13,792
+entorno corta a A,
+así que x está en la clausura.
+
+133
+00:09:14,942 --> 00:09:20,201
+Recíprocamente, si x está
+en la clausura y no en A, todo entorno
+
+134
+00:09:20,251 --> 00:09:25,011
+corta a A en un punto
+que necesariamente es distinto de x.
+
+135
+00:09:25,061 --> 00:09:27,168
+Luego x es de acumulación.
+
+136
+00:09:28,318 --> 00:09:31,780
+Y A es cerrado si
+y solo si A es su clausura, si
+
+137
+00:09:31,830 --> 00:09:34,560
+y solo si A prima está contenido en A.
+
+138
+00:09:35,710 --> 00:09:40,422
+Cantor definía el punto
+de acumulación como aquel cuyos
+
+139
+00:09:40,472 --> 00:09:44,665
+entornos contienen
+infinitos puntos del conjunto.
+
+140
+00:09:44,715 --> 00:09:45,704
+Proposición:
+
+141
+00:09:45,754 --> 00:09:50,812
+si los puntos son cerrados, las dos
+definiciones coinciden.
+
+142
+00:09:51,962 --> 00:09:52,911
+Por absurdo:
+
+143
+00:09:52,961 --> 00:09:57,409
+supongamos que un entorno abierto
+U de x contiene solo
+
+144
+00:09:57,459 --> 00:10:01,740
+finitos puntos de A
+distintos de x, a uno hasta a k.
+
+145
+00:10:02,890 --> 00:10:06,962
+El conjunto finito F de esos
+puntos es cerrado,
+
+146
+00:10:07,012 --> 00:10:10,470
+por ser unión finita de puntos cerrados.
+
+147
+00:10:10,520 --> 00:10:14,768
+Entonces U menos
+F es un abierto que contiene a x
+
+148
+00:10:14,818 --> 00:10:18,364
+y no contiene puntos de A distintos de x:
+
+149
+00:10:18,414 --> 00:10:19,592
+contradicción.
+
+150
+00:10:20,742 --> 00:10:23,350
+Sin te uno la equivalencia falla.
+
+151
+00:10:23,400 --> 00:10:27,700
+En la indiscreta de
+dos puntos con A igual al punto a:
+
+152
+00:10:27,750 --> 00:10:31,325
+el único entorno de b es X, que contiene a a.
+
+153
+00:10:31,375 --> 00:10:35,433
+Luego b es de acumulación de un
+conjunto de un solo
+
+154
+00:10:35,483 --> 00:10:39,461
+punto, y además A
+prima, igual a b, no es cerrado.
+
+155
+00:10:39,511 --> 00:10:43,488
+Esto aparece constantemente en
+los talleres, donde
+
+156
+00:10:43,538 --> 00:10:46,952
+los espacios finitos casi nunca son te uno.
+
+157
+00:10:48,102 --> 00:10:51,959
+Llegamos a la sección más útil
+para los talleres.
+
+158
+00:10:52,009 --> 00:10:56,903
+Si la topología es finita,
+la caracterización por entornos con
+
+159
+00:10:56,953 --> 00:11:00,891
+la base de abiertos minimales da
+reglas mecánicas.
+
+160
+00:11:00,941 --> 00:11:01,210
+Uno:
+
+161
+00:11:01,260 --> 00:11:06,632
+x está en el interior de A
+si y solo si U sub x está contenido en A.
+
+162
+00:11:07,782 --> 00:11:08,059
+Dos:
+
+163
+00:11:08,109 --> 00:11:12,799
+x está en la clausura
+de A si y solo si U sub x corta a A.
+
+164
+00:11:12,849 --> 00:11:19,664
+Porque todos los básicos que contienen
+a x contienen a U sub x, basta mirar U sub x.
+
+165
+00:11:20,814 --> 00:11:21,179
+Tres:
+
+166
+00:11:21,229 --> 00:11:26,248
+x está en el derivado si y solo si U
+sub x corta a A menos x.
+
+167
+00:11:26,298 --> 00:11:30,320
+Es la regla de la
+clausura, quitando el propio x.
+
+168
+00:11:31,470 --> 00:11:31,994
+Cuatro:
+
+169
+00:11:32,044 --> 00:11:37,570
+x está en la frontera si U
+sub x corta a A sin estar contenido en A;
+
+170
+00:11:37,620 --> 00:11:40,932
+y en el exterior si U sub x no corta a A.
+
+171
+00:11:42,082 --> 00:11:42,541
+Cinco:
+
+172
+00:11:42,591 --> 00:11:46,357
+A es denso si y solo si corta a todo U sub x;
+
+173
+00:11:46,407 --> 00:11:52,632
+y basta comprobarlo con los minimales que no
+contienen propiamente a otro.
+
+174
+00:11:53,782 --> 00:11:54,480
+Ejemplo.
+
+175
+00:11:54,530 --> 00:12:00,749
+X igual a a b c d con tau
+igual a vacío, a, a b, c, a c, a b c y X.
+
+176
+00:12:00,799 --> 00:12:02,433
+Los minimales son:
+
+177
+00:12:02,483 --> 00:12:08,327
+U a igual a a, U b igual
+a a b, U c igual a c, y U d igual a X.
+
+178
+00:12:08,377 --> 00:12:13,940
+Tomemos A igual a b c y
+llenemos una tabla, punto por punto.
+
+179
+00:12:15,090 --> 00:12:15,618
+Para a:
+
+180
+00:12:15,668 --> 00:12:17,848
+U a es a, que no corta a A.
+
+181
+00:12:17,898 --> 00:12:23,052
+a no está en la clausura,
+ni en el derivado, ni en el interior.
+
+182
+00:12:24,202 --> 00:12:24,721
+Para b:
+
+183
+00:12:24,771 --> 00:12:30,163
+U b es a b, corta a A en b, pero A menos
+b es c, y a b no lo corta.
+
+184
+00:12:30,213 --> 00:12:34,387
+b está en la clausura, no en el
+derivado, y no en el
+
+185
+00:12:34,437 --> 00:12:37,880
+interior porque a b no está contenido en A.
+
+186
+00:12:39,030 --> 00:12:39,586
+Para c:
+
+187
+00:12:39,636 --> 00:12:45,218
+U c es c, corta a A, no corta a A menos
+c, y está contenido en A.
+
+188
+00:12:45,268 --> 00:12:50,676
+c está en la clausura y
+en el interior, pero no en el derivado.
+
+189
+00:12:51,826 --> 00:12:52,354
+Para d:
+
+190
+00:12:52,404 --> 00:12:57,642
+U d es X, que corta a A y
+a A menos d, y no está contenido en A.
+
+191
+00:12:57,692 --> 00:13:00,864
+d está en la clausura y en el derivado.
+
+192
+00:13:02,014 --> 00:13:03,803
+Leyendo las columnas:
+
+193
+00:13:03,853 --> 00:13:05,643
+la clausura es b c d;
+
+194
+00:13:05,693 --> 00:13:07,131
+el derivado es d;
+
+195
+00:13:07,181 --> 00:13:08,620
+el interior es c;
+
+196
+00:13:08,670 --> 00:13:10,285
+la frontera es b d;
+
+197
+00:13:10,335 --> 00:13:11,949
+y el exterior es a.
+
+198
+00:13:11,999 --> 00:13:13,262
+Comprobaciones:
+
+199
+00:13:13,312 --> 00:13:19,481
+la clausura es A unión A prima, y c, b d y
+a forman una partición de X.
+
+200
+00:13:19,531 --> 00:13:24,824
+Además, un conjunto es
+denso si y solo si contiene a a y a c,
+
+201
+00:13:24,874 --> 00:13:28,940
+así que los abiertos densos
+son a c, a b c y X.
+
+202
+00:13:30,090 --> 00:13:32,625
+Ejemplos históricos de Cantor.
+
+203
+00:13:32,675 --> 00:13:35,813
+Sea P el conjunto de los uno sobre n.
+
+204
+00:13:35,863 --> 00:13:40,552
+Su derivado es el cero,
+y el segundo derivado es vacío.
+
+205
+00:13:41,702 --> 00:13:42,027
+Uno:
+
+206
+00:13:42,077 --> 00:13:44,185
+cero es de acumulación:
+
+207
+00:13:44,235 --> 00:13:50,002
+dado épsilon, si n es mayor que uno
+sobre épsilon, uno sobre n
+
+208
+00:13:50,052 --> 00:13:55,068
+está en menos épsilon, épsilon, y
+es distinto de cero.
+
+209
+00:13:56,218 --> 00:13:56,497
+Dos:
+
+210
+00:13:56,547 --> 00:14:01,846
+un punto negativo o mayor que uno tiene
+un entorno disjunto de P.
+
+211
+00:14:01,896 --> 00:14:06,536
+Un punto entre uno sobre n más uno
+y uno sobre n también.
+
+212
+00:14:07,686 --> 00:14:08,095
+Tres:
+
+213
+00:14:08,145 --> 00:14:13,882
+cada uno sobre n tiene un entorno, de
+uno sobre n más uno a uno
+
+214
+00:14:13,932 --> 00:14:18,658
+sobre n menos uno,
+que solo contiene ese punto de P:
+
+215
+00:14:18,708 --> 00:14:19,668
+es aislado.
+
+216
+00:14:20,818 --> 00:14:21,803
+Conclusión:
+
+217
+00:14:21,853 --> 00:14:23,307
+P prima es cero.
+
+218
+00:14:23,357 --> 00:14:27,916
+Y el derivado de
+un punto en un métrico es vacío.
+
+219
+00:14:27,966 --> 00:14:31,678
+Como cero no está en P, P no es cerrado:
+
+220
+00:14:31,728 --> 00:14:34,312
+su clausura es P unión cero.
+
+221
+00:14:35,462 --> 00:14:36,752
+Segundo ejemplo:
+
+222
+00:14:36,802 --> 00:14:41,109
+P es el conjunto de los uno sobre
+m más uno sobre n.
+
+223
+00:14:41,159 --> 00:14:44,628
+Su derivado son los uno sobre m y el cero;
+
+224
+00:14:44,678 --> 00:14:47,225
+su segundo derivado es el cero;
+
+225
+00:14:47,275 --> 00:14:49,068
+y el tercero es vacío.
+
+226
+00:14:50,218 --> 00:14:53,931
+Cada uno sobre m es límite de los puntos uno
+
+227
+00:14:53,981 --> 00:14:57,695
+sobre m más uno sobre n, distintos entre sí.
+
+228
+00:14:57,745 --> 00:15:00,432
+Y cero es límite de dos sobre n.
+
+229
+00:15:00,482 --> 00:15:08,387
+Recíprocamente, si una sucesión de puntos distintos
+de P converge a x, o bien m se estabiliza
+
+230
+00:15:08,437 --> 00:15:14,716
+en algún valor y x es uno sobre m, o bien m
+tiende a infinito y x es cero.
+
+231
+00:15:15,866 --> 00:15:22,842
+Cantor, en 1872, probó que si una
+serie trigonométrica converge a cero salvo en un
+
+232
+00:15:22,892 --> 00:15:28,840
+conjunto P con algún derivado vacío, todos
+sus coeficientes son nulos.
+
+233
+00:15:28,890 --> 00:15:34,581
+Estos ejemplos son conjuntos admitidos
+con dos y tres derivaciones;
+
+234
+00:15:34,631 --> 00:15:39,037
+y con k sumandos se
+necesitan exactamente k más una.
+
+235
+00:15:39,087 --> 00:15:45,292
+Iterar más allá de lo finito
+llevó a Cantor a los ordinales transfinitos.
+
+236
+00:15:46,442 --> 00:15:50,387
+La tabla de nociones de Cantor traducidas.
+
+237
+00:15:50,437 --> 00:15:50,958
+Denso:
+
+238
+00:15:51,008 --> 00:15:52,575
+la clausura es X;
+
+239
+00:15:52,625 --> 00:15:56,761
+ejemplos, los racionales y los irracionales;
+
+240
+00:15:56,811 --> 00:15:59,044
+no ejemplo, los enteros.
+
+241
+00:15:59,094 --> 00:15:59,805
+Aislado:
+
+242
+00:15:59,855 --> 00:16:02,183
+A no corta a su derivado;
+
+243
+00:16:02,233 --> 00:16:05,988
+ejemplos, los enteros y los uno sobre n.
+
+244
+00:16:07,138 --> 00:16:07,813
+Cerrado:
+
+245
+00:16:07,863 --> 00:16:10,441
+el derivado está dentro de A;
+
+246
+00:16:10,491 --> 00:16:16,602
+ejemplos, cero uno cerrado,
+los enteros, cero unión los uno sobre n;
+
+247
+00:16:16,652 --> 00:16:21,314
+no ejemplos, los uno
+sobre n solos y los racionales.
+
+248
+00:16:21,364 --> 00:16:22,401
+Denso en sí:
+
+249
+00:16:22,451 --> 00:16:25,029
+A está dentro de su derivado;
+
+250
+00:16:25,079 --> 00:16:29,016
+ejemplos, los racionales y cero uno abierto.
+
+251
+00:16:30,166 --> 00:16:30,945
+Perfecto:
+
+252
+00:16:30,995 --> 00:16:32,970
+A igual a su derivado.
+
+253
+00:16:33,020 --> 00:16:33,799
+Ejemplos:
+
+254
+00:16:33,849 --> 00:16:38,034
+cero uno cerrado, R, el vacío y el conjunto de
+
+255
+00:16:38,084 --> 00:16:42,453
+Cantor, que estudiaremos en el
+próximo capítulo.
+
+256
+00:16:42,503 --> 00:16:47,240
+No son perfectos los
+racionales ni cero uno abierto.
+
+257
+00:16:48,390 --> 00:16:51,085
+Dos advertencias sobre sucesiones.
+
+258
+00:16:51,135 --> 00:16:58,030
+En la topología conumerable de los reales, una
+sucesión converge solo si es finalmente
+
+259
+00:16:58,080 --> 00:17:03,601
+constante, y sin embargo el
+cero está en la clausura de R menos cero.
+
+260
+00:17:03,651 --> 00:17:08,446
+Las sucesiones no bastan sin una base
+numerable de entornos.
+
+261
+00:17:08,496 --> 00:17:12,322
+Y en la cofinita
+de un infinito, una sucesión de
+
+262
+00:17:12,372 --> 00:17:15,956
+puntos distintos converge a todos los puntos:
+
+263
+00:17:16,006 --> 00:17:20,316
+la unicidad del límite
+es una propiedad de separación.
+
+264
+00:17:21,466 --> 00:17:23,066
+Prácticas propuestas.
+
+265
+00:17:23,116 --> 00:17:23,380
+Uno:
+
+266
+00:17:23,430 --> 00:17:29,429
+pruebe que en un espacio te uno
+el derivado de cualquier conjunto es cerrado.
+
+267
+00:17:29,479 --> 00:17:29,744
+Dos:
+
+268
+00:17:29,794 --> 00:17:35,086
+pruebe que el interior de una
+intersección es la intersección de los
+
+269
+00:17:35,136 --> 00:17:39,250
+interiores, y que con
+uniones solo hay una inclusión.
+
+270
+00:17:39,300 --> 00:17:45,456
+Como ejercicio adicional, repita el cálculo de
+cuatro puntos con A igual a a d.
+
+271
+00:17:46,606 --> 00:17:46,951
+Tres:
+
+272
+00:17:47,001 --> 00:17:51,768
+pruebe que el conjunto
+de las sumas de k fracciones unitarias
+
+273
+00:17:51,818 --> 00:17:56,269
+tiene k derivado igual
+a cero y k más uno derivado vacío.
+
+274
+00:17:56,319 --> 00:17:56,821
+Cuatro:
+
+275
+00:17:56,871 --> 00:18:00,612
+pruebe que un operador que
+cumple los axiomas de
+
+276
+00:18:00,662 --> 00:18:03,612
+Kuratowski define una única topología.
+
+277
+00:18:03,662 --> 00:18:07,008
+Las pistas están en el apéndice de la guía.
+
+278
+00:18:08,158 --> 00:18:08,801
+Resumen.
+
+279
+00:18:08,851 --> 00:18:14,950
+Cerrado es complemento de abierto, y c
+cero tau la familia de cerrados.
+
+280
+00:18:15,000 --> 00:18:21,359
+Interior, clausura, frontera y
+exterior se caracterizan por entornos, y el
+
+281
+00:18:21,409 --> 00:18:26,728
+interior, la frontera y
+el exterior forman una partición de X.
+
+282
+00:18:27,878 --> 00:18:30,922
+La clausura es A unión su derivado.
+
+283
+00:18:30,972 --> 00:18:36,227
+En espacios finitos, todo se calcula
+con el abierto minimal:
+
+284
+00:18:36,277 --> 00:18:38,791
+interior, U x contenido en A;
+
+285
+00:18:38,841 --> 00:18:40,913
+clausura, U x corta a A;
+
+286
+00:18:40,963 --> 00:18:43,742
+derivado, U x corta a A menos x.
+
+287
+00:18:43,792 --> 00:18:49,665
+Y los derivados sucesivos
+de Cantor nos llevan al próximo capítulo:
+
+288
+00:18:49,715 --> 00:18:54,528
+el conjunto de Cantor y el teorema
+de Cantor Bendixson.

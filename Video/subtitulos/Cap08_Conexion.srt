@@ -1,0 +1,1235 @@
+1
+00:00:00,350 --> 00:00:01,439
+Capítulo ocho:
+
+2
+00:00:01,489 --> 00:00:02,171
+conexión.
+
+3
+00:00:02,221 --> 00:00:09,411
+Cantor definió el continuo como un conjunto
+perfecto y conexo, con una noción de conexión
+
+4
+00:00:09,461 --> 00:00:15,349
+por cadenas de saltos pequeños
+que no coincide en general con la moderna.
+
+5
+00:00:15,399 --> 00:00:20,556
+Riemann distinguía regiones simplemente
+y múltiplemente conexas.
+
+6
+00:00:20,606 --> 00:00:27,714
+En este video definimos la conexión moderna,
+demostramos que los conexos de la recta son
+
+7
+00:00:27,764 --> 00:00:33,409
+los intervalos, y la usamos
+como invariante para responder a Dedekind:
+
+8
+00:00:33,459 --> 00:00:36,744
+el segmento no es homeomorfo al cuadrado.
+
+9
+00:00:37,894 --> 00:00:38,541
+El plan.
+
+10
+00:00:38,591 --> 00:00:43,852
+Definición y caracterizaciones de la
+conexión, ejemplos, y la
+
+11
+00:00:43,902 --> 00:00:48,118
+conexión en espacios finitos
+como los del taller.
+
+12
+00:00:48,168 --> 00:00:54,561
+Después, la prueba del supremo
+de que los intervalos son conexos, el valor
+
+13
+00:00:54,611 --> 00:01:00,220
+intermedio, y la conservación
+por uniones, clausuras y productos.
+
+14
+00:01:01,370 --> 00:01:05,906
+Luego, componentes,
+espacios totalmente disconexos,
+
+15
+00:01:05,956 --> 00:01:10,402
+conexión por caminos y la curva
+seno del topólogo.
+
+16
+00:01:10,452 --> 00:01:15,708
+Finalmente, la conexión
+como invariante, con la respuesta a
+
+17
+00:01:15,758 --> 00:01:20,564
+Dedekind, y la conexión de Cantor
+por épsilon cadenas.
+
+18
+00:01:21,714 --> 00:01:26,127
+Una separación de
+X es un par de abiertos U y V,
+
+19
+00:01:26,177 --> 00:01:29,661
+disjuntos, no vacíos, cuya unión es X.
+
+20
+00:01:29,711 --> 00:01:33,009
+X es conexo si no admite separación.
+
+21
+00:01:33,059 --> 00:01:38,588
+Un subconjunto es conexo si lo es con
+la topología relativa.
+
+22
+00:01:39,738 --> 00:01:40,832
+Proposición.
+
+23
+00:01:40,882 --> 00:01:42,453
+Son equivalentes:
+
+24
+00:01:42,503 --> 00:01:43,883
+a, X es conexo;
+
+25
+00:01:43,933 --> 00:01:50,842
+b, los únicos subconjuntos abiertos y
+cerrados a la vez son el vacío y X;
+
+26
+00:01:50,892 --> 00:01:57,992
+c, toda función continua de X
+en el espacio discreto cero uno es constante.
+
+27
+00:01:59,142 --> 00:01:59,727
+Prueba.
+
+28
+00:01:59,777 --> 00:02:00,542
+De a a b:
+
+29
+00:02:00,592 --> 00:02:05,347
+si U es abierto y cerrado,
+distinto del vacío y de X,
+
+30
+00:02:05,397 --> 00:02:09,064
+U y su complemento forman una separación.
+
+31
+00:02:09,114 --> 00:02:16,135
+Recíprocamente, en una separación
+U es el complemento de V, abierto y cerrado.
+
+32
+00:02:16,185 --> 00:02:16,951
+De b a c:
+
+33
+00:02:17,001 --> 00:02:20,758
+la preimagen de cero es abierta y cerrada.
+
+34
+00:02:20,808 --> 00:02:21,574
+De c a b:
+
+35
+00:02:21,624 --> 00:02:27,104
+si U es abierto y cerrado, su función
+indicadora es continua.
+
+36
+00:02:28,254 --> 00:02:29,046
+Ejemplos.
+
+37
+00:02:29,096 --> 00:02:32,227
+Todo espacio indiscreto es conexo;
+
+38
+00:02:32,277 --> 00:02:39,900
+un discreto con dos o más puntos no
+lo es, porque cada punto es abierto y cerrado.
+
+39
+00:02:41,050 --> 00:02:43,579
+Los racionales no son conexos:
+
+40
+00:02:43,629 --> 00:02:50,542
+los racionales menores que raíz de
+dos y los mayores que raíz de dos son abiertos
+
+41
+00:02:50,592 --> 00:02:57,248
+relativos, disjuntos, no vacíos,
+y cubren Q porque raíz de dos no es racional.
+
+42
+00:02:58,398 --> 00:03:01,474
+La recta de Sorgenfrey no es conexa:
+
+43
+00:03:01,524 --> 00:03:08,420
+la semirrecta de cero a infinito,
+cerrada en cero, es abierta y también cerrada.
+
+44
+00:03:09,570 --> 00:03:14,485
+Un conjunto infinito
+con la topología cofinita es conexo:
+
+45
+00:03:14,535 --> 00:03:21,279
+dos abiertos no vacíos siempre se
+cortan, porque sus complementos son finitos.
+
+46
+00:03:21,329 --> 00:03:23,544
+No puede haber separación.
+
+47
+00:03:24,694 --> 00:03:28,236
+En espacios finitos hay un criterio rápido.
+
+48
+00:03:28,286 --> 00:03:34,836
+Si algún punto p tiene abierto minimal U sub p
+igual a X, el espacio es conexo.
+
+49
+00:03:34,886 --> 00:03:41,686
+En efecto, si A es abierto y cerrado y no vacío,
+A o su complemento contienen a p;
+
+50
+00:03:41,736 --> 00:03:47,200
+el que lo contiene es abierto, luego
+contiene a U sub p, que es X.
+
+51
+00:03:48,350 --> 00:03:50,053
+Ejemplo del taller:
+
+52
+00:03:50,103 --> 00:03:54,758
+X igual a uno, dos,
+tres, cuatro, seis con tau dos.
+
+53
+00:03:54,808 --> 00:03:59,278
+El único abierto
+que contiene a uno es X, así que
+
+54
+00:03:59,328 --> 00:04:02,876
+U sub uno es X, y el espacio es conexo.
+
+55
+00:04:02,926 --> 00:04:04,906
+Lo comprobamos a mano:
+
+56
+00:04:04,956 --> 00:04:13,024
+los abiertos propios no vacíos son dos, tres, dos
+tres, dos cuatro seis, dos tres cuatro
+
+57
+00:04:13,074 --> 00:04:20,128
+seis, y ninguno de sus complementos
+es abierto, porque todos contienen a uno.
+
+58
+00:04:21,278 --> 00:04:26,698
+Y un espacio finito no discreto puede ser
+incluso conexo por caminos.
+
+59
+00:04:26,748 --> 00:04:32,960
+En el espacio de Sierpiński, cero
+uno con abiertos vacío, uno y todo, el camino
+
+60
+00:04:33,010 --> 00:04:38,192
+que vale cero en t igual a
+cero y uno para t positivo es continuo:
+
+61
+00:04:38,242 --> 00:04:42,155
+la preimagen de uno
+es el intervalo semiabierto de
+
+62
+00:04:42,205 --> 00:04:45,564
+cero a uno, abierto en el intervalo unidad.
+
+63
+00:04:46,714 --> 00:04:47,352
+Teorema:
+
+64
+00:04:47,402 --> 00:04:49,931
+todo intervalo de R es conexo.
+
+65
+00:04:49,981 --> 00:04:54,575
+Supongamos que I es
+la unión de A y B, una separación.
+
+66
+00:04:54,625 --> 00:04:58,272
+A y B son abiertos y también cerrados en I.
+
+67
+00:04:59,422 --> 00:05:00,064
+Paso uno:
+
+68
+00:05:00,114 --> 00:05:01,603
+hay a en A y b en B;
+
+69
+00:05:01,653 --> 00:05:07,065
+sin pérdida de generalidad a
+menor que b, y el intervalo a b está en I.
+
+70
+00:05:07,115 --> 00:05:07,758
+Paso dos:
+
+71
+00:05:07,808 --> 00:05:10,989
+sea s el supremo de A intersecado con a b.
+
+72
+00:05:11,039 --> 00:05:12,912
+Está entre a y b, y en I.
+
+73
+00:05:14,062 --> 00:05:14,865
+Paso tres:
+
+74
+00:05:14,915 --> 00:05:20,411
+s está en A, porque es límite de puntos
+de A y A es cerrado en I.
+
+75
+00:05:20,461 --> 00:05:21,434
+Paso cuatro:
+
+76
+00:05:21,484 --> 00:05:24,762
+s es distinto de b, porque b está en B;
+
+77
+00:05:24,812 --> 00:05:26,724
+luego s es menor que b.
+
+78
+00:05:27,874 --> 00:05:28,751
+Paso cinco:
+
+79
+00:05:28,801 --> 00:05:34,061
+como A es abierto en I y
+s está en A, hay delta positivo con el
+
+80
+00:05:34,111 --> 00:05:38,275
+intervalo de s a s
+más delta dentro de A y de a b.
+
+81
+00:05:38,325 --> 00:05:39,118
+Paso seis:
+
+82
+00:05:39,168 --> 00:05:45,439
+entonces s más delta medios está
+en A intersecado con a b y es mayor que s:
+
+83
+00:05:45,489 --> 00:05:48,136
+contradice que s sea el supremo.
+
+84
+00:05:49,286 --> 00:05:49,881
+Teorema:
+
+85
+00:05:49,931 --> 00:05:54,641
+un subconjunto de R es
+conexo si y solo si es un intervalo,
+
+86
+00:05:54,691 --> 00:05:58,835
+incluidos el vacío,
+los puntos, las semirrectas y R.
+
+87
+00:05:58,885 --> 00:06:02,223
+Si A no es un intervalo, hay a menor que c
+
+88
+00:06:02,273 --> 00:06:05,611
+menor que b con a y b en A y c fuera de A;
+
+89
+00:06:05,661 --> 00:06:09,564
+entonces A antes
+de c y A después de c separan A.
+
+90
+00:06:10,714 --> 00:06:11,409
+Teorema:
+
+91
+00:06:11,459 --> 00:06:15,322
+la imagen continua de un conexo es conexa.
+
+92
+00:06:15,372 --> 00:06:20,819
+Si f es continua y sobre, y g de Y
+en cero uno es continua,
+
+93
+00:06:20,869 --> 00:06:25,198
+g compuesta con
+f es continua, luego constante;
+
+94
+00:06:25,248 --> 00:06:28,832
+como f es sobreyectiva, g es constante.
+
+95
+00:06:29,982 --> 00:06:33,883
+Corolario, el teorema del valor intermedio.
+
+96
+00:06:33,933 --> 00:06:39,580
+Si X es conexo, f de X en
+R es continua, y f de a es menor que
+
+97
+00:06:39,630 --> 00:06:44,175
+r menor que f de b, existe c con
+f de c igual a r.
+
+98
+00:06:44,225 --> 00:06:49,229
+Porque f de X es un
+conexo de R, es decir, un intervalo
+
+99
+00:06:49,279 --> 00:06:53,272
+que contiene a f de a y a f de b, luego a r.
+
+100
+00:06:54,422 --> 00:06:55,263
+Aplicación:
+
+101
+00:06:55,313 --> 00:07:01,497
+toda función continua del intervalo cero uno
+en sí mismo tiene un punto fijo.
+
+102
+00:07:01,547 --> 00:07:07,407
+Basta aplicar el valor intermedio a g de x
+igual a f de x menos x, que es
+
+103
+00:07:07,457 --> 00:07:12,508
+mayor o igual que cero en cero y menor
+o igual que cero en uno.
+
+104
+00:07:13,658 --> 00:07:14,802
+Proposición.
+
+105
+00:07:14,852 --> 00:07:20,077
+a, una unión de conexos con un
+punto común es conexa.
+
+106
+00:07:20,127 --> 00:07:26,247
+b, si A es conexo y B está entre A y
+su clausura, B es conexo.
+
+107
+00:07:26,297 --> 00:07:30,228
+c, el producto de dos conexos es conexo.
+
+108
+00:07:31,378 --> 00:07:32,376
+Prueba de a:
+
+109
+00:07:32,426 --> 00:07:36,830
+sea f continua en
+cero uno, y p en la intersección.
+
+110
+00:07:36,880 --> 00:07:41,109
+En cada A sub i,
+f es constante e igual a f de p;
+
+111
+00:07:41,159 --> 00:07:43,817
+luego es constante en la unión.
+
+112
+00:07:43,867 --> 00:07:44,865
+Prueba de b:
+
+113
+00:07:44,915 --> 00:07:47,572
+f es constante en A, igual a c;
+
+114
+00:07:47,622 --> 00:07:54,035
+si f de x fuera distinto de c
+para un x en B, la preimagen de f de x sería
+
+115
+00:07:54,085 --> 00:07:59,449
+un entorno de x, que está
+en la clausura de A, sin cortar a A.
+
+116
+00:07:59,499 --> 00:08:00,672
+Contradicción.
+
+117
+00:08:01,822 --> 00:08:02,781
+Prueba de c:
+
+118
+00:08:02,831 --> 00:08:09,844
+fijado un punto a b, cada cruz C sub
+x, formada por x por Y unión X por b, es conexa
+
+119
+00:08:09,894 --> 00:08:15,814
+por la parte a, porque es la
+unión de dos conexos que se cortan en x b.
+
+120
+00:08:15,864 --> 00:08:21,616
+Y el producto es la unión de
+todas las cruces, que comparten X por b.
+
+121
+00:08:22,766 --> 00:08:28,599
+La componente de x es la unión
+de todos los conexos que contienen a x.
+
+122
+00:08:28,649 --> 00:08:34,734
+Por la proposición anterior,
+es conexa, es el mayor conexo que contiene a
+
+123
+00:08:34,784 --> 00:08:39,776
+x, y es cerrada, porque
+su clausura es conexa y la contiene.
+
+124
+00:08:39,826 --> 00:08:43,306
+Las componentes forman una partición de X.
+
+125
+00:08:43,356 --> 00:08:48,516
+X es totalmente disconexo si todas sus
+componentes son puntos.
+
+126
+00:08:49,666 --> 00:08:50,366
+Ejemplos.
+
+127
+00:08:50,416 --> 00:08:52,532
+Q es totalmente disconexo:
+
+128
+00:08:52,582 --> 00:08:58,865
+si A tiene dos racionales p menor que q, un
+irracional entre ellos separa A.
+
+129
+00:08:58,915 --> 00:09:01,365
+El conjunto de Cantor también:
+
+130
+00:09:01,415 --> 00:09:05,948
+entre dos de sus puntos
+hay un punto que no está en él.
+
+131
+00:09:07,098 --> 00:09:11,056
+La recta de Sorgenfrey es
+totalmente disconexa:
+
+132
+00:09:11,106 --> 00:09:17,877
+si x menor que y están en A, la semirrecta
+desde y, abierta y cerrada, separa A.
+
+133
+00:09:17,927 --> 00:09:24,016
+Y las componentes de R menos
+Z son los intervalos abiertos n, n más uno.
+
+134
+00:09:25,166 --> 00:09:25,860
+Cuidado:
+
+135
+00:09:25,910 --> 00:09:29,858
+totalmente disconexo no significa discreto.
+
+136
+00:09:29,908 --> 00:09:36,552
+Q y Cantor son totalmente disconexos y
+ninguno de sus puntos es abierto.
+
+137
+00:09:37,702 --> 00:09:43,106
+Un camino de x a y es una función continua
+gamma del intervalo cero uno
+
+138
+00:09:43,156 --> 00:09:47,638
+en X, con gamma de cero igual a x y
+gamma de uno igual a y.
+
+139
+00:09:47,688 --> 00:09:53,168
+X es conexo por caminos si cualquier par de
+puntos se une con un camino.
+
+140
+00:09:54,318 --> 00:09:55,286
+Proposición:
+
+141
+00:09:55,336 --> 00:09:58,169
+conexo por caminos implica conexo.
+
+142
+00:09:58,219 --> 00:10:04,953
+Fijado p, X es la unión de las imágenes de
+caminos gamma sub y que unen p con y.
+
+143
+00:10:05,003 --> 00:10:11,568
+Cada imagen es conexa, imagen continua de un
+intervalo, y todas contienen a p.
+
+144
+00:10:12,718 --> 00:10:15,802
+Y en abiertos de R n vale el recíproco.
+
+145
+00:10:15,852 --> 00:10:21,426
+Sea A el conjunto de puntos
+de U que se unen con p por un camino en U.
+
+146
+00:10:21,476 --> 00:10:27,935
+A es abierto, porque cada punto de una bola se
+une con el centro por un segmento.
+
+147
+00:10:27,985 --> 00:10:32,675
+El complemento de A en
+U es abierto por el mismo argumento.
+
+148
+00:10:32,725 --> 00:10:34,684
+Como U es conexo, A es U.
+
+149
+00:10:35,834 --> 00:10:41,796
+Sea G la gráfica de seno
+de uno sobre x, para x entre cero y uno.
+
+150
+00:10:41,846 --> 00:10:43,645
+Y sea S su clausura:
+
+151
+00:10:43,695 --> 00:10:48,824
+G más el segmento vertical de cero
+menos uno a cero uno.
+
+152
+00:10:48,874 --> 00:10:52,709
+G es conexo, imagen continua del intervalo
+
+153
+00:10:52,759 --> 00:10:56,778
+semiabierto, y S está entre G y su clausura:
+
+154
+00:10:56,828 --> 00:10:57,888
+S es conexo.
+
+155
+00:10:59,038 --> 00:11:01,609
+Pero S no es conexo por caminos:
+
+156
+00:11:01,659 --> 00:11:04,968
+no hay camino del origen a un punto de G.
+
+157
+00:11:05,018 --> 00:11:08,244
+Lo probamos en la siguiente diapositiva.
+
+158
+00:11:09,394 --> 00:11:13,257
+Supongamos un camino gamma, con
+componentes gamma
+
+159
+00:11:13,307 --> 00:11:16,771
+uno y gamma dos, del origen a un punto de G.
+
+160
+00:11:16,821 --> 00:11:21,803
+Sea t cero el supremo de
+los t con gamma uno de t igual a cero.
+
+161
+00:11:21,853 --> 00:11:28,192
+Entonces gamma uno de t cero es cero, y gamma
+uno es positiva después de t cero.
+
+162
+00:11:29,342 --> 00:11:36,096
+Para cada n, gamma uno del intervalo de t
+cero a t cero más uno sobre n es un
+
+163
+00:11:36,146 --> 00:11:41,752
+intervalo de cero a c sub
+n, con c sub n positivo, por conexión.
+
+164
+00:11:42,902 --> 00:11:47,501
+En el intervalo de cero
+a c sub n hay puntos donde seno de
+
+165
+00:11:47,551 --> 00:11:51,509
+uno sobre x vale uno
+y otros donde vale menos uno.
+
+166
+00:11:51,559 --> 00:11:55,598
+Así existen s sub
+n y s prima sub n cerca de t cero
+
+167
+00:11:55,648 --> 00:11:58,804
+con gamma dos igual a uno y a menos uno.
+
+168
+00:11:59,954 --> 00:12:04,793
+Entonces s sub n y s
+prima sub n tienden a t cero, pero
+
+169
+00:12:04,843 --> 00:12:09,060
+gamma dos vale uno
+en unos y menos uno en otros:
+
+170
+00:12:09,110 --> 00:12:12,171
+gamma dos no es continua en t cero.
+
+171
+00:12:12,221 --> 00:12:13,416
+Contradicción.
+
+172
+00:12:14,566 --> 00:12:15,196
+Teorema:
+
+173
+00:12:15,246 --> 00:12:19,194
+R no es homeomorfo a R dos, y
+el intervalo cero
+
+174
+00:12:19,244 --> 00:12:22,682
+uno no es homeomorfo a la circunferencia.
+
+175
+00:12:22,732 --> 00:12:28,381
+Si h fuera un homeomorfismo
+de R en R dos, su restricción a R menos
+
+176
+00:12:28,431 --> 00:12:32,889
+cero sería un homeomorfismo con R
+dos menos un punto.
+
+177
+00:12:32,939 --> 00:12:39,439
+Pero R menos cero no es conexo, y R dos menos
+un punto es conexo por caminos:
+
+178
+00:12:39,489 --> 00:12:46,584
+dos puntos se unen con un segmento,
+o con dos segmentos que rodean el punto quitado.
+
+179
+00:12:47,734 --> 00:12:50,768
+Para el intervalo y la circunferencia:
+
+180
+00:12:50,818 --> 00:12:57,262
+quitar un medio desconecta el intervalo,
+mientras que la circunferencia menos un
+
+181
+00:12:57,312 --> 00:13:02,944
+punto es homeomorfa a R por
+la proyección estereográfica, y es conexa.
+
+182
+00:13:04,094 --> 00:13:05,637
+Ejemplo histórico.
+
+183
+00:13:05,687 --> 00:13:09,531
+a, el segmento no es homeomorfo al cuadrado.
+
+184
+00:13:09,581 --> 00:13:15,549
+b, no existe ninguna biyección continua
+del segmento en el cuadrado;
+
+185
+00:13:15,599 --> 00:13:20,240
+en particular, la biyección de
+Cantor no es continua.
+
+186
+00:13:21,390 --> 00:13:24,334
+Supongamos h biyectiva y continua.
+
+187
+00:13:24,384 --> 00:13:31,292
+Como el segmento es compacto y el cuadrado es
+de Hausdorff, h es homeomorfismo.
+
+188
+00:13:31,342 --> 00:13:36,928
+Este paso usa compacidad,
+que se demuestra en el capítulo nueve.
+
+189
+00:13:38,078 --> 00:13:42,136
+h se restringe a un
+homeomorfismo del segmento sin
+
+190
+00:13:42,186 --> 00:13:45,587
+un medio en el cuadrado sin h de un medio.
+
+191
+00:13:45,637 --> 00:13:47,559
+El primero no es conexo.
+
+192
+00:13:47,609 --> 00:13:50,271
+El segundo es conexo por caminos:
+
+193
+00:13:50,321 --> 00:13:55,448
+dos puntos se unen por una poligonal
+de a lo sumo dos segmentos
+
+194
+00:13:55,498 --> 00:13:59,556
+que evita el punto,
+porque el cuadrado es convexo.
+
+195
+00:14:00,706 --> 00:14:01,840
+Contradicción:
+
+196
+00:14:01,890 --> 00:14:05,224
+la conexión es un invariante topológico.
+
+197
+00:14:05,274 --> 00:14:08,777
+La parte a usa solo los pasos tres a seis.
+
+198
+00:14:08,827 --> 00:14:14,360
+Con la curva de Peano se ve
+que la inyectividad es imprescindible.
+
+199
+00:14:15,510 --> 00:14:18,436
+Sea X métrico y épsilon positivo.
+
+200
+00:14:18,486 --> 00:14:23,214
+Una épsilon cadena
+de x a y es una sucesión finita de
+
+201
+00:14:23,264 --> 00:14:27,633
+puntos, de x a y,
+con saltos menores que épsilon.
+
+202
+00:14:27,683 --> 00:14:32,321
+X es conexo en el sentido de
+Cantor si para todos x,
+
+203
+00:14:32,371 --> 00:14:35,928
+y y todo épsilon hay una épsilon cadena.
+
+204
+00:14:37,078 --> 00:14:38,586
+Ejemplo histórico:
+
+205
+00:14:38,636 --> 00:14:42,308
+Q es conexo para Cantor y no para nosotros.
+
+206
+00:14:42,358 --> 00:14:49,406
+Dados p menor que q y épsilon, se
+elige n con q menos p sobre n menor que épsilon;
+
+207
+00:14:49,456 --> 00:14:53,388
+los puntos p más k veces q menos p sobre n son
+
+208
+00:14:53,438 --> 00:14:56,764
+racionales y forman una épsilon cadena.
+
+209
+00:14:57,914 --> 00:14:58,641
+Teorema.
+
+210
+00:14:58,691 --> 00:15:03,013
+a, todo métrico conexo es conexo para Cantor.
+
+211
+00:15:03,063 --> 00:15:08,259
+b, todo métrico compacto conexo
+para Cantor es conexo.
+
+212
+00:15:08,309 --> 00:15:15,836
+Para cerrados y acotados de R n
+coinciden, como afirma el documento histórico.
+
+213
+00:15:16,986 --> 00:15:17,936
+Prueba de a:
+
+214
+00:15:17,986 --> 00:15:23,184
+el conjunto A de puntos
+alcanzables desde x por épsilon cadenas
+
+215
+00:15:23,234 --> 00:15:28,182
+es abierto, porque toda
+la bola de radio épsilon de un punto
+
+216
+00:15:28,232 --> 00:15:32,014
+alcanzable es alcanzable añadiendo un eslabón.
+
+217
+00:15:32,064 --> 00:15:34,847
+Su complemento también es abierto.
+
+218
+00:15:34,897 --> 00:15:38,512
+Como X es conexo y x está en A, A es todo X.
+
+219
+00:15:39,662 --> 00:15:40,635
+Prueba de b.
+
+220
+00:15:40,685 --> 00:15:44,046
+Supongamos una separación de X en A y B.
+
+221
+00:15:44,096 --> 00:15:47,884
+Son cerrados en un compacto, luego compactos.
+
+222
+00:15:49,034 --> 00:15:52,490
+La distancia delta entre A y B es positiva:
+
+223
+00:15:52,540 --> 00:15:56,648
+la distancia alcanza su mínimo
+en el compacto A por
+
+224
+00:15:56,698 --> 00:16:00,236
+B, y no se anula porque A y B son disjuntos.
+
+225
+00:16:01,386 --> 00:16:04,880
+Tomamos una delta cadena de a en A a b en B.
+
+226
+00:16:04,930 --> 00:16:08,584
+El primer eslabón x sub i que cae en B sigue a
+
+227
+00:16:08,634 --> 00:16:11,645
+uno en A, a distancia menor que delta.
+
+228
+00:16:11,695 --> 00:16:12,772
+Contradicción.
+
+229
+00:16:13,922 --> 00:16:14,885
+Observación:
+
+230
+00:16:14,935 --> 00:16:20,625
+con la noción moderna, los
+cerrados conexos de R con más de un punto
+
+231
+00:16:20,675 --> 00:16:25,520
+son intervalos cerrados
+no degenerados, que son perfectos.
+
+232
+00:16:25,570 --> 00:16:29,403
+El conjunto de Cantor es perfecto y no conexo;
+
+233
+00:16:29,453 --> 00:16:32,189
+un punto es conexo y no perfecto.
+
+234
+00:16:32,239 --> 00:16:37,422
+La definición de Cantor
+anticipa la noción actual de continuo:
+
+235
+00:16:37,472 --> 00:16:40,292
+espacio métrico compacto y conexo.
+
+236
+00:16:41,442 --> 00:16:48,377
+Una región conexa por caminos del plano
+es simplemente conexa si todo camino cerrado
+
+237
+00:16:48,427 --> 00:16:53,865
+puede deformarse continuamente, sin
+salir de ella, hasta un punto.
+
+238
+00:16:53,915 --> 00:16:56,110
+El disco y el plano lo son;
+
+239
+00:16:56,160 --> 00:16:59,936
+la corona, el plano sin un punto y el toro no.
+
+240
+00:16:59,986 --> 00:17:03,428
+Esta es una noción informal en este curso.
+
+241
+00:17:04,578 --> 00:17:05,828
+Por qué importa:
+
+242
+00:17:05,878 --> 00:17:08,914
+para uno sobre z, la integral sobre la
+
+243
+00:17:08,964 --> 00:17:13,138
+circunferencia unidad es dos pi
+i, distinta de cero.
+
+244
+00:17:13,188 --> 00:17:18,662
+La versión homotópica del teorema de
+Cauchy implica entonces que esa
+
+245
+00:17:18,712 --> 00:17:24,348
+circunferencia no puede contraerse en el
+plano complejo sin el origen.
+
+246
+00:17:25,498 --> 00:17:30,727
+La formalización, con homotopía y
+grupo fundamental, pertenece
+
+247
+00:17:30,777 --> 00:17:34,984
+a la topología algebraica y no
+se desarrolla aquí.
+
+248
+00:17:36,134 --> 00:17:37,921
+Prácticas propuestas.
+
+249
+00:17:37,971 --> 00:17:38,270
+Uno:
+
+250
+00:17:38,320 --> 00:17:42,731
+componentes de cero junto a los
+uno sobre n, de los
+
+251
+00:17:42,781 --> 00:17:46,579
+irracionales, de los ejes y de la hipérbola.
+
+252
+00:17:46,629 --> 00:17:46,929
+Dos:
+
+253
+00:17:46,979 --> 00:17:51,564
+no existe función continua e
+inyectiva de R dos en R.
+
+254
+00:17:51,614 --> 00:17:52,001
+Tres:
+
+255
+00:17:52,051 --> 00:17:57,336
+la circunferencia no es
+homeomorfa a ningún subconjunto de R.
+
+256
+00:17:58,486 --> 00:17:59,070
+Cuatro:
+
+257
+00:17:59,120 --> 00:18:02,333
+clasifique las letras mayúsculas por
+
+258
+00:18:02,383 --> 00:18:07,136
+homeomorfismo, contando
+componentes al quitar puntos.
+
+259
+00:18:07,186 --> 00:18:07,679
+Cinco:
+
+260
+00:18:07,729 --> 00:18:11,939
+R menos cero es
+conexo para Cantor y no conexo;
+
+261
+00:18:11,989 --> 00:18:14,929
+por qué no contradice el teorema.
+
+262
+00:18:14,979 --> 00:18:15,382
+Seis:
+
+263
+00:18:15,432 --> 00:18:22,360
+un producto arbitrario de conexos es conexo,
+y R a la N con la caja no lo es.
+
+264
+00:18:23,510 --> 00:18:24,173
+Resumen.
+
+265
+00:18:24,223 --> 00:18:30,587
+Un espacio es conexo si no se
+parte en dos abiertos disjuntos no vacíos;
+
+266
+00:18:30,637 --> 00:18:33,794
+los conexos de R son los intervalos.
+
+267
+00:18:33,844 --> 00:18:38,426
+La conexión pasa a
+imágenes continuas, a uniones con
+
+268
+00:18:38,476 --> 00:18:42,167
+un punto común, a clausuras y a productos.
+
+269
+00:18:42,217 --> 00:18:49,472
+En espacios finitos, un punto con
+abierto minimal igual a X garantiza la conexión.
+
+270
+00:18:50,622 --> 00:18:57,248
+Conexo por caminos implica conexo,
+pero no al revés, como muestra la curva seno.
+
+271
+00:18:57,298 --> 00:19:03,589
+Quitar puntos y contar componentes
+es un invariante que responde a Dedekind.
+
+272
+00:19:03,639 --> 00:19:07,595
+La conexión de Cantor
+por cadenas es más débil y
+
+273
+00:19:07,645 --> 00:19:11,016
+coincide con la moderna en los compactos.
+
+274
+00:19:11,066 --> 00:19:15,188
+En el próximo capítulo
+estudiaremos la compacidad.

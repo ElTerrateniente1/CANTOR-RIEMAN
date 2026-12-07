@@ -1,0 +1,1376 @@
+1
+00:00:00,350 --> 00:00:01,630
+Capítulo quince:
+
+2
+00:00:01,680 --> 00:00:04,539
+el taller de axiomas de separación.
+
+3
+00:00:04,589 --> 00:00:10,606
+Son siete implicaciones, y en
+cada una hay que decidir si es verdadera, y
+
+4
+00:00:10,656 --> 00:00:15,842
+entonces demostrarla, o
+falsa, y entonces dar un contraejemplo.
+
+5
+00:00:15,892 --> 00:00:20,828
+Veremos que casi todas
+se refutan con espacios de dos o tres
+
+6
+00:00:20,878 --> 00:00:24,901
+puntos, salvo una, que exige un
+espacio infinito.
+
+7
+00:00:24,951 --> 00:00:28,890
+Y veremos que dos
+de las respuestas dependen del
+
+8
+00:00:28,940 --> 00:00:32,796
+convenio sobre qué significan
+regular y normal.
+
+9
+00:00:33,946 --> 00:00:34,607
+El plan.
+
+10
+00:00:34,657 --> 00:00:38,871
+Primero, el enunciado,
+un repaso de la escala de
+
+11
+00:00:38,921 --> 00:00:42,247
+separación y el convenio que usaremos.
+
+12
+00:00:42,297 --> 00:00:49,444
+Luego, tres herramientas para espacios finitos,
+que nos darán los contraejemplos.
+
+13
+00:00:50,594 --> 00:00:54,460
+Después, los siete ejercicios, uno por uno.
+
+14
+00:00:54,510 --> 00:00:59,834
+El sexto, T dos implica
+T tres, se lleva tres diapositivas:
+
+15
+00:00:59,884 --> 00:01:06,664
+es el único que necesita un espacio
+infinito, la K topología de los reales.
+
+16
+00:01:06,714 --> 00:01:11,400
+Cerramos con la tabla
+de respuestas y las prácticas.
+
+17
+00:01:12,550 --> 00:01:13,836
+El enunciado.
+
+18
+00:01:13,886 --> 00:01:19,077
+Sea tau una topología sobre un
+conjunto X no vacío.
+
+19
+00:01:19,127 --> 00:01:24,934
+Si la implicación se
+verifica, presente una demostración;
+
+20
+00:01:24,984 --> 00:01:28,428
+de lo contrario, un contraejemplo.
+
+21
+00:01:28,478 --> 00:01:28,839
+Uno:
+
+22
+00:01:28,889 --> 00:01:30,997
+T cero implica T uno.
+
+23
+00:01:31,047 --> 00:01:31,408
+Dos:
+
+24
+00:01:31,458 --> 00:01:35,621
+si tau es tau sub X, el espacio es T uno.
+
+25
+00:01:35,671 --> 00:01:36,135
+Tres:
+
+26
+00:01:36,185 --> 00:01:38,498
+normal implica regular.
+
+27
+00:01:38,548 --> 00:01:39,217
+Cuatro:
+
+28
+00:01:39,267 --> 00:01:44,972
+si A y B son disjuntos, X, vacío,
+A, B es una topología.
+
+29
+00:01:46,122 --> 00:01:46,819
+Cinco:
+
+30
+00:01:46,869 --> 00:01:49,805
+T cuatro implica T tres.
+
+31
+00:01:49,855 --> 00:01:50,427
+Seis:
+
+32
+00:01:50,477 --> 00:01:53,040
+T dos implica T tres.
+
+33
+00:01:53,090 --> 00:01:53,787
+Siete:
+
+34
+00:01:53,837 --> 00:01:56,524
+regular implica T uno.
+
+35
+00:01:57,674 --> 00:01:58,222
+Repaso.
+
+36
+00:01:58,272 --> 00:01:58,821
+T cero:
+
+37
+00:01:58,871 --> 00:02:05,062
+para dos puntos distintos hay
+un abierto que contiene a uno y no al otro.
+
+38
+00:02:05,112 --> 00:02:05,575
+T uno:
+
+39
+00:02:05,625 --> 00:02:09,507
+para cada uno de los dos puntos hay un abierto
+
+40
+00:02:09,557 --> 00:02:12,756
+que lo contiene y no contiene al otro;
+
+41
+00:02:12,806 --> 00:02:16,517
+equivale a que los singuletes sean cerrados.
+
+42
+00:02:16,567 --> 00:02:18,142
+T dos, o Hausdorff:
+
+43
+00:02:18,192 --> 00:02:22,416
+los dos puntos tienen entornos
+abiertos disjuntos.
+
+44
+00:02:23,566 --> 00:02:24,237
+Regular:
+
+45
+00:02:24,287 --> 00:02:30,997
+un punto y un cerrado que no lo contiene se
+separan con abiertos disjuntos.
+
+46
+00:02:31,047 --> 00:02:31,628
+Normal:
+
+47
+00:02:31,678 --> 00:02:36,766
+dos cerrados disjuntos
+se separan con abiertos disjuntos.
+
+48
+00:02:36,816 --> 00:02:39,290
+T tres es regular más T uno;
+
+49
+00:02:39,340 --> 00:02:41,904
+T cuatro es normal más T uno.
+
+50
+00:02:43,054 --> 00:02:44,874
+Cuidado con el convenio.
+
+51
+00:02:44,924 --> 00:02:50,718
+Usamos el del capítulo once, que es el único
+que da sentido a que el taller
+
+52
+00:02:50,768 --> 00:02:56,328
+pregunte por separado normal
+implica regular, y T cuatro implica T tres.
+
+53
+00:02:56,378 --> 00:02:59,678
+En Munkres, regular y normal ya incluyen la
+
+54
+00:02:59,728 --> 00:03:02,951
+condición de que los puntos sean cerrados;
+
+55
+00:03:03,001 --> 00:03:07,782
+en el catálogo de Steen
+y Seebach los nombres T tres y regular
+
+56
+00:03:07,832 --> 00:03:11,600
+aparecen intercambiados
+respecto a este convenio.
+
+57
+00:03:11,650 --> 00:03:16,820
+Los ejercicios tres y siete
+cambian de respuesta según el convenio.
+
+58
+00:03:17,970 --> 00:03:24,510
+Tres herramientas para espacios
+finitos, demostradas en el capítulo once.
+
+59
+00:03:24,560 --> 00:03:25,232
+Primera:
+
+60
+00:03:25,282 --> 00:03:28,481
+un espacio finito T uno es discreto.
+
+61
+00:03:28,531 --> 00:03:32,995
+En efecto, todo subconjunto es
+finito, luego unión
+
+62
+00:03:33,045 --> 00:03:36,696
+finita de puntos cerrados, luego cerrado;
+
+63
+00:03:36,746 --> 00:03:38,952
+y su complemento también:
+
+64
+00:03:39,002 --> 00:03:41,480
+todo subconjunto es abierto.
+
+65
+00:03:42,630 --> 00:03:43,253
+Segunda:
+
+66
+00:03:43,303 --> 00:03:49,055
+un espacio finito es regular si y solo si
+todo abierto es cerrado, si
+
+67
+00:03:49,105 --> 00:03:53,595
+y solo si los abiertos minimales
+forman una partición.
+
+68
+00:03:53,645 --> 00:03:55,277
+Tercera, en general:
+
+69
+00:03:55,327 --> 00:03:59,818
+si los únicos abiertos
+que contienen a un punto o a un
+
+70
+00:03:59,868 --> 00:04:03,770
+cerrado son grandes, no hay
+separación posible.
+
+71
+00:04:03,820 --> 00:04:09,488
+La técnica será buscar contraejemplos
+mínimos, de dos o tres puntos.
+
+72
+00:04:10,638 --> 00:04:11,954
+Ejercicio uno.
+
+73
+00:04:12,004 --> 00:04:12,539
+Falso.
+
+74
+00:04:12,589 --> 00:04:13,905
+Contraejemplo:
+
+75
+00:04:13,955 --> 00:04:20,831
+el espacio de Sierpiński, dos
+puntos a y b, con abiertos vacío, a, y X.
+
+76
+00:04:20,881 --> 00:04:22,100
+Es topología:
+
+77
+00:04:22,150 --> 00:04:26,880
+la unión de a con
+X es X, y su intersección es a.
+
+78
+00:04:28,030 --> 00:04:28,810
+Es T cero:
+
+79
+00:04:28,860 --> 00:04:34,124
+para el único par de puntos, el abierto
+a contiene a a y no a b.
+
+80
+00:04:35,274 --> 00:04:36,156
+No es T uno:
+
+81
+00:04:36,206 --> 00:04:39,961
+haría falta un abierto que
+contenga a b y no a a.
+
+82
+00:04:40,011 --> 00:04:44,776
+Pero el único abierto que contiene a b
+es X, que contiene a a.
+
+83
+00:04:44,826 --> 00:04:48,581
+Dicho de otro modo,
+el singulete a no es cerrado,
+
+84
+00:04:48,631 --> 00:04:51,532
+porque su complemento b no es abierto.
+
+85
+00:04:52,682 --> 00:04:53,517
+Respuesta:
+
+86
+00:04:53,567 --> 00:04:54,048
+falso.
+
+87
+00:04:54,098 --> 00:04:56,790
+T cero separa en una dirección;
+
+88
+00:04:56,840 --> 00:04:59,533
+T uno exige separar en las dos.
+
+89
+00:04:59,583 --> 00:05:06,168
+En espacios finitos, T cero equivale a que
+los abiertos minimales de puntos
+
+90
+00:05:06,218 --> 00:05:12,096
+distintos sean distintos,
+y T uno equivale a la topología discreta.
+
+91
+00:05:13,246 --> 00:05:14,339
+Ejercicio dos.
+
+92
+00:05:14,389 --> 00:05:17,034
+El enunciado no define tau sub X.
+
+93
+00:05:17,084 --> 00:05:23,239
+Lo leemos como la topología discreta, la de
+todos los subconjuntos, la misma
+
+94
+00:05:23,289 --> 00:05:28,465
+lectura que en el problema
+diez de la parte tres del taller dos.
+
+95
+00:05:28,515 --> 00:05:34,344
+Como la respuesta depende de
+la lectura, analizaremos también las otras.
+
+96
+00:05:35,494 --> 00:05:37,914
+Con la discreta es verdadero.
+
+97
+00:05:37,964 --> 00:05:39,703
+Sean x distinto de y.
+
+98
+00:05:39,753 --> 00:05:43,877
+El singulete x es
+abierto, contiene a x y no a y;
+
+99
+00:05:43,927 --> 00:05:47,199
+y el singulete y contiene a y y no a x.
+
+100
+00:05:47,249 --> 00:05:47,966
+Es T uno.
+
+101
+00:05:48,016 --> 00:05:49,755
+De hecho es T cuatro:
+
+102
+00:05:49,805 --> 00:05:53,503
+los singuletes son disjuntos, y dos cerrados
+
+103
+00:05:53,553 --> 00:05:57,592
+disjuntos son abiertos y se
+separan a sí mismos.
+
+104
+00:05:58,742 --> 00:05:59,803
+Respuesta:
+
+105
+00:05:59,853 --> 00:06:03,916
+verdadero, con tau sub X la discreta.
+
+106
+00:06:05,066 --> 00:06:06,327
+Otras lecturas.
+
+107
+00:06:06,377 --> 00:06:11,310
+Si tau sub X fuera la
+topología indiscreta, vacío y X, la
+
+108
+00:06:11,360 --> 00:06:15,943
+implicación sería falsa en cuanto
+X tenga dos puntos:
+
+109
+00:06:15,993 --> 00:06:21,626
+el único abierto que contiene a x es X,
+que también contiene a y.
+
+110
+00:06:21,676 --> 00:06:26,084
+Con un solo punto
+sería verdadera de forma trivial.
+
+111
+00:06:27,234 --> 00:06:32,875
+Si fuera la topología del punto particular
+p, formada por el vacío y los
+
+112
+00:06:32,925 --> 00:06:38,408
+conjuntos que contienen a p, también sería
+falsa con dos o más puntos:
+
+113
+00:06:38,458 --> 00:06:42,993
+todo abierto no vacío
+contiene a p, así que ningún abierto
+
+114
+00:06:43,043 --> 00:06:46,708
+contiene a un x
+distinto de p sin contener a p.
+
+115
+00:06:47,858 --> 00:06:48,526
+Moraleja:
+
+116
+00:06:48,576 --> 00:06:53,628
+la respuesta al ejercicio
+dos depende de la lectura del símbolo.
+
+117
+00:06:53,678 --> 00:06:58,491
+Con la discreta, que es
+la lectura más natural, es verdadero.
+
+118
+00:06:58,541 --> 00:07:01,600
+Al entregar el taller conviene escribir
+
+119
+00:07:01,650 --> 00:07:05,188
+explícitamente qué se entiende por tau sub X.
+
+120
+00:07:06,338 --> 00:07:07,830
+Ejercicio tres.
+
+121
+00:07:07,880 --> 00:07:11,223
+Falso con el convenio del taller.
+
+122
+00:07:11,273 --> 00:07:13,279
+De nuevo Sierpiński.
+
+123
+00:07:13,329 --> 00:07:19,344
+Sus cerrados son X, b,
+que es el complemento de a, y vacío.
+
+124
+00:07:20,494 --> 00:07:21,326
+Es normal:
+
+125
+00:07:21,376 --> 00:07:25,293
+en cualquier par de cerrados disjuntos uno de
+
+126
+00:07:25,343 --> 00:07:28,731
+ellos es vacío, porque b y X se cortan.
+
+127
+00:07:28,781 --> 00:07:33,580
+Y un par formado por
+F y vacío se separa con X y vacío.
+
+128
+00:07:34,730 --> 00:07:35,701
+No es regular:
+
+129
+00:07:35,751 --> 00:07:38,254
+el punto a no está en el cerrado b.
+
+130
+00:07:38,304 --> 00:07:41,974
+Un abierto que contenga a b es
+X, que contiene a a.
+
+131
+00:07:42,024 --> 00:07:45,256
+No hay abiertos disjuntos que separen a de b.
+
+132
+00:07:46,406 --> 00:07:47,547
+Por qué falla:
+
+133
+00:07:47,597 --> 00:07:52,736
+la normalidad separa cerrados, y para
+separar el punto a como
+
+134
+00:07:52,786 --> 00:07:57,584
+cerrado haría falta que
+a fuera cerrado, lo que es T uno.
+
+135
+00:07:57,634 --> 00:07:59,115
+Con T uno sí vale:
+
+136
+00:07:59,165 --> 00:08:00,987
+es el ejercicio cinco.
+
+137
+00:08:01,037 --> 00:08:04,389
+Con el convenio de Munkres, donde normal
+
+138
+00:08:04,439 --> 00:08:08,132
+incluye T uno, la respuesta sería verdadero.
+
+139
+00:08:08,182 --> 00:08:09,493
+Por computadora:
+
+140
+00:08:09,543 --> 00:08:13,320
+de las veintinueve topologías de tres puntos,
+
+141
+00:08:13,370 --> 00:08:16,808
+veintiuna son normales sin ser regulares.
+
+142
+00:08:17,958 --> 00:08:19,751
+Ejercicio cuatro.
+
+143
+00:08:19,801 --> 00:08:20,401
+Falso.
+
+144
+00:08:20,451 --> 00:08:21,918
+Contraejemplo:
+
+145
+00:08:21,968 --> 00:08:24,628
+X igual a uno, dos, tres;
+
+146
+00:08:24,678 --> 00:08:26,145
+A igual a uno;
+
+147
+00:08:26,195 --> 00:08:27,663
+B igual a dos.
+
+148
+00:08:27,713 --> 00:08:29,180
+Son disjuntos.
+
+149
+00:08:29,230 --> 00:08:34,166
+Pero la unión, uno dos, no está en la familia:
+
+150
+00:08:34,216 --> 00:08:37,092
+falla el axioma de uniones.
+
+151
+00:08:38,242 --> 00:08:39,049
+Cuándo sí.
+
+152
+00:08:39,099 --> 00:08:45,392
+Por el teorema del problema trece
+de la parte tres, con A y B disjuntos la
+
+153
+00:08:45,442 --> 00:08:50,792
+familia es topología si
+y solo si A unión B es X, es decir, son
+
+154
+00:08:50,842 --> 00:08:56,877
+complementarios, o uno de los
+dos es vacío, y entonces están encajados.
+
+155
+00:08:56,927 --> 00:08:59,191
+La implicación correcta es:
+
+156
+00:08:59,241 --> 00:09:04,677
+si A y B son disjuntos y
+su unión es X, la familia es topología.
+
+157
+00:09:04,727 --> 00:09:09,048
+En ese caso A y B
+son a la vez abiertos y cerrados.
+
+158
+00:09:10,198 --> 00:09:11,790
+Ejercicio cinco.
+
+159
+00:09:11,840 --> 00:09:12,816
+Verdadero.
+
+160
+00:09:12,866 --> 00:09:15,485
+Sea X un espacio T cuatro:
+
+161
+00:09:15,535 --> 00:09:17,024
+normal y T uno.
+
+162
+00:09:17,074 --> 00:09:18,256
+Ya es T uno;
+
+163
+00:09:18,306 --> 00:09:20,822
+falta ver que es regular.
+
+164
+00:09:20,872 --> 00:09:25,132
+Sean F un cerrado y x un punto fuera de F.
+
+165
+00:09:26,282 --> 00:09:27,331
+Paso clave:
+
+166
+00:09:27,381 --> 00:09:31,628
+como X es T uno, el singulete x es cerrado.
+
+167
+00:09:31,678 --> 00:09:36,324
+Además es disjunto
+de F, porque x no está en F.
+
+168
+00:09:37,474 --> 00:09:42,634
+La normalidad, aplicada
+a los cerrados disjuntos x y F, da
+
+169
+00:09:42,684 --> 00:09:47,933
+abiertos disjuntos U que contiene a
+x y V que contiene a F.
+
+170
+00:09:47,983 --> 00:09:50,987
+Eso es exactamente la regularidad.
+
+171
+00:09:51,037 --> 00:09:52,604
+Luego X es T tres.
+
+172
+00:09:53,754 --> 00:09:54,565
+Respuesta:
+
+173
+00:09:54,615 --> 00:09:55,426
+verdadero.
+
+174
+00:09:55,476 --> 00:09:57,750
+El paso clave es el cuatro:
+
+175
+00:09:57,800 --> 00:10:03,002
+sin T uno, el punto no
+es cerrado y la normalidad no se puede
+
+176
+00:10:03,052 --> 00:10:07,221
+aplicar, que es lo que pasó en
+el ejercicio tres.
+
+177
+00:10:07,271 --> 00:10:11,698
+Por computadora, en
+tres puntos la única topología T
+
+178
+00:10:11,748 --> 00:10:15,572
+cuatro es la discreta, que también es T tres.
+
+179
+00:10:16,722 --> 00:10:18,069
+Ejercicio seis.
+
+180
+00:10:18,119 --> 00:10:22,914
+Falso, pero el contraejemplo
+tiene que ser infinito.
+
+181
+00:10:22,964 --> 00:10:27,013
+En efecto, un espacio finito T dos es T uno,
+
+182
+00:10:27,063 --> 00:10:30,740
+luego discreto, y la discreta es T tres.
+
+183
+00:10:30,790 --> 00:10:36,329
+Tampoco puede ser métrico, porque los
+métricos son T cuatro.
+
+184
+00:10:36,379 --> 00:10:40,056
+Hay que salir de las topologías usuales.
+
+185
+00:10:41,206 --> 00:10:42,562
+El contraejemplo:
+
+186
+00:10:42,612 --> 00:10:44,960
+la K topología de los reales.
+
+187
+00:10:45,010 --> 00:10:49,839
+K es el conjunto de los números uno
+sobre n, con n natural.
+
+188
+00:10:49,889 --> 00:10:53,808
+La base está formada por los
+intervalos abiertos
+
+189
+00:10:53,858 --> 00:10:56,867
+a b, y por los conjuntos a b menos K.
+
+190
+00:10:56,917 --> 00:11:00,671
+Es decir, a los abiertos usuales se añaden los
+
+191
+00:11:00,721 --> 00:11:04,144
+intervalos agujereados en los puntos de K.
+
+192
+00:11:05,294 --> 00:11:07,738
+Hay que probar dos cosas:
+
+193
+00:11:07,788 --> 00:11:11,928
+que R K es Hausdorff, y que no es regular.
+
+194
+00:11:11,978 --> 00:11:13,624
+Así no es T tres.
+
+195
+00:11:14,774 --> 00:11:16,166
+R K es Hausdorff.
+
+196
+00:11:16,216 --> 00:11:20,153
+Todo intervalo a
+b es básico en R K, así que la
+
+197
+00:11:20,203 --> 00:11:23,292
+topología de R K contiene a la usual:
+
+198
+00:11:23,342 --> 00:11:24,310
+es más fina.
+
+199
+00:11:24,360 --> 00:11:30,672
+Si x es menor que y, con r igual a la mitad
+de la distancia, los intervalos
+
+200
+00:11:30,722 --> 00:11:36,016
+de radio r alrededor de
+x y de y son abiertos disjuntos de R K.
+
+201
+00:11:37,166 --> 00:11:38,758
+Observación general:
+
+202
+00:11:38,808 --> 00:11:43,767
+una topología más fina
+que una Hausdorff es Hausdorff, porque
+
+203
+00:11:43,817 --> 00:11:47,626
+los mismos abiertos disjuntos
+siguen sirviendo.
+
+204
+00:11:47,676 --> 00:11:51,732
+La regularidad, en cambio, no se
+hereda al afinar:
+
+205
+00:11:51,782 --> 00:11:56,576
+al haber más abiertos
+hay también más cerrados que separar.
+
+206
+00:11:57,726 --> 00:11:59,201
+R K no es regular.
+
+207
+00:11:59,251 --> 00:12:01,064
+Primero, K es cerrado:
+
+208
+00:12:01,114 --> 00:12:06,909
+su complemento es la unión
+de todos los a b menos K, que son básicos.
+
+209
+00:12:06,959 --> 00:12:08,434
+Cero no está en K.
+
+210
+00:12:08,484 --> 00:12:13,178
+Supongamos, por reducción
+al absurdo, abiertos disjuntos
+
+211
+00:12:13,228 --> 00:12:16,820
+U que contiene a cero y V que contiene a K.
+
+212
+00:12:17,970 --> 00:12:21,387
+U contiene un básico que contiene a cero:
+
+213
+00:12:21,437 --> 00:12:26,376
+un a b, o un a b menos
+K, con a menor que cero menor que b.
+
+214
+00:12:26,426 --> 00:12:30,182
+En ambos casos, a b menos K está dentro de U.
+
+215
+00:12:30,232 --> 00:12:33,395
+Tomemos n con uno sobre n menor que b.
+
+216
+00:12:33,445 --> 00:12:39,907
+Como uno sobre n está en V, hay
+un básico W con uno sobre n en W dentro de V;
+
+217
+00:12:39,957 --> 00:12:43,966
+necesariamente W
+es un intervalo c d, porque los
+
+218
+00:12:44,016 --> 00:12:47,264
+agujereados no contienen a uno sobre n.
+
+219
+00:12:48,414 --> 00:12:54,794
+El intervalo c d intersección a
+b es un intervalo abierto que contiene a uno
+
+220
+00:12:54,844 --> 00:12:59,871
+sobre n, así que contiene
+un irracional z, que no está en K.
+
+221
+00:12:59,921 --> 00:13:05,539
+Entonces z está en a b menos K, dentro
+de U, y en c d, dentro de V.
+
+222
+00:13:05,589 --> 00:13:06,893
+U y V se cortan:
+
+223
+00:13:06,943 --> 00:13:08,078
+contradicción.
+
+224
+00:13:08,128 --> 00:13:10,616
+Cero y K no se pueden separar.
+
+225
+00:13:11,766 --> 00:13:12,662
+Respuesta:
+
+226
+00:13:12,712 --> 00:13:13,230
+falso.
+
+227
+00:13:13,280 --> 00:13:17,866
+R K es T dos y no
+es regular, luego no es T tres.
+
+228
+00:13:17,916 --> 00:13:25,058
+Hay otros contraejemplos clásicos, pero R K
+es el más sencillo de comprobar.
+
+229
+00:13:25,108 --> 00:13:25,436
+Ojo:
+
+230
+00:13:25,486 --> 00:13:30,073
+el plano de Niemytzki no sirve
+aquí, porque sí es
+
+231
+00:13:30,123 --> 00:13:33,952
+regular, e incluso completamente regular.
+
+232
+00:13:35,102 --> 00:13:36,685
+Ejercicio siete.
+
+233
+00:13:36,735 --> 00:13:40,053
+Falso con el convenio del taller.
+
+234
+00:13:40,103 --> 00:13:41,482
+Contraejemplo:
+
+235
+00:13:41,532 --> 00:13:47,810
+tres puntos con la topología
+de partición, vacío, a, b c, y X.
+
+236
+00:13:47,860 --> 00:13:51,382
+Sus cerrados son X, b c, a y vacío:
+
+237
+00:13:51,432 --> 00:13:53,832
+todo abierto es cerrado.
+
+238
+00:13:54,982 --> 00:13:55,888
+Es regular:
+
+239
+00:13:55,938 --> 00:14:03,104
+si x no está en un cerrado F no vacío, F es uno
+de los bloques y x está en el otro;
+
+240
+00:14:03,154 --> 00:14:07,885
+los dos bloques son
+abiertos disjuntos que los separan.
+
+241
+00:14:07,935 --> 00:14:10,667
+Si F es vacío, sirven X y vacío.
+
+242
+00:14:10,717 --> 00:14:11,710
+No es T uno:
+
+243
+00:14:11,760 --> 00:14:15,448
+todo abierto que contiene a b contiene a c.
+
+244
+00:14:16,598 --> 00:14:19,312
+Un contraejemplo aún más simple:
+
+245
+00:14:19,362 --> 00:14:22,420
+un espacio indiscreto de dos puntos.
+
+246
+00:14:22,470 --> 00:14:27,602
+Sus únicos cerrados son
+vacío y X, así que la regularidad se
+
+247
+00:14:27,652 --> 00:14:31,920
+cumple de forma vacua, y no es
+ni siquiera T cero.
+
+248
+00:14:33,070 --> 00:14:36,461
+Con otros convenios cambia la respuesta.
+
+249
+00:14:36,511 --> 00:14:41,449
+Con Munkres, regular incluye que los
+puntos sean cerrados:
+
+250
+00:14:41,499 --> 00:14:45,148
+la implicación es verdadera por definición.
+
+251
+00:14:45,198 --> 00:14:49,277
+Con Steen y Seebach, regular es
+separación punto
+
+252
+00:14:49,327 --> 00:14:52,975
+cerrado más T cero, y también es verdadera:
+
+253
+00:14:53,025 --> 00:14:57,448
+regular más T cero
+implica T dos, que implica T uno.
+
+254
+00:14:58,598 --> 00:15:02,735
+Veamos por qué regular más T
+cero implica T dos.
+
+255
+00:15:02,785 --> 00:15:04,566
+Sean x distinto de y.
+
+256
+00:15:04,616 --> 00:15:10,759
+Por T cero hay un abierto W
+que contiene a uno de los dos y no al otro;
+
+257
+00:15:10,809 --> 00:15:13,550
+renombrando, y está en W y x no.
+
+258
+00:15:13,600 --> 00:15:19,481
+Entonces x está en el cerrado
+F, complemento de W, e y no está en F.
+
+259
+00:15:19,531 --> 00:15:24,016
+La regularidad separa y de F con
+abiertos disjuntos:
+
+260
+00:15:24,066 --> 00:15:29,075
+U que contiene a y, y
+V que contiene a F, y por tanto a x.
+
+261
+00:15:29,125 --> 00:15:29,860
+Es T dos.
+
+262
+00:15:31,010 --> 00:15:34,869
+Por eso el taller pregunta precisamente esto:
+
+263
+00:15:34,919 --> 00:15:37,649
+obliga a fijarse en el convenio.
+
+264
+00:15:37,699 --> 00:15:42,600
+Al responder, declare
+siempre qué definición está usando.
+
+265
+00:15:43,750 --> 00:15:45,276
+La tabla final.
+
+266
+00:15:45,326 --> 00:15:48,008
+Uno, T cero implica T uno:
+
+267
+00:15:48,058 --> 00:15:49,899
+falso, Sierpiński.
+
+268
+00:15:49,949 --> 00:15:50,320
+Dos:
+
+269
+00:15:50,370 --> 00:15:54,102
+verdadero con tau sub X la discreta;
+
+270
+00:15:54,152 --> 00:15:56,624
+falso con la indiscreta.
+
+271
+00:15:56,674 --> 00:15:59,671
+Tres, normal implica regular:
+
+272
+00:15:59,721 --> 00:16:04,505
+falso, Sierpiński, con el convenio del taller.
+
+273
+00:16:04,555 --> 00:16:05,240
+Cuatro:
+
+274
+00:16:05,290 --> 00:16:09,128
+falso, dos singuletes en tres puntos.
+
+275
+00:16:10,278 --> 00:16:13,160
+Cinco, T cuatro implica T tres:
+
+276
+00:16:13,210 --> 00:16:19,591
+verdadero, porque los puntos son cerrados
+y se aplica la normalidad.
+
+277
+00:16:19,641 --> 00:16:22,144
+Seis, T dos implica T tres:
+
+278
+00:16:22,194 --> 00:16:24,603
+falso, con la K topología;
+
+279
+00:16:24,653 --> 00:16:26,495
+ningún finito sirve.
+
+280
+00:16:26,545 --> 00:16:29,237
+Siete, regular implica T uno:
+
+281
+00:16:29,287 --> 00:16:33,777
+falso, con un indiscreto o una
+partición, aunque
+
+282
+00:16:33,827 --> 00:16:37,560
+verdadero con Munkres o Steen y Seebach.
+
+283
+00:16:38,710 --> 00:16:40,633
+Prácticas propuestas.
+
+284
+00:16:40,683 --> 00:16:41,009
+Uno:
+
+285
+00:16:41,059 --> 00:16:46,740
+demuestre o refute T uno
+implica T cero, T dos implica T uno,
+
+286
+00:16:46,790 --> 00:16:51,156
+T tres implica T
+dos, y regular implica normal.
+
+287
+00:16:51,206 --> 00:16:51,719
+Pista:
+
+288
+00:16:51,769 --> 00:16:54,820
+las tres primeras son verdaderas;
+
+289
+00:16:54,870 --> 00:17:01,772
+la última es falsa, con el plano
+de Sorgenfrey, que es T tres y no normal.
+
+290
+00:17:02,922 --> 00:17:03,248
+Dos:
+
+291
+00:17:03,298 --> 00:17:08,137
+pruebe que un subespacio de un
+regular es regular, y
+
+292
+00:17:08,187 --> 00:17:11,991
+que un subespacio de un T cero es T cero.
+
+293
+00:17:12,041 --> 00:17:15,845
+¿Es todo subespacio de un normal, normal?
+
+294
+00:17:15,895 --> 00:17:16,410
+Pista:
+
+295
+00:17:16,460 --> 00:17:17,726
+no en general;
+
+296
+00:17:17,776 --> 00:17:20,640
+sí si el subespacio es cerrado.
+
+297
+00:17:21,790 --> 00:17:22,180
+Tres:
+
+298
+00:17:22,230 --> 00:17:28,867
+en a b c, encuentre todas las topologías T
+cero, y diga cuáles son normales.
+
+299
+00:17:28,917 --> 00:17:29,395
+Pista:
+
+300
+00:17:29,445 --> 00:17:35,817
+corresponden a los órdenes parciales en
+tres elementos, y son diecinueve;
+
+301
+00:17:35,867 --> 00:17:38,721
+de ellas, dieciséis son normales.
+
+302
+00:17:38,771 --> 00:17:44,000
+Compruebe su lista con
+el script de verificación de la guía.
+
+303
+00:17:45,150 --> 00:17:45,840
+Resumen.
+
+304
+00:17:45,890 --> 00:17:50,189
+De las siete implicaciones,
+dos son verdaderas:
+
+305
+00:17:50,239 --> 00:17:55,740
+tau sub X discreta implica T uno, y T
+cuatro implica T tres.
+
+306
+00:17:55,790 --> 00:18:01,384
+Las otras cinco son falsas, y los
+contraejemplos son mínimos:
+
+307
+00:18:01,434 --> 00:18:08,138
+Sierpiński, dos singuletes en
+tres puntos, un indiscreto o una partición.
+
+308
+00:18:08,188 --> 00:18:13,504
+Solo T dos no implica
+T tres necesita un espacio infinito:
+
+309
+00:18:13,554 --> 00:18:14,892
+la K topología.
+
+310
+00:18:16,042 --> 00:18:22,244
+Las respuestas tres y siete dependen del
+convenio sobre regular y normal;
+
+311
+00:18:22,294 --> 00:18:24,727
+con el del taller son falsas.
+
+312
+00:18:24,777 --> 00:18:27,724
+Con este capítulo termina la serie:
+
+313
+00:18:27,774 --> 00:18:31,835
+de Cantor y Riemann
+a los axiomas de separación.
+
+314
+00:18:31,885 --> 00:18:33,976
+Gracias por acompañarnos.

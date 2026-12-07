@@ -1,0 +1,427 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{estilo-videos}
+% ARCHIVO: Repaso_Como_verificar_topologia_continuidad_homeomorfismos_separacion
+% TITULO: Repaso práctico. Cómo verificar: topología, continuidad, homeomorfismos y separación
+\renewcommand{\prefijovideo}{Repaso}
+\fijarcapitulo{práctico}{Cómo verificar}
+
+\begin{document}
+
+%@portada
+%@ Repaso práctico: cómo verificar. En este video no presentamos teoría nueva. Reunimos en cuatro listas de comprobación lo que hay que revisar para decidir si una familia es una topología, si una función es continua, si es un homeomorfismo, y qué axiomas de separación cumple un espacio. Cada lista viene con ejemplos resueltos paso a paso: uno que cumple, otro que no, en espacios finitos y en los reales.
+\portada{práctico}{Cómo verificar}{Topología, continuidad, homeomorfismos y axiomas de separación: cuatro listas de comprobación con ejemplos resueltos paso a paso.}
+
+\begin{frame}{Antes de empezar}
+%@ Una aclaración de vocabulario. En topología la palabra es homeomorfismo, con e o: una biyección continua con inversa continua. Homomorfismo, sin esa sílaba, es un término de álgebra: una función que respeta operaciones, como la suma de un grupo. Son conceptos distintos; aquí verificamos homeomorfismos.
+\begin{cuidado}[ (homeo- y homo-)]
+\textbf{Homeomorfismo}: biyección continua con inversa continua (topología). \textbf{Homomorfismo}: función que respeta operaciones (álgebra). Aquí: homeomorfismos.
+\end{cuidado}
+\pause
+%@ El plan: cuatro listas. A: verificar que una familia es una topología. B: verificar continuidad. C: verificar homeomorfismos. D: verificar axiomas de separación. Después, los errores más frecuentes, prácticas propuestas y un resumen. Una idea guía todo el video: para demostrar hay que revisar todos los casos; para refutar basta un solo contraejemplo.
+\begin{enumerate}
+  \item[A.] ¿Es $\tau$ una topología?
+  \item[B.] ¿Es $f$ continua?
+  \item[C.] ¿Es $f$ un homeomorfismo? ¿Son $X$ e $Y$ homeomorfos?
+  \item[D.] ¿Qué axiomas de separación cumple $X$?
+\end{enumerate}
+\begin{nota}
+\clave{Demostrar}: revisar \emph{todos} los casos. \clave{Refutar}: basta \emph{un} contraejemplo.
+\end{nota}
+\end{frame}
+
+%=====================================================================
+\begin{frame}{A. ¿Es topología? La lista de comprobación}
+%@ Lista A. Una familia tau de subconjuntos de X es topología si cumple tres axiomas. A uno: vacío y X están en tau. A dos: la unión de cualquier subfamilia, finita o infinita, está en tau. A tres: la intersección de dos, y por tanto de un número finito, está en tau.
+\begin{defi}
+(A1) $\vacio,X\in\tau$. \ (A2) $\bigcup_iU_i\in\tau$ para \emph{toda} familia $\{U_i\}\subseteq\tau$. \ (A3) $U\cap V\in\tau$ si $U,V\in\tau$.
+\end{defi}
+\pause
+%@ Si tau es finita, basta revisar pares. Toda unión de elementos de tau es una unión finita, y una unión finita se arma de dos en dos, por inducción. Y los pares encajados no hace falta revisarlos: si A está contenido en B, la unión es B y la intersección es A, que ya están en tau.
+\begin{lema}[ (familias finitas)]
+Si $\tau$ es finita, basta comprobar $A\cup B$ y $A\cap B$ para los pares $A,B\in\tau$ \clave{no encajados}.
+\end{lema}
+\begin{deduccion}[0.58]
+\paso{Si $\tau$ es finita, toda unión de elementos de $\tau$ es una unión finita.}{Solo hay finitos conjuntos.}
+\paso{$U_1\cup\dots\cup U_k=(U_1\cup\dots\cup U_{k-1})\cup U_k$.}{Inducción en $k$.}
+\paso{$A\subseteq B$ $\Rightarrow$ $A\cup B=B$, $A\cap B=A$: nada que revisar.}{Cálculo.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{A. Ejemplo finito que sí es topología}
+%@ Primer ejemplo. En a, b, c, d, la familia vacío, a, b, a b, b c d, y X. A uno se cumple. Los abiertos propios son cuatro. Entre ellos, a está en a b; b está en a b y en b c d: esos pares están encajados. Quedan tres pares no encajados.
+\begin{taller}[ (ejemplo)]
+$X=\{a,b,c,d\}$, \ $\tau=\{\vacio,\{a\},\{b\},\{a,b\},\{b,c,d\},X\}$.
+\end{taller}
+\pause
+%@ Primer par: a y b. Unión a b, intersección vacío: ambas en tau. Segundo par: a y b c d. Unión X, intersección vacío. Tercer par: a b y b c d. Unión X, intersección b. Todo está en tau.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Par no encajado & unión & intersección\\\midrule
+$\{a\},\{b\}$ & $\{a,b\}$ \si & $\vacio$ \si\\
+$\{a\},\{b,c,d\}$ & $X$ \si & $\vacio$ \si\\
+$\{a,b\},\{b,c,d\}$ & $X$ \si & $\{b\}$ \si\\
+\bottomrule
+\end{tabular}
+\end{center}
+\pause
+%@ Conclusión: tau es una topología. Fíjese en la economía del método: de quince pares posibles entre seis conjuntos, solo hubo que revisar tres.
+\begin{resp}
+$\tau$ es topología. De los $\binom62=15$ pares, solo $3$ requerían cálculo.
+\end{resp}
+\end{frame}
+
+\begin{frame}{A. Ejemplo finito que no es topología}
+%@ Segundo ejemplo, tomado del taller dos, parte cuatro. En uno, dos, tres, cuatro, la familia X, vacío, dos, dos tres, dos tres cuatro, tres, dos cuatro, uno dos cuatro, y uno dos tres. Hay que buscar pares no encajados y calcular.
+\begin{taller}[ (IV.3)]
+$\tau_1=\{X,\vacio,\{2\},\{2,3\},\{2,3,4\},\{3\},\{2,4\},\{1,2,4\},\{1,2,3\}\}$ en $X=\{1,2,3,4\}$.
+\end{taller}
+\pause
+%@ Por ejemplo: dos tres con dos cuatro, unión dos tres cuatro, intersección dos: bien. Tres con uno dos cuatro: unión X, intersección vacío: bien. Pero uno dos cuatro con uno dos tres: la intersección es uno dos, que no está en la familia.
+\begin{deduccion}[0.58]
+\paso{$\{2,3\}\cup\{2,4\}=\{2,3,4\}$, $\{2,3\}\cap\{2,4\}=\{2\}$.}{Bien.}
+\paso{$\{3\}\cup\{1,2,4\}=X$, $\{3\}\cap\{1,2,4\}=\vacio$.}{Bien.}
+\paso{$\{1,2,4\}\cap\{1,2,3\}=\{1,2\}\notin\tau_1$.}{Falla (A3).}
+\end{deduccion}
+\pause
+%@ Un solo fallo basta: tau uno no es topología. Si se añade uno dos, la familia resultante sí lo es; lo comprobamos por computadora.
+\begin{resp}
+No es topología: falla (A3) en un par. Con $\tau_1\cup\{\{1,2\}\}$ sí lo es (comprobado por computadora).
+\end{resp}
+\end{frame}
+
+\begin{frame}{A. Ejemplo infinito: la topología cofinita}
+%@ Tercer ejemplo, infinito: la topología cofinita. Sus abiertos son el vacío y los conjuntos cuyo complemento es finito. Aquí no se pueden listar pares: hay que razonar con un elemento genérico, y la herramienta es De Morgan. A uno: el vacío está por definición, y el complemento de X es vacío, que es finito.
+\begin{defi}
+$\tau_{cf}=\{\vacio\}\cup\{U\subseteq X: X\setminus U\text{ es finito}\}$.
+\end{defi}
+\begin{deduccion}[0.58]
+\paso{(A1) $\vacio\in\tau_{cf}$; $X\setminus X=\vacio$ es finito.}{Definición.}
+\pause
+%@ A dos: tomamos una familia de abiertos; si todos son vacíos, la unión es vacía. Si no, alguno, U sub i cero, es no vacío. Por De Morgan, el complemento de la unión es la intersección de los complementos, que está dentro del complemento de U sub i cero, que es finito.
+\paso{(A2) Si algún $U_{i_0}\neq\vacio$: $X\setminus\bigcup U_i=\bigcap(X\setminus U_i)\subseteq X\setminus U_{i_0}$, finito.}{De Morgan.}
+\pause
+%@ A tres: si U o V es vacío, la intersección es vacía. Si no, el complemento de la intersección es la unión de los dos complementos, unión de dos finitos: finito. Las tres condiciones se cumplen: es topología.
+\paso{(A3) $U,V\neq\vacio$: $X\setminus(U\cap V)=(X\setminus U)\cup(X\setminus V)$, finito.}{De Morgan.}
+\paso{$\tau_{cf}$ es topología.}{(1)--(3).}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{A. Uniones arbitrarias: dos familias de semirrectas en $\R$}
+%@ Cuarto ejemplo: por qué A dos habla de uniones arbitrarias. En los reales, la familia de las semirrectas abiertas, menos infinito a, junto con vacío y R. La unión de cualquier familia de ellas es la semirrecta hasta el supremo de los a sub i, o todo R si no están acotados. La intersección de dos es la semirrecta hasta el mínimo. Es topología.
+\begin{deduccion}[0.6]
+\paso{$\tau_<=\{\vacio,\R\}\cup\{(-\infty,a):a\in\R\}$: \ $\bigcup(-\infty,a_i)=(-\infty,\sup a_i)$ o $\R$.}{(A2).}
+\paso{$(-\infty,a)\cap(-\infty,b)=(-\infty,\min(a,b))$: \ $\tau_<$ \resaltar{es topología}.}{(A3).}
+\pause
+%@ Ahora las semirrectas cerradas, menos infinito a, cerrado en a. Uniones e intersecciones de dos se quedan en la familia. Pero la unión de las semirrectas hasta uno menos uno sobre n, para todo n, es menos infinito uno, abierto en uno: no está en la familia.
+\paso{$\tau_\le=\{\vacio,\R\}\cup\{(-\infty,a]\}$: uniones \emph{finitas} e intersecciones sí.}{Máximo y mínimo.}
+\paso{$\bigcup_{n\ge1}(-\infty,1-\frac1n]=(-\infty,1)\notin\tau_\le$.}{Falla (A2).}
+\end{deduccion}
+\pause
+%@ Moraleja: en familias infinitas no basta comprobar uniones de dos. Hay que pensar en uniones arbitrarias, donde aparecen supremos que pueden no alcanzarse.
+\begin{cuidado}
+En familias infinitas, (A2) exige uniones \textbf{arbitrarias}: revisar solo uniones finitas puede dar un falso «sí».
+\end{cuidado}
+\end{frame}
+
+%=====================================================================
+\begin{frame}{B. ¿Es continua? Los métodos}
+%@ Lista B: continuidad. Método uno, la definición: la preimagen de todo abierto es abierta. Basta comprobarlo para los abiertos de una base, o incluso de una subbase. Método dos: preimágenes de cerrados. Método tres, en espacios finitos: f de U sub x contenido en U sub f de x, para cada x. Método cuatro, en espacios métricos: épsilon delta, o sucesiones. Método cinco: construir f con piezas continuas, como composiciones y restricciones.
+\begin{enumerate}
+  \item $f^{-1}(V)$ abierto para todo $V$ abierto (basta $V$ en una base o subbase).
+  \item $f^{-1}(F)$ cerrado para todo $F$ cerrado.
+  \item Finitos: $f(U_x)\subseteq U_{f(x)}$ para todo $x$.
+  \item Métricos: $\eps$--$\delta$, o $x_n\to a\Rightarrow f(x_n)\to f(a)$.
+  \item Piezas: composiciones, restricciones, componentes de un producto.
+\end{enumerate}
+\pause
+%@ Por qué basta una base: todo abierto V es unión de básicos, y la preimagen de una unión es la unión de las preimágenes, que es abierta si cada una lo es.
+\begin{deduccion}[0.56]
+\paso{$V=\bigcup_iB_i$, $B_i$ básicos.}{Definición de base.}
+\paso{$f^{-1}(V)=\bigcup_if^{-1}(B_i)$, unión de abiertos.}{Preimagen respeta uniones; (A2).}
+\end{deduccion}
+\pause
+%@ Para refutar basta un testigo: un abierto con preimagen no abierta, o una sucesión que converge sin que sus imágenes converjan a la imagen del límite, o un punto donde falle el criterio de los abiertos minimales.
+\begin{nota}
+\clave{Refutar}: un abierto $V$ con $f^{-1}(V)$ no abierto, una sucesión mala, o un punto con $f(U_x)\not\subseteq U_{f(x)}$.
+\end{nota}
+\end{frame}
+
+\begin{frame}{B. Ejemplo finito: dos funciones hacia Sierpiński}
+%@ Ejemplo finito. X es uno, dos, tres, con la cadena vacío, uno, uno dos, X. Y es el espacio de Sierpiński, a, b, con abiertos vacío, a, Y. Como los únicos abiertos de Y son vacío, a e Y, solo hay que mirar la preimagen de a.
+\begin{taller}[ (ejemplo)]
+$X=\{1,2,3\}$, $\tau_X=\{\vacio,\{1\},\{1,2\},X\}$; \ $Y=\{a,b\}$, $\tau_Y=\{\vacio,\{a\},Y\}$. \ $f$: $1,2\mapsto a$, $3\mapsto b$. \ $g$: $1,3\mapsto a$, $2\mapsto b$.
+\end{taller}
+\pause
+%@ La función f lleva uno y dos a a, y tres a b. La preimagen de a es uno dos, que es abierto: f es continua. La función g lleva uno y tres a a, y dos a b. La preimagen de a es uno tres, que no es abierto: g no es continua.
+\begin{deduccion}[0.6]
+\paso{$f^{-1}(\{a\})=\{1,2\}\in\tau_X$: \resaltar{$f$ es continua}.}{Único abierto propio de $Y$.}
+\paso{$g^{-1}(\{a\})=\{1,3\}\notin\tau_X$: \resaltar{$g$ no es continua}.}{Testigo.}
+\end{deduccion}
+\pause
+%@ ¿Dónde falla g? Con los abiertos minimales: U uno es uno, U dos es uno dos, U tres es X. En uno: g de uno es a, dentro de U a. En dos: g de uno dos es a b, dentro de U b, que es Y. En tres: g de X es a b, pero U de g de tres es U a, que es solo a. Falla solo en tres.
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$x$ & $U_x$ & $g(U_x)$ & $U_{g(x)}$ & ¿$\subseteq$?\\\midrule
+$1$ & $\{1\}$ & $\{a\}$ & $U_a=\{a\}$ & \si\\
+$2$ & $\{1,2\}$ & $\{a,b\}$ & $U_b=Y$ & \si\\
+$3$ & $X$ & $\{a,b\}$ & $U_a=\{a\}$ & \no\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{B. Ejemplo métrico: $x^2$ es continua (con $\eps$ y $\delta$)}
+%@ Ejemplo métrico. Probamos que f de x igual a x al cuadrado es continua en cada punto a. Dado épsilon, elegimos delta igual al mínimo entre uno y épsilon sobre dos valor absoluto de a más uno.
+\begin{deduccion}[0.55]
+\paso{Dado $\eps>0$, sea $\delta=\min\Big(1,\dfrac{\eps}{2|a|+1}\Big)$.}{Elección (se justifica abajo).}
+\pause
+%@ Si x está a menos de delta de a, en particular a menos de uno. Por la desigualdad triangular, valor absoluto de x más a es a lo sumo valor absoluto de x menos a, más dos valor absoluto de a, que es menor que uno más dos valor absoluto de a.
+\paso{$|x-a|<\delta\le1$ $\Rightarrow$ $|x+a|\le|x-a|+2|a|<1+2|a|$.}{Desigualdad triangular.}
+\pause
+%@ Entonces x cuadrado menos a cuadrado es valor absoluto de x menos a por valor absoluto de x más a, menor que delta por dos valor absoluto de a más uno, que es menor o igual que épsilon.
+\paso{$|x^2-a^2|=|x-a|\,|x+a|<\delta\,(2|a|+1)\le\eps$.}{Factorizar; (2); $\delta\le\frac{\eps}{2|a|+1}$.}
+\end{deduccion}
+\pause
+%@ La técnica general: acotar el factor que no controlamos, aquí x más a, usando que delta es a lo sumo uno; y luego elegir delta para que el producto quede por debajo de épsilon.
+\begin{nota}
+Técnica: acotar el factor «malo» ($|x+a|$) con $\delta\le1$, y elegir $\delta$ para que el producto quede bajo $\eps$.
+\end{nota}
+\end{frame}
+
+\begin{frame}{B. Refutar con sucesiones; la continuidad depende de las topologías}
+%@ Para refutar en espacios métricos son cómodas las sucesiones. Sea H la función que vale uno en cero infinito y cero en los negativos. Con la topología usual en ambos lados, H no es continua en cero: la sucesión menos uno sobre n tiende a cero, pero sus imágenes son cero, y H de cero es uno.
+\begin{deduccion}[0.58]
+\paso{$H=\chi_{[0,\infty)}$; \ $x_n=-\frac1n\to0$, pero $H(x_n)=0\not\to1=H(0)$.}{Criterio secuencial.}
+\paso{Con la usual en ambos lados, $H$ \resaltar{no es continua} en $0$.}{(1).}
+\pause
+%@ Cambiemos la topología del dominio por la de Sorgenfrey, con base los intervalos cerrado abierto. La preimagen de cualquier conjunto bajo H es vacío, los negativos, cero infinito, o R. Los negativos son abiertos usuales, luego de Sorgenfrey, y cero infinito es la unión de los cero n cerrado abierto. Ahora H sí es continua.
+\paso{$H^{-1}(V)\in\{\vacio,(-\infty,0),[0,\infty),\R\}$ para todo $V$.}{$H$ toma dos valores.}
+\paso{$(-\infty,0)$ y $[0,\infty)=\bigcup_n[0,n)$ son abiertos de $\Rl$: \resaltar{$H\colon\Rl\to\R$ es continua}.}{Usual $\subseteq\Rl$; base $[a,b)$.}
+\end{deduccion}
+\pause
+%@ Moraleja: continua no es una propiedad de la fórmula, sino de la fórmula junto con las dos topologías. Más abiertos en el dominio, o menos en el codominio, facilitan la continuidad.
+\begin{nota}
+La continuidad depende de \clave{las dos topologías}: más abiertos en el dominio o menos en el codominio la facilitan.
+\end{nota}
+\end{frame}
+
+%=====================================================================
+\begin{frame}{C. ¿Es homeomorfismo? La lista}
+%@ Lista C: homeomorfismos. Hay que comprobar tres cosas: f es biyectiva, f es continua, y la inversa es continua. Lo tercero equivale, para una biyección continua, a que f sea abierta, o a que sea cerrada.
+\begin{enumerate}
+  \item $f$ biyectiva (inyectiva y sobreyectiva).
+  \item $f$ continua.
+  \item $f^{-1}$ continua $\iff$ $f$ abierta $\iff$ $f$ cerrada (si ya valen 1 y 2).
+\end{enumerate}
+\pause
+%@ Dos atajos. Uno: una biyección continua de un compacto en un Hausdorff es automáticamente homeomorfismo. Dos: en espacios finitos, una biyección es homeomorfismo si y solo si lleva la lista de abiertos exactamente sobre la lista de abiertos.
+\begin{prop}[ (atajos)]
+(a) $f\colon K\to Y$ biyectiva continua, $K$ compacto, $Y$ Hausdorff $\Rightarrow$ homeomorfismo. (b) Finitos: $\{f(U):U\in\tau_X\}=\tau_Y$.
+\end{prop}
+\pause
+%@ Para refutar que dos espacios sean homeomorfos, basta un invariante que difiera: número de abiertos, tamaños de los abiertos minimales, ser T uno o Hausdorff, conexión, compacidad, o el número de componentes al quitar un punto.
+\begin{nota}
+\clave{Refutar} $X\cong Y$: un invariante distinto. $\card\tau$, $\card{U_x}$, $T_i$, conexión, compacidad, componentes de $X\setminus\{p\}$, numerabilidad.
+\end{nota}
+\end{frame}
+
+\begin{frame}{C. Ejemplo en $\R$: el intervalo $(-1,1)$ es homeomorfo a $\R$}
+%@ Ejemplo en los reales. f de menos uno uno en R, f de x igual a x sobre uno menos valor absoluto de x. Proponemos como inversa g de y igual a y sobre uno más valor absoluto de y. Primero, g lleva R dentro de menos uno uno, porque el valor absoluto de y sobre uno más valor absoluto de y es menor que uno.
+\begin{deduccion}[0.58]
+\paso{$f(x)=\dfrac{x}{1-|x|}$ en $(-1,1)$; \ $g(y)=\dfrac{y}{1+|y|}$, con $|g(y)|<1$.}{$|y|<1+|y|$.}
+\pause
+%@ Segundo, g de f de x es x: el numerador es x sobre uno menos valor absoluto de x, y el denominador, uno más valor absoluto de x sobre uno menos valor absoluto de x, que es uno sobre uno menos valor absoluto de x. El cociente es x. De la misma manera, f de g de y es y. Así f es biyectiva con inversa g.
+\paso{$g(f(x))=\dfrac{x/(1-|x|)}{1/(1-|x|)}=x$; \ análogamente $f(g(y))=y$.}{$1+\frac{|x|}{1-|x|}=\frac1{1-|x|}$.}
+\paso{$f$ es biyectiva con $f^{-1}=g$.}{(2).}
+\pause
+%@ Tercero, f y g son cocientes de funciones continuas con denominadores que no se anulan, luego continuas. Conclusión: menos uno uno es homeomorfo a R. En particular, ser acotado no es una propiedad topológica.
+\paso{$f$ y $g$ continuas (cocientes de continuas, denominadores $\neq0$).}{Álgebra de continuas.}
+\end{deduccion}
+\begin{resp}
+$(-1,1)\cong\R$. «Acotado» \textbf{no} es un invariante topológico (sí lo es «compacto»).
+\end{resp}
+\end{frame}
+
+\begin{frame}{C. Biyecciones continuas que no son homeomorfismos}
+%@ Primer contraejemplo: la identidad de R con la topología discreta en R con la usual. Es biyectiva y continua, porque en el dominio todo conjunto es abierto. Pero su inversa no es continua: el singulete cero es abierto en la discreta y no en la usual.
+\begin{deduccion}[0.6]
+\paso{$\id\colon(\R,\Pa(\R))\to(\R,\text{usual})$: continua (todo es abierto en el dominio).}{Definición.}
+\paso{$(\id^{-1})^{-1}(\{0\})=\{0\}$ no es abierto usual: $\id^{-1}$ no es continua.}{Testigo.}
+\end{deduccion}
+\pause
+%@ Segundo: la función de cero, dos pi, cerrado abierto, en la circunferencia, t va a coseno de t, seno de t. Es biyectiva y continua. No es homeomorfismo; de hecho los espacios no son homeomorfos, porque la circunferencia es compacta y el intervalo no. Concretamente, la inversa falla en el punto uno cero: puntos cercanos a uno cero por debajo vienen de t cercanos a dos pi, no de cero.
+\begin{deduccion}[0.6]
+\paso{$t\mapsto(\cos t,\sin t)$, $[0,2\pi)\to S^1$: biyectiva y continua.}{Cálculo.}
+\paso{$S^1$ compacto, $[0,2\pi)$ no: no hay homeomorfismo alguno.}{Invariante.}
+\end{deduccion}
+\pause
+%@ La lección: en la lista C, el punto tres no es decorativo. Y el atajo del compacto en un Hausdorff no se aplica aquí porque el dominio no es compacto.
+\begin{cuidado}
+Biyectiva $+$ continua $\not\Rightarrow$ homeomorfismo. El atajo exige dominio \textbf{compacto} y codominio \textbf{Hausdorff}.
+\end{cuidado}
+\end{frame}
+
+\begin{frame}{C. Ejemplo finito: comparar listas de abiertos}
+%@ Ejemplo finito. En a, b, c, la cadena vacío, a, a b, X. En uno, dos, tres, la cadena vacío, tres, dos tres, Y. Un homeomorfismo debe llevar el único abierto de un punto al único abierto de un punto: a va a tres. El único de dos puntos al único de dos puntos: a b va a dos tres, luego b va a dos, y c a uno.
+\begin{taller}[ (ejemplo)]
+$\tau_1=\{\vacio,\{a\},\{a,b\},X\}$ en $X=\{a,b,c\}$; \ $\tau_2=\{\vacio,\{3\},\{2,3\},Y\}$ y $\tau_3=\{\vacio,\{1\},\{2\},\{1,2\},Y\}$ en $Y=\{1,2,3\}$.
+\end{taller}
+\begin{deduccion}[0.58]
+\paso{$\phi$: $a\mapsto3$, $b\mapsto2$, $c\mapsto1$: $\phi\{a\}=\{3\}$, $\phi\{a,b\}=\{2,3\}$.}{Tamaños de los abiertos.}
+\paso{$\{\phi(U)\}=\tau_2$: \resaltar{homeomorfismo} (el único, comprobado por computadora).}{Atajo (b).}
+\pause
+%@ En cambio, tau tres tiene cinco abiertos y tau uno tiene cuatro. No hay biyección entre las listas: X con tau uno no es homeomorfo a Y con tau tres. No hace falta probar ninguna de las seis biyecciones.
+\paso{$\card{\tau_1}=4\neq5=\card{\tau_3}$: \resaltar{no homeomorfos}.}{Invariante.}
+\end{deduccion}
+\end{frame}
+
+%=====================================================================
+\begin{frame}{D. Axiomas de separación: qué revisar}
+%@ Lista D: axiomas de separación. Recordamos el convenio del curso: regular y normal no incluyen T uno. La tabla resume qué hay que revisar en general, y el atajo en espacios finitos. T cero: separar en una dirección; en finitos, abiertos minimales distintos. T uno: los puntos son cerrados; en finitos, equivale a topología discreta. T dos: entornos disjuntos; en finitos, también discreta.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Propiedad & En general, revisar & Atajo finito\\\midrule
+$T_0$ & $x\neq y$: un abierto separa en una dirección & $U_x\neq U_y$\\
+$T_1$ & cada $\{x\}$ es cerrado & discreta\\
+$T_2$ & $x\neq y$: abiertos disjuntos & discreta\\
+\pause
+%@ Regular: cada punto con cada cerrado que no lo contiene; en finitos, U sub x no corta a U sub F, donde U sub F es la unión de los U sub y con y en F, el menor abierto que contiene a F. Normal: cada par de cerrados disjuntos; en finitos, U sub F no corta a U sub G. T tres y T cuatro: agregar T uno.
+regular & $x\notin F$ cerrado & $U_x\cap U_F=\vacio$\\
+normal & $F\cap G=\vacio$ cerrados & $U_F\cap U_G=\vacio$\\
+$T_3$, $T_4$ & regular, normal $+\ T_1$ & discreta\\
+\bottomrule
+\end{tabular}
+\end{center}
+\pause
+%@ Dos observaciones. Si no existen dos cerrados no vacíos disjuntos, la normalidad se cumple de forma vacua; los pares con el vacío siempre se separan con X y vacío. Y siempre conviene declarar el convenio antes de responder.
+\begin{nota}
+$U_F=\bigcup_{y\in F}U_y$ (menor abierto $\supseteq F$). Pares con $\vacio$: se separan con $X,\vacio$. Si no hay cerrados no vacíos disjuntos, normal \emph{vacuamente}.
+\end{nota}
+\end{frame}
+
+\begin{frame}{D. El criterio $U_F\cap U_G=\vacio$ (espacios finitos)}
+%@ Justifiquemos el atajo. Lema: en un espacio finito, dos conjuntos F y G se separan con abiertos disjuntos si y solo si U sub F y U sub G son disjuntos.
+\begin{lema}
+$X$ finito, $F,G\subseteq X$: existen abiertos disjuntos $U\supseteq F$, $V\supseteq G$ $\iff$ $U_F\cap U_G=\vacio$.
+\end{lema}
+\begin{deduccion}[0.58]
+\paso{($\Leftarrow$) $U_F$, $U_G$ son abiertos y contienen a $F$, $G$.}{Unión de abiertos.}
+\pause
+%@ Hacia la derecha: si U es abierto y contiene a F, contiene a cada punto y de F, luego contiene a cada minimal U sub y, y por tanto a su unión, U sub F. Igual V contiene a U sub G. Como U y V son disjuntos, también lo son U sub F y U sub G.
+\paso{($\Rightarrow$) $U\supseteq F$ abierto $\Rightarrow$ $U\supseteq U_y$ $\forall y\in F$ $\Rightarrow$ $U\supseteq U_F$.}{Minimalidad de $U_y$.}
+\paso{Igual $V\supseteq U_G$; \ $U\cap V=\vacio\Rightarrow U_F\cap U_G=\vacio$.}{(2).}
+\end{deduccion}
+\pause
+%@ Con F igual a un punto x se obtiene el criterio de regularidad. Además lo comprobamos por computadora en todas las topologías de hasta cuatro puntos: el criterio coincide siempre con la definición.
+\begin{nota}
+Con $F=\{x\}$: criterio de regularidad. Verificado por computadora en las $4+29+355$ topologías de $2$, $3$ y $4$ puntos.
+\end{nota}
+\end{frame}
+
+\begin{frame}{D. Ejemplo 1: $T_0$ y normal, pero no regular}
+%@ Ejemplo uno. En a, b, c, la topología vacío, a, b, a b, X. Abiertos minimales: U a es a, U b es b, U c es X. Los cerrados son X, b c, a c, c y vacío.
+\begin{taller}[ (ejemplo)]
+$\tau=\{\vacio,\{a\},\{b\},\{a,b\},X\}$, $X=\{a,b,c\}$. \ $U_a=\{a\}$, $U_b=\{b\}$, $U_c=X$. Cerrados: $X,\{b,c\},\{a,c\},\{c\},\vacio$.
+\end{taller}
+\pause
+%@ T cero: los tres minimales son distintos. Sí. T uno: el minimal de c es X, no c; no es discreta. No.
+\begin{deduccion}[0.58]
+\paso{$U_a,U_b,U_c$ distintos: \resaltar{$T_0$}.}{Atajo.}
+\paso{$U_c=X\neq\{c\}$: \resaltar{no $T_1$}.}{No es discreta.}
+\pause
+%@ Regular: a no está en el cerrado b c. U sub b c es U b unión U c, que es X, y corta a U a. No es regular. Normal: todos los cerrados no vacíos contienen a c, así que no hay dos cerrados no vacíos disjuntos. Es normal, de forma vacua.
+\paso{$a\notin\{b,c\}$: $U_a\cap U_{\{b,c\}}=\{a\}\cap X\neq\vacio$: \resaltar{no regular}.}{Criterio.}
+\paso{Todo cerrado no vacío contiene a $c$: \resaltar{normal} (vacuamente).}{No hay pares disjuntos.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{D. Ejemplo 2: $T_0$ y ni siquiera normal}
+%@ Ejemplo dos. En a, b, c, la topología vacío, a, a b, a c, X. Minimales: U a es a, U b es a b, U c es a c. Cerrados: X, b c, c, b, vacío.
+\begin{taller}[ (ejemplo)]
+$\tau=\{\vacio,\{a\},\{a,b\},\{a,c\},X\}$. \ $U_a=\{a\}$, $U_b=\{a,b\}$, $U_c=\{a,c\}$. Cerrados: $X,\{b,c\},\{c\},\{b\},\vacio$.
+\end{taller}
+\pause
+%@ T cero: los minimales son distintos. Sí. Normal: b y c son cerrados disjuntos, pero U b y U c se cortan en a. No es normal. Tampoco es regular: b no está en el cerrado c, y U b corta a U c.
+\begin{deduccion}[0.58]
+\paso{$U_a,U_b,U_c$ distintos: \resaltar{$T_0$}.}{Atajo.}
+\paso{$\{b\},\{c\}$ cerrados disjuntos; $U_b\cap U_c=\{a\}$: \resaltar{no normal}.}{Criterio.}
+\paso{$b\notin\{c\}$, $U_b\cap U_c\neq\vacio$: \resaltar{no regular}.}{Criterio con $F=\{c\}$.}
+\end{deduccion}
+\pause
+%@ El punto a está en todos los abiertos no vacíos, y por eso impide separar. Es la topología del punto particular a en tres puntos. Por computadora: de las diecinueve topologías T cero de tres puntos, solo tres no son normales, y son de esta forma.
+\begin{nota}
+Es la topología del \clave{punto particular} $a$. De las $19$ topologías $T_0$ de $3$ puntos, solo $3$ no son normales: las de esta forma.
+\end{nota}
+\end{frame}
+
+\begin{frame}{D. Ejemplo infinito: la cofinita es $T_1$ y no $T_2$}
+%@ Ejemplo infinito. X infinito con la topología cofinita. T uno: el complemento de un punto es cofinito, luego abierto; así cada punto es cerrado.
+\begin{deduccion}[0.58]
+\paso{$X\setminus\{x\}$ tiene complemento finito: es abierto, y $\{x\}$ es cerrado: \resaltar{$T_1$}.}{Definición de $\tau_{cf}$.}
+\pause
+%@ No es T dos: si U y V son abiertos no vacíos, el complemento de su intersección es la unión de sus complementos, que es finita. Como X es infinito, la intersección no puede ser vacía. Dos abiertos no vacíos siempre se cortan: no hay entornos disjuntos.
+\paso{$U,V\neq\vacio$ abiertos: $X\setminus(U\cap V)=(X\setminus U)\cup(X\setminus V)$ finito.}{De Morgan.}
+\paso{$X$ infinito $\Rightarrow U\cap V\neq\vacio$: \resaltar{no $T_2$}.}{Un finito no es todo $X$.}
+\end{deduccion}
+\pause
+%@ Comparación con los métricos: en un espacio métrico, las bolas de radio la mitad de la distancia son disjuntas, por la desigualdad triangular, y la función distancia a un conjunto separa cerrados. Todo métrico es T cuatro. Y la K topología de los reales, vista en el capítulo quince, es T dos sin ser regular.
+\begin{nota}
+Métricos: $r=\frac{d(x,y)}2$ da bolas disjuntas; $f=\frac{d(x,A)}{d(x,A)+d(x,B)}$ separa cerrados: $T_4$. $\RK$: $T_2$ y no regular (capítulo 15).
+\end{nota}
+\end{frame}
+
+%=====================================================================
+\begin{frame}{Errores frecuentes}
+%@ Errores frecuentes. Uno: en familias infinitas, comprobar solo uniones de dos. Dos: confundir continua con abierta. Continua habla de preimágenes de abiertos; abierta, de imágenes. Tres: concluir homeomorfismo con solo biyectiva y continua.
+\begin{enumerate}
+  \item Revisar solo uniones \emph{finitas} en una familia infinita (semirrectas cerradas).
+  \item Confundir \clave{continua} ($f^{-1}$ de abiertos) con \clave{abierta} ($f$ de abiertos).
+  \item Concluir homeomorfismo con «biyectiva y continua».
+\pause
+%@ Cuatro: probar T uno con un solo par de puntos, o en una sola dirección; hay que cubrir todos los pares, en las dos direcciones. Cinco: olvidar el convenio sobre regular y normal, o el caso vacuo. Seis: olvidar que la continuidad y la separación dependen de la topología elegida, no solo del conjunto.
+  \item Probar $T_1$ con un solo par, o en una sola dirección.
+  \item Olvidar el convenio (¿regular incluye $T_1$?) o el caso vacuo.
+  \item Olvidar que todo depende de la \emph{topología}, no solo del conjunto.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Prácticas propuestas}
+%@ Prácticas propuestas. Uno: decida si la familia vacío, R, y los intervalos menos a, a, con a positivo, es topología en R. Pista: piense en la unión de todos ellos.
+\begin{practica}[ 1]
+¿Es $\{\vacio,\R\}\cup\{(-a,a):a>0\}$ topología en $\R$? \emph{Pista:} la unión de todos es $\R$; revise uniones acotadas y no acotadas.
+\end{practica}
+\pause
+%@ Dos: en a, b, c, d, con la topología vacío, a, b, a b, X, estudie T cero, T uno, regular y normal con los atajos finitos.
+\begin{practica}[ 2]
+En $\{a,b,c,d\}$ con $\{\vacio,\{a\},\{b\},\{a,b\},X\}$: estudie $T_0$, $T_1$, regular y normal con los atajos finitos.
+\end{practica}
+\pause
+%@ Tres: pruebe que la función x sobre uno más valor absoluto de x es un homeomorfismo de R sobre menos uno uno, y use la composición para mostrar que dos intervalos abiertos cualesquiera son homeomorfos. Cuatro: halle todas las funciones continuas del espacio de Sierpiński en sí mismo.
+\begin{practica}[ 3]
+$x\mapsto\frac{x}{1+|x|}$ es homeomorfismo $\R\to(-1,1)$; deduzca que dos intervalos abiertos cualesquiera son homeomorfos.
+\end{practica}
+\begin{practica}[ 4]
+Halle las cuatro funciones de Sierpiński $\{\vacio,\{a\},\{a,b\}\}$ en sí mismo y diga cuáles son continuas.
+\end{practica}
+\end{frame}
+
+\begin{frame}{Resumen}
+%@ Resumen. A: para una topología, revise vacío y X, uniones arbitrarias e intersecciones de dos; en familias finitas, solo pares no encajados. B: para continuidad, preimágenes de básicos, o el criterio de los abiertos minimales, o épsilon delta. C: para homeomorfismo, biyección, continuidad y continuidad de la inversa; para refutar, un invariante.
+\begin{itemize}
+  \item \textbf{A.} (A1), (A2) \emph{arbitrarias}, (A3); finitos: pares no encajados.
+  \item \textbf{B.} Preimágenes de básicos; $f(U_x)\subseteq U_{f(x)}$; $\eps$--$\delta$ o sucesiones.
+  \item \textbf{C.} Biyectiva $+$ continua $+$ inversa continua; refutar con un invariante.
+\pause
+%@ D: para separación, use la tabla; en finitos, abiertos minimales distintos para T cero, discreta para T uno, y el criterio U sub F disjunto de U sub G para regular y normal. Y siempre: demostrar exige todos los casos; refutar, un solo contraejemplo.
+  \item \textbf{D.} $T_0$: $U_x$ distintos; $T_1$: discreta; regular y normal: $U_F\cap U_G=\vacio$.
+  \item Demostrar: \emph{todos} los casos. Refutar: \emph{un} contraejemplo.
+\end{itemize}
+\vfill
+{\small\color{gris}Material complementario: guía (capítulos 3, 6 y 11) y hoja de fórmulas.}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,376 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{estilo-videos}
+% ARCHIVO: Cap02_Espacios_metricos
+% TITULO: Capítulo 2. Espacios métricos
+\fijarcapitulo{2}{Espacios métricos}
+
+\begin{document}
+
+%@portada
+%@ Capítulo dos: espacios métricos. Fréchet, en 1906, llevó las nociones de distancia, límite y continuidad a conjuntos cuyos elementos no son números, por ejemplo funciones. En este capítulo vemos los ejemplos fundamentales, probamos que los abiertos métricos cumplen los tres axiomas que Hausdorff tomará como definición de topología, y estudiamos completitud, continuidad y la función continua sin derivada de Weierstrass.
+\portada{2}{Espacios métricos}{Métricas, bolas y abiertos, completitud, continuidad y la función de Weierstrass (1872).}
+
+\begin{frame}{Plan del video}
+%@ El plan: definición de métrica y cinco ejemplos; bolas abiertas y el teorema de los abiertos, que anticipa la definición de topología; convergencia, sucesiones de Cauchy y el hueco de raíz de dos en los racionales; continuidad épsilon delta y continuidad secuencial; y, por último, convergencia uniforme y la función de Weierstrass.
+\begin{enumerate}
+  \item Métricas: $d_1$, $d_2$, $d_\infty$, discreta, uniforme.
+  \item Bolas, abiertos y los tres axiomas (A1)--(A3).
+  \item Convergencia, Cauchy, completitud; $\Q$ no es completo.
+  \item Continuidad $\eps$--$\delta$ y secuencial.
+  \item Convergencia uniforme y la función de Weierstrass.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Definición de espacio métrico}
+%@ Una métrica en un conjunto X es una función d de X por X en los reales no negativos que cumple tres axiomas. Uno: la distancia de x a y es cero si y solo si x es igual a y. Dos: simetría. Tres: la desigualdad triangular, la distancia de x a z es menor o igual que la de x a y más la de y a z.
+\begin{defi}[ (Fréchet, 1906)]
+$d\colon X\times X\to[0,\infty)$ con: \ (M1) $d(x,y)=0\iff x=y$; \ (M2) $d(x,y)=d(y,x)$; \ (M3) $d(x,z)\le d(x,y)+d(y,z)$.
+\end{defi}
+\pause
+%@ Una consecuencia útil: la desigualdad triangular inversa. El valor absoluto de la diferencia entre d de x z y d de y z es menor o igual que d de x y. Prueba: por la triangular, d de x z menos d de y z es menor o igual que d de x y; intercambiando x e y y usando la simetría, sale la otra desigualdad.
+\begin{lema}[ (triangular inversa)]
+$|d(x,z)-d(y,z)|\le d(x,y)$.
+\end{lema}
+\dem (M3): $d(x,z)-d(y,z)\le d(x,y)$; intercambiando $x,y$ y por (M2), $d(y,z)-d(x,z)\le d(x,y)$.\qedv
+\end{frame}
+
+\begin{frame}{Tres métricas en \texorpdfstring{$\R^n$}{R^n}}
+%@ En R n hay tres métricas clásicas: d uno, la suma de las diferencias en valor absoluto, llamada del taxista; d dos, la euclídea, raíz de la suma de cuadrados; y d infinito, el máximo de las diferencias.
+\[ d_1=\sum_i|x_i-y_i|,\qquad d_2=\Big(\sum_i(x_i-y_i)^2\Big)^{1/2},\qquad d_\infty=\max_i|x_i-y_i|. \]
+\pause
+%@ Sus bolas unidad en el plano son muy distintas: un rombo para d uno, un disco para d dos, un cuadrado para d infinito. Sin embargo, veremos que definen exactamente los mismos abiertos.
+\centering
+\begin{tikzpicture}[scale=0.95,font=\small]
+  \foreach \cx/\nom in {0/{$d_1$},3.6/{$d_2$},7.2/{$d_\infty$}}{
+    \draw[gris,->] (\cx-1.3,0) -- (\cx+1.3,0); \draw[gris,->] (\cx,-1.3) -- (\cx,1.3);
+    \node[below] at (\cx,-1.35) {\nom};}
+  \fill[azulclaro,draw=azul,thick] (1,0) -- (0,1) -- (-1,0) -- (0,-1) -- cycle;
+  \fill[azulclaro,draw=azul,thick] (3.6,0) circle (1);
+  \fill[azulclaro,draw=azul,thick] (6.2,-1) rectangle (8.2,1);
+\end{tikzpicture}
+\pause
+%@ Para d uno y d infinito los axiomas salen directamente de los del valor absoluto. Para la desigualdad triangular de la euclídea se necesita la desigualdad de Cauchy Schwarz, que probamos a continuación.
+\begin{nota}
+Para $d_1$, $d_\infty$: axiomas heredados de $|\cdot|$. Para (M3) de $d_2$ hace falta \clave{Cauchy--Schwarz}.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Desigualdad de Cauchy--Schwarz}
+%@ Lema de Cauchy Schwarz: el valor absoluto de la suma de a i por b i es menor o igual que la raíz de la suma de a i cuadrado por la raíz de la suma de b i cuadrado.
+\begin{lema}
+$\big|\sum_ia_ib_i\big|\le\big(\sum_ia_i^2\big)^{1/2}\big(\sum_ib_i^2\big)^{1/2}$.
+\end{lema}
+\begin{deduccion}[0.58]
+\pause
+%@ Paso uno: si b es cero no hay nada que probar. Si no, definimos el polinomio p de t igual a la suma de a i más t b i, al cuadrado.
+\paso{$b\neq0$; $p(t)=\sum_i(a_i+tb_i)^2$.}{Definición auxiliar.}
+\pause
+%@ Paso dos: p de t es mayor o igual que cero para todo t, por ser suma de cuadrados.
+\paso{$p(t)\ge0$ para todo $t$.}{Suma de cuadrados.}
+\pause
+%@ Paso tres: desarrollando, p de t es A más dos B t más C t cuadrado, con A la suma de a i cuadrado, B la suma de a i b i, y C la suma de b i cuadrado, que es positiva.
+\paso{$p(t)=A+2Bt+Ct^2$, $C>0$.}{Desarrollar.}
+\pause
+%@ Paso cuatro: un polinomio de segundo grado con coeficiente principal positivo que nunca es negativo tiene discriminante menor o igual que cero. Si fuera positivo, el polinomio sería negativo entre sus dos raíces.
+\paso{Discriminante $4B^2-4AC\le0$.}{Si no, $p<0$ entre sus raíces.}
+\pause
+%@ Paso cinco: B cuadrado es menor o igual que A por C, que es la desigualdad buscada.
+\paso{$B^2\le AC$: $|B|\le\sqrt A\sqrt C$.}{(4).}
+\end{deduccion}
+\pause
+%@ Con esto, la triangular de d dos: la norma de u más v al cuadrado es norma de u al cuadrado, más dos veces la suma de u i v i, más norma de v al cuadrado; por Cauchy Schwarz, esto es menor o igual que norma de u más norma de v, al cuadrado.
+\small $\|u+v\|^2=\|u\|^2+2\sum u_iv_i+\|v\|^2\le(\|u\|+\|v\|)^2$ \ $\Rightarrow$ \ (M3) para $d_2$.
+\end{frame}
+
+\begin{frame}{Comparación de las métricas y otros ejemplos}
+%@ Proposición: d infinito es menor o igual que d dos, que es menor o igual que d uno, que es menor o igual que n por d infinito. Con c i igual a la diferencia en la coordenada i y M el máximo: M cuadrado es menor o igual que la suma de cuadrados; el cuadrado de la suma es mayor o igual que la suma de cuadrados; y la suma es a lo sumo n veces el máximo.
+\begin{prop}
+$d_\infty\le d_2\le d_1\le n\,d_\infty$.
+\end{prop}
+\pause
+%@ Otros ejemplos. La métrica discreta: distancia uno entre puntos distintos y cero entre iguales. La triangular se cumple porque si x es distinto de z, el punto intermedio y no puede ser igual a ambos, así que el lado derecho vale al menos uno.
+\begin{ejem}[ (discreta)]
+$d(x,y)=1$ si $x\neq y$, $d(x,x)=0$. \ (M3): si $x\neq z$, $y$ no puede ser igual a $x$ y a $z$.
+\end{ejem}
+\pause
+%@ La métrica uniforme en las funciones continuas de a b en los reales: el supremo de la diferencia. Sus puntos son funciones: este es el tipo de espacio que motivó a Fréchet. Y todo subconjunto de un métrico hereda la métrica: los racionales, el intervalo cero uno, o el conjunto de Cantor.
+\begin{ejem}[ (uniforme)]
+En $C[a,b]$: $d_\infty(f,g)=\sup_x|f(x)-g(x)|$. Los «puntos» son funciones. Subespacios: $\Q$, $[0,1]$, el conjunto de Cantor.
+\end{ejem}
+\end{frame}
+
+\begin{frame}{Bolas abiertas y conjuntos abiertos}
+%@ La bola abierta de centro x y radio r es el conjunto de puntos a distancia menor que r de x. Un conjunto U es abierto si cada punto suyo tiene una bola alrededor contenida en U.
+\begin{defi}
+$B(x,r)=\{y: d(x,y)<r\}$. \ $U$ es \clave{abierto} si $\forall x\in U\ \exists r>0$: $B(x,r)\subseteq U$.
+\end{defi}
+\begin{columns}[c]
+\begin{column}{0.36\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8,font=\small]
+  \fill[azulclaro,draw=azul,thick] (0,0) circle (2);
+  \fill (0,0) circle (1.3pt) node[below left] {$x$};
+  \fill (1.1,0.6) circle (1.3pt) node[below] {$y$};
+  \draw[naranjarelleno,thick] (1.1,0.6) circle ({2-sqrt(1.1^2+0.6^2)});
+  \draw[gris,dashed] (0,0) -- (1.1,0.6);
+  \node[azul] at (-1.1,1.7) {$B(x,r)$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.62\textwidth}
+\pause
+%@ Proposición: toda bola abierta es un conjunto abierto. Paso uno: sea y en la bola y s igual a r menos la distancia de x a y, que es positivo.
+\begin{deduccion}[0.55]
+\paso{$y\in B(x,r)$, $s=r-d(x,y)>0$.}{Hipótesis.}
+\pause
+%@ Paso dos: sea z en la bola de centro y y radio s.
+\paso{Sea $z\in B(y,s)$.}{Introducción de $\forall$.}
+\pause
+%@ Paso tres: por la triangular, la distancia de x a z es menor que d de x y más s, que es r.
+\paso{$d(x,z)\le d(x,y)+d(y,z)<r$.}{(M3).}
+\pause
+%@ Paso cuatro: z está en la bola grande, así que la bolita de y está contenida en la bola de x.
+\paso{$B(y,s)\subseteq B(x,r)$.}{(3) para todo $z$.}
+\end{deduccion}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Teorema: los abiertos de un espacio métrico}
+%@ Este es el teorema central del capítulo. La familia de abiertos de un espacio métrico cumple tres propiedades. A uno: el vacío y X son abiertos. A dos: la unión de cualquier familia de abiertos es abierta. A tres: la intersección de dos abiertos, y por inducción de un número finito, es abierta.
+\begin{teo}
+(A1) $\vacio,X\in\T_d$; \ (A2) uniones arbitrarias de abiertos son abiertas; \ (A3) intersecciones finitas de abiertos son abiertas.
+\end{teo}
+\pause
+%@ Prueba. A uno: el vacío cumple la definición vacuamente, porque no tiene puntos; para X sirve cualquier radio. A dos: si x está en la unión, está en algún U j, que contiene una bola de x, y esa bola está en la unión.
+\dem (A1) $\vacio$: vacuamente; $X$: cualquier radio. (A2) $x\in U_j$ para algún $j$: $B(x,r)\subseteq U_j\subseteq\bigcup U_i$.
+\pause
+%@ A tres: si x está en U y en V, hay radios r uno y r dos con las bolas dentro de U y de V. El mínimo de los dos radios sirve para la intersección.
+\\ (A3) $B(x,r_1)\subseteq U$, $B(x,r_2)\subseteq V$: con $r=\min(r_1,r_2)$, $B(x,r)\subseteq U\cap V$.\qedv
+\pause
+%@ Cuidado: las intersecciones infinitas no sirven. La intersección de los intervalos menos uno sobre n, uno sobre n, es solo el cero, que no es abierto. El mínimo de finitos positivos es positivo, pero el ínfimo de infinitos puede ser cero. Hausdorff tomará estas tres propiedades como definición de topología, en el capítulo tres.
+\begin{cuidado}
+$\bigcap_n(-\frac1n,\frac1n)=\{0\}$ no es abierto: el ínfimo de infinitos radios puede ser $0$. Estas tres propiedades serán la \emph{definición} de topología (cap.~3).
+\end{cuidado}
+\end{frame}
+
+\begin{frame}{Métricas equivalentes}
+%@ Dos métricas son topológicamente equivalentes si definen los mismos abiertos, y fuertemente equivalentes si cada una está acotada por un múltiplo de la otra.
+\begin{defi}
+Topológicamente equivalentes: mismos abiertos. Fuertemente equivalentes: $\alpha d\le d'\le\beta d$.
+\end{defi}
+\pause
+%@ Proposición: fuertemente equivalentes implica topológicamente equivalentes. Si d prima es menor o igual que beta d, la d bola de radio r sobre beta está dentro de la d prima bola de radio r. En particular, d uno, d dos y d infinito definen los mismos abiertos en R n: la topología usual.
+\begin{prop}
+Fuerte $\Rightarrow$ topológica. En $\R^n$, $d_1$, $d_2$, $d_\infty$ dan la misma topología (la \clave{usual}).
+\end{prop}
+\dem $d'\le\beta d\Rightarrow B_d(x,r/\beta)\subseteq B_{d'}(x,r)$.\qedv
+\pause
+%@ Un ejemplo instructivo: la métrica acotada, el mínimo entre d y uno, es topológicamente equivalente a d, porque las bolas de radio menor que uno coinciden. Pero si d no es acotada, no son fuertemente equivalentes. Moraleja: ser acotado no es una propiedad topológica.
+\begin{ejem}
+$\bar d=\min\{d,1\}$: mismos abiertos que $d$. \resaltar{Ser acotado no es topológico.}
+\end{ejem}
+\end{frame}
+
+\begin{frame}{Convergencia y sucesiones de Cauchy}
+%@ Una sucesión converge a x si para todo épsilon existe N tal que a partir de N los términos están a distancia menor que épsilon de x. Equivalentemente, cada bola de x contiene a todos los términos salvo finitos. Es de Cauchy si a partir de N los términos están cerca entre sí.
+\begin{defi}
+$x_n\to x$: $\forall\eps\ \exists N\ \forall n\ge N$, $d(x_n,x)<\eps$. \ De \clave{Cauchy}: $\forall\eps\ \exists N\ \forall m,n\ge N$, $d(x_m,x_n)<\eps$.
+\end{defi}
+\pause
+%@ Unicidad del límite: si una sucesión convergiera a x y a y distintos, con épsilon la mitad de su distancia, para n grande x n estaría a menos de épsilon de ambos, y la triangular daría que d de x y es menor que d de x y. Observe que las bolas de radio épsilon son disjuntas: es, en germen, la propiedad de Hausdorff del capítulo once.
+\begin{prop}
+El límite es único. \ \dem $\eps=\frac{d(x,y)}2$: $d(x,y)\le d(x,x_n)+d(x_n,y)<d(x,y)$.\qedv
+\end{prop}
+\pause
+%@ Además, toda convergente es de Cauchy, y toda sucesión de Cauchy es acotada. Un espacio es completo si toda sucesión de Cauchy converge en él.
+\begin{prop}
+Convergente $\Rightarrow$ Cauchy $\Rightarrow$ acotada. \ $X$ es \clave{completo} si toda sucesión de Cauchy converge en $X$.
+\end{prop}
+\end{frame}
+
+\begin{frame}{\texorpdfstring{$\Q$}{Q} no es completo: el hueco de \texorpdfstring{$\sqrt2$}{raíz de 2}}
+%@ Ejemplo histórico. Sea x uno igual a dos y x n más uno igual a x n medios más uno sobre x n: el método de Newton para x cuadrado igual a dos. Veamos que es de Cauchy en los racionales y no converge en los racionales.
+\begin{delpdf}
+$x_1=2$, $x_{n+1}=\frac{x_n}2+\frac1{x_n}$: de Cauchy en $\Q$, sin límite en $\Q$.
+\end{delpdf}
+\begin{deduccion}[0.55]
+\pause
+%@ Uno: todos los términos son racionales positivos, por inducción.
+\paso{$x_n\in\Q$, $x_n>0$.}{Inducción.}
+\pause
+%@ Dos: x n más uno al cuadrado menos dos es un cuadrado perfecto, x n medios menos uno sobre x n, al cuadrado. Luego es mayor o igual que dos.
+\paso{$x_{n+1}^2-2=\big(\frac{x_n}2-\frac1{x_n}\big)^2\ge0$.}{Desarrollar.}
+\pause
+%@ Tres: x n menos x n más uno es x n cuadrado menos dos, sobre dos x n, que es mayor o igual que cero. La sucesión es decreciente.
+\paso{$x_n-x_{n+1}=\frac{x_n^2-2}{2x_n}\ge0$: decreciente.}{(2).}
+\pause
+%@ Cuatro: decreciente y acotada inferiormente, converge en los reales a un L positivo. Pasando al límite en la recurrencia, L es L medios más uno sobre L, así que L cuadrado es dos.
+\paso{Converge en $\R$ a $L$ con $L=\frac L2+\frac1L$: $L^2=2$.}{Completitud de $\R$.}
+\pause
+%@ Cinco: es convergente en los reales, luego de Cauchy, también con la métrica de los racionales. Si convergiera a un racional q, por unicidad q sería L y q cuadrado sería dos, imposible por el capítulo cero.
+\paso{De Cauchy en $\Q$; si $x_n\to q\in\Q$, $q^2=2$: imposible.}{Unicidad; $\sqrt2\notin\Q$.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{Los reales de Cantor (1872)}
+%@ Cantor construyó los reales precisamente con estas sucesiones, que llamaba series fundamentales. Paso uno: sea S el conjunto de sucesiones de Cauchy de racionales, con la relación a n equivalente a b n si a n menos b n tiende a cero. Es una equivalencia; la transitividad es la desigualdad triangular.
+\begin{enumerate}
+  \item $\mathcal S$: sucesiones de Cauchy en $\Q$; $(a_n)\sim(b_n)\iff a_n-b_n\to0$.
+\pause
+%@ Paso dos: se define R como el cociente. Cada racional se identifica con la clase de la sucesión constante.
+  \item $\R:=\mathcal S/{\sim}$; \ $q\equiv[(q,q,\dots)]$.
+\pause
+%@ Paso tres: suma y producto término a término, comprobando que no dependen de los representantes. Paso cuatro: con esto, R es un cuerpo ordenado, los racionales son densos y toda sucesión de Cauchy converge.
+  \item $[(a_n)]+[(b_n)]=[(a_n+b_n)]$, \ $[(a_n)]\cdot[(b_n)]=[(a_nb_n)]$.
+  \item $\R$ es un cuerpo ordenado completo con $\Q$ denso.
+\end{enumerate}
+\pause
+%@ La clase de la sucesión del ejemplo anterior es raíz de dos: el hueco se rellena con la propia sucesión que lo detectaba. Aquí solo esbozamos la construcción; la verificación completa es larga y rutinaria. La misma idea aplicada a cualquier espacio métrico produce su completado.
+\begin{nota}
+$\sqrt2=[(x_n)]$: el hueco se rellena con la sucesión que lo detectaba. Igual para cualquier métrico: el \clave{completado}.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Continuidad \texorpdfstring{$\eps$–$\delta$}{epsilon-delta} y continuidad secuencial}
+%@ f de X en Y, entre espacios métricos, es continua en a si para todo épsilon existe delta tal que la imagen de la bola de radio delta en a cae dentro de la bola de radio épsilon en f de a.
+\begin{defi}
+$f$ continua en $a$: $\forall\eps\ \exists\delta$: $f(B(a,\delta))\subseteq B(f(a),\eps)$.
+\end{defi}
+\begin{teo}
+$f$ continua en $a$ $\iff$ para toda $x_n\to a$, $f(x_n)\to f(a)$.
+\end{teo}
+\pause
+%@ La ida es directa. La vuelta, por contrarrecíproco, usando la negación de la continuidad del capítulo cero.
+\begin{deduccion}[0.58]
+\pause
+%@ Paso uno: si f no es continua en a, existe épsilon tal que para todo delta hay un x a distancia menor que delta con imagen lejos.
+\paso{$\exists\eps\ \forall\delta\ \exists x$: $d(x,a)<\delta$, $\rho(f(x),f(a))\ge\eps$.}{Negación (cap.~0).}
+\pause
+%@ Paso dos: particularizamos delta en uno sobre n y elegimos x n.
+\paso{Con $\delta=\frac1n$, elegir $x_n$: $d(x_n,a)<\frac1n$, $\rho(f(x_n),f(a))\ge\eps$.}{Particularizar $\forall\delta$.}
+\pause
+%@ Paso tres: x n tiende a a, pero f de x n no tiende a f de a, porque todos sus términos están fuera de la bola de radio épsilon.
+\paso{$x_n\to a$ y $f(x_n)\not\to f(a)$.}{Contrarrecíproco.}
+\end{deduccion}
+\pause
+%@ Una función que usaremos al final del curso: la distancia a un conjunto A. Cumple que la diferencia de valores está acotada por la distancia entre los puntos, así que es continua. Con ella demostraremos que todo espacio métrico es normal.
+\small Herramienta: $d_A(x)=\inf_{a\in A}d(x,a)$ cumple $|d_A(x)-d_A(y)|\le d(x,y)$: continua (cap.~11, normalidad).
+\end{frame}
+
+\begin{frame}{Convergencia uniforme}
+%@ Una sucesión de funciones converge puntualmente si converge en cada punto, y uniformemente si el supremo de las diferencias tiende a cero: el mismo N sirve para todos los puntos.
+\begin{defi}
+Puntual: $f_n(x)\to f(x)$ para cada $x$. \ Uniforme: $\sup_x|f_n(x)-f(x)|\to0$.
+\end{defi}
+\begin{columns}[c]
+\begin{column}{0.36\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=5cm,height=4cm,axis lines=middle,xmin=0,xmax=1.1,ymin=0,ymax=1.15,xtick={1},ytick={1},tick label style={font=\scriptsize},samples=80,domain=0:1,no markers]
+  \addplot[gris] {x}; \addplot[gris] {x^3}; \addplot[azul] {x^10}; \addplot[azul,thick] {x^40};
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.62\textwidth}
+\pause
+%@ Ejemplo: x a la n en el intervalo cero uno converge puntualmente a la función que vale cero para x menor que uno, y uno en x igual a uno. El límite es discontinuo, y la convergencia no es uniforme: el supremo de x a la n en cero uno abierto es uno para todo n.
+\begin{ejem}
+$x^n\to\begin{cases}0& x<1\\1&x=1\end{cases}$: límite discontinuo; no uniforme ($\sup_{[0,1)}x^n=1$).
+\end{ejem}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{El límite uniforme de continuas es continuo}
+%@ Teorema: si f n son continuas y convergen uniformemente a f, entonces f es continua. Es el argumento de épsilon tercios.
+\begin{teo}
+$f_n$ continuas, $f_n\to f$ uniformemente $\Rightarrow$ $f$ continua.
+\end{teo}
+\begin{deduccion}[0.6]
+\pause
+%@ Paso uno: por convergencia uniforme, hay un N con f N a menos de épsilon tercios de f en todo punto.
+\paso{$\exists N$: $|f_N(x)-f(x)|<\eps/3$ para \emph{todo} $x$.}{Uniforme.}
+\pause
+%@ Paso dos: f N es continua en a, así que hay delta con f N de x a menos de épsilon tercios de f N de a.
+\paso{$\exists\delta$: $d(x,a)<\delta\Rightarrow|f_N(x)-f_N(a)|<\eps/3$.}{Continuidad de $f_N$.}
+\pause
+%@ Paso tres: si x está a menos de delta de a, la desigualdad triangular parte la diferencia en tres trozos, cada uno menor que épsilon tercios. Total: menor que épsilon.
+\paso{$|f(x)-f(a)|\le|f(x)-f_N(x)|+|f_N(x)-f_N(a)|+|f_N(a)-f(a)|<\eps$.}{Triangular; (1), (2).}
+\end{deduccion}
+\pause
+%@ La clave es el paso uno: usamos el mismo N en x y en a. Con convergencia solo puntual, N dependería de x y el argumento se rompería, como muestra el ejemplo x a la n.
+\begin{cuidado}
+En (1) el \emph{mismo} $N$ sirve en $x$ y en $a$. Con convergencia puntual, falla ($x^n$).
+\end{cuidado}
+\end{frame}
+
+\begin{frame}{Criterio M y la función de Weierstrass (1872)}
+%@ Criterio M de Weierstrass: si cada g k está acotada por M k y la serie de los M k converge, la serie de las g k converge uniformemente. La cola de la serie está acotada por la cola de los M k, que no depende de x y tiende a cero.
+\begin{teo}[ (criterio M)]
+$|g_k|\le M_k$, $\sum M_k<\infty$ $\Rightarrow$ $\sum g_k$ converge uniformemente.
+\end{teo}
+\pause
+%@ La función de Weierstrass, presentada el dieciocho de julio de 1872: W de x es la suma de a a la n por coseno de b a la n pi x, con a entre cero y uno y b entero impar. Es continua en todos los reales; y bajo la condición de Weierstrass, no es derivable en ningún punto.
+\begin{delpdf}
+$W(x)=\sum_{n\ge0}a^n\cos(b^n\pi x)$, $0<a<1$, $b$ impar: continua; si $ab>1+\frac{3\pi}2$, no derivable en ningún punto.
+\end{delpdf}
+\pause
+%@ Prueba de la continuidad: cada término es continuo y está acotado por a a la n; la serie geométrica de a a la n converge; por el criterio M la serie converge uniformemente; y por el teorema anterior el límite es continuo.
+\begin{deduccion}[0.6]
+\paso{$|a^n\cos(b^n\pi x)|\le a^n$, $\sum a^n=\frac1{1-a}$.}{$|\cos|\le1$; geométrica.}
+\paso{Convergencia uniforme; sumas parciales continuas $\Rightarrow$ $W$ continua.}{Criterio M; teorema anterior.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{Continuo no implica liso}
+%@ Aquí ve dos sumas parciales con a igual a un medio y b igual a tres. Cada término añade oscilaciones tres veces más rápidas y dos veces más pequeñas. En el límite, la curva es continua pero tiene picos en todas partes.
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=12cm,height=4.6cm,axis lines=middle,xmin=-1,xmax=1,ymin=-2.2,ymax=2.2,xtick={-1,-0.5,0.5,1},ytick={-2,-1,1,2},
+  tick label style={font=\scriptsize},samples=700,domain=-1:1,no markers,legend style={font=\scriptsize,draw=none,fill=none,at={(0.99,0.99)},anchor=north east}]
+  \addplot[gris,thin] {cos(deg(pi*x))+0.5*cos(deg(3*pi*x))};
+  \addplot[azul,thick] {cos(deg(pi*x))+0.5*cos(deg(3*pi*x))+0.25*cos(deg(9*pi*x))+0.125*cos(deg(27*pi*x))+0.0625*cos(deg(81*pi*x))};
+  \legend{$n\le1$,$n\le4$}
+\end{axis}
+\end{tikzpicture}
+\pause
+%@ Lo que no demostramos: la no derivabilidad requiere un análisis fino de los cocientes incrementales. Weierstrass la probó bajo su condición; Hardy, en 1916, la extendió a a por b mayor o igual que uno, que cubre este dibujo. El mensaje histórico es epistemológico: continuo no implica liso, y la intuición geométrica deja de ser criterio de verdad. Por eso hacen falta definiciones precisas.
+\begin{nota}
+No derivabilidad: omitida (Weierstrass con $ab>1+\frac{3\pi}2$; Hardy, 1916, con $ab\ge1$). \resaltar{Continuo $\not\Rightarrow$ liso}: la intuición deja de ser criterio de verdad.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Prácticas propuestas}
+%@ Prácticas propuestas del capítulo. Uno: en un espacio métrico discreto, todo subconjunto es abierto, y una sucesión converge si y solo si es finalmente constante. Dos: la función valor absoluto de x menos y, sobre uno más ese valor absoluto, es una métrica acotada por uno, equivalente a la usual.
+\small
+\begin{practica}[ 1]
+Métrica discreta: todo subconjunto es abierto; $x_n\to x$ $\iff$ $(x_n)$ es finalmente constante.
+\end{practica}
+\begin{practica}[ 2]
+$\rho(x,y)=\frac{|x-y|}{1+|x-y|}$ es métrica en $\R$, acotada por $1$, topológicamente equivalente a la usual.
+\end{practica}
+\pause
+%@ Tres: en las funciones continuas de cero uno, x a la n tiende a cero con la métrica integral, pero no con la uniforme; luego esas dos métricas no son equivalentes. Cuatro: el intervalo abierto cero uno no es completo, pero es homeomorfo a los reales, que sí lo son. ¿Qué dice esto de la completitud como propiedad topológica? Las pistas están en el apéndice de la guía.
+\begin{practica}[ 3]
+En $C[0,1]$: $d_1(x^n,0)\to0$ pero $d_\infty(x^n,0)=1$. ¿Son equivalentes $d_1$ y $d_\infty$?
+\end{practica}
+\begin{practica}[ 4]
+$(0,1)$ no es completo y $\R$ sí, pero son homeomorfos. ¿Es la completitud una propiedad topológica?
+\end{practica}
+\end{frame}
+
+\begin{frame}{Resumen}
+%@ Resumen. Una métrica tiene tres axiomas, y d uno, d dos y d infinito definen la misma topología en R n. Los abiertos métricos cumplen los tres axiomas A uno, A dos y A tres: el vacío y el total, uniones arbitrarias, intersecciones finitas.
+\begin{itemize}
+  \item (M1)--(M3); $d_1,d_2,d_\infty$ equivalentes; ser acotado no es topológico.
+  \item Abiertos métricos: (A1)--(A3) $\Rightarrow$ definición de topología.
+\pause
+%@ Los racionales no son completos, y Cantor construyó los reales rellenando esos huecos. La continuidad épsilon delta equivale a la secuencial, el límite uniforme de continuas es continuo, y la función de Weierstrass muestra que continuo no implica liso. Próximo video: espacios topológicos, bases y entornos, donde las propiedades A uno a A tres se convierten en definición.
+  \item $\Q$ no completo; $\R$ de Cantor por sucesiones de Cauchy.
+  \item Continuidad $\eps$--$\delta$ $=$ secuencial; límite uniforme; Weierstrass.
+\end{itemize}
+\vspace{0.6em}
+\centering\color{gris}\small Siguiente: Capítulo 3 · Espacios topológicos, bases y entornos.
+\end{frame}
+
+\end{document}

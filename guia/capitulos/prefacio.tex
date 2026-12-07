@@ -1,0 +1,186 @@
+\chapter{Cómo usar esta guía}
+
+Esta guía cubre un primer curso de topología general de tercer año de licenciatura, desde los
+espacios métricos hasta los axiomas de separación ($T_0$ a $T_4$, lema de Urysohn y teorema de
+extensión de Tietze). Se apoya en dos tipos de material.
+
+\textbf{Los talleres adjuntos (la parte práctica).} Son las dos listas de ejercicios de la asignatura de Topología de la
+Licenciatura en Matemática (Universidad de Panamá, FACINET):
+\begin{itemize}
+  \item \emph{Taller 2} (Módulo 2): topologías en conjuntos finitos, cerrados, derivado, clausura, interior, frontera, topología relativa,
+        densos, sistemas de vecindades (partes I y II); construcción y comparación de topologías, bases y subbases (parte III); continuidad,
+        funciones abiertas y cerradas y homeomorfismos (parte IV).
+  \item \emph{Taller de axiomas de separación}: siete implicaciones entre $T_0$, $T_1$, $T_2$, $T_3$, $T_4$, regular y normal, que hay que demostrar o refutar.
+\end{itemize}
+\emph{Todos} sus ejercicios están resueltos con detalle en los capítulos~\ref{cap:12} a~\ref{cap:15}, cada uno con su enunciado, su razonamiento en formato
+deductivo y su respuesta final. La teoría que esos ejercicios necesitan está en los capítulos~\ref{cap:3}, \ref{cap:4}, \ref{cap:6}, \ref{cap:7}
+y~\ref{cap:11}, con secciones dedicadas a los espacios finitos (abierto minimal, reglas de cálculo, continuidad punto a punto).
+
+\textbf{Los documentos históricos del repositorio (el contexto).}
+\begin{itemize}
+  \item \pdfA\newline archivo \path{documento/Cantor_Riemann_Topologia.pdf}, y
+  \item \pdfB\newline archivo \path{documento/Temas_2_y_3_Cauchy-Weierstrass_Cantor-Riemann.pdf}.
+\end{itemize}
+Cuentan qué hicieron Euler, Cauchy, Weierstrass, Riemann, Cantor, Fréchet y Hausdorff. Cada idea o ejemplo que mencionan se
+\emph{desarrolla matemáticamente} en recuadros con borde naranja titulados \textsf{\textbf{Ejemplo histórico resuelto}}.
+
+\begin{cuidado}[Interpretaciones y erratas de los talleres]
+Al resolver los talleres se tomaron las decisiones siguientes; cada una se explica de nuevo donde se usa.
+\begin{itemize}
+  \item $c_0\tau$ se interpreta como la familia de cerrados $\{X\setminus U: U\in\tau\}$ («co-$\tau$»).
+  \item $\sigma(A)$ se interpreta como la frontera de $A$; no se encontró esa notación en los textos consultados, por lo que también se da el exterior.
+  \item $N_p$ es el sistema de vecindades (entornos) de $p$; se da completo y, además, su abierto minimal $U_p$, que lo determina.
+  \item $\tau_X$ (taller 2, III.10, y taller de separación, ejercicio 2) se interpreta como la topología discreta $\Pa(X)$; se indica qué cambia si fuera la indiscreta.
+  \item Taller 2, II: «$\{,2\}$» se lee como $\{2\}$. Sin ese conjunto la familia no es topología ($\{1,2\}\cap\{2,6\}=\{2\}$).
+  \item Taller 2, III.7: $\{A\subseteq\R: 0\in A\}$ no contiene a $\vacio$; se prueba que \emph{no} es topología tal como está escrita y que sí lo es al añadir $\vacio$.
+  \item Taller 2, III.12: la conclusión dice «$\B$ es base»; se entiende «$\B_1$ es base», que es lo que tiene contenido.
+  \item Taller 2, IV.3: la familia $\tau_1$ dada no es topología ($\{1,2,4\}\cap\{1,2,3\}=\{1,2\}$ falta). Se señala el error, se resuelve con $\tau_1\cup\{\{1,2\}\}$ y se comprueba que
+        las respuestas sobre $f,g,h,k$ no cambian; además se demuestra que $X\not\cong Y$, de modo que el apartado «pruebe que $X\cong Y$» es falso.
+  \item Axiomas de separación: se usa el convenio que sugiere el propio taller (Lipschutz, Willard): «regular» y «normal» no incluyen $T_1$; $T_3$ = regular $+\,T_1$ y $T_4$ =
+        normal $+\,T_1$. Donde la respuesta cambia con otro convenio, se dice.
+\end{itemize}
+Todas las respuestas finitas se han comprobado con el programa \path{guia/verificar_talleres.py}, que el lector puede ejecutar.
+\end{cuidado}
+
+\section*{Estructura de cada capítulo}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Objetivos} y \textbf{conexión con los PDF}: qué se aprende y de qué parte de la historia sale.
+  \item \textbf{Teoría}: definiciones, teoremas y demostraciones completas. Las demostraciones largas o
+        delicadas se presentan, además, en \emph{formato deductivo} (ver abajo).
+  \item \textbf{Ejemplos resueltos}: los históricos de los PDF del repositorio y otros clásicos imprescindibles (y contraejemplos).
+  \item \textbf{Prácticas propuestas}: ejercicios graduados por dificultad
+        (\nivel{1}básico, \nivel{2}intermedio, \nivel{3}avanzado). Las pistas están en el apéndice, para
+        que el lector intente primero sin ayuda.
+  \item \textbf{Resumen} y referencia al \textbf{video} del capítulo.
+\end{enumerate}
+
+\section*{El formato deductivo}
+Una demostración es una cadena de afirmaciones, cada una justificada por una hipótesis, una
+definición, un resultado previo o un paso anterior. Para hacer visible esa cadena, muchas pruebas se
+escriben en dos columnas:
+\begin{deduccion}
+\paso{Sea $x\in A\cap B$.}{Hipótesis (se toma un elemento arbitrario).}
+\paso{Entonces $x\in A$.}{Definición de intersección, aplicada a (1).}
+\paso{Por tanto $A\cap B\subseteq A$.}{(1)–(2) valen para todo $x$: definición de inclusión.}
+\end{deduccion}
+La columna derecha responde siempre a la pregunta «¿por qué?». Si una justificación no se puede
+escribir, el paso no está demostrado. Es el mismo criterio que se usa en los videos, donde cada paso
+aparece en pantalla al tiempo que se explica.
+
+\section*{Mapa: de los talleres a los capítulos}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}c@{}}
+\toprule
+\textsf{EJERCICIOS DEL TALLER} & \textsf{TEORÍA QUE SE USA (CAP.)} & \textsf{RESUELTOS EN}\\
+\midrule
+Taller 2, partes I y II & 3 (topología, $U_x$, $N_x$), 4 (cerrados, operadores), 7 ($\tau_H$) & cap.~12\\
+Taller 2, parte III (1--13) & 3 (bases, subbases, comparación, ejemplos) & cap.~13\\
+Taller 2, parte IV (1--4) & 6 (continuidad, abiertas/cerradas, homeomorfismos) & cap.~14\\
+Taller de axiomas de separación (1--7) & 11 (axiomas $T_0$--$T_4$, convenios) & cap.~15\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Mapa: de los ejemplos históricos a los capítulos}
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.46\linewidth}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{1.3cm}@{}}
+\toprule
+\textsf{\small IDEA O EJEMPLO EN LOS PDF} & \textsf{\small QUÉ SE DESARROLLA AQUÍ} & \textsf{\small CAP.}\\
+\midrule\endhead
+Puentes de Königsberg (Euler, 1736) & Grados de un grafo; imposibilidad del paseo; idea de invariante & 0\\
+Algebraicos numerables, reales no (Cantor, 1874) & Demostraciones completas; existencia de trascendentes & 1\\
+Biyección segmento–cuadrado (Cantor, 1877–78) & Construcción por entrelazado de dígitos y Cantor–Schröder–Bernstein & 1\\
+Criterio y sucesiones de Cauchy (1821); reales con «series fundamentales» (Cantor, 1872) & Espacios métricos completos; $\Q$ no es completo; idea de la construcción de $\R$ & 2\\
+$\varepsilon$–$\delta$ (Weierstrass, 1861); convergencia uniforme & Continuidad métrica; el límite uniforme de continuas es continuo & 2\\
+Función continua sin derivada (Weierstrass, 1872) & Prueba de su continuidad (criterio M); enunciado preciso de la no derivabilidad & 2\\
+Espacios métricos abstractos (Fréchet, 1906) & Métricas $d_1,d_2,d_\infty$, discreta y uniforme; bolas y abiertos & 2\\
+Axiomas de entornos (Hausdorff, 1914) & Equivalencia entre entornos y abiertos; el axioma (D) es $T_2$ & 3, 11\\
+Punto límite y conjunto derivado; condición $P^{(n)}=\vacio$ (Cantor, 1872) & Cálculo de derivados sucesivos; conjuntos con $P^{(n)}=\vacio$ para cada $n$ & 4\\
+Tabla de Cantor: denso, aislado, cerrado, denso en sí, perfecto & Definiciones topológicas y ejemplos de cada clase & 4\\
+Derivados transfinitos $P^{(\omega)}$ & Definición e iteración; un conjunto con $P^{(\omega)}\neq\vacio$ & 4, 5\\
+Conjunto ternario (Cantor, 1883) & Cerrado, perfecto, no numerable, sin intervalos, de longitud cero, totalmente disconexo & 5\\
+Teorema de Cantor–Bendixson & Demostración con puntos de condensación & 5\\
+Problema de la dimensión: Dedekind, homeomorfismos, curva de Peano & Continuidad, homeomorfismos e invariantes; ninguna biyección $[0,1]\to[0,1]^2$ es continua & 6, 8\\
+Toro, cortes $a$ y $b$, género $p=1$ (Riemann, 1857) & Topología cociente; el toro como cuadrado con lados identificados; característica de Euler & 7\\
+Superficies de Riemann; la esfera & Compactificación por un punto: $\C\cup\{\infty\}\cong S^2$ & 9\\
+Conexión de Cantor por cadenas; $\Q$ «conexo» para Cantor & $\varepsilon$-cadenas; equivalencia con la conexión en compactos métricos & 8\\
+Continuo = perfecto y conexo (Cantor, 1883) & Conexión moderna; el conjunto de Cantor es perfecto y no conexo & 8\\
+Regiones simple y múltiplemente conexas (Riemann, 1851) & Idea de conexión simple (sin grupo fundamental formal) & 8\\
+Bolzano–Weierstrass; compacidad de Fréchet & Compacidad, compacidad secuencial, Heine–Borel & 9\\
+\bottomrule
+\end{xltabular}
+
+\section*{Lista de videos}
+Cada capítulo tiene un video narrado en la carpeta \texttt{Video/} del repositorio, con subtítulos
+incrustados (pista desactivable), marcas de capítulo por diapositiva, un archivo \texttt{.srt} en
+\texttt{Video/subtitulos/} y el guion completo en \texttt{Video/guiones/}.
+
+\begin{center}\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+\textsf{CAP.} & \textsf{ARCHIVO}\\
+\midrule
+0 & \texttt{Cap00\_Introduccion\_Konigsberg\_y\_demostraciones.mp4}\\
+1 & \texttt{Cap01\_Conjuntos\_y\_cardinalidad.mp4}\\
+2 & \texttt{Cap02\_Espacios\_metricos.mp4}\\
+3 & \texttt{Cap03\_Espacios\_topologicos\_bases\_y\_entornos.mp4}\\
+4 & \texttt{Cap04\_Clausura\_interior\_y\_conjunto\_derivado.mp4}\\
+5 & \texttt{Cap05\_Conjunto\_de\_Cantor\_y\_Cantor-Bendixson.mp4}\\
+6 & \texttt{Cap06\_Continuidad\_y\_homeomorfismos.mp4}\\
+7 & \texttt{Cap07\_Subespacios\_productos\_y\_cocientes.mp4}\\
+8 & \texttt{Cap08\_Conexion.mp4}\\
+9 & \texttt{Cap09\_Compacidad.mp4}\\
+10 & \texttt{Cap10\_Axiomas\_de\_numerabilidad.mp4}\\
+11 & \texttt{Cap11\_Axiomas\_de\_separacion.mp4}\\
+12 & \texttt{Cap12\_Taller2\_Partes\_I\_y\_II.mp4}\\
+13 & \texttt{Cap13\_Taller2\_Parte\_III.mp4}\\
+14 & \texttt{Cap14\_Taller2\_Parte\_IV.mp4}\\
+15 & \texttt{Cap15\_Taller\_Axiomas\_de\_separacion.mp4}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{observacion}[Sobre la voz de los videos]
+La narración es una voz sintética (SVOX Pico, español peninsular) generada sin conexión. Es inteligible
+pero no natural. El guion y los subtítulos están separados del audio precisamente para que pueda
+volver a grabarse con otra voz sin rehacer las diapositivas.
+\end{observacion}
+
+\section*{Convenciones de notación}
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+$\N=\{1,2,3,\dots\}$ & los naturales (sin el cero)\\
+$A\subseteq B$, $A\subsetneq B$ & inclusión, inclusión estricta\\
+$X\setminus A$ o $A^{c}$ & complemento de $A$ en $X$\\
+$f(A)$, $f^{-1}(B)$ & imagen directa, imagen inversa (preimagen)\\
+$(X,\T)$ & espacio topológico: conjunto $X$ con topología $\T$\\
+$B(x,r)=\{y: d(x,y)<r\}$ & bola abierta en un espacio métrico\\
+$\cl{A}$, $\interior{A}$, $\fr A$, $A'$ & clausura, interior, frontera, conjunto derivado\\
+$\ext A$ & exterior: $\interior{(X\setminus A)}$\\
+$\cerr_\tau$ (talleres: $c_0\tau$) & familia de cerrados de $\tau$\\
+$U_x$ & abierto minimal de $x$ (espacios finitos)\\
+$\ent(x)$ (talleres: $N_x$) & sistema de vecindades (entornos) de $x$\\
+$\tau_H$ & topología relativa en $H$\\
+$\Cantor$ & conjunto ternario de Cantor\\
+$\card{A}$, $\aleph_0$, $\mathfrak{c}$ & cardinal de $A$, de $\N$, de $\R$\\
+$X\cong Y$ & $X$ y $Y$ son homeomorfos\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Bibliografía de apoyo}
+\begin{itemize}
+  \item J. R. Munkres, \emph{Topology}, 2.ª ed., Prentice Hall, 2000. Capítulos 2–4: la referencia más cercana
+        al orden de esta guía.
+  \item S. Lipschutz, \emph{General Topology} (Schaum's Outline Series), McGraw-Hill, 1965; hay ediciones en español en la serie Schaum. Varias
+        topologías de los talleres (por ejemplo, la $\tau_1$ de la parte I del taller 2) son ejemplos de este libro, y su convenio para
+        regular/$T_3$ y normal/$T_4$ es el que se adopta aquí.
+  \item S. Willard, \emph{General Topology}, Addison-Wesley, 1970 (reimpr. Dover, 2004).
+  \item L. A. Steen y J. A. Seebach, \emph{Counterexamples in Topology}, 2.ª ed., Springer, 1978 (reimpr. Dover, 1995).
+        Catálogo de contraejemplos para los axiomas de separación.
+  \item J. Dugundji, \emph{Topology}, Allyn and Bacon, 1966.
+  \item R. Engelking, \emph{General Topology}, ed. revisada, Heldermann, 1989.
+  \item Para la historia: J. W. Dauben, \emph{Georg Cantor}, Harvard University Press, 1979; J. Ferreirós,
+        \emph{Labyrinth of Thought}, Birkhäuser, 1999; F. Q. Gouvêa, «Was Cantor surprised?», \emph{Amer.
+        Math. Monthly} 118 (2011). Son las fuentes citadas en los PDF del repositorio.
+\end{itemize}

@@ -1,0 +1,625 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{estilo-videos}
+% ARCHIVO: Cap12_Taller2_Partes_I_y_II
+% TITULO: Capítulo 12. Taller 2, partes I y II
+\fijarcapitulo{12}{Taller 2, partes I y II}
+
+\newcommand{\conj}[1]{\{#1\}}
+
+\begin{document}
+
+%@portada
+%@ Capítulo doce: taller dos, partes uno y dos. En este video resolvemos, paso a paso, todos los apartados de las partes uno y dos del taller dos de topología de la Universidad de Panamá: seis familias de subconjuntos de conjuntos finitos, de las cuales cuatro resultan ser topologías. Para cada una calculamos cerrados, derivados, clausuras, topologías relativas, densos, vecindades, interiores y fronteras, y comprobamos cada resultado por un segundo camino.
+\portada{12}{Taller 2, partes I y II}{Topologías en conjuntos finitos: verificación, tabla de abiertos minimales y resolución completa de todos los apartados.}
+
+\begin{frame}{Plan del video}
+%@ El plan. Primero, el método que usaremos en todo el taller, y cómo leemos la notación del enunciado. Luego la parte uno: verificamos las cuatro familias y resolvemos los ocho apartados para tau uno y para tau cuatro.
+\begin{enumerate}
+  \item El método: tabla de abiertos minimales; lectura de la notación.
+  \item Parte I: ¿topologías? $\tau_1$ sí, $\tau_2$ no, $\tau_3$ no, $\tau_4$ sí; apartados (a)--(h) para $\tau_1$ y $\tau_4$.
+\pause
+%@ Después la parte dos, con su errata, y los siete apartados para tau uno y tau dos. Terminamos con una tabla resumen de respuestas y prácticas propuestas.
+  \item Parte II: errata «$\{,2\}$»; apartados (a)--(g) para $\tau_1$ y $\tau_2$.
+  \item Tabla resumen y prácticas propuestas.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{El método para espacios finitos}
+%@ La receta tiene cuatro pasos. Cero: comprobar si la familia es topología; basta revisar uniones e intersecciones de pares de abiertos que no están encajados, porque si U está contenido en V, su unión es V y su intersección es U.
+\begin{nota}[ (receta)]
+\textbf{(0)} ¿Topología? Basta revisar pares \resaltar{no encajados}: si $U\subseteq V$, $U\cup V=V$ y $U\cap V=U$.
+\end{nota}
+\pause
+%@ Uno: construir la tabla de abiertos minimales: U sub x es la intersección de todos los abiertos que contienen a x. Es el menor abierto que contiene a x.
+\begin{defi}[ (paso 1)]
+$U_x=\bigcap\{U\in\tau: x\in U\}$: el \clave{menor abierto} que contiene a $x$.
+\end{defi}
+\pause
+%@ Dos: leer todo en la tabla. x está en el interior de A si y solo si U sub x está contenido en A. x está en la clausura de A si y solo si U sub x corta a A. Y x está en el derivado de A si y solo si U sub x corta a A sin x.
+\begin{teo}[ (paso 2: reglas de lectura)]
+$x\in\interior A\iff U_x\subseteq A$; \quad $x\in\cl A\iff U_x\cap A\neq\vacio$; \quad $x\in A'\iff U_x\cap(A\setminus\{x\})\neq\vacio$.
+\end{teo}
+\pause
+%@ Tres: las vecindades de x son los superconjuntos de U sub x, y hay dos elevado al número de puntos fuera de U sub x. La relativa a H son las trazas de los abiertos. Y un conjunto es denso si corta a todo U sub x.
+\begin{nota}[ (paso 3)]
+$N_x=\{N: U_x\subseteq N\}$, $\card{N_x}=2^{\card{X}-\card{U_x}}$. \ $\tau_H=\{U\cap H\}$. \ Denso $\iff$ corta a todo $U_x$.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Cómo leemos la notación del taller}
+%@ Antes de empezar, la notación. El taller escribe c sub cero de tau. Lo interpretamos como la familia de cerrados, es decir, los complementos de los abiertos. Es una suposición razonable, pero no está definida en el enunciado.
+\begin{cuidado}[ (interpretaciones)]
+\begin{itemize}
+  \item $c_0\tau$: la familia de \clave{cerrados} $\{X\setminus U: U\in\tau\}$ (no definida en el enunciado).
+\pause
+%@ Sigma de J lo leemos como la frontera de J: la clausura menos el interior. Por si acaso el profesor quería otra cosa, daremos también el exterior y la clausura.
+  \item $\sigma(J)$: la \clave{frontera} $\fr J=\cl J\setminus\interior J$; damos también $\cl J$ y $\ext J$.
+\pause
+%@ N sub c es el sistema de vecindades, o entornos, del punto c: todos los conjuntos que contienen un abierto que contiene a c.
+  \item $N_c$: el \clave{sistema de vecindades} de $c$.
+\pause
+%@ Y en la parte dos aparece una errata: llave, coma, dos. La leemos como el conjunto dos, y justificaremos por qué.
+  \item Parte II: «$\{,2\}$» se lee $\{2\}$ (errata; se justifica).
+\end{itemize}
+\end{cuidado}
+\pause
+%@ Todas las respuestas de este video se comprobaron con el programa verificar talleres de la guía, que calcula por fuerza bruta.
+\begin{nota}
+Todas las respuestas, comprobadas por fuerza bruta con \texttt{guia/verificar\_talleres.py}.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Parte I: enunciado}
+%@ Enunciado de la parte uno. X es a, b, c, d, e. Verifique si las siguientes son topologías. En caso afirmativo: a, busque los cerrados; b, el derivado de G igual a b e; c, la clausura de a, de b y de c d; d, la topología relativa a H igual a a c d; e, qué elementos de tau son densos; f, las vecindades de c y de e; g, el interior de J igual a a b c; h, sigma de J.
+\begin{taller}[ (2, parte I)]
+$X=\{a,b,c,d,e\}$. ¿Son topologías? Si lo son: (a) $c_0\tau$; (b) $G'$, $G=\{b,e\}$; (c) $\cl{\{a\}}$, $\cl{\{b\}}$, $\cl{\{c,d\}}$; (d) $\tau_H$, $H=\{a,c,d\}$; (e) elementos densos de $\tau$; (f) $N_c$, $N_e$; (g) $\interior J$, $J=\{a,b,c\}$; (h) $\sigma(J)$.
+\end{taller}
+\pause
+%@ Las cuatro familias. Tau uno: X, vacío, a, c d, a c d, b c d e. Tau dos: X, vacío, a, c d, a c d, b c d. Tau tres: X, vacío, a, c d, a c d, a b d e. Tau cuatro: X, vacío, a, b e, a b e, b c d e.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+$\tau_1=\{X,\vacio,\{a\},\{c,d\},\{a,c,d\},\{b,c,d,e\}\}$ & $\tau_2=\{X,\vacio,\{a\},\{c,d\},\{a,c,d\},\{b,c,d\}\}$\\[0.3em]
+$\tau_3=\{X,\vacio,\{a\},\{c,d\},\{a,c,d\},\{a,b,d,e\}\}$ & $\tau_4=\{X,\vacio,\{a\},\{b,e\},\{a,b,e\},\{b,c,d,e\}\}$
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{Paso 0: $\tau_1$ es topología}
+%@ Todas contienen a X y al vacío. Para tau uno, los pares encajados no aportan: a dentro de a c d, c d dentro de a c d, y c d dentro de b c d e.
+\begin{deduccion}[0.52]
+\paso{Encajados: $\{a\}\subseteq\{a,c,d\}$, $\{c,d\}\subseteq\{a,c,d\}$, $\{c,d\}\subseteq\{b,c,d,e\}$.}{No aportan.}
+\pause
+%@ Pares no encajados. a con c d: unión a c d, intersección vacío; ambos están. a con b c d e: unión X, intersección vacío.
+\paso{$\{a\},\{c,d\}$: $\cup=\{a,c,d\}$, $\cap=\vacio$.}{En $\tau_1$.}
+\paso{$\{a\},\{b,c,d,e\}$: $\cup=X$, $\cap=\vacio$.}{En $\tau_1$.}
+\pause
+%@ a c d con b c d e: unión X, intersección c d, que está. Por tanto tau uno es topología.
+\paso{$\{a,c,d\},\{b,c,d,e\}$: $\cup=X$, $\cap=\{c,d\}$.}{En $\tau_1$.}
+\paso{$\tau_1$ es topología.}{Lema de verificación.}
+\end{deduccion}
+\pause
+%@ Un dibujo ayuda: los abiertos de tau uno como regiones. a aislado; c d en el centro; a c d a la izquierda y b c d e a la derecha, que se cortan exactamente en c d.
+\begin{center}
+\begin{tikzpicture}[font=\small,scale=0.95]
+  \draw[naranjarelleno,thick] (0.9,0) ellipse (1.9 and 0.75); \node[naranja] at (-0.6,0.75) {$\{a,c,d\}$};
+  \draw[verde,thick] (3.4,0) ellipse (2.3 and 0.95); \node[verde] at (5.3,0.9) {$\{b,c,d,e\}$};
+  \draw[azul,thick] (0,0) circle (0.35); \fill (0,0) circle (1.5pt) node[below=2pt] {$a$};
+  \draw[azul,thick] (1.9,0) ellipse (0.65 and 0.4); \fill (1.6,0) circle (1.5pt) node[below=1pt] {$c$}; \fill (2.2,0) circle (1.5pt) node[below=1pt] {$d$};
+  \fill (4.3,0.35) circle (1.5pt) node[right] {$b$}; \fill (4.3,-0.35) circle (1.5pt) node[right] {$e$};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{Paso 0: $\tau_2$ y $\tau_3$ no; $\tau_4$ sí}
+%@ Tau dos no es topología: la unión de a con b c d es a b c d, que no está en tau dos. Falla el axioma de la unión.
+\begin{resp}[ ($\tau_2$)]
+\textbf{No} es topología: $\{a\}\cup\{b,c,d\}=\{a,b,c,d\}\notin\tau_2$.
+\end{resp}
+\pause
+%@ Tau tres tampoco: la intersección de a c d con a b d e es a d, que no está. También c d intersecado con a b d e da d, que no está. Falla el axioma de la intersección.
+\begin{resp}[ ($\tau_3$)]
+\textbf{No} es topología: $\{a,c,d\}\cap\{a,b,d,e\}=\{a,d\}\notin\tau_3$ (también $\{c,d\}\cap\{a,b,d,e\}=\{d\}$).
+\end{resp}
+\pause
+%@ Tau cuatro sí. Encajados: a en a b e, b e en a b e, b e en b c d e. No encajados: a con b e da a b e y vacío; a con b c d e da X y vacío; a b e con b c d e da X y b e. Todos están.
+\begin{deduccion}[0.52]
+\paso{Encajados: $\{a\},\{b,e\}\subseteq\{a,b,e\}$; $\{b,e\}\subseteq\{b,c,d,e\}$.}{No aportan.}
+\paso{$\{a\},\{b,e\}$: $\{a,b,e\}$, $\vacio$. \ $\{a\},\{b,c,d,e\}$: $X$, $\vacio$.}{En $\tau_4$.}
+\paso{$\{a,b,e\},\{b,c,d,e\}$: $X$, $\{b,e\}$.}{En $\tau_4$.}
+\end{deduccion}
+\pause
+%@ Conclusión: los apartados se resuelven para tau uno y para tau cuatro. Ambos espacios son homeomorfos, pero las respuestas difieren, porque G, H y J son los mismos subconjuntos de X y no se transforman por el homeomorfismo.
+\begin{nota}
+Se resuelve para $\tau_1$ y $\tau_4$. Son homeomorfas (cap.~14), pero $G,H,J$ son fijos: las respuestas difieren.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Parte I, $\tau_1$: tabla de abiertos minimales}
+%@ Paso uno para tau uno. Los abiertos que contienen a a son a, a c d y X: su intersección es a. Los que contienen a b son b c d e y X: U sub b es b c d e.
+\begin{center}\small
+\begin{tabular}{@{}c|l|c@{}}
+$x$ & abiertos que contienen a $x$ & $U_x$\\\hline
+$a$ & $\{a\}$, $\{a,c,d\}$, $X$ & $\{a\}$\\
+$b$ & $\{b,c,d,e\}$, $X$ & $\{b,c,d,e\}$\\
+\pause
+%@ Para c y para d: c d, a c d, b c d e y X; la intersección es c d. Para e, como para b: b c d e.
+$c$ & $\{c,d\}$, $\{a,c,d\}$, $\{b,c,d,e\}$, $X$ & $\{c,d\}$\\
+$d$ & $\{c,d\}$, $\{a,c,d\}$, $\{b,c,d,e\}$, $X$ & $\{c,d\}$\\
+$e$ & $\{b,c,d,e\}$, $X$ & $\{b,c,d,e\}$
+\end{tabular}
+\end{center}
+\pause
+%@ Resumen de la tabla: U sub a es a; U sub b y U sub e son b c d e; U sub c y U sub d son c d. Con esta tabla resolveremos todo.
+\begin{resp}
+$U_a=\{a\}$, \ $U_b=U_e=\{b,c,d,e\}$, \ $U_c=U_d=\{c,d\}$.
+\end{resp}
+\pause
+%@ Observe que b y e no se distinguen con abiertos, ni c y d: el espacio no es T cero. Ese fenómeno explicará los derivados raros que veremos.
+\begin{nota}
+$b,e$ (y $c,d$) tienen el mismo $U_x$: no se distinguen con abiertos ($\tau_1$ no es $T_0$).
+\end{nota}
+\end{frame}
+
+\begin{frame}{Parte I, $\tau_1$: (a) cerrados}
+%@ Apartado a. Tomamos el complemento de cada abierto. X va al vacío, el vacío a X, a va a b c d e, c d va a a b e, a c d va a b e, y b c d e va a a.
+\begin{center}
+$X\mapsto\vacio$, \ $\vacio\mapsto X$, \ $\{a\}\mapsto\{b,c,d,e\}$, \ $\{c,d\}\mapsto\{a,b,e\}$, \ $\{a,c,d\}\mapsto\{b,e\}$, \ $\{b,c,d,e\}\mapsto\{a\}$.
+\end{center}
+\pause
+%@ Respuesta: c sub cero de tau uno es X, vacío, b c d e, a b e, b e, y a.
+\begin{resp}[ (a)]
+$c_0\tau_1=\{X,\vacio,\{b,c,d,e\},\{a,b,e\},\{b,e\},\{a\}\}$.
+\end{resp}
+\pause
+%@ Observe que a y b c d e son abiertos y cerrados a la vez. Por eso el espacio no es conexo: a y b c d e forman una separación.
+\begin{nota}
+$\{a\}$ y $\{b,c,d,e\}$ son abiertos \emph{y} cerrados: $(X,\tau_1)$ no es conexo (cap.~8).
+\end{nota}
+\end{frame}
+
+\begin{frame}{Parte I, $\tau_1$: (b) derivado de $G=\{b,e\}$}
+%@ Apartado b. Regla: x está en el derivado de G si U sub x corta a G sin x. Para a: U sub a es a, que no corta a b e. a no está. Para b: U sub b es b c d e, y G sin b es e; se cortan en e. b sí está.
+\begin{center}\small
+\begin{tabular}{@{}c|c|c|c|c@{}}
+$x$ & $U_x$ & $G\setminus\{x\}$ & $U_x\cap(G\setminus\{x\})$ & ¿$x\in G'$?\\\hline
+$a$ & $\{a\}$ & $\{b,e\}$ & $\vacio$ & \no\\
+$b$ & $\{b,c,d,e\}$ & $\{e\}$ & $\{e\}$ & \si\\
+\pause
+%@ Para c y d: U sub x es c d, que no corta a b e. No están. Para e: U sub e es b c d e, y G sin e es b; se cortan en b. e sí está.
+$c$ & $\{c,d\}$ & $\{b,e\}$ & $\vacio$ & \no\\
+$d$ & $\{c,d\}$ & $\{b,e\}$ & $\vacio$ & \no\\
+$e$ & $\{b,c,d,e\}$ & $\{b\}$ & $\{b\}$ & \si
+\end{tabular}
+\end{center}
+\pause
+%@ Respuesta: G prima es b e. Comprobación: G prima está contenido en G, así que G es cerrado; en efecto, b e está en la lista de cerrados.
+\begin{resp}[ (b)]
+$G'=\{b,e\}$. Comprobación: $G'\subseteq G\Rightarrow G$ cerrado; en efecto $\{b,e\}\in c_0\tau_1$.
+\end{resp}
+\pause
+%@ El fenómeno no T uno: b es punto de acumulación de un conjunto con solo dos puntos, porque todo abierto que contiene a b contiene también a e. En R, eso es imposible.
+\begin{cuidado}
+Sin $T_1$: $b$ «se acumula» sobre un conjunto de \emph{dos} puntos (todo abierto $\ni b$ contiene $e$).
+\end{cuidado}
+\end{frame}
+
+\begin{frame}{Parte I, $\tau_1$: (c) clausuras}
+%@ Apartado c. La clausura es la intersección de los cerrados que contienen al conjunto. a es cerrado, luego su clausura es a.
+\begin{deduccion}[0.56]
+\paso{$\{a\}\in c_0\tau_1$: $\cl{\{a\}}=\{a\}$.}{(a).}
+\pause
+%@ Los cerrados que contienen a b son X, b c d e, a b e y b e. Su intersección es b e.
+\paso{Cerrados $\ni b$: $X$, $\{b,c,d,e\}$, $\{a,b,e\}$, $\{b,e\}$; intersección $\{b,e\}$.}{Lista de (a).}
+\pause
+%@ Los cerrados que contienen a c d son X y b c d e. Su intersección es b c d e.
+\paso{Cerrados $\supseteq\{c,d\}$: $X$, $\{b,c,d,e\}$; intersección $\{b,c,d,e\}$.}{Lista de (a).}
+\pause
+%@ Segundo camino, con la tabla: x está en la clausura de b si b está en U sub x, lo que ocurre para b y e. Y x está en la clausura de c d si U sub x corta a c d: para b, c, d y e.
+\paso{Segundo camino: $b\in U_x$ para $x=b,e$; $U_x\cap\{c,d\}\neq\vacio$ para $x=b,c,d,e$.}{Regla de la clausura.}
+\end{deduccion}
+\pause
+%@ Respuesta: la clausura de a es a; la de b es b e; la de c d es b c d e.
+\begin{resp}[ (c)]
+$\cl{\{a\}}=\{a\}$, \quad $\cl{\{b\}}=\{b,e\}$, \quad $\cl{\{c,d\}}=\{b,c,d,e\}$.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Parte I, $\tau_1$: (d) relativa y (e) densos}
+%@ Apartado d, H igual a a c d. Trazas: X da H; vacío da vacío; a da a; c d da c d; a c d da H; y b c d e da c d. Eliminando repeticiones, tau sub H es vacío, a, c d, H.
+\begin{resp}[ (d)]
+Trazas: $H,\vacio,\{a\},\{c,d\},H,\{c,d\}$. \ $\tau_H=\{\vacio,\{a\},\{c,d\},H\}$.
+\end{resp}
+\pause
+%@ Apartado e. Un abierto es denso si corta a todo U sub x. Como U sub b contiene a U sub c, basta cortar a a y a c d. El vacío no corta a ninguno. a corta a a pero no a c d. c d corta a c d, no a a.
+\begin{center}\small
+\begin{tabular}{@{}l|c|c|c@{}}
+$U\in\tau_1$ & corta a $\{a\}$ & corta a $\{c,d\}$ & ¿denso?\\\hline
+$\vacio$ & \no & \no & \no\\
+$\{a\}$ & \si & \no & \no\\
+$\{c,d\}$ & \no & \si & \no\\
+\pause
+%@ a c d corta a ambos: es denso. b c d e no corta a a: no es denso, de hecho es cerrado. Y X es denso.
+$\{a,c,d\}$ & \si & \si & \textbf{sí}\\
+$\{b,c,d,e\}$ & \no & \si & \no\\
+$X$ & \si & \si & \textbf{sí}
+\end{tabular}
+\end{center}
+\pause
+%@ Respuesta: los elementos de tau uno densos en X son a c d y X.
+\begin{resp}[ (e)]
+Densos: $\{a,c,d\}$ y $X$.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Parte I, $\tau_1$: (f) vecindades y (g) interior}
+%@ Apartado f. N sub c son los conjuntos que contienen a U sub c, que es c d. Se añade a c d cualquier subconjunto de a b e: dos al cubo, ocho vecindades.
+\begin{resp}[ (f)]
+$U_c=\{c,d\}$, $2^3=8$:\\ $N_c=\{\{c,d\},\{a,c,d\},\{b,c,d\},\{c,d,e\},\{a,b,c,d\},\{a,c,d,e\},\{b,c,d,e\},X\}$.
+\end{resp}
+\pause
+%@ N sub e: U sub e es b c d e, y solo podemos añadir a o no: dos vecindades, b c d e y X.
+\begin{resp}[ (f)]
+$U_e=\{b,c,d,e\}$, $2^1=2$: \ $N_e=\{\{b,c,d,e\},X\}$.
+\end{resp}
+\pause
+%@ Apartado g, J igual a a b c. x está en el interior si U sub x está en J. U sub a es a, contenido: a está. U sub b es b c d e, no contenido, porque d no está en J. U sub c es c d, tampoco. Y d, e no están en J.
+\begin{deduccion}[0.56]
+\paso{$U_a=\{a\}\subseteq J$; $U_b\not\subseteq J$ ($d\notin J$); $U_c=\{c,d\}\not\subseteq J$.}{Regla del interior.}
+\paso{Segundo camino: abiertos $\subseteq J$: $\vacio$, $\{a\}$; unión $\{a\}$.}{Def. de interior.}
+\end{deduccion}
+\begin{resp}[ (g)]
+$\interior J=\{a\}$.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Parte I, $\tau_1$: (h) $\sigma(J)$, la frontera}
+%@ Apartado h. Primero la clausura de J: U sub x corta a J para todo x. U sub a corta en a; U sub b en b c; U sub c y U sub d en c; U sub e en b c. Así la clausura de J es X: J es denso, aunque no es abierto.
+\begin{deduccion}[0.56]
+\paso{$U_a\cap J=\{a\}$, $U_b\cap J=U_e\cap J=\{b,c\}$, $U_c\cap J=U_d\cap J=\{c\}$.}{Tabla.}
+\paso{$\cl J=X$ ($J$ denso, no abierto).}{Regla de la clausura.}
+\pause
+%@ La frontera es la clausura menos el interior: X menos a, que es b c d e. El exterior es el complemento de la clausura: vacío.
+\paso{$\fr J=X\setminus\{a\}=\{b,c,d,e\}$; $\ext J=\vacio$.}{(g); $\fr A=\cl A\setminus\interior A$.}
+\end{deduccion}
+\pause
+%@ Respuesta: sigma de J, leída como frontera, es b c d e. Comprobación: interior, frontera y exterior forman una partición de X: a, más b c d e, más vacío, es X.
+\begin{resp}[ (h)]
+$\sigma(J)=\fr J=\{b,c,d,e\}$; \ $\cl J=X$, $\ext J=\vacio$. Comprobación: $\{a\}\sqcup\{b,c,d,e\}\sqcup\vacio=X$.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Parte I, $\tau_4$: tabla y (a) cerrados}
+%@ Ahora tau cuatro. Tabla: U sub a es a. Para b y e, los abiertos son b e, a b e, b c d e y X: U sub b igual a U sub e igual a b e. Para c y d, solo b c d e y X: U sub c igual a U sub d igual a b c d e.
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\small
+\begin{tabular}{@{}c|l|c@{}}
+$x$ & abiertos $\ni x$ & $U_x$\\\hline
+$a$ & $\{a\}$, $\{a,b,e\}$, $X$ & $\{a\}$\\
+$b,e$ & $\{b,e\}$, $\{a,b,e\}$, $\{b,c,d,e\}$, $X$ & $\{b,e\}$\\
+$c,d$ & $\{b,c,d,e\}$, $X$ & $\{b,c,d,e\}$
+\end{tabular}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{tikzpicture}[font=\small,scale=0.9]
+  \draw[naranjarelleno,thick] (0.75,0) ellipse (1.35 and 0.75); \node[naranja] at (-0.4,0.8) {$\{a,b,e\}$};
+  \draw[verde,thick] (2.4,0) ellipse (1.75 and 0.95); \node[verde] at (3.8,0.95) {$\{b,c,d,e\}$};
+  \draw[azul,thick] (0,0) circle (0.3); \fill (0,0) circle (1.5pt) node[below=2pt] {$a$};
+  \draw[azul,thick] (1.3,0) ellipse (0.35 and 0.55); \fill (1.3,0.25) circle (1.5pt) node[right] {$b$}; \fill (1.3,-0.25) circle (1.5pt) node[right] {$e$};
+  \fill (3.2,0.3) circle (1.5pt) node[right] {$c$}; \fill (3.2,-0.3) circle (1.5pt) node[right] {$d$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\pause
+%@ Apartado a: complementos. a va a b c d e; b e va a a c d; a b e va a c d; b c d e va a a. Respuesta: X, vacío, b c d e, a c d, c d, y a.
+\begin{resp}[ (a)]
+$\{a\}\mapsto\{b,c,d,e\}$, $\{b,e\}\mapsto\{a,c,d\}$, $\{a,b,e\}\mapsto\{c,d\}$, $\{b,c,d,e\}\mapsto\{a\}$:\\
+$c_0\tau_4=\{X,\vacio,\{b,c,d,e\},\{a,c,d\},\{c,d\},\{a\}\}$.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Parte I, $\tau_4$: (b) derivado y (c) clausuras}
+%@ Apartado b, G igual a b e. a: U sub a no corta a G. b: U sub b es b e, y G sin b es e: se cortan. c y d: U sub x es b c d e, que contiene a b e: están. e: U sub e es b e, y G sin e es b: está.
+\begin{center}\small
+\begin{tabular}{@{}c|c|c|c|c@{}}
+$x$ & $U_x$ & $G\setminus\{x\}$ & $U_x\cap(G\setminus\{x\})$ & ¿$x\in G'$?\\\hline
+$a$ & $\{a\}$ & $\{b,e\}$ & $\vacio$ & \no\\
+$b$ & $\{b,e\}$ & $\{e\}$ & $\{e\}$ & \si\\
+$c,d$ & $\{b,c,d,e\}$ & $\{b,e\}$ & $\{b,e\}$ & \si\\
+$e$ & $\{b,e\}$ & $\{b\}$ & $\{b\}$ & \si
+\end{tabular}
+\end{center}
+\pause
+%@ Respuesta: G prima es b c d e. Ahora G prima no está contenido en G: G no es cerrado, y su clausura, G unión G prima, es b c d e, que sí es cerrado.
+\begin{resp}[ (b)]
+$G'=\{b,c,d,e\}\not\subseteq G$: $G$ no cerrado; $\cl G=G\cup G'=\{b,c,d,e\}\in c_0\tau_4$.
+\end{resp}
+\pause
+%@ Apartado c. a es cerrado: su clausura es a. x está en la clausura de b si b está en U sub x: para b, c, d, e. Comprobación: los cerrados que contienen a b son X y b c d e. Y c d es cerrado: su clausura es c d.
+\begin{deduccion}[0.56]
+\paso{$\cl{\{a\}}=\{a\}$; $b\in U_x\iff x\in\{b,c,d,e\}$.}{(a); regla.}
+\paso{Comprobación: cerrados $\ni b$: $X$, $\{b,c,d,e\}$.}{Lista (a).}
+\paso{$\{c,d\}\in c_0\tau_4$: $\cl{\{c,d\}}=\{c,d\}$.}{(a).}
+\end{deduccion}
+\begin{resp}[ (c)]
+$\cl{\{a\}}=\{a\}$, \quad $\cl{\{b\}}=\{b,c,d,e\}$, \quad $\cl{\{c,d\}}=\{c,d\}$.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Parte I, $\tau_4$: (d) relativa, (e) densos, (f) vecindades}
+%@ Apartado d, H igual a a c d. Trazas: H, vacío, a, b e da vacío, a b e da a, b c d e da c d. Tau sub H es vacío, a, c d, H: la misma que con tau uno.
+\begin{resp}[ (d)]
+$\tau_H=\{\vacio,\{a\},\{c,d\},H\}$: la misma que con $\tau_1$.
+\end{resp}
+\pause
+%@ Curiosidad: en tau cuatro, H es cerrado, y en tau uno es abierto; la topología relativa no recuerda esa diferencia.
+\begin{nota}
+$H$ es \emph{cerrado} en $\tau_4$ y \emph{abierto} en $\tau_1$; $\tau_H$ no lo recuerda.
+\end{nota}
+\pause
+%@ Apartado e. Los minimales más pequeños son a y b e. Un abierto es denso si contiene a a y corta a b e. Los densos son a b e y X. a es cerrado; b e y b c d e no cortan a a.
+\begin{resp}[ (e)]
+Denso $\iff$ $a\in U$ y $U\cap\{b,e\}\neq\vacio$: \ $\{a,b,e\}$ y $X$.
+\end{resp}
+\pause
+%@ Apartado f. U sub c es b c d e: dos vecindades, b c d e y X. U sub e es b e, y se añade cualquier subconjunto de a c d: ocho vecindades.
+\begin{resp}[ (f)]
+$N_c=\{\{b,c,d,e\},X\}$. \ $N_e$ ($2^3=8$):\\ $N_e=\{\{b,e\},\{a,b,e\},\{b,c,e\},\{b,d,e\},\{a,b,c,e\},\{a,b,d,e\},\{b,c,d,e\},X\}$.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Parte I, $\tau_4$: (g) interior y (h) frontera}
+%@ Apartado g, J igual a a b c. U sub a es a, contenido. U sub b es b e, no contenido porque e no está en J. U sub c es b c d e, no contenido. Interior de J: a.
+\begin{deduccion}[0.56]
+\paso{$U_a\subseteq J$; $U_b=\{b,e\}\not\subseteq J$; $U_c=\{b,c,d,e\}\not\subseteq J$.}{Regla del interior.}
+\paso{$\interior J=\{a\}$.}{(1).}
+\pause
+%@ Apartado h. Todo U sub x corta a J: U sub d corta en b c, U sub e en b. Clausura de J: X. Frontera: X menos a, que es b c d e. Exterior: vacío.
+\paso{$U_x\cap J\neq\vacio$ $\forall x$ ($U_d\cap J=\{b,c\}$, $U_e\cap J=\{b\}$): $\cl J=X$.}{Regla de la clausura.}
+\paso{$\fr J=\{b,c,d,e\}$, $\ext J=\vacio$.}{$\fr A=\cl A\setminus\interior A$.}
+\end{deduccion}
+\pause
+%@ Respuestas: interior de J, a; sigma de J, b c d e; clausura de J, X; exterior, vacío. Coinciden con las de tau uno, aunque por razones distintas.
+\begin{resp}[ (g), (h)]
+$\interior J=\{a\}$; \ $\sigma(J)=\fr J=\{b,c,d,e\}$; \ $\cl J=X$; \ $\ext J=\vacio$.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Parte II: enunciado y errata}
+%@ Parte dos. X es uno, dos, tres, cuatro, seis. a, los cerrados; b, los derivados de L igual a uno cuatro y M igual a dos seis; c, las clausuras de uno, de uno tres y de dos seis; d, la relativa a P igual a uno tres cuatro seis; e, las vecindades de uno, cuatro y seis; f, el interior de P; g, sigma de L unión M.
+\begin{taller}[ (2, parte II)]
+$X=\{1,2,3,4,6\}$. (a) $c_0\tau$; (b) $L'$, $M'$, $L=\{1,4\}$, $M=\{2,6\}$; (c) $\cl{\{1\}}$, $\cl{\{1,3\}}$, $\cl{\{2,6\}}$; (d) $\tau_P$, $P=\{1,3,4,6\}$; (e) $N_1$, $N_4$, $N_6$; (f) $\interior P$; (g) $\sigma(L\cup M)$.\\[0.2em]
+$\tau_1=\{X,\vacio,\{1\},\{1,2\},\{2,6\},\{1,6\},\{,2\},\{1,2,6\},\{6\}\}$,\\ $\tau_2=\{X,\vacio,\{2\},\{3\},\{2,3\},\{2,4,6\},\{2,3,4,6\}\}$.
+\end{taller}
+\pause
+%@ La errata: llave, coma, dos. Si se omite ese elemento, tau uno no es topología: uno dos intersecado con dos seis es dos, que no estaría. Lo leemos como dos. Con él, tau uno es exactamente la familia de todos los subconjuntos de S igual a uno dos seis, más el propio X.
+\begin{cuidado}[ (errata «$\{,2\}$»)]
+Sin ella, no es topología: $\{1,2\}\cap\{2,6\}=\{2\}$ faltaría. Se lee $\{2\}$: entonces $\tau_1=\Pa(S)\cup\{X\}$, $S=\{1,2,6\}$.
+\end{cuidado}
+\pause
+%@ Paso cero para tau uno. Los ocho subconjuntos de S están, más X: nueve elementos. Uniones e intersecciones de subconjuntos de S son subconjuntos de S; y con X, la unión es X y la intersección es el otro. Es topología.
+\begin{deduccion}[0.56]
+\paso{$\Pa(S)$: $\vacio,\{1\},\{2\},\{6\},\{1,2\},\{1,6\},\{2,6\},S$; más $X$: 9 abiertos.}{Lectura.}
+\paso{$\cup$, $\cap$ de subconjuntos de $S$ son subconjuntos de $S$; con $X$: $X$ y $U$.}{Topología.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{Parte II: $\tau_2$ es topología}
+%@ Tau dos. Pares no encajados: dos con tres; tres con dos cuatro seis; dos tres con dos cuatro seis. Los demás están encajados, por ejemplo dos dentro de dos cuatro seis.
+\begin{deduccion}[0.56]
+\paso{No encajados: $\{2\},\{3\}$; $\{3\},\{2,4,6\}$; $\{2,3\},\{2,4,6\}$.}{Inspección.}
+\pause
+%@ Dos con tres: unión dos tres, intersección vacío. Tres con dos cuatro seis: unión dos tres cuatro seis, intersección vacío. Dos tres con dos cuatro seis: unión dos tres cuatro seis, intersección dos. Todos están: tau dos es topología.
+\paso{$\{2\}\cup\{3\}=\{2,3\}$, $\cap=\vacio$.}{En $\tau_2$.}
+\paso{$\{3\}\cup\{2,4,6\}=\{2,3,4,6\}$, $\cap=\vacio$.}{En $\tau_2$.}
+\paso{$\{2,3\}\cup\{2,4,6\}=\{2,3,4,6\}$, $\cap=\{2\}$.}{En $\tau_2$.}
+\paso{$\tau_2$ es topología.}{Lema de verificación.}
+\end{deduccion}
+\pause
+%@ Las dos familias de la parte dos son topologías, con la lectura de la errata. Resolvemos los siete apartados para cada una.
+\begin{resp}
+Parte II: $\tau_1$ (con $\{2\}$) y $\tau_2$ son topologías.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Parte II, $\tau_1$: tabla, (a) cerrados, (b) derivados}
+%@ Tabla de tau uno: uno, dos y seis son abiertos, así que U sub uno es uno, U sub dos es dos, U sub seis es seis. El único abierto que contiene a tres o a cuatro es X: U sub tres igual a U sub cuatro igual a X.
+\begin{resp}[ (tabla)]
+$U_1=\{1\}$, $U_2=\{2\}$, $U_6=\{6\}$; \ $U_3=U_4=X$.
+\end{resp}
+\pause
+%@ Apartado a. Los complementos de los subconjuntos de S son los conjuntos que contienen a tres cuatro; el de X es el vacío.
+\begin{resp}[ (a)]
+$c_0\tau_1=\{\vacio,\{3,4\},\{1,3,4\},\{2,3,4\},\{3,4,6\},\allowbreak\{1,2,3,4\},\{1,3,4,6\},\{2,3,4,6\},X\}$.
+\end{resp}
+\pause
+%@ Apartado b. Para x en uno, dos, seis, U sub x es x, que nunca corta a A sin x: ninguno es de acumulación de nada. Para tres y cuatro, U sub x es X, que corta a cualquier conjunto con un punto distinto de x.
+\begin{deduccion}[0.56]
+\paso{$x\in\{1,2,6\}$: $\{x\}\cap(A\setminus\{x\})=\vacio$.}{Tabla.}
+\paso{$L=\{1,4\}$: $3\in L'$ ($X\cap L\neq\vacio$), $4\in L'$ ($X\cap\{1\}\neq\vacio$).}{Regla.}
+\paso{$M=\{2,6\}$: $3,4\in M'$.}{Regla.}
+\end{deduccion}
+\begin{resp}[ (b)]
+$L'=\{3,4\}$, \quad $M'=\{3,4\}$.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Parte II, $\tau_1$: (c) clausuras, (d) relativa, (e) vecindades}
+%@ Apartado c. La clausura de uno es uno tres cuatro, porque los cerrados que contienen a uno contienen a uno tres cuatro. La de uno tres, también uno tres cuatro. Y la de dos seis es dos seis unión su derivado tres cuatro: dos tres cuatro seis.
+\begin{resp}[ (c)]
+$\cl{\{1\}}=\{1,3,4\}$; \ $\cl{\{1,3\}}=\{1,3,4\}$; \ $\cl{\{2,6\}}=\{2,6\}\cup M'=\{2,3,4,6\}$.
+\end{resp}
+\pause
+%@ Apartado d, P igual a uno tres cuatro seis. Trazas de los nueve abiertos: vacío, uno, vacío, seis, uno, uno seis, seis, uno seis, P. Tau sub P es vacío, uno, seis, uno seis, P.
+\begin{resp}[ (d)]
+Trazas: $\vacio,\{1\},\vacio,\{6\},\{1\},\{1,6\},\{6\},\{1,6\},P$.\\ $\tau_P=\{\vacio,\{1\},\{6\},\{1,6\},P\}$.
+\end{resp}
+\pause
+%@ Apartado e. N sub uno son todos los conjuntos que contienen a uno: dos a la cuarta, dieciséis. N sub cuatro es solo X. N sub seis son los dieciséis conjuntos que contienen a seis.
+\begin{resp}[ (e)]
+$N_1=\{N: 1\in N\}$ ($2^4=16$): $\{1\},\{1,2\},\{1,3\},\{1,4\},\{1,6\},\{1,2,3\},\{1,2,4\},\{1,2,6\},\allowbreak\{1,3,4\},\{1,3,6\},\{1,4,6\},\{1,2,3,4\},\{1,2,3,6\},\{1,2,4,6\},\{1,3,4,6\},X$.\\
+$N_4=\{X\}$. \ $N_6=\{N: 6\in N\}$ ($16$ conjuntos, igual que $N_1$ cambiando $1$ por $6$).
+\end{resp}
+\end{frame}
+
+\begin{frame}{Parte II, $\tau_1$: (f) interior y (g) frontera}
+%@ Apartado f. x está en el interior de P si U sub x está en P: vale para uno y seis; no para tres y cuatro, cuyo U es X; y dos no está en P. Interior de P: uno seis.
+\begin{resp}[ (f)]
+$U_1,U_6\subseteq P$; $U_3=U_4=X\not\subseteq P$: \ $\interior P=\{1,6\}$.
+\end{resp}
+\pause
+%@ Apartado g, L unión M igual a uno dos cuatro seis. Interior: uno dos seis, porque sus U están contenidos y el de cuatro es X. Clausura: X, porque U sub tres es X y lo corta. Frontera: tres cuatro. Exterior: vacío.
+\begin{deduccion}[0.56]
+\paso{$L\cup M=\{1,2,4,6\}$; $\interior{(L\cup M)}=\{1,2,6\}$.}{$U_4=X$.}
+\paso{$\cl{(L\cup M)}=X$.}{$U_3=X$ lo corta.}
+\paso{$\fr(L\cup M)=\{3,4\}$, $\ext(L\cup M)=\vacio$.}{$\fr A=\cl A\setminus\interior A$.}
+\end{deduccion}
+\pause
+%@ Respuesta: sigma de L unión M, leída como frontera, es tres cuatro.
+\begin{resp}[ (g)]
+$\sigma(L\cup M)=\fr(L\cup M)=\{3,4\}$. Comprobación: $\{1,2,6\}\sqcup\{3,4\}\sqcup\vacio=X$.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Parte II, $\tau_2$: tabla y (a) cerrados}
+%@ Tau dos. Tabla: el único abierto que contiene a uno es X. U sub dos es dos, U sub tres es tres, y U sub cuatro igual a U sub seis igual a dos cuatro seis.
+\begin{center}\small
+\begin{tabular}{@{}c|l|c@{}}
+$x$ & abiertos que contienen a $x$ & $U_x$\\\hline
+$1$ & $X$ & $X$\\
+$2$ & $\{2\}$, $\{2,3\}$, $\{2,4,6\}$, $\{2,3,4,6\}$, $X$ & $\{2\}$\\
+$3$ & $\{3\}$, $\{2,3\}$, $\{2,3,4,6\}$, $X$ & $\{3\}$\\
+$4,6$ & $\{2,4,6\}$, $\{2,3,4,6\}$, $X$ & $\{2,4,6\}$
+\end{tabular}
+\end{center}
+\pause
+%@ Apartado a. Complementos de X, dos tres cuatro seis, dos cuatro seis, dos tres, tres, dos y vacío: vacío, uno, uno tres, uno cuatro seis, uno dos cuatro seis, uno tres cuatro seis, y X.
+\begin{resp}[ (a)]
+$c_0\tau_2=\{\vacio,\{1\},\{1,3\},\{1,4,6\},\{1,2,4,6\},\{1,3,4,6\},X\}$.
+\end{resp}
+\pause
+%@ Observe que uno está en todos los cerrados no vacíos, y que U sub uno es X: el espacio es conexo, como vimos en el capítulo ocho.
+\begin{nota}
+$U_1=X$: todo cerrado no vacío contiene a $1$; el espacio es conexo (cap.~8).
+\end{nota}
+\end{frame}
+
+\begin{frame}{Parte II, $\tau_2$: (b) derivados}
+%@ Apartado b. Para uno: U sub uno es X; corta a L sin uno en cuatro, y a M sin uno en dos seis. Uno está en ambos derivados. Para dos y tres: U sub x es x, que no corta a nada más. No están.
+\begin{center}\small
+\begin{tabular}{@{}c|c|c|c|c|c@{}}
+$x$ & $U_x$ & $U_x\cap(L\setminus\{x\})$ & ¿$x\in L'$? & $U_x\cap(M\setminus\{x\})$ & ¿$x\in M'$?\\\hline
+$1$ & $X$ & $\{4\}$ & \si & $\{2,6\}$ & \si\\
+$2$ & $\{2\}$ & $\vacio$ & \no & $\vacio$ & \no\\
+$3$ & $\{3\}$ & $\vacio$ & \no & $\vacio$ & \no\\
+\pause
+%@ Para cuatro: U sub cuatro es dos cuatro seis, y L sin cuatro es uno: no se cortan, cuatro no está en L prima. Con M sí: se cortan en dos seis. Para seis: U sub seis corta a L en cuatro, y a M sin seis en dos. Seis está en ambos.
+$4$ & $\{2,4,6\}$ & $\vacio$ ($L\setminus\{4\}=\{1\}$) & \no & $\{2,6\}$ & \si\\
+$6$ & $\{2,4,6\}$ & $\{4\}$ & \si & $\{2\}$ & \si
+\end{tabular}
+\end{center}
+\pause
+%@ Respuesta: L prima es uno seis, y M prima es uno cuatro seis. Observe que cuatro está en L pero no en L prima, es un punto aislado de L; mientras que seis está en L prima sin estar en L.
+\begin{resp}[ (b)]
+$L'=\{1,6\}$, \quad $M'=\{1,4,6\}$. \ $4\in L\setminus L'$ (aislado); $6\in L'\setminus L$.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Parte II, $\tau_2$: (c), (d), (e)}
+%@ Apartado c. Uno y uno tres son cerrados: sus clausuras son ellos mismos. La clausura de dos seis es dos seis unión M prima: uno dos cuatro seis, que es el único cerrado propio que lo contiene.
+\begin{resp}[ (c)]
+$\cl{\{1\}}=\{1\}$, $\cl{\{1,3\}}=\{1,3\}$ (cerrados); \ $\cl{\{2,6\}}=\{2,6\}\cup M'=\{1,2,4,6\}$.
+\end{resp}
+\pause
+%@ Apartado d, P igual a uno tres cuatro seis. Ya lo calculamos en el capítulo siete: tau sub P es vacío, tres, cuatro seis, tres cuatro seis, P.
+\begin{resp}[ (d)]
+Trazas: $P,\vacio,\vacio,\{3\},\{3\},\{4,6\},\{3,4,6\}$.\\ $\tau_P=\{\vacio,\{3\},\{4,6\},\{3,4,6\},P\}$ (cap.~7).
+\end{resp}
+\pause
+%@ Apartado e. N sub uno es solo X, porque U sub uno es X. N sub cuatro igual a N sub seis: los superconjuntos de dos cuatro seis, que son cuatro: dos cuatro seis, uno dos cuatro seis, dos tres cuatro seis y X.
+\begin{resp}[ (e)]
+$N_1=\{X\}$; \ $N_4=N_6=\{\{2,4,6\},\{1,2,4,6\},\{2,3,4,6\},X\}$ ($2^2=4$).
+\end{resp}
+\end{frame}
+
+\begin{frame}{Parte II, $\tau_2$: (f) interior y (g) frontera}
+%@ Apartado f. U sub tres es tres, contenido en P. U sub uno es X, no. U sub cuatro y U sub seis son dos cuatro seis, no contenidos porque dos no está en P. Interior de P: tres.
+\begin{resp}[ (f)]
+$U_3\subseteq P$; $U_1=X$, $U_4=U_6=\{2,4,6\}\not\subseteq P$ ($2\notin P$): \ $\interior P=\{3\}$.
+\end{resp}
+\pause
+%@ Apartado g, L unión M igual a uno dos cuatro seis. Es cerrado, luego su clausura es él mismo. Interior: U sub dos, U sub cuatro y U sub seis están contenidos, U sub uno no: dos cuatro seis. Frontera: uno. Exterior: tres.
+\begin{deduccion}[0.56]
+\paso{$\{1,2,4,6\}\in c_0\tau_2$: $\cl{(L\cup M)}=\{1,2,4,6\}$.}{(a).}
+\paso{$\interior{(L\cup M)}=\{2,4,6\}$ ($U_1=X\not\subseteq$).}{Regla del interior.}
+\paso{$\fr(L\cup M)=\{1\}$; $\ext(L\cup M)=\{3\}$.}{$\fr A=\cl A\setminus\interior A$.}
+\end{deduccion}
+\pause
+%@ Respuesta: sigma de L unión M es uno. Comprobación: dos cuatro seis, más uno, más tres, es X.
+\begin{resp}[ (g)]
+$\sigma(L\cup M)=\fr(L\cup M)=\{1\}$. Comprobación: $\{2,4,6\}\sqcup\{1\}\sqcup\{3\}=X$.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Resumen de respuestas}
+%@ La tabla resume todas las respuestas. En la parte uno: derivados b e y b c d e; densos a c d y X, o a b e y X; interior de J, a; frontera, b c d e en ambos casos.
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}l|ll|ll@{}}
+\toprule
+ & \multicolumn{2}{c|}{\textsf{Parte I}} & \multicolumn{2}{c}{\textsf{Parte II}}\\
+ & $\tau_1$ & $\tau_4$ & $\tau_1$ (con $\{2\}$) & $\tau_2$\\\midrule
+derivados & $G'=\{b,e\}$ & $G'=\{b,c,d,e\}$ & $L'=M'=\{3,4\}$ & $L'=\{1,6\}$, $M'=\{1,4,6\}$\\
+clausuras & $\{a\},\{b,e\},\{b,c,d,e\}$ & $\{a\},\{b,c,d,e\},\{c,d\}$ & $\{1,3,4\},\{1,3,4\},\{2,3,4,6\}$ & $\{1\},\{1,3\},\{1,2,4,6\}$\\
+relativa & $\{\vacio,\{a\},\{c,d\},H\}$ & $\{\vacio,\{a\},\{c,d\},H\}$ & $\{\vacio,\{1\},\{6\},\{1,6\},P\}$ & $\{\vacio,\{3\},\{4,6\},\{3,4,6\},P\}$\\
+densos / vecindades & $\{a,c,d\},X$ & $\{a,b,e\},X$ & $\card{N_1}=\card{N_6}=16$, $N_4=\{X\}$ & $N_1=\{X\}$, $\card{N_4}=\card{N_6}=4$\\
+interior & $\interior J=\{a\}$ & $\interior J=\{a\}$ & $\interior P=\{1,6\}$ & $\interior P=\{3\}$\\
+$\sigma$ (frontera) & $\{b,c,d,e\}$ & $\{b,c,d,e\}$ & $\{3,4\}$ & $\{1\}$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+\pause
+%@ En la parte dos: derivados tres cuatro con tau uno, y uno seis y uno cuatro seis con tau dos; interiores de P, uno seis y tres; fronteras de L unión M, tres cuatro y uno. Recuerde: los cerrados de cada topología están en los apartados a.
+\begin{nota}
+Cerrados $c_0\tau$: en cada apartado (a). Todo se lee en la tabla de $U_x$ y se comprueba con $\cl A=A\cup A'$ y con interior $\sqcup$ frontera $\sqcup$ exterior $=X$.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Prácticas propuestas}
+%@ Prácticas propuestas. Uno: con tau uno de la parte uno, calcule el derivado y la clausura de a b, el interior de b c d y la relativa a b c e. Dos: con tau dos de la parte dos, cuántos subconjuntos son densos.
+\begin{practica}[ 1]
+Parte I, $\tau_1$: $\{a,b\}'$, $\cl{\{a,b\}}$, $\interior{\{b,c,d\}}$, $\tau_{\{b,c,e\}}$.
+\end{practica}
+\begin{practica}[ 2]
+Parte II, $\tau_2$: ¿qué subconjuntos son densos? ¿Cuántos hay?
+\end{practica}
+\pause
+%@ Tres: en un finito, el derivado de un punto x son los y distintos de x cuyo U sub y contiene a x; compruébelo con tau cuatro y x igual a b. Cuatro: una topología con seis abiertos en a b c d e no homeomorfa a tau uno.
+\begin{practica}[ 3]
+$\{x\}'=\{y\neq x: x\in U_y\}$. Compruébelo con $\tau_4$ (parte I) y $x=b$.
+\end{practica}
+\begin{practica}[ 4]
+Una topología en $\{a,b,c,d,e\}$ con $6$ abiertos no homeomorfa a $\tau_1$ (pista: una cadena).
+\end{practica}
+\pause
+%@ Soluciones breves para comprobar: en uno, el derivado es e, la clausura a b e, el interior c d, y la relativa vacío, c, b c e. En dos, los densos deben contener a dos y a tres: ocho. En tres, c d e.
+\begin{nota}[ (para comprobar)]
+1: $\{e\}$, $\{a,b,e\}$, $\{c,d\}$, $\{\vacio,\{c\},\{b,c,e\}\}$. \ 2: contienen $\{2,3\}$: $2^3=8$. \ 3: $\{c,d,e\}$.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Resumen}
+%@ Resumen. De las seis familias, cuatro son topologías: tau uno y tau cuatro en la parte uno; tau uno, leída con dos, y tau dos en la parte dos. Todo se calcula con la tabla de abiertos minimales.
+\begin{itemize}
+  \item Topologías: I: $\tau_1$, $\tau_4$ (no $\tau_2$: unión; no $\tau_3$: intersección). II: $\tau_1$ (con $\{2\}$), $\tau_2$.
+  \item Interior: $U_x\subseteq A$. Clausura: $U_x\cap A\neq\vacio$. Derivado: $U_x\cap(A\setminus\{x\})\neq\vacio$.
+\pause
+%@ Vecindades son superconjuntos de U sub x. Y cada resultado se comprueba con la clausura igual a A unión su derivado, y con la partición en interior, frontera y exterior. Sin T uno aparecen fenómenos nuevos: puntos que se acumulan sobre conjuntos de dos puntos. En el próximo video, la parte tres del taller.
+  \item Vecindades: superconjuntos de $U_x$, $2^{\card X-\card{U_x}}$.
+  \item Comprobación: $\cl A=A\cup A'$; interior $\sqcup$ frontera $\sqcup$ exterior $=X$.
+\end{itemize}
+\vfill
+{\small\color{gris}Siguiente: Capítulo 13 · Taller 2, parte III.}
+\end{frame}
+
+\end{document}

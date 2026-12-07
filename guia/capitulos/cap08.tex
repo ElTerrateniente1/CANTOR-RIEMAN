@@ -1,0 +1,285 @@
+\chapter{Conexión}
+\label{cap:8}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Definir la conexión y probar que los conexos de $\R$ son exactamente los intervalos.
+  \item Probar que la conexión se conserva por funciones continuas, uniones con un punto común, clausuras y productos; deducir el teorema del valor intermedio.
+  \item Distinguir conexión y conexión por caminos (curva seno del topólogo) y estudiar componentes y espacios totalmente disconexos.
+  \item Usar la conexión como invariante: $\R\not\cong\R^2$, $[0,1]\not\cong S^1$ y $[0,1]\not\cong[0,1]^2$ (la pregunta de Dedekind).
+  \item Comparar la conexión de Cantor por $\eps$-cadenas con la moderna, y situar la noción de Riemann de región simplemente conexa.
+\end{itemize}
+\end{objetivos}
+
+\begin{historia}
+\pdfA\ (sección 3.4): Cantor definió el continuo como un conjunto \emph{perfecto y conexo}, con una noción de conexión «para cada par de puntos y cada $\eps>0$
+existe una cadena finita de puntos del conjunto con saltos menores que $\eps$», que «no coincide en general con la moderna, pero sí para conjuntos cerrados y
+acotados»; y la sección 6 añade que los racionales son conexos en el sentido de Cantor y no en el actual. Por su parte, Riemann (1851) distinguía regiones
+simplemente y múltiplemente conexas. Este capítulo demuestra esas afirmaciones.
+\end{historia}
+
+\section{Definición y caracterizaciones}
+
+\begin{definicion}
+Una \emph{separación} de $X$ es un par de abiertos $U,V$ disjuntos, no vacíos, con $X=U\cup V$. $X$ es \emph{conexo} si no admite separación. Un subconjunto es
+conexo si lo es con la topología relativa.
+\end{definicion}
+
+\begin{proposicion}\label{prop:caract-conexion}
+Son equivalentes: (a) $X$ es conexo; (b) los únicos subconjuntos abiertos y cerrados de $X$ son $\vacio$ y $X$; (c) toda función continua $f\colon X\to\{0,1\}$ (con la topología
+discreta) es constante.
+\end{proposicion}
+\begin{proof}
+(a)$\Leftrightarrow$(b): si $U$ es abierto y cerrado, distinto de $\vacio$ y de $X$, entonces $U$ y $X\setminus U$ son una separación; recíprocamente, en una separación $U=X\setminus V$
+es abierto y cerrado. (b)$\Leftrightarrow$(c): $f^{-1}(\{0\})$ es abierto y cerrado para toda $f$ continua; y si $U$ es abierto y cerrado, la indicadora $\chi_U$ es continua.
+\end{proof}
+
+\begin{ejemplo}
+(a) Todo espacio indiscreto es conexo; un discreto con dos o más puntos no lo es. (b) $\Q$ no es conexo: $U=\Q\cap(-\infty,\sqrt2)$ y $V=\Q\cap(\sqrt2,\infty)$ son abiertos
+relativos, disjuntos, no vacíos y cubren $\Q$ porque $\sqrt2\notin\Q$. (c) $\Rl$ no es conexo: $[0,\infty)$ es abierto y cerrado. (d) Un conjunto infinito con la topología cofinita
+es conexo: dos abiertos no vacíos siempre se cortan (ejemplo~\ref{ej:cofinita}).
+\end{ejemplo}
+
+\section{Los conexos de la recta}
+
+\begin{teorema}\label{teo:intervalo-conexo}
+Todo intervalo de $\R$ es conexo.
+\end{teorema}
+\begin{proof}
+Sea $I$ un intervalo y supongamos que $I=A\cup B$ es una separación (abiertos relativos disjuntos y no vacíos; también son cerrados en $I$).
+\begin{deduccion}
+\paso{Hay $a\in A$ y $b\in B$; sin pérdida de generalidad $a<b$, y $[a,b]\subseteq I$.}{No vacíos; $I$ es intervalo.}
+\paso{Sea $s=\sup\big(A\cap[a,b]\big)$. Entonces $a\le s\le b$ y $s\in I$.}{Axioma del supremo.}
+\paso{$s\in A$: $s$ es límite de puntos de $A\cap[a,b]$ y $A$ es cerrado en $I$.}{Corolario~\ref{cor:clausura-metrica}.}
+\paso{$s\neq b$, porque $b\in B$ y $A\cap B=\vacio$; luego $s<b$.}{(3).}
+\paso{Como $A$ es abierto en $I$ y $s\in A$, hay $\delta>0$ con $[s,s+\delta)\subseteq A\cap[a,b]$ (tomando $\delta<b-s$).}{$A$ abierto relativo; (4).}
+\paso{Entonces $s+\frac\delta2\in A\cap[a,b]$ y es mayor que $s$: contradice que $s$ sea el supremo.}{(2), (5).}
+\end{deduccion}
+\end{proof}
+
+\begin{teorema}\label{teo:conexos-R}
+Un subconjunto $A\subseteq\R$ es conexo si y solo si es un intervalo (incluidos $\vacio$, los puntos, las semirrectas y $\R$).
+\end{teorema}
+\begin{proof}
+Si $A$ no es un intervalo, hay $a<c<b$ con $a,b\in A$ y $c\notin A$. Entonces $A\cap(-\infty,c)$ y $A\cap(c,\infty)$ separan $A$. El recíproco es el teorema anterior.
+\end{proof}
+
+\section{Conservación de la conexión}
+
+\begin{teorema}\label{teo:imagen-conexa}
+La imagen continua de un conexo es conexa.
+\end{teorema}
+\begin{proof}
+Sea $f\colon X\to Y$ continua y sobreyectiva con $X$ conexo. Si $g\colon Y\to\{0,1\}$ es continua, $g\circ f$ es continua, luego constante; como $f$ es sobreyectiva, $g$ es constante.
+Por la proposición~\ref{prop:caract-conexion}, $Y$ es conexo.
+\end{proof}
+
+\begin{corolario}[Teorema del valor intermedio]\label{cor:valor-intermedio}
+Si $X$ es conexo, $f\colon X\to\R$ es continua, $a,b\in X$ y $f(a)<r<f(b)$, entonces existe $c\in X$ con $f(c)=r$.
+\end{corolario}
+\begin{proof}
+$f(X)$ es un conexo de $\R$, luego un intervalo (teorema~\ref{teo:conexos-R}), y contiene a $f(a)$ y a $f(b)$; por tanto contiene a $r$.
+\end{proof}
+
+\begin{proposicion}\label{prop:union-conexos}
+(a) Si $\{A_i\}$ son conexos y $\bigcap_iA_i\neq\vacio$, entonces $\bigcup_iA_i$ es conexo. (b) Si $A$ es conexo y $A\subseteq B\subseteq\cl A$, entonces $B$ es conexo. (c) $X\times Y$ es conexo si
+$X$ e $Y$ lo son.
+\end{proposicion}
+\begin{proof}
+(a) Sea $f\colon\bigcup A_i\to\{0,1\}$ continua y $p\in\bigcap A_i$. En cada $A_i$, $f$ es constante e igual a $f(p)$; luego es constante. (b) Si $f\colon B\to\{0,1\}$ es continua, es constante
+en $A$, igual a $c$; si $f(x)\neq c$ para algún $x\in B$, el abierto $f^{-1}(\{f(x)\})$ es un entorno de $x\in\cl A$ que no corta a $A$: contradicción. (c) Fijado $(a,b)$, cada «cruz»
+$C_x=(\{x\}\times Y)\cup(X\times\{b\})$ es conexa por (a) (dos conexos homeomorfos a $Y$ y a $X$ que se cortan en $(x,b)$), y $X\times Y=\bigcup_xC_x$ con $X\times\{b\}$ común a todas.
+\end{proof}
+
+\section{Componentes y espacios totalmente disconexos}
+
+\begin{definicion}
+La \emph{componente} de $x$ es la unión de todos los conexos que contienen a $x$. $X$ es \emph{totalmente disconexo} si todas sus componentes son puntos.
+\end{definicion}
+
+Por la proposición~\ref{prop:union-conexos}, la componente de $x$ es conexa, es el mayor conexo que contiene a $x$, y es cerrada (su clausura es conexa y la contiene). Las
+componentes forman una partición de $X$.
+
+\begin{ejemplo}
+(a) $\Q$ es totalmente disconexo: si $A\subseteq\Q$ tiene dos puntos $p<q$, un irracional $r$ entre ellos separa $A$. (b) $\Cantor$ es totalmente disconexo: entre dos puntos suyos
+hay un punto que no está en $\Cantor$ (teorema~\ref{teo:propiedades-C}(e)) y se razona igual. (c) $\Rl$ es totalmente disconexo: si $x<y$ están en $A$, $[y,\infty)$ es abierto y cerrado
+y separa $A$. (d) Las componentes de $\R\setminus\Z$ son los intervalos $(n,n+1)$.
+\end{ejemplo}
+
+\section{Conexión por caminos}
+
+\begin{definicion}
+Un \emph{camino} de $x$ a $y$ es una función continua $\gamma\colon[0,1]\to X$ con $\gamma(0)=x$, $\gamma(1)=y$. $X$ es \emph{conexo por caminos} si cualquier par de puntos se une con
+un camino.
+\end{definicion}
+
+\begin{proposicion}
+Todo espacio conexo por caminos es conexo.
+\end{proposicion}
+\begin{proof}
+Fijado $p$, $X=\bigcup_{y}\gamma_y([0,1])$, donde $\gamma_y$ une $p$ con $y$. Cada $\gamma_y([0,1])$ es conexo (teoremas~\ref{teo:intervalo-conexo} y~\ref{teo:imagen-conexa}) y todos contienen a $p$;
+se aplica la proposición~\ref{prop:union-conexos}(a).
+\end{proof}
+
+\begin{ejemplo}[La curva seno del topólogo]\label{ej:seno-topologo}
+Sea $G=\{(x,\sin\frac1x): 0<x\le1\}$ y $S=\cl G=G\cup\big(\{0\}\times[-1,1]\big)$. Entonces $S$ es conexo pero no es conexo por caminos.
+\end{ejemplo}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=4.2cm,axis lines=middle,xmin=-0.05,xmax=1.02,ymin=-1.3,ymax=1.3,xtick={1},ytick={-1,1},tick label style={font=\scriptsize}]
+  \addplot[azul,thin,samples=1600,domain=0.004:1] {sin(deg(1/x))};
+  \addplot[naranjarelleno,very thick] coordinates {(0,-1) (0,1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}
+$G$ es conexo (imagen continua de $(0,1]$) y $G\subseteq S\subseteq\cl G$; por la proposición~\ref{prop:union-conexos}(b), $S$ es conexo. Para ver que no hay camino de $(0,0)$ a un punto de $G$:
+\begin{deduccion}
+\paso{Supongamos $\gamma=(\gamma_1,\gamma_2)\colon[0,1]\to S$ continuo con $\gamma(0)=(0,0)$ y $\gamma(1)\in G$.}{Hipótesis del absurdo.}
+\paso{Sea $t_0=\sup\{t: \gamma_1(t)=0\}$. Entonces $\gamma_1(t_0)=0$ y $\gamma_1(t)>0$ para $t>t_0$.}{El conjunto es cerrado (preimagen de $\{0\}$) y $\gamma(1)\in G$.}
+\paso{Para cada $n$, el intervalo $\gamma_1([t_0,t_0+\frac1n])$ es un intervalo $[0,c_n]$ con $c_n>0$.}{Imagen conexa de un intervalo (teorema~\ref{teo:conexos-R}).}
+\paso{En $(0,c_n]$ hay puntos $x$ con $\sin\frac1x=1$ y otros con $\sin\frac1x=-1$; así existen $s_n,s'_n\in[t_0,t_0+\frac1n]$ con $\gamma_2(s_n)=1$ y $\gamma_2(s'_n)=-1$.}{Para $x$ cerca de $0$, $\frac1x$ recorre muchos periodos de $\sin$; en $G$, $\gamma_2=\sin(1/\gamma_1)$.}
+\paso{$s_n\to t_0$ y $s'_n\to t_0$, pero $\gamma_2(s_n)=1$ y $\gamma_2(s'_n)=-1$: $\gamma_2$ no es continua en $t_0$.}{Teorema~\ref{teo:continuidad-secuencial}.}
+\end{deduccion}
+\end{proof}
+
+\begin{proposicion}\label{prop:abierto-conexo-caminos}
+Todo abierto conexo $U\subseteq\R^n$ es conexo por caminos.
+\end{proposicion}
+\begin{proof}
+Fijado $p\in U$, sea $A$ el conjunto de puntos de $U$ que se unen con $p$ por un camino en $U$. $A$ es abierto: si $x\in A$ y $B(x,r)\subseteq U$, cada punto de la bola se une con $x$ por
+un segmento. $U\setminus A$ es abierto por el mismo argumento. Como $p\in A$ y $U$ es conexo, $A=U$.
+\end{proof}
+
+\section{La conexión como invariante}
+
+\begin{teorema}\label{teo:R-R2}
+$\R\not\cong\R^2$, y $[0,1]\not\cong S^1$.
+\end{teorema}
+\begin{proof}
+Si $h\colon\R\to\R^2$ fuera homeomorfismo, su restricción $\R\setminus\{0\}\to\R^2\setminus\{h(0)\}$ también lo sería. Pero $\R\setminus\{0\}$ no es conexo y $\R^2\setminus\{q\}$ es conexo por
+caminos (dos puntos se unen con un segmento o, si el segmento pasa por $q$, con dos segmentos que lo rodean). Para $[0,1]$ y $S^1$: quitar $\frac12$ desconecta $[0,1]$, mientras que
+$S^1$ menos un punto es homeomorfo a $\R$ (proyección estereográfica), que es conexo.
+\end{proof}
+
+\begin{ejemplopdf}[{La respuesta a Dedekind: $[0,1]$ y $[0,1]^2$}]\label{ej:respuesta-dedekind}
+(a) $[0,1]\not\cong[0,1]^2$. (b) No existe ninguna biyección continua $[0,1]\to[0,1]^2$; en particular, la biyección de Cantor (ejemplo~\ref{ej:segmento-cuadrado}) no es continua.
+\end{ejemplopdf}
+\begin{proof}
+\begin{deduccion}
+\paso{Supongamos $h\colon[0,1]\to[0,1]^2$ biyectiva y continua.}{Hipótesis del absurdo.}
+\paso{$h$ es homeomorfismo.}{$[0,1]$ compacto, $[0,1]^2$ Hausdorff: teorema~\ref{teo:compacto-hausdorff}.}
+\paso{$h$ restringe a un homeomorfismo $[0,1]\setminus\{\frac12\}\to[0,1]^2\setminus\{h(\frac12)\}$.}{Restricción de homeomorfismo (proposición~\ref{prop:universal-sub}).}
+\paso{$[0,1]\setminus\{\frac12\}$ no es conexo.}{Teorema~\ref{teo:conexos-R}: no es un intervalo.}
+\paso{$[0,1]^2\setminus\{q\}$ es conexo por caminos, para todo $q$.}{Dos puntos se unen por una poligonal de a lo sumo dos segmentos que evita $q$ (el cuadrado es convexo).}
+\paso{Contradicción: la conexión es invariante topológico.}{(3)–(5), teorema~\ref{teo:imagen-conexa}.}
+\end{deduccion}
+La parte (a) usa solo los pasos (3)–(6). La parte (b) necesita además la compacidad (paso 2), que se demuestra en el capítulo~\ref{cap:9}. Con la curva de Peano
+(ejemplo~\ref{ej:peano}) se ve que la inyectividad es imprescindible.
+\end{proof}
+
+\section{La conexión de Cantor por cadenas}
+
+\begin{definicion}
+Sea $(X,d)$ métrico y $\eps>0$. Una \emph{$\eps$-cadena} de $x$ a $y$ es una sucesión finita $x=x_0,x_1,\dots,x_n=y$ con $d(x_{i-1},x_i)<\eps$. $X$ es \emph{conexo en el sentido de Cantor}
+(o \emph{bien encadenado}) si para todos $x,y$ y todo $\eps>0$ existe una $\eps$-cadena de $x$ a $y$.
+\end{definicion}
+
+\begin{ejemplopdf}[$\Q$ es conexo para Cantor y no para nosotros]\label{ej:Q-cadenas}
+Dados $p<q$ racionales y $\eps>0$, sea $n$ con $\frac{q-p}n<\eps$; los puntos $p+k\frac{q-p}{n}$ son racionales y forman una $\eps$-cadena de $p$ a $q$. Así $\Q$ es conexo en el sentido de
+Cantor, mientras que no es conexo (ni siquiera tiene componentes no triviales).
+\end{ejemplopdf}
+
+\begin{teorema}\label{teo:conexo-cadenas}
+(a) Todo espacio métrico conexo es conexo en el sentido de Cantor. (b) Todo espacio métrico \emph{compacto} conexo en el sentido de Cantor es conexo. En particular, para subconjuntos
+cerrados y acotados de $\R^n$ ambas nociones coinciden, como afirma el PDF.
+\end{teorema}
+\begin{proof}
+(a) Fijados $x$ y $\eps$, sea $A$ el conjunto de puntos alcanzables desde $x$ por $\eps$-cadenas. $A$ es abierto: si $y\in A$, toda la bola $B(y,\eps)$ es alcanzable añadiendo un eslabón.
+$X\setminus A$ es abierto: si $z\notin A$, ningún punto de $B(z,\eps)$ está en $A$ (si lo estuviera, añadiendo $z$ se alcanzaría $z$). Como $x\in A$ y $X$ es conexo, $A=X$.
+
+(b) en formato deductivo:
+\begin{deduccion}
+\paso{Supongamos que $X=A\cup B$ es una separación. $A$ y $B$ son cerrados en $X$, luego compactos.}{Cerrado en compacto es compacto (capítulo~\ref{cap:9}).}
+\paso{$\delta=\inf\{d(a,b): a\in A,\ b\in B\}>0$.}{La función $d$ alcanza su mínimo en el compacto $A\times B$ y no se anula porque $A\cap B=\vacio$.}
+\paso{Tomemos $a\in A$, $b\in B$ y una $\delta$-cadena $a=x_0,\dots,x_n=b$.}{Hipótesis: conexo en el sentido de Cantor.}
+\paso{Sea $i$ el primer índice con $x_i\in B$; entonces $x_{i-1}\in A$ y $d(x_{i-1},x_i)<\delta$.}{$x_0\in A$, $x_n\in B$.}
+\paso{Contradicción con (2).}{Definición de $\delta$.}
+\end{deduccion}
+\end{proof}
+
+\begin{observacion}[El continuo de Cantor]
+Con la noción moderna, los cerrados conexos de $\R$ con más de un punto son intervalos cerrados (no degenerados), que son perfectos. El conjunto de Cantor es perfecto y no conexo;
+un punto es conexo y no perfecto. La definición de Cantor ---perfecto y conexo--- anticipa la noción actual de \emph{continuo}: espacio métrico compacto y conexo (con más de un punto).
+\end{observacion}
+
+\section{Regiones simplemente conexas (Riemann): una noción informal}
+
+Una región $U\subseteq\R^2$ conexa por caminos es \emph{simplemente conexa} si todo camino cerrado en $U$ puede deformarse continuamente, sin salir de $U$, hasta un punto. El disco y el
+plano lo son; la corona $\{1<|z|<2\}$, el plano sin un punto y el toro no. Riemann usó los cortes para reducir regiones múltiplemente conexas a simplemente conexas
+(capítulo~\ref{cap:7}).
+
+\begin{ejemplo}[Por qué importa: el teorema de Cauchy]
+Para $f(z)=\frac1z$, holomorfa en $\C\setminus\{0\}$, la integral sobre la circunferencia unidad es $\oint\frac{dz}{z}=\int_0^{2\pi}\frac{ie^{i\theta}}{e^{i\theta}}\,d\theta=2\pi i\neq0$. La versión homotópica del
+teorema integral de Cauchy (si un camino cerrado se deforma a un punto dentro de la región de holomorfía, la integral es $0$) implica entonces que esa circunferencia no
+puede contraerse en $\C\setminus\{0\}$. Es el fenómeno que, según \pdfB, conecta el teorema de Cauchy con el estudio de Riemann de la conectividad. La formalización
+(grupo fundamental, homotopía) pertenece a la topología algebraica y no se desarrolla aquí.
+\end{ejemplo}
+
+\section{Prácticas propuestas}
+
+\begin{ejercicio}\nivel{1}
+Determine las componentes de: $\{0\}\cup\{\frac1n\}$; $\R\setminus\Q$; $\{(x,y): xy=0\}$; $\{(x,y): xy=1\}$.
+\pista{La primera y la segunda son totalmente disconexas. Los ejes forman un conexo (unión de dos rectas que se cortan); la hipérbola tiene dos componentes.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{1}
+Demuestre que toda función continua $f\colon[0,1]\to[0,1]$ tiene un punto fijo.
+\pista{Aplique el valor intermedio a $g(x)=f(x)-x$, que cumple $g(0)\ge0\ge g(1)$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que $S^1$ no es homeomorfo a ningún subconjunto de $\R$.
+\pista{Si $h\colon S^1\to A\subseteq\R$ fuera homeomorfismo, $A$ sería conexo e infinito, luego un intervalo no degenerado. Elija $p\in S^1$ con $h(p)$ interior al intervalo: $S^1\setminus\{p\}\cong\R$ es conexo y $A\setminus\{h(p)\}$ no.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que no existe ninguna función continua e inyectiva $\R^2\to\R$.
+\pista{La imagen sería un intervalo no degenerado $I$; quite de $\R^2$ un punto cuya imagen sea interior a $I$ y compare la conexión.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Clasifique por homeomorfismo las letras mayúsculas A, B, C, D, E, F, H, I, K, L, M, N, O, P, Q, R, S, T, X, Y (dibujadas con trazos simples), usando el número de componentes que quedan al quitar cada punto.
+\pista{Un invariante útil: el número de puntos cuya eliminación produce $k$ componentes, para cada $k$. Por ejemplo, C, I, L, M, N, S son arcos; D y O son circunferencias; T e Y son homeomorfas; X tiene un punto que deja $4$ componentes.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que $\R\setminus\{0\}$ es conexo en el sentido de Cantor y no es conexo. ¿Por qué no contradice el teorema~\ref{teo:conexo-cadenas}?
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que $\R^n\setminus\{p\}$ es conexo por caminos para $n\ge2$ y que $S^n$ es conexo por caminos para $n\ge1$.
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{3}
+Pruebe que un producto arbitrario de espacios conexos es conexo con la topología producto, y que $\R^\N$ con la topología caja no es conexo.
+\pista{Para la caja: el conjunto de sucesiones acotadas es abierto y cerrado. Para el producto: fije un punto $p$; las sucesiones que difieren de $p$ en finitas coordenadas forman un conexo denso.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{3}
+(El peine.) Sea $P=([0,1]\times\{0\})\cup(\{0\}\times[0,1])\cup\bigcup_n(\{\frac1n\}\times[0,1])$. Pruebe que $P$ es conexo por caminos, pero que $P\setminus\big((0,1]\times\{0\}\big)$ no lo es aunque sea conexo.
+\end{ejercicio}
+
+\begin{resumen}
+Un espacio es conexo si no se parte en dos abiertos disjuntos no vacíos; los conexos de $\R$ son los intervalos. La conexión pasa a imágenes continuas (valor intermedio),
+a uniones con un punto común, a clausuras y a productos. Conexo por caminos implica conexo, pero no al revés (curva seno). Quitar puntos y contar componentes es un
+invariante con el que se responde a Dedekind: $[0,1]\not\cong[0,1]^2$. La conexión por cadenas de Cantor es más débil ($\Q$ la cumple) y coincide con la moderna en los
+compactos.
+\end{resumen}
+
+\begin{video}{8}
+\texttt{Video/Cap08\_Conexion.mp4}: definición y caracterizaciones, prueba del supremo para intervalos, valor intermedio, componentes, la curva seno, la respuesta a
+Dedekind paso a paso, las $\eps$-cadenas de Cantor y la idea de conexión simple de Riemann.
+\end{video}

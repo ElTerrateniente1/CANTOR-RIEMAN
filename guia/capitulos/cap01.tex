@@ -1,0 +1,320 @@
+\chapter{Conjuntos, funciones y cardinalidad}
+\label{cap:1}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Manejar con soltura imagen directa e imagen inversa: la continuidad se definirá con preimágenes.
+  \item Usar relaciones de equivalencia y conjuntos cociente (base de la construcción de $\R$ y de los espacios cociente).
+  \item Distinguir conjuntos finitos, numerables y no numerables, y demostrar los resultados de Cantor de 1874 y 1877–78 que citan los PDF.
+  \item Demostrar el teorema de Cantor–Schröder–Bernstein y el teorema de Cantor $\card{X}<\card{\Pa(X)}$.
+\end{itemize}
+\end{objetivos}
+
+\begin{historia}
+Según \pdfA\ (sección 3.2) y \pdfB, en 1874 Cantor probó que los números algebraicos reales pueden ponerse en
+correspondencia con los naturales y que los reales no; en 1877 encontró una correspondencia biunívoca entre
+los puntos de un segmento y los de un cuadrado y escribió a Dedekind «Je le vois, mais je ne le crois pas». Este
+capítulo demuestra esos tres resultados. La pregunta que dejan abierta ---si el número de puntos no distingue la
+recta del plano, ¿qué es la dimensión?--- es la que motiva los homeomorfismos (capítulo~\ref{cap:6}) y se
+responde parcialmente en el capítulo~\ref{cap:8}.
+\end{historia}
+
+\section{Funciones, imagen e imagen inversa}
+
+Sea $f\colon X\to Y$ una función. Para $A\subseteq X$ y $B\subseteq Y$ se definen
+\[ f(A)=\{f(a): a\in A\}\subseteq Y,\qquad f^{-1}(B)=\{x\in X: f(x)\in B\}\subseteq X. \]
+La imagen inversa $f^{-1}(B)$ está definida aunque $f$ no sea biyectiva: no es la imagen por una función inversa.
+
+\begin{proposicion}[La preimagen respeta todas las operaciones]\label{prop:preimagen}
+Para toda familia $\{B_i\}_{i\in I}$ de subconjuntos de $Y$ y todo $B\subseteq Y$:
+\[
+f^{-1}\Big(\bigcup_i B_i\Big)=\bigcup_i f^{-1}(B_i),\qquad
+f^{-1}\Big(\bigcap_i B_i\Big)=\bigcap_i f^{-1}(B_i),\qquad
+f^{-1}(Y\setminus B)=X\setminus f^{-1}(B).
+\]
+\end{proposicion}
+\begin{proof}
+Cada igualdad es una cadena de equivalencias, válida para cualquier $x\in X$:
+\begin{deduccion}
+\paso{$x\in f^{-1}(\bigcup_iB_i)\iff f(x)\in\bigcup_iB_i$}{Definición de preimagen.}
+\paso{$\iff\exists i:\ f(x)\in B_i\iff\exists i:\ x\in f^{-1}(B_i)$}{Definición de unión y de preimagen.}
+\paso{$\iff x\in\bigcup_if^{-1}(B_i)$.}{Definición de unión.}
+\paso{Igual con $\forall i$ en lugar de $\exists i$ para la intersección.}{Definición de intersección.}
+\paso{$x\in f^{-1}(Y\setminus B)\iff f(x)\notin B\iff x\notin f^{-1}(B)$.}{Definiciones de complemento y preimagen.}
+\end{deduccion}
+\end{proof}
+
+\begin{proposicion}[La imagen directa solo respeta uniones]\label{prop:imagen}
+$f(\bigcup_iA_i)=\bigcup_if(A_i)$, pero solo $f(A_1\cap A_2)\subseteq f(A_1)\cap f(A_2)$, y la inclusión puede ser estricta.
+Además $A\subseteq f^{-1}(f(A))$ y $f(f^{-1}(B))\subseteq B$, con igualdad, respectivamente, si $f$ es inyectiva o sobreyectiva.
+\end{proposicion}
+\begin{proof}
+La primera igualdad: $y\in f(\bigcup A_i)\iff\exists x\,\exists i\,(x\in A_i\wedge f(x)=y)\iff\exists i\ y\in f(A_i)$. Para la
+intersección, si $y=f(x)$ con $x\in A_1\cap A_2$, entonces $y\in f(A_1)$ y $y\in f(A_2)$. Contraejemplo de la igualdad:
+$f(x)=x^2$, $A_1=\{-1\}$, $A_2=\{1\}$: $f(A_1\cap A_2)=\vacio$ y $f(A_1)\cap f(A_2)=\{1\}$. Las dos últimas inclusiones son
+inmediatas; si $f$ es inyectiva y $x\in f^{-1}(f(A))$, entonces $f(x)=f(a)$ con $a\in A$ y $x=a\in A$; si $f$ es
+sobreyectiva y $y\in B$, $y=f(x)$ con $x\in f^{-1}(B)$.
+\end{proof}
+
+\begin{observacion}
+Por la proposición~\ref{prop:preimagen}, la familia $\{B\subseteq Y: f^{-1}(B)\in\T_X\}$ es cerrada por uniones e
+intersecciones; por eso la continuidad se define con preimágenes de abiertos (capítulo~\ref{cap:6}) y no con imágenes.
+\end{observacion}
+
+\section{Relaciones de equivalencia y conjuntos cociente}
+
+\begin{definicion}
+Una relación $\sim$ en $X$ es de \emph{equivalencia} si es reflexiva ($x\sim x$), simétrica ($x\sim y\Rightarrow y\sim x$) y
+transitiva ($x\sim y\wedge y\sim z\Rightarrow x\sim z$). La \emph{clase} de $x$ es $[x]=\{y\in X: y\sim x\}$; el \emph{conjunto cociente}
+$X/{\sim}$ es el conjunto de las clases y la \emph{proyección canónica} es $\pi\colon X\to X/{\sim}$, $\pi(x)=[x]$.
+\end{definicion}
+
+\begin{proposicion}\label{prop:particion}
+Las clases de equivalencia forman una partición de $X$: son no vacías, cubren $X$ y dos clases distintas son disjuntas.
+Recíprocamente, toda partición de $X$ define una relación de equivalencia cuyas clases son los bloques de la partición.
+\end{proposicion}
+\begin{proof}
+$x\in[x]$ por reflexividad, así que las clases son no vacías y cubren $X$. Si $z\in[x]\cap[y]$, entonces $z\sim x$ y $z\sim y$; por
+simetría y transitividad $x\sim y$, y entonces cualquier $w\sim x$ cumple $w\sim y$: $[x]\subseteq[y]$ y, por simetría, $[x]=[y]$.
+Para el recíproco, se define $x\sim y$ si $x$ e $y$ están en el mismo bloque; las tres propiedades son inmediatas.
+\end{proof}
+
+\begin{ejemplo}
+(a) En $\Z$, $m\sim n\iff 3\mid m-n$ tiene tres clases: $\Z/3\Z$. (b) En $[0,1]$, identificar $0\sim1$ y nada más produce un
+cociente que, con la topología adecuada, es una circunferencia (capítulo~\ref{cap:7}). (c) En el conjunto de sucesiones
+de Cauchy de racionales, $(a_n)\sim(b_n)\iff a_n-b_n\to0$: las clases son los números reales de Cantor (capítulo~\ref{cap:2}).
+\end{ejemplo}
+
+\section{Cardinalidad: finito, numerable, no numerable}
+
+\begin{definicion}
+Dos conjuntos $A$ y $B$ son \emph{equipotentes}, $\card{A}=\card{B}$, si existe una biyección $A\to B$. Se escribe
+$\card{A}\le\card{B}$ si existe una inyección $A\to B$. Un conjunto es \emph{finito} si es vacío o equipotente a
+$\{1,\dots,n\}$; \emph{numerable} si es equipotente a $\N$; \emph{a lo sumo numerable} si es finito o numerable; y
+\emph{no numerable} en otro caso. El cardinal de $\N$ se denota $\aleph_0$ y el de $\R$, $\mathfrak c$ (\emph{el continuo}).
+\end{definicion}
+
+La equipotencia es reflexiva, simétrica y transitiva (la identidad, la inversa y la composición de biyecciones
+son biyecciones).
+
+\begin{proposicion}\label{prop:subnumerable}
+Todo subconjunto de un conjunto numerable es a lo sumo numerable.
+\end{proposicion}
+\begin{proof}
+Basta verlo para $S\subseteq\N$ infinito. Se define por recurrencia $s_1=\min S$ y $s_{k+1}=\min\big(S\setminus\{s_1,\dots,s_k\}\big)$
+(principio del buen orden: todo subconjunto no vacío de $\N$ tiene mínimo). La función $k\mapsto s_k$ es inyectiva
+(estrictamente creciente) y sobreyectiva: si $s\in S$, entre $1$ y $s$ hay a lo sumo $s$ elementos de $S$, así que $s$ es
+alguno de $s_1,\dots,s_s$.
+\end{proof}
+
+\begin{proposicion}[$\N\times\N$ es numerable]\label{prop:NxN}
+La función $\pi\colon\N\times\N\to\N$, $\pi(m,n)=\dfrac{(m+n-1)(m+n-2)}{2}+m$, es una biyección.
+\end{proposicion}
+\begin{proof}
+Se recorre $\N\times\N$ por diagonales $D_k=\{(m,n): m+n=k+1\}$, $k=1,2,\dots$; la diagonal $D_k$ tiene $k$ puntos. Antes de
+$D_k$ hay $1+2+\dots+(k-1)=\frac{k(k-1)}{2}$ puntos, y dentro de $D_k$ el punto $(m,n)$ ocupa el lugar $m$. Con $k=m+n-1$ se
+obtiene la fórmula. Cada $N\in\N$ cae en una única diagonal (la única $k$ con $\frac{k(k-1)}2<N\le\frac{k(k+1)}2$) y en un
+único lugar de ella; luego $\pi$ es biyectiva.
+\end{proof}
+
+\begin{corolario}\label{cor:uniones}
+$\Z$ y $\Q$ son numerables, y la unión de una familia numerable de conjuntos numerables es numerable.
+\end{corolario}
+\begin{proof}
+$\Z$: $0,1,-1,2,-2,\dots$. Si $A_k=\{a_{k1},a_{k2},\dots\}$ para cada $k$, la función $\N\times\N\to\bigcup_kA_k$, $(k,j)\mapsto a_{kj}$, es
+sobreyectiva; componiendo con $\pi^{-1}$ se obtiene una sobreyección de $\N$ sobre la unión, que es infinita, y una
+sobreyección $\N\to A$ permite elegir una inyección $A\to\N$ (para cada $a$, el menor índice que va a $a$). Con la
+proposición~\ref{prop:subnumerable} la unión es numerable. $\Q=\bigcup_{q\in\N}\{p/q: p\in\Z\}$ es una unión numerable de numerables.
+(Para elegir simultáneamente las enumeraciones de los $A_k$ se usa el axioma de elección numerable; en los casos
+concretos de esta guía las enumeraciones son explícitas.)
+\end{proof}
+
+\section{Ejemplos históricos resueltos: los resultados de Cantor de 1874}
+
+\begin{ejemplopdf}[Los algebraicos son numerables]\label{ej:algebraicos}
+Un número real es \emph{algebraico} si es raíz de un polinomio no nulo con coeficientes enteros. El conjunto $\mathbb A$ de los
+algebraicos reales es numerable.
+\end{ejemplopdf}
+\begin{proof}
+A cada polinomio $p(x)=a_nx^n+\dots+a_1x+a_0$ con $a_n\neq0$ y $a_i\in\Z$ se le asigna su \emph{altura}
+$h(p)=n+|a_0|+|a_1|+\dots+|a_n|\in\N$ (una variante de la que usó Cantor).
+\begin{deduccion}
+\paso{Para cada $h\in\N$ hay finitos polinomios de altura $h$.}{Si $h(p)=h$: $n\le h$ y cada $|a_i|\le h$; hay a lo sumo $(2h+1)^{h+1}$ elecciones.}
+\paso{Cada polinomio no nulo de grado $n$ tiene a lo sumo $n$ raíces reales.}{Teorema del factor (álgebra).}
+\paso{$R_h=\{$raíces reales de polinomios de altura $h\}$ es finito.}{(1) y (2): unión finita de conjuntos finitos.}
+\paso{$\mathbb A=\bigcup_{h\in\N}R_h$.}{Todo algebraico es raíz de algún $p$, y $p$ tiene alguna altura.}
+\paso{$\mathbb A$ es a lo sumo numerable; como $\Z\subseteq\mathbb A$, es numerable.}{(3), (4) y corolario~\ref{cor:uniones}; $m$ es raíz de $x-m$.}
+\end{deduccion}
+Se pueden enumerar explícitamente: primero las raíces de altura $1$, luego las de altura $2$ no listadas, etc.
+\end{proof}
+
+\begin{ejemplopdf}[Los reales no son numerables]\label{ej:Rnonumerable}
+No existe una sucesión $(x_n)_{n\in\N}$ que contenga a todos los números de $[0,1]$.
+\end{ejemplopdf}
+
+\begin{proof}[Demostración 1: intervalos encajados (1874)]
+Sea $(x_n)$ una sucesión cualquiera en $[0,1]$. Se construyen intervalos cerrados encajados que esquivan, uno a uno, sus términos.
+\begin{deduccion}
+\paso{Se divide $I_0=[0,1]$ en tres tercios cerrados. El izquierdo o el derecho no contiene a $x_1$; sea $I_1$ ese tercio.}{El tercio izquierdo $[0,\frac13]$ y el derecho $[\frac23,1]$ son disjuntos: $x_1$ no puede estar en ambos.}
+\paso{Dado $I_{n-1}$ de longitud $3^{-(n-1)}$, se elige un tercio cerrado $I_n\subseteq I_{n-1}$ con $x_n\notin I_n$.}{Mismo argumento que en (1).}
+\paso{$I_0\supseteq I_1\supseteq I_2\supseteq\cdots$, con longitudes $3^{-n}\to0$.}{Construcción.}
+\paso{Existe $x\in\bigcap_nI_n$.}{Propiedad de los intervalos encajados de $\R$ (consecuencia de la completitud, capítulo~\ref{cap:2}).}
+\paso{Para cada $n$: $x\in I_n$ y $x_n\notin I_n$, luego $x\neq x_n$.}{(2), (4).}
+\paso{$x\in[0,1]$ no es ningún término de la sucesión.}{(5) para todo $n$.}
+\end{deduccion}
+\end{proof}
+
+\begin{proof}[Demostración 2: argumento diagonal (Cantor, 1891)]
+Supongamos que $(0,1)=\{x_1,x_2,\dots\}$ y escribamos cada $x_n$ en decimal sin colas de nueves:
+$x_n=0{,}d_{n1}d_{n2}d_{n3}\dots$. Se define $y=0{,}e_1e_2e_3\dots$ con $e_n=5$ si $d_{nn}\neq5$ y $e_n=4$ si $d_{nn}=5$.
+Entonces $y\in(0,1)$, su desarrollo no tiene ceros ni nueves (así que es su único desarrollo decimal) y difiere del de
+$x_n$ en la cifra $n$-ésima. Luego $y\neq x_n$ para todo $n$: contradicción.
+\end{proof}
+
+\begin{corolario}[Existencia de trascendentes]
+Existen números reales trascendentes (no algebraicos); de hecho, $\R\setminus\mathbb A$ es no numerable.
+\end{corolario}
+\begin{proof}
+Si $\R\setminus\mathbb A$ fuera a lo sumo numerable, $\R=\mathbb A\cup(\R\setminus\mathbb A)$ sería unión de dos conjuntos a lo sumo
+numerables, luego a lo sumo numerable, en contra del ejemplo~\ref{ej:Rnonumerable}.
+\end{proof}
+
+\begin{observacion}[Matiz histórico]
+La prueba de 1874 usaba intervalos encajados; el argumento diagonal es de 1891. Ambas sirven y la primera usa
+exactamente la completitud de $\R$, que en el capítulo~\ref{cap:9} reaparecerá como el teorema de intersección de Cantor
+para compactos.
+\end{observacion}
+
+\section{El teorema de Cantor y el de Cantor–Schröder–Bernstein}
+
+\begin{teorema}[Cantor]\label{teo:cantor-partes}
+Para todo conjunto $X$ no existe una sobreyección $X\to\Pa(X)$. En particular $\card{X}<\card{\Pa(X)}$.
+\end{teorema}
+\begin{proof}
+Sea $g\colon X\to\Pa(X)$ cualquiera y $D=\{x\in X: x\notin g(x)\}$. Si fuera $D=g(a)$ para algún $a$, entonces
+$a\in D\iff a\notin g(a)\iff a\notin D$, contradicción. Luego $D$ no está en la imagen de $g$. La inyección $x\mapsto\{x\}$
+da $\card{X}\le\card{\Pa(X)}$.
+\end{proof}
+
+\begin{teorema}[Cantor–Schröder–Bernstein]\label{teo:csb}
+Si existen inyecciones $f\colon A\to B$ y $g\colon B\to A$, entonces existe una biyección $h\colon A\to B$.
+\end{teorema}
+\begin{proof}
+Idea: los puntos de $A$ que «provienen de una cadena que empieza en $A\setminus g(B)$» se envían por $f$; el resto, por $g^{-1}$.
+\begin{deduccion}
+\paso{Sea $C_0=A\setminus g(B)$, $C_{n+1}=g(f(C_n))$ y $C=\bigcup_{n\ge0}C_n$.}{Definición.}
+\paso{Se define $h(x)=f(x)$ si $x\in C$ y $h(x)=g^{-1}(x)$ si $x\notin C$.}{Si $x\notin C$, entonces $x\notin C_0$, es decir, $x\in g(B)$, y $g^{-1}(x)$ existe y es único por ser $g$ inyectiva.}
+\paso{$h$ es inyectiva en $C$ y en $A\setminus C$.}{$f$ y $g^{-1}$ son inyectivas.}
+\paso{Si $x\in C$, $x'\notin C$ y $f(x)=g^{-1}(x')$, entonces $x'=g(f(x))$.}{Aplicar $g$.}
+\paso{Si $x\in C_n$, entonces $x'=g(f(x))\in C_{n+1}\subseteq C$: contradicción. Luego $h$ es inyectiva.}{(1), (4).}
+\paso{Sea $y\in B$. Si $g(y)\notin C$, entonces $h(g(y))=g^{-1}(g(y))=y$.}{(2).}
+\paso{Si $g(y)\in C$, como $g(y)\notin C_0$, existe $n$ con $g(y)\in C_{n+1}=g(f(C_n))$: $g(y)=g(f(x))$ con $x\in C_n$.}{(1).}
+\paso{Por inyectividad de $g$, $y=f(x)=h(x)$. Luego $h$ es sobreyectiva.}{(7), (2).}
+\end{deduccion}
+\end{proof}
+
+\section{Ejemplo histórico resuelto: el segmento y el cuadrado tienen tantos puntos}
+
+\begin{ejemplopdf}[Cantor, 1877–1878]\label{ej:segmento-cuadrado}
+$\card{[0,1]}=\card{[0,1]^2}$. Más en general, $\card{\R}=\card{\R^n}$ para todo $n\in\N$.
+\end{ejemplopdf}
+
+\begin{proof}
+Se usa el teorema~\ref{teo:csb}: basta encontrar inyecciones en ambos sentidos. Trabajamos primero con $[0,1)$.
+\begin{deduccion}
+\paso{Todo $x\in[0,1)$ tiene un único desarrollo decimal $x=0{,}x_1x_2x_3\dots$ que \emph{no termina} en una cola de nueves.}{Unicidad de la escritura decimal con esa convención.}
+\paso{$F\colon[0,1)^2\to[0,1)$, $F(0{,}x_1x_2\dots,\ 0{,}y_1y_2\dots)=0{,}x_1y_1x_2y_2x_3y_3\dots$}{Se entrelazan las cifras.}
+\paso{El desarrollo entrelazado no termina en nueves (si lo hiciera, alguno de los dos desarrollos también terminaría en nueves).}{(1).}
+\paso{$F$ es inyectiva: si $F(x,y)=F(x',y')$, los desarrollos entrelazados coinciden cifra a cifra, y por tanto $x_k=x_k'$, $y_k=y_k'$ para todo $k$.}{(1), (3): unicidad del desarrollo.}
+\paso{$G\colon[0,1)\to[0,1)^2$, $G(x)=(x,0)$, es inyectiva.}{Evidente.}
+\paso{Existe una biyección $[0,1)\to[0,1)^2$.}{Teorema~\ref{teo:csb} con (4) y (5).}
+\end{deduccion}
+Para pasar a intervalos cerrados: $[0,1]$ y $[0,1)$ son equipotentes (por ejemplo con $1\mapsto\frac12$, $\frac1n\mapsto\frac1{n+1}$
+para $n\ge2$ y la identidad en el resto: un «hotel de Hilbert»), y lo mismo para los cuadrados. Por último, $\R$ es
+equipotente a $(0,1)$ (por ejemplo, con $x\mapsto\frac{1}{\pi}\arctan x+\frac12$), y por inducción $\card{\R^n}=\card{\R}$.
+\end{proof}
+
+\begin{cuidado}[Por qué hace falta Cantor–Schröder–Bernstein]
+$F$ \emph{no es sobreyectiva}: el número $0{,}1909090\dots$ exigiría $y=0{,}999\dots$, desarrollo que hemos excluido. Según la
+correspondencia de 1877 tal como la relatan Dauben (1979) y Gouvêa (2011), Cantor propuso primero el entrelazado de
+cifras, Dedekind le señaló este problema y Cantor lo resolvió con otra técnica (fracciones continuas). Gouvêa sostiene
+además que el «lo veo, pero no lo creo» expresaba duda sobre la corrección de la prueba más que asombro ante el
+resultado; es una interpretación historiográfica, no un hecho indiscutido (véase \pdfA, sección 6).
+\end{cuidado}
+
+\begin{observacion}[La pregunta de Dedekind]
+La biyección de Cantor no puede ser continua: en el capítulo~\ref{cap:8} se demuestra que no existe ninguna biyección
+continua $[0,1]\to[0,1]^2$. La dimensión, por tanto, no es una propiedad del \emph{número} de puntos sino de cómo están
+\emph{organizados}: de la topología. Brouwer probó en 1911 la invariancia de la dimensión en general ($\R^m\cong\R^n$ solo si
+$m=n$), resultado que excede este curso.
+\end{observacion}
+
+\begin{proposicion}\label{prop:c-partes}
+$\card{\R}=\card{\Pa(\N)}=2^{\aleph_0}$.
+\end{proposicion}
+\begin{proof}
+Inyección $\Pa(\N)\to[0,1]$: a $S\subseteq\N$ se le asigna $\sum_{n\in S}2\cdot3^{-n}$ (desarrollo ternario con cifras $0$ y $2$; dos
+conjuntos distintos dan números distintos porque esos desarrollos son únicos). Inyección $(0,1)\to\Pa(\N)$: a $x$ se le asigna el
+conjunto de posiciones donde su desarrollo binario sin colas de unos tiene un $1$. Con el teorema~\ref{teo:csb} y $\card{(0,1)}=\card{\R}$
+se concluye.
+\end{proof}
+
+\begin{observacion}
+La primera inyección es, en germen, el conjunto de Cantor (capítulo~\ref{cap:5}). La \emph{hipótesis del continuo} ---no hay
+cardinales estrictamente entre $\aleph_0$ y $\mathfrak c$--- fue planteada por Cantor y es independiente de los axiomas
+usuales de la teoría de conjuntos (Gödel, 1940; Cohen, 1963).
+\end{observacion}
+
+\section{Prácticas propuestas}
+
+\begin{ejercicio}\nivel{1}
+Sea $f\colon X\to Y$. Demuestre que $f(A\cap B)=f(A)\cap f(B)$ para todos $A,B\subseteq X$ si y solo si $f$ es inyectiva.
+\pista{($\Leftarrow$) Si $y\in f(A)\cap f(B)$, $y=f(a)=f(b)$ y la inyectividad da $a=b\in A\cap B$. ($\Rightarrow$) Si $f(a)=f(b)$ con $a\neq b$, tome $A=\{a\}$, $B=\{b\}$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{1}
+Dé biyecciones explícitas: (a) $(0,1)\to(a,b)$; (b) $(-1,1)\to\R$ (algebraica, sin trigonometría); (c) $[0,1]\to(0,1)$.
+\pista{(a) Afín. (b) $x\mapsto\frac{x}{1-|x|}$; compruebe que su inversa es $y\mapsto\frac{y}{1+|y|}$. (c) Hotel de Hilbert: $0\mapsto\frac12$, $1\mapsto\frac13$, $\frac1n\mapsto\frac1{n+2}$ para $n\ge2$, identidad en el resto.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Decida si son numerables y demuéstrelo: (a) los subconjuntos finitos de $\N$; (b) todos los subconjuntos de $\N$; (c) las sucesiones de ceros y unos; (d) los intervalos abiertos de extremos racionales; (e) los polinomios con coeficientes racionales.
+\pista{(a), (d), (e) son numerables (uniones numerables de conjuntos finitos o numerables). (b) y (c) no: teorema de Cantor y proposición~\ref{prop:c-partes}; una sucesión de ceros y unos es la función indicadora de un subconjunto de $\N$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que toda familia de intervalos abiertos no vacíos y disjuntos dos a dos en $\R$ es a lo sumo numerable.
+\pista{Elija un racional en cada intervalo: la elección es inyectiva porque los intervalos son disjuntos. Este hecho se usa en los capítulos~\ref{cap:5} y~\ref{cap:10}.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Escriba en formato deductivo una prueba de que $\pi\colon\N\times\N\to\N$ de la proposición~\ref{prop:NxN} es inyectiva, usando que $\frac{k(k-1)}2<\pi(m,n)\le\frac{k(k+1)}2$ con $k=m+n-1$.
+\pista{Si $\pi(m,n)=\pi(m',n')$, las desigualdades obligan a $k=k'$ (los intervalos $(\frac{k(k-1)}2,\frac{k(k+1)}2]$ son disjuntos); luego $m=m'$ y, como $m+n=m'+n'$, también $n=n'$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Sea $T$ el conjunto de los $x\in[0,1]$ que tienen un desarrollo ternario con solo cifras $0$ y $2$. Pruebe que $T$ no es numerable con un argumento diagonal directo.
+\pista{Dada una lista $t_1,t_2,\dots$ en $T$, cambie la $n$-ésima cifra de $t_n$ ($0\leftrightarrow2$). El número obtenido está en $T$ y, por unicidad de los desarrollos con cifras $0$ y $2$, no está en la lista. $T$ es el conjunto de Cantor (capítulo~\ref{cap:5}).}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{3}
+Demuestre que el conjunto de funciones continuas $f\colon\R\to\R$ tiene cardinal $\mathfrak c$, mientras que el de todas las funciones $\R\to\R$ tiene cardinal estrictamente mayor.
+\pista{Una función continua queda determinada por su restricción a $\Q$ (densidad, capítulo~\ref{cap:4}); hay a lo sumo $\card{\R^{\Q}}=\mathfrak c^{\aleph_0}=2^{\aleph_0\cdot\aleph_0}=\mathfrak c$ restricciones. Para todas las funciones, las indicadoras de subconjuntos de $\R$ ya dan $\card{\Pa(\R)}>\mathfrak c$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{3}
+Construya una biyección explícita entre $[0,1)$ y $[0,1)^2$ (no solo su existencia).
+\pista{Agrupe las cifras de $x$ en «bloques»: cada bloque es una cifra distinta de $9$ precedida de todos los nueves inmediatamente anteriores ($9\,9\,4$ es un bloque). Entrelace bloques en lugar de cifras: así no se generan colas de nueves y la aplicación resulta sobreyectiva.}
+\end{ejercicio}
+
+\begin{resumen}
+La preimagen respeta uniones, intersecciones y complementos; la imagen directa no. Las relaciones de
+equivalencia son particiones. $\N$, $\Z$, $\Q$ y los algebraicos son numerables; $\R$ no. Cantor–Schröder–Bernstein reduce
+las biyecciones a dos inyecciones y permite probar que el segmento y el cuadrado son equipotentes. Esa
+equipotencia demuestra que la dimensión no es una cuestión de cantidad de puntos, sino de topología.
+\end{resumen}
+
+\begin{video}{1}
+\texttt{Video/Cap01\_Conjuntos\_y\_cardinalidad.mp4}: preimágenes, numerabilidad de $\Q$ y de los algebraicos, los dos argumentos
+de no numerabilidad de $\R$, Cantor–Schröder–Bernstein paso a paso y la biyección segmento–cuadrado.
+\end{video}

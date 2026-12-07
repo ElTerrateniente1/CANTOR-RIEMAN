@@ -1,0 +1,553 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{estilo-videos}
+% ARCHIVO: Solucionario_Taller_Axiomas_de_separacion_y_reciprocos
+% TITULO: Solucionario. Taller de axiomas de separación y recíprocos de la escala T0–T5
+\renewcommand{\prefijovideo}{Solucionario}
+\fijarcapitulo{del taller}{Axiomas de separación y recíprocos}
+\newcommand{\V}{\textcolor{verde}{\textbf{V}}}
+\newcommand{\Fa}{\textcolor{rojo}{\textbf{F}}}
+
+\begin{document}
+
+%@portada
+%@ Solucionario del taller de axiomas de separación. En la primera parte resolvemos los siete ejercicios del taller, uno por uno, con demostración paso a paso o con contraejemplo. En la segunda parte subimos por la escala de separación, de T cero a T cinco, y mostramos que ninguna implicación se invierte: T cero no implica T uno, T uno no implica T dos, T dos no implica T tres, T tres no implica T cuatro, y T cuatro no implica T cinco. Un contraejemplo para cada recíproco.
+\portada{del taller}{Axiomas de separación}{Los siete ejercicios resueltos paso a paso, y un contraejemplo para cada recíproco de la escala $T_0\Leftarrow T_1\Leftarrow T_2\Leftarrow T_3\Leftarrow T_4\Leftarrow T_5$.}
+
+\begin{frame}{Plan del video}
+%@ El plan. Primera parte: el enunciado, el convenio sobre regular y normal, dos lemas que usaremos todo el tiempo, y los siete ejercicios. Terminamos la primera parte con la tabla de respuestas según tres convenios distintos.
+\begin{enumerate}
+  \item[I.] \clave{El taller}: enunciado, convenio, dos lemas, ejercicios 1--7, tabla de respuestas.
+\pause
+%@ Segunda parte: definimos T cinco, probamos que cada axioma implica al anterior, y damos un contraejemplo para cada recíproco: el espacio de Sierpiński, la topología cofinita, la K topología, el plano de Sorgenfrey y la plancha de Tychonoff. Los dos últimos son los más profundos: uno usa un argumento de cardinalidad al estilo de Cantor, y el otro usa ordinales.
+  \item[II.] \clave{La escala} $T_5\Rightarrow T_4\Rightarrow T_3\Rightarrow T_2\Rightarrow T_1\Rightarrow T_0$ y sus recíprocos:
+  \begin{itemize}
+    \item Sierpiński, cofinita infinita, $\RK$, plano de Sorgenfrey, plancha de Tychonoff.
+  \end{itemize}
+\end{enumerate}
+\begin{nota}
+Todo está en el PDF \texttt{guia/Solucionario\_Taller\_Axiomas\_de\_separacion.pdf}, con las demostraciones en formato afirmación\,|\,justificación.
+\end{nota}
+\end{frame}
+
+%=====================================================================
+\begin{frame}{El enunciado}
+%@ El enunciado. Sea tau una topología sobre un conjunto X no vacío. Si la implicación se verifica, presente una demostración; si no, un contraejemplo. Uno: T cero implica T uno. Dos: si tau es tau sub X, el espacio es T uno. Tres: normal implica regular. Cuatro: si A y B son disjuntos, la familia X, vacío, A, B es una topología.
+\begin{taller}[ (axiomas de separación)]
+Sea $\tau$ topología sobre $X\neq\vacio$. Si la implicación se verifica, demuéstrela; si no, dé un contraejemplo.
+\begin{enumerate}
+  \item Si $(X,\tau)$ es $T_0$, entonces es $T_1$.
+  \item Si $\tau=\tau_X$, entonces $(X,\tau)$ es $T_1$.
+  \item Si $(X,\tau)$ es normal, entonces es regular.
+  \item ($A,B\subseteq X$.) Si $A\cap B=\vacio$, entonces $\{X,\vacio,A,B\}$ es topología.
+\pause
+%@ Cinco: T cuatro implica T tres. Seis: T dos implica T tres. Siete: regular implica T uno.
+  \item Si $(X,\tau)$ es $T_4$, entonces es $T_3$.
+  \item Si $(X,\tau)$ es $T_2$, entonces es $T_3$.
+  \item Si $(X,\tau)$ es regular, entonces es $T_1$.
+\end{enumerate}
+\end{taller}
+\end{frame}
+
+\begin{frame}{Definiciones y convenio}
+%@ Las definiciones. T cero: para dos puntos distintos hay un abierto que contiene a uno y no al otro. T uno: hay un abierto que contiene a x y no a y, y otro que contiene a y y no a x. T dos, o Hausdorff: hay abiertos disjuntos alrededor de cada punto. Regular: un punto y un cerrado que no lo contiene se separan con abiertos disjuntos. Normal: dos cerrados disjuntos se separan con abiertos disjuntos.
+\begin{defi}
+\small
+$T_0$: $x\neq y\Rightarrow$ hay un abierto que contiene a uno y no al otro. \ $T_1$: hay $U\ni x$ con $y\notin U$, y viceversa. \ $T_2$: hay $U\ni x$, $V\ni y$ abiertos disjuntos.\\[0.2em]
+\clave{Regular}: $x\notin F$ cerrado $\Rightarrow$ hay $U\ni x$, $V\supseteq F$ abiertos disjuntos. \ \clave{Normal}: $F,G$ cerrados disjuntos $\Rightarrow$ hay $U\supseteq F$, $V\supseteq G$ abiertos disjuntos.
+\end{defi}
+\pause
+%@ El convenio: regular y normal no incluyen T uno. T tres es regular más T uno, y T cuatro es normal más T uno. Es el convenio de Willard y de Lipschutz, y el único con el que tiene sentido que el taller pregunte por separado normal implica regular, T cuatro implica T tres, y regular implica T uno. Al final de la primera parte veremos qué cambia con otros convenios.
+\begin{cuidado}[ (convenio)]
+Regular y normal \textbf{no} incluyen $T_1$. \quad $T_3=$ regular $+\,T_1$; \quad $T_4=$ normal $+\,T_1$. Con otros libros cambian las respuestas 3, 5 y 7.
+\end{cuidado}
+\end{frame}
+
+\begin{frame}{Dos lemas que usaremos todo el tiempo}
+%@ Primer lema: un espacio es T uno si y solo si todo singulete es cerrado. Ida: para cada y distinto de x hay un abierto U sub y que contiene a y y no a x; la unión de todos ellos es el complemento de x, que entonces es abierto. Vuelta: si los singuletes son cerrados, el complemento de y es un abierto que contiene a x y no a y.
+\begin{lema}[ 1]
+$X$ es $T_1$ $\iff$ todo singulete $\{x\}$ es cerrado.
+\end{lema}
+\begin{deduccion}[0.6]
+\paso{($\Rightarrow$) $X\setminus\{x\}=\bigcup_{y\neq x}U_y$, con $y\in U_y\not\ni x$: abierto.}{$T_1$; unión de abiertos.}
+\paso{($\Leftarrow$) $X\setminus\{y\}$ es abierto, contiene a $x$ y no a $y$.}{$\{y\}$ cerrado.}
+\end{deduccion}
+\pause
+%@ Segundo lema: un espacio finito T uno es discreto. Todo subconjunto es una unión finita de puntos, y los puntos son cerrados, así que todo subconjunto es cerrado; aplicándolo al complemento, todo subconjunto es abierto. Consecuencia importante: en un espacio finito, T uno ya da todos los demás axiomas, porque en la discreta cualquier par de conjuntos disjuntos se separa a sí mismo.
+\begin{lema}[ 2]
+$X$ finito y $T_1$ $\Rightarrow$ $\tau=\Pa(X)$ (discreta), que cumple \emph{todos} los axiomas de separación.
+\end{lema}
+\begin{deduccion}[0.6]
+\paso{$A=\bigcup_{a\in A}\{a\}$ es unión finita de cerrados: $A$ cerrado; luego $X\setminus A$ también: $A$ abierto.}{Lema 1; $X$ finito.}
+\end{deduccion}
+\end{frame}
+
+%=====================================================================
+\begin{frame}{Ejercicio 1: $T_0\Rightarrow T_1$ es falso}
+%@ Ejercicio uno: falso. Contraejemplo: el espacio de Sierpiński. Dos puntos, a y b, con los abiertos vacío, a, y X. Es topología: la unión de a con X es X, y su intersección es a.
+\begin{columns}[c]
+\begin{column}{0.3\textwidth}
+\centering
+\begin{tikzpicture}[font=\small,scale=1.25]
+  \draw[regla,thick,rounded corners=12pt] (-0.6,-0.65) rectangle (2.6,0.65); \node[gris] at (2.4,0.9) {$X$};
+  \draw[azul,thick] (0,0) circle (0.4); \node[azul] at (-0.55,0.85) {$\{a\}$};
+  \fill (0,0) circle (1.6pt); \node[below=1pt] at (0,0) {$a$}; \fill (2,0) circle (1.6pt); \node[below=1pt] at (2,0) {$b$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.68\textwidth}
+\begin{deduccion}[0.56]
+\paso{$\tau=\{\vacio,\{a\},X\}$ es topología.}{$\{a\}\cup X=X$, $\{a\}\cap X=\{a\}$.}
+\pause
+%@ Es T cero: el abierto a contiene a a y no a b.
+\paso{$T_0$: $a\in\{a\}$, $b\notin\{a\}$.}{Definición de $T_0$.}
+\pause
+%@ No es T uno: haría falta un abierto que contenga a b y no a a, y el único abierto que contiene a b es X. Dicho con el lema uno: el singulete a no es cerrado, porque su complemento, b, no es abierto. En cambio, b sí es cerrado, porque su complemento a es abierto.
+\paso{No $T_1$: el único abierto $\ni b$ es $X\ni a$.}{Lista de abiertos.}
+\paso{Equivalente: $\{a\}$ no es cerrado, pues $\{b\}\notin\tau$.}{Lema 1.}
+\end{deduccion}
+\end{column}
+\end{columns}
+\pause
+%@ Respuesta: falso. T cero separa en una dirección; T uno, en las dos. El recíproco sí es cierto: T uno implica T cero. En tres puntos hay diecinueve topologías T cero, y dieciocho no son T uno.
+\begin{resp}[ (1): \textbf{falso}]
+Sierpiński es $T_0$ y no $T_1$. $T_0$ separa en \emph{una} dirección; $T_1$, en las \emph{dos}. (En $3$ puntos: $19$ topologías $T_0$, de ellas $18$ no son $T_1$.)
+\end{resp}
+\end{frame}
+
+\begin{frame}{Ejercicio 2: $\tau=\tau_X\Rightarrow T_1$}
+%@ Ejercicio dos. El taller no define tau sub X. La lectura más razonable es la topología discreta, la de todos los subconjuntos. Con ella es verdadero. Sean x distinto de y. El singulete x es abierto, contiene a x y no a y; y el singulete y, al revés. Es T uno. De hecho es T cuatro: dos cerrados disjuntos son abiertos y se separan a sí mismos.
+\begin{cuidado}[ (qué es $\tau_X$)]
+No está definida: se lee como la \textbf{discreta} $\Pa(X)$. Hay que declarar la lectura al responder.
+\end{cuidado}
+\begin{deduccion}[0.58]
+\paso{$x\neq y$: $\{x\},\{y\}\in\Pa(X)=\tau$.}{Todo subconjunto es abierto.}
+\paso{$x\in\{x\}\not\ni y$ y $y\in\{y\}\not\ni x$: \resaltar{$T_1$} (de hecho, $T_4$).}{Definición.}
+\end{deduccion}
+\pause
+%@ Otras lecturas. Si tau sub X fuera la cofinita, también sería verdadero: el complemento de y es abierto, porque su complemento es finito, y contiene a x pero no a y. Si fuera la indiscreta, sería falso con dos o más puntos: el único abierto que contiene a x es X. Y con la topología del punto particular p, también falso: todo abierto no vacío contiene a p.
+\begin{center}\small
+\begin{tabular}{@{}llp{7.2cm}@{}}
+\toprule
+Lectura de $\tau_X$ & Respuesta & Por qué\\\midrule
+discreta $\Pa(X)$ & \V & los singuletes son abiertos\\
+cofinita & \V & $X\setminus\{y\}$ es abierto, contiene a $x$ y no a $y$\\
+indiscreta $\{\vacio,X\}$ & \Fa{} ($\card X\ge2$) & el único abierto que contiene a $x$ es $X\ni y$\\
+punto particular $p$ & \Fa{} ($\card X\ge2$) & todo abierto no vacío contiene a $p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{Ejercicio 3: normal $\Rightarrow$ regular es falso}
+%@ Ejercicio tres: falso. De nuevo Sierpiński. Sus cerrados son X, b, que es el complemento de a, y vacío.
+\begin{deduccion}[0.6]
+\paso{Cerrados: $X$, $\{b\}$, $\vacio$.}{Complementos de $\vacio,\{a\},X$.}
+\pause
+%@ Es normal: en todo par de cerrados disjuntos, uno de ellos es vacío, porque b y X se cortan. Y un par formado por un cerrado F y el vacío se separa con X y vacío, que son abiertos disjuntos.
+\paso{En todo par de cerrados disjuntos uno es $\vacio$; $(F,\vacio)$ se separa con $X$ y $\vacio$: \resaltar{normal}.}{$\{b\}\cap X\neq\vacio$.}
+\pause
+%@ No es regular: el punto a no está en el cerrado b. Todo abierto que contenga a b es X, que contiene a a. No hay abiertos disjuntos que separen a de b.
+\paso{$a\notin\{b\}$; el único abierto $V\supseteq\{b\}$ es $X$, y todo $U\ni a$ corta a $X$: \resaltar{no regular}.}{Lista de abiertos.}
+\end{deduccion}
+\pause
+%@ Por qué falla: la normalidad separa cerrados, y para separar el punto a habría que usarlo como cerrado, lo que exige T uno. Con T uno sí funciona: es el ejercicio cinco. Por computadora: de las veintinueve topologías de tres puntos, veintiuna son normales sin ser regulares.
+\begin{resp}[ (3): \textbf{falso}]
+Sierpiński es normal y no regular: $\{a\}$ no es cerrado. Con $T_1$ sí vale (ejercicio 5). En $\{a,b,c\}$: $21$ de las $29$ topologías son normales y no regulares.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Ejercicio 4: $A\cap B=\vacio\Rightarrow\{X,\vacio,A,B\}$ es topología}
+%@ Ejercicio cuatro: falso. Contraejemplo: X igual a uno, dos, tres; A igual a uno; B igual a dos. Son disjuntos, pero su unión, uno dos, no está en la familia: falla el axioma de las uniones. Hacen falta tres puntos: con dos, esa familia es la discreta.
+\begin{columns}[c]
+\begin{column}{0.32\textwidth}
+\centering
+\begin{tikzpicture}[font=\small]
+  \draw[regla,thick,rounded corners=10pt] (-0.5,-0.6) rectangle (3.0,0.6); \node[gris] at (2.8,0.85) {$X$};
+  \draw[azul,thick] (0,0) circle (0.35); \draw[naranjarelleno,thick] (1.25,0) circle (0.35);
+  \fill (0,0) circle (1.6pt) node[below=1pt] {$1$}; \fill (1.25,0) circle (1.6pt) node[below=1pt] {$2$}; \fill (2.5,0) circle (1.6pt) node[below=1pt] {$3$};
+  \node[azul] at (0,0.6) {$A$}; \node[naranja] at (1.25,0.6) {$B$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.66\textwidth}
+\begin{deduccion}[0.6]
+\paso{$A=\{1\}$, $B=\{2\}$: $A\cap B=\vacio$.}{Elección.}
+\paso{$A\cup B=\{1,2\}\notin\{X,\vacio,\{1\},\{2\}\}$: \resaltar{no es topología}.}{Axioma de uniones.}
+\end{deduccion}
+\end{column}
+\end{columns}
+\pause
+%@ El criterio exacto. Si A y B son disjuntos, la familia es topología si y solo si la unión de A y B es X, o A es vacío, o B es vacío. Ida: la unión A unión B tiene que estar en la familia; si es X, listo; si es A, entonces B está contenido en A y es disjunto de A, luego vacío; si es B, A es vacío. Vuelta: las uniones e intersecciones con vacío y con X son triviales, A intersección B es vacío, y A unión B es X, A o B.
+\begin{teo}[ (criterio)]
+Si $A\cap B=\vacio$: \ $\{X,\vacio,A,B\}$ es topología $\iff$ $A\cup B=X$, o $A=\vacio$, o $B=\vacio$.
+\end{teo}
+\begin{deduccion}[0.6]
+\paso{($\Rightarrow$) $A\cup B\in\{X,\vacio,A,B\}$; si $A\cup B=A$, $B\subseteq A$ y $B=B\cap A=\vacio$ (igual con $B$).}{Axioma de uniones.}
+\paso{($\Leftarrow$) Con $\vacio$ y $X$ es trivial; $A\cap B=\vacio$; $A\cup B\in\{X,A,B\}$.}{Basta revisar pares.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{Ejercicio 5: $T_4\Rightarrow T_3$ es verdadero}
+%@ Ejercicio cinco: verdadero. Sea X un espacio T cuatro: normal y T uno. Ya es T uno; falta ver que es regular. Sean F un cerrado y x un punto fuera de F.
+\begin{deduccion}[0.56]
+\paso{$X$ normal y $T_1$; falta: $X$ regular.}{Definiciones de $T_4$ y $T_3$.}
+\paso{Sea $F$ cerrado, $x\notin F$.}{Introducción de $\forall$.}
+\pause
+%@ El paso clave: como X es T uno, el singulete x es cerrado, por el lema uno. Y es disjunto de F.
+\paso{\resaltar{$\{x\}$ es cerrado} y $\{x\}\cap F=\vacio$.}{Lema 1; $x\notin F$.}
+\pause
+%@ La normalidad, aplicada a los cerrados disjuntos x y F, da abiertos disjuntos U que contiene a x, y V que contiene a F. Eso es la regularidad. Con T uno, X es T tres.
+\paso{Hay $U\supseteq\{x\}$, $V\supseteq F$ abiertos disjuntos.}{Normalidad.}
+\paso{$X$ es regular y, con (1), $T_3$.}{Definición.}
+\end{deduccion}
+\pause
+%@ Respuesta: verdadero. Toda la prueba descansa en el paso tres: sin T uno el punto no es un cerrado, y la normalidad no se puede aplicar. Es exactamente lo que falla en el ejercicio tres.
+\begin{resp}[ (5): \textbf{verdadero}]
+La clave es el paso (3): sin $T_1$ el punto no es cerrado (ejercicio 3).
+\end{resp}
+\end{frame}
+
+\begin{frame}{Ejercicio 6: $T_2\Rightarrow T_3$ es falso; la $K$-topología}
+%@ Ejercicio seis: falso, pero el contraejemplo tiene que ser infinito: un finito T dos es T uno, luego discreto por el lema dos, y la discreta es T tres. Tampoco sirve un métrico, porque los métricos son T cuatro.
+\begin{deduccion}[0.6]
+\paso{Finito y $T_2$ $\Rightarrow$ discreto $\Rightarrow$ $T_3$. \ Métrico $\Rightarrow T_4\Rightarrow T_3$.}{Lema 2; capítulo 11.}
+\end{deduccion}
+\pause
+%@ El contraejemplo: la K topología de los reales. K es el conjunto de los números uno sobre n. La base está formada por los intervalos a b y por los intervalos a b menos K: a los abiertos usuales se añaden los intervalos agujereados en los puntos de K.
+\begin{defi}[ ($\RK$)]
+$K=\{\frac1n: n\in\N\}$. Base: los $(a,b)$ y los $(a,b)\setminus K$.
+\end{defi}
+\begin{center}
+\begin{tikzpicture}[font=\small,x=7.5cm,y=1cm]
+  \draw[gris,thick,->] (-0.3,0) -- (1.12,0);
+  \foreach \n in {1,...,16}{\fill[naranjarelleno] ({1/\n},0) circle[radius=1.7pt];}
+  \node[naranja,above=2pt] at (1,0) {$1$}; \node[naranja,above=2pt] at (0.5,0) {$\frac12$}; \node[naranja,above=2pt] at (0.3333,0) {$\frac13$}; \node[naranja,above=2pt] at (0.25,0) {$\frac14$};
+  \node[naranja,above=2pt] at (0.06,0) {$K$};
+  \fill (0,0) circle[radius=1.7pt]; \node[below=2pt] at (0,0) {$0$};
+  \draw[azul,line width=3pt] (-0.22,-0.55) -- (0.62,-0.55);
+  \foreach \n in {2,...,16}{\fill[papel] ({1/\n},-0.55) circle[radius=2.2pt];}
+  \node[azul,right=3pt] at (0.62,-0.55) {$(a,b)\setminus K$: básico que contiene a $0$};
+\end{tikzpicture}
+\end{center}
+\pause
+%@ R K es Hausdorff: todo intervalo es básico, así que su topología es más fina que la usual. Si x es menor que y, con r igual a la mitad de la distancia, los intervalos de radio r alrededor de x y de y son abiertos disjuntos.
+\begin{deduccion}[0.6]
+\paso{$x<y$, $r=\frac{y-x}2$: $(x-r,x+r)$ y $(y-r,y+r)$ son abiertos disjuntos: \resaltar{$\RK$ es $T_2$}.}{$x+r=y-r$.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{Ejercicio 6: $\RK$ no es regular}
+%@ R K no es regular. Primero, K es cerrado: si z no está en K, el básico z menos uno, z más uno, menos K, contiene a z y no corta a K. Cero no está en K. Supongamos abiertos disjuntos U que contiene a cero y V que contiene a K.
+\begin{deduccion}[0.6]
+\paso{$K$ es cerrado: $z\notin K\Rightarrow z\in(z-1,z+1)\setminus K\subseteq\R\setminus K$.}{Base.}
+\paso{$0\notin K$. Supongamos $U\ni0$, $V\supseteq K$ abiertos disjuntos.}{Hipótesis del absurdo.}
+\pause
+%@ U contiene un básico que contiene a cero; sea cual sea su tipo, contiene un conjunto a b menos K, con a menor que cero menor que b. Tomamos n con uno sobre n menor que b. Como uno sobre n está en V, hay un básico dentro de V que lo contiene, y tiene que ser un intervalo c d, porque los agujereados no contienen a uno sobre n.
+\paso{$a<0<b$ con $(a,b)\setminus K\subseteq U$.}{Base, ambos tipos.}
+\paso{$\frac1n<b$; $\frac1n\in(c,d)\subseteq V$.}{Arquimediana; $\frac1n\in K$.}
+\pause
+%@ La intersección de a b con c d es un intervalo abierto que contiene a uno sobre n; contiene un irracional z, que no está en K porque K está formado por racionales. Entonces z está en a b menos K, dentro de U, y en c d, dentro de V. U y V se cortan: contradicción. Cero y K no se pueden separar: R K no es regular, luego no es T tres.
+\paso{$(a,b)\cap(c,d)\ni\frac1n$ contiene un irracional $z\notin K$.}{Densidad.}
+\paso{$z\in U\cap V$: contradicción. \resaltar{$\RK$ no es regular}, ni $T_3$.}{(3), (4), (5).}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{Ejercicio 7: regular $\Rightarrow T_1$ es falso}
+%@ Ejercicio siete: falso. Contraejemplo: el espacio indiscreto de dos puntos, con abiertos vacío y X. Sus cerrados son vacío y X. Si un punto no está en un cerrado F, F es vacío, y X y vacío lo separan: es regular. Pero no es T uno: el único abierto que contiene a a es X, que contiene a b.
+\begin{deduccion}[0.6]
+\paso{$X=\{a,b\}$, $\tau=\{\vacio,X\}$; cerrados: $\vacio$, $X$.}{Complementos.}
+\paso{$x\notin F$ $\Rightarrow$ $F=\vacio$; $X$ y $\vacio$ separan: \resaltar{regular}.}{Definición.}
+\paso{El único abierto $\ni a$ es $X\ni b$: \resaltar{no $T_1$}.}{Lista de abiertos.}
+\end{deduccion}
+\pause
+%@ Otro contraejemplo, con tres puntos: la topología de partición vacío, a, b c, X. Todo abierto es cerrado, los dos bloques separan cualquier punto de cualquier cerrado que no lo contenga, y no es T uno porque todo abierto que contiene a b contiene a c.
+\begin{ejem}[ (partición)]
+$\{\vacio,\{a\},\{b,c\},X\}$ en $\{a,b,c\}$: regular (los bloques separan) y no $T_1$ ($b$ y $c$ no se distinguen).
+\end{ejem}
+\pause
+%@ Lo que sí es cierto: regular más T cero implica T dos. Dados x distinto de y, T cero da un abierto U que contiene a uno, digamos x, y no al otro. Entonces y está en el cerrado complemento de U, que no contiene a x, y la regularidad los separa. Por eso los dos contraejemplos fallan ya en T cero.
+\begin{nota}
+Regular $+\,T_0\Rightarrow T_2$: si $x\in U\not\ni y$, se separa $x$ del cerrado $X\setminus U\ni y$. Los contraejemplos fallan ya en $T_0$.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Tabla de respuestas según el convenio}
+%@ La tabla de respuestas. Con el convenio del taller: uno falso, dos verdadero con la discreta, tres falso, cuatro falso, cinco verdadero, seis falso y siete falso.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}clccc@{}}
+\toprule
+ & Implicación & Este taller & Munkres & Steen--Seebach\\\midrule
+1 & $T_0\Rightarrow T_1$ & \Fa & \Fa & \Fa\\
+2 & $\tau=\tau_X$ (discreta) $\Rightarrow T_1$ & \V & \V & \V\\
+3 & normal $\Rightarrow$ regular & \Fa & \V & \V\\
+4 & $A\cap B=\vacio\Rightarrow\{X,\vacio,A,B\}$ topología & \Fa & \Fa & \Fa\\
+5 & $T_4\Rightarrow T_3$ & \V & \V & \Fa\\
+6 & $T_2\Rightarrow T_3$ & \Fa & \Fa & \Fa\\
+7 & regular $\Rightarrow T_1$ & \Fa & \V & \V\\
+\bottomrule
+\end{tabular}
+\end{center}
+\pause
+%@ Con otros convenios. En Munkres, regular y normal ya incluyen que los puntos sean cerrados: tres y siete pasan a ser verdaderos. En el libro de Steen y Seebach los nombres se invierten: T tres y T cuatro son las separaciones sin T uno, y regular y normal las añaden; entonces tres y siete son verdaderos, y cinco es falso, por Sierpiński. Un aviso honesto: esta descripción de Steen y Seebach viene de fuentes secundarias; no pude consultar el libro.
+\begin{cuidado}[ (otros convenios)]
+\small Munkres: regular y normal incluyen $T_1$. Steen--Seebach: $T_3$, $T_4$ sin $T_1$; «regular» $=T_3+T_0$, «normal» $=T_4+T_1$ (según fuentes secundarias). \clave{Declare siempre el convenio.}
+\end{cuidado}
+\end{frame}
+
+%=====================================================================
+\begin{frame}{Segunda parte: la escala hasta $T_5$}
+%@ Segunda parte: la escala de separación. Añadimos un peldaño más, T cinco. Dos conjuntos A y B están separados si la clausura de cada uno no corta al otro. Un espacio es completamente normal si dos conjuntos separados cualesquiera tienen abiertos disjuntos que los contienen. T cinco es completamente normal más T uno.
+\begin{defi}[ ($T_5$)]
+$A,B$ \clave{separados}: $\cl A\cap B=\vacio=A\cap\cl B$. \ \clave{Completamente normal}: todo par de conjuntos separados tiene abiertos disjuntos $U\supseteq A$, $V\supseteq B$. \ $T_5=$ completamente normal $+\,T_1$.
+\end{defi}
+\pause
+%@ Dos observaciones. Primera: dos cerrados disjuntos siempre están separados, porque cada uno es su propia clausura; por eso completamente normal es más fuerte que normal. Segunda: un resultado clásico dice que completamente normal equivale a hereditariamente normal, es decir, a que todo subespacio sea normal. El taller no menciona T cinco; usamos el convenio más extendido.
+\begin{nota}
+Cerrados disjuntos $\Rightarrow$ separados (son su propia clausura). Resultado clásico: completamente normal $\iff$ todo subespacio es normal.
+\end{nota}
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \foreach \i/\x in {5/0,4/2.2,3/4.4,2/6.6,1/8.8,0/11}{\node[draw=azul,fill=azulclaro,rounded corners=2pt,minimum width=1cm,minimum height=0.65cm] (t\i) at (\x,0) {$T_{\i}$};}
+  \foreach \a/\b in {5/4,4/3,3/2,2/1,1/0}{\draw[-{Latex},thick,verde] (t\a) -- (t\b);}
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{Cada axioma implica al anterior}
+%@ Cada axioma implica al anterior. T cinco implica T cuatro: dos cerrados disjuntos están separados, y la normalidad completa los separa. T cuatro implica T tres: es el ejercicio cinco.
+\begin{deduccion}[0.6]
+\paso{$T_5\Rightarrow T_4$: $A,B$ cerrados disjuntos $\Rightarrow$ $\cl A\cap B=A\cap B=\vacio$: separados, luego se separan con abiertos.}{$\cl A=A$, $\cl B=B$.}
+\paso{$T_4\Rightarrow T_3$: ejercicio 5.}{$\{x\}$ cerrado $+$ normalidad.}
+\pause
+%@ T tres implica T dos: si x es distinto de y, el singulete y es cerrado y no contiene a x; la regularidad los separa. T dos implica T uno: si U contiene a x, V contiene a y y son disjuntos, entonces y no está en U y x no está en V. T uno implica T cero: basta uno de los dos abiertos.
+\paso{$T_3\Rightarrow T_2$: $x\notin\{y\}$, cerrado; la regularidad separa $x$ e $y$.}{Lema 1.}
+\paso{$T_2\Rightarrow T_1$: $U\ni x$, $V\ni y$ disjuntos $\Rightarrow$ $y\notin U$, $x\notin V$.}{Definición.}
+\paso{$T_1\Rightarrow T_0$: basta uno de los dos abiertos.}{Definición.}
+\end{deduccion}
+\pause
+%@ Ahora la pregunta del video: ¿se invierte alguna flecha? Ninguna. Y un dato orienta la búsqueda: a partir de T uno, ningún espacio finito sirve como contraejemplo, porque un finito T uno es discreto, y la discreta cumple todo. Los contraejemplos tienen que ser infinitos, y los dos últimos, incluso no numerables.
+\begin{nota}
+¿Se invierte alguna flecha? \clave{Ninguna.} Desde $T_1$ los finitos no sirven (lema 2: finito $T_1$ = discreto = $T_5$): los contraejemplos son infinitos.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Los cinco recíprocos falsos}
+%@ El mapa de esta segunda parte. T cero no implica T uno: Sierpiński. T uno no implica T dos: la topología cofinita en un conjunto infinito. T dos no implica T tres: la K topología.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Recíproco & Contraejemplo & Qué falla\\\midrule
+$T_0\not\Rightarrow T_1$ & Sierpiński $\{\vacio,\{a\},\{a,b\}\}$ & no hay abierto con $b$ y sin $a$\\
+$T_1\not\Rightarrow T_2$ & cofinita en un conjunto infinito & dos abiertos no vacíos siempre se cortan\\
+$T_2\not\Rightarrow T_3$ & $K$-topología $\RK$ & no separa $0$ del cerrado $K$\\
+\pause
+%@ T tres no implica T cuatro: el plano de Sorgenfrey. Y T cuatro no implica T cinco: la plancha de Tychonoff. Los tres primeros ya los conocemos; los vemos rápido y dedicamos más tiempo a los dos últimos.
+$T_3\not\Rightarrow T_4$ & plano de Sorgenfrey $\Rl\times\Rl$ & no separa dos cerrados de la antidiagonal\\
+$T_4\not\Rightarrow T_5$ & plancha de Tychonoff $[0,\omega_1]\times[0,\omega]$ & no separa dos lados separados\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{$T_0\not\Rightarrow T_1$ y $T_2\not\Rightarrow T_3$: ya los vimos}
+%@ T cero no implica T uno: es el ejercicio uno. En Sierpiński, el abierto a distingue a a de b, pero ningún abierto contiene a b sin contener a a. Es el único de los cinco contraejemplos que puede ser finito.
+\begin{ejem}[ ($T_0\not\Rightarrow T_1$)]
+Sierpiński $\{\vacio,\{a\},\{a,b\}\}$: $T_0$ por el abierto $\{a\}$; no $T_1$, pues todo abierto que contiene a $b$ contiene a $a$. Único contraejemplo finito posible de la escala.
+\end{ejem}
+\pause
+%@ T dos no implica T tres: es el ejercicio seis. La K topología es Hausdorff, por ser más fina que la usual, y no es regular, porque no separa el punto cero del cerrado K. Falta el caso intermedio, T uno no implica T dos, que vemos ahora.
+\begin{ejem}[ ($T_2\not\Rightarrow T_3$)]
+$\RK$: $T_2$ (más fina que la usual) y no regular (no separa $0$ de $K$). Ejercicio 6.
+\end{ejem}
+\end{frame}
+
+\begin{frame}{$T_1\not\Rightarrow T_2$: la topología cofinita}
+%@ T uno no implica T dos. Contraejemplo: los naturales, o cualquier conjunto infinito, con la topología cofinita: los abiertos son el vacío y los conjuntos de complemento finito.
+\begin{defi}[ (cofinita)]
+$X$ infinito (por ejemplo $\N$), \ $\tau_{cf}=\{\vacio\}\cup\{U\subseteq X: X\setminus U\text{ es finito}\}$.
+\end{defi}
+\pause
+%@ Es T uno: si x es distinto de y, el complemento de y es abierto, porque su complemento es el finito y; contiene a x y no a y.
+\begin{deduccion}[0.6]
+\paso{$X\setminus\{y\}$ es abierto, contiene a $x$ y no a $y$: \resaltar{$T_1$}.}{Su complemento $\{y\}$ es finito.}
+\pause
+%@ No es T dos. Sean U y V abiertos no vacíos. Sus complementos son finitos, así que el complemento de U intersección V, que es la unión de los dos complementos, también es finito. Como X es infinito, U intersección V no es vacío: de hecho es infinito. Dos abiertos no vacíos siempre se cortan, y ningún par de puntos se separa.
+\paso{$U,V\neq\vacio$ abiertos: $X\setminus U$, $X\setminus V$ finitos.}{Definición.}
+\paso{$X\setminus(U\cap V)=(X\setminus U)\cup(X\setminus V)$ es finito.}{De Morgan.}
+\paso{$X$ infinito $\Rightarrow U\cap V\neq\vacio$: \resaltar{no $T_2$}.}{(3).}
+\end{deduccion}
+\pause
+%@ Fíjese en que la infinitud es esencial: en un conjunto finito, la cofinita es la discreta, que es T dos. Otro contraejemplo clásico es la recta con dos orígenes.
+\begin{nota}
+Con $X$ finito la cofinita es la discreta ($T_2$): hace falta un conjunto \clave{infinito}.
+\end{nota}
+\end{frame}
+
+\begin{frame}{$T_3\not\Rightarrow T_4$: el plano de Sorgenfrey es $T_3$}
+%@ T tres no implica T cuatro. Contraejemplo: el plano de Sorgenfrey. La recta de Sorgenfrey es la recta real con la topología generada por los intervalos semiabiertos a, b, cerrado a la izquierda. El plano de Sorgenfrey es el producto de dos copias; su base son los rectángulos semiabiertos.
+\begin{defi}[ (plano de Sorgenfrey)]
+$\Rl$: base $[a,b)$. \ $S=\Rl\times\Rl$: base $R=[a,b)\times[c,d)$.
+\end{defi}
+\pause
+%@ Es T uno: la topología de S es más fina que la usual del plano, porque dentro de cada bola cabe un rectángulo semiabierto alrededor de cada punto; los puntos, cerrados en el plano usual, son cerrados en S. Y cada rectángulo básico es a la vez abierto y cerrado: su complemento es una unión de franjas abiertas.
+\begin{deduccion}[0.6]
+\paso{$S$ es más fina que la usual de $\R^2$: los puntos son cerrados, \resaltar{$T_1$}.}{En cada bola cabe un $[x,x+\eps)\times[y,y+\eps)$.}
+\paso{Cada $R=[a,b)\times[c,d)$ es abierto y \clave{cerrado}: $S\setminus R$ es unión de franjas abiertas.}{$(-\infty,a)$, $[b,\infty)$ abiertos en $\Rl$.}
+\pause
+%@ Regular: si un punto p no está en un cerrado F, hay un rectángulo básico R con p en R, contenido en el complemento de F. Entonces R y su complemento son abiertos disjuntos, uno con p y otro con F. Así S es regular, y con T uno, es T tres.
+\paso{$p\notin F$: hay $R$ con $p\in R\subseteq S\setminus F$; $R$ y $S\setminus R$ separan: \resaltar{$T_3$}.}{(2).}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{El plano de Sorgenfrey: la antidiagonal}
+%@ Ahora la pieza que impide la normalidad: la antidiagonal L, los puntos de la forma x, menos x. Es cerrada en el plano usual, por ser el conjunto de ceros de la función continua x más y; y como S es más fina, también es cerrada en S.
+\begin{columns}[c]
+\begin{column}{0.36\textwidth}
+\centering
+\begin{tikzpicture}[font=\small,scale=0.85]
+  \draw[gris,->] (-2.4,0) -- (2.6,0); \draw[gris,->] (0,-2.4) -- (0,2.4);
+  \draw[naranjarelleno,very thick] (-2.2,2.2) -- (2.2,-2.2) node[below left] {$L$};
+  \fill[azul!25] (1,-1) rectangle (1.8,-0.2);
+  \draw[azul,thick] (1,-0.2) -- (1,-1) -- (1.8,-1); \draw[azul,thick,dashed] (1.8,-1) -- (1.8,-0.2) -- (1,-0.2);
+  \fill[naranjarelleno] (1,-1) circle (2pt); \node[left] at (1,-1.1) {$p$};
+  \node[azul] at (1.4,0.15) {$R_p$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.62\textwidth}
+\begin{deduccion}[0.58]
+\paso{$L=\{(x,-x)\}$ es cerrada en $S$.}{Ceros de $x+y$; $S$ más fina.}
+\pause
+%@ Cada punto p de L, de la forma a, menos a, tiene un rectángulo básico R sub p que solo toca a L en p. Si un punto x, menos x, está en ese rectángulo, entonces a es menor o igual que x, y menos a es menor o igual que menos x, así que x es igual a a. En el dibujo: el rectángulo sale hacia arriba y a la derecha de p, y la antidiagonal baja.
+\paso{$R_p=[a,a+1)\times[-a,-a+1)$ cumple $R_p\cap L=\{p\}$.}{$a\le x$ y $-a\le-x$ $\Rightarrow x=a$.}
+\pause
+%@ Consecuencia: todo subconjunto E de L es cerrado en S. Su complemento es la unión del complemento de L con los rectángulos R sub p de los puntos de L que no están en E. Además, los puntos de coordenadas racionales forman un conjunto denso y numerable.
+\paso{Todo $E\subseteq L$ es cerrado: $S\setminus E=(S\setminus L)\cup\bigcup_{p\in L\setminus E}R_p$.}{(1), (2).}
+\paso{$D=\Q\times\Q$ es numerable y denso.}{Densidad de $\Q$.}
+\end{deduccion}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{El plano de Sorgenfrey no es normal: un argumento de Cantor}
+%@ Supongamos que S es normal. Para cada subconjunto E de L, los cerrados E y L menos E son disjuntos; la normalidad da abiertos disjuntos U sub E y V sub E. Definimos fi de E como la intersección de U sub E con el denso D: un subconjunto de D.
+\begin{deduccion}[0.6]
+\paso{Si $S$ fuera normal: para cada $E\subseteq L$ hay $U_E\supseteq E$, $V_E\supseteq L\setminus E$ abiertos disjuntos. Sea $\Phi(E)=U_E\cap D$.}{Hipótesis del absurdo.}
+\pause
+%@ Fi es inyectiva. Si E es distinto de E prima, tomemos p en E y no en E prima. Entonces p está en U sub E y en V sub E prima, que es un abierto no vacío; contiene un punto s del denso. Ese s está en fi de E, y no está en fi de E prima, porque V sub E prima es disjunto de U sub E prima.
+\paso{$E\neq E'$, $p\in E\setminus E'$: $p\in U_E\cap V_{E'}\ni s\in D$; $s\in\Phi(E)$, $s\notin\Phi(E')$.}{$D$ denso; $U_{E'}\cap V_{E'}=\vacio$.}
+\pause
+%@ Fi va de las partes de L, que tiene la potencia del continuo, en las partes de D, que es numerable. Inyectiva significa que dos elevado al continuo es menor o igual que dos elevado a alef cero, que es el continuo. Pero el teorema de Cantor dice que dos elevado al continuo es estrictamente mayor que el continuo. Contradicción: S no es normal, y no es T cuatro.
+\paso{$\Phi\colon\Pa(L)\to\Pa(D)$ inyectiva: $2^{\mathfrak c}\le2^{\aleph_0}=\mathfrak c$.}{$\card L=\mathfrak c$, $\card D=\aleph_0$.}
+\paso{Contradice a Cantor ($2^{\mathfrak c}>\mathfrak c$): \resaltar{$S$ no es normal}, ni $T_4$.}{Reducción al absurdo.}
+\end{deduccion}
+\pause
+%@ La prueba no señala dos cerrados concretos: cuenta. Hay demasiados pares de cerrados para tan pocas huellas sobre un denso numerable. Es el lema de Jones, de mil novecientos treinta y siete, y es Cantor en estado puro. De paso: la recta de Sorgenfrey sí es normal, así que el producto de dos espacios T cuatro puede no ser T cuatro.
+\begin{nota}
+No se exhiben dos cerrados: se \clave{cuenta} (lema de Jones, 1937). $\Rl$ es $T_4$, pero $\Rl\times\Rl$ no: el producto no conserva $T_4$.
+\end{nota}
+\end{frame}
+
+\begin{frame}{$T_4\not\Rightarrow T_5$: lo que usamos de los ordinales}
+%@ El último recíproco, T cuatro no implica T cinco, usa ordinales. Omega es el conjunto de los naturales, y cero coma omega cerrado es cero, uno, dos, etcétera, más un punto final omega. Omega uno es el primer ordinal no numerable: el intervalo cero, omega uno cerrado, es un conjunto bien ordenado no numerable, con máximo omega uno, en el que cada elemento anterior a omega uno tiene solo una cantidad numerable de predecesores. Ambos llevan la topología del orden.
+\begin{defi}[ (ordinales)]
+\small $[0,\omega]=\{0,1,2,\dots,\omega\}$. \ $\omega_1$: primer ordinal no numerable; $[0,\omega_1]$ es bien ordenado, no numerable, con máximo $\omega_1$, y cada $\alpha<\omega_1$ tiene una cantidad numerable de predecesores. Topología del orden.
+\end{defi}
+\pause
+%@ Cuatro propiedades, que admitimos. Uno: todo subconjunto numerable de los ordinales menores que omega uno tiene supremo menor que omega uno, porque una unión numerable de numerables es numerable. Dos: cada sucesor alfa más uno es un punto aislado, y cada natural n es aislado en cero, omega. Tres: los entornos de omega uno son los intervalos alfa, omega uno; los de omega, los intervalos m, omega. Cuatro: ambos espacios son compactos y de Hausdorff.
+\begin{enumerate}\small
+  \item[(O1)] Todo numerable de $[0,\omega_1)$ tiene supremo $<\omega_1$.
+  \item[(O2)] $\alpha+1$ es aislado: $\{\alpha+1\}=(\alpha,\alpha+2)$; cada $n<\omega$ es aislado en $[0,\omega]$.
+  \item[(O3)] Entornos básicos: de $\omega_1$, los $(\alpha,\omega_1]$; de $\omega$, los $(m,\omega]$.
+  \item[(O4)] $[0,\omega_1]$ y $[0,\omega]$ son compactos de Hausdorff (Munkres, teorema 27.1).
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{La plancha de Tychonoff es $T_4$}
+%@ La plancha de Tychonoff es el producto de cero, omega uno cerrado, por cero, omega cerrado. Es producto de dos compactos de Hausdorff, así que es compacta y de Hausdorff; y todo compacto de Hausdorff es normal. Es T cuatro.
+\begin{columns}[c]
+\begin{column}{0.44\textwidth}
+\centering
+\begin{tikzpicture}[font=\small,x=0.72cm,y=0.8cm]
+  \fill[tinte] (0,0) rectangle (7,3.2);
+  \foreach \j in {0,...,7}{\pgfmathsetmacro{\yy}{3.2*(1-1/(\j+1))}\draw[regla] (0,\yy) -- (7,\yy);}
+  \draw[gris] (0,0) rectangle (7,3.2);
+  \draw[azul,line width=2.5pt] (0,3.2) -- (6.85,3.2); \node[azul,above] at (3.4,3.25) {$B$};
+  \draw[naranjarelleno,line width=2.5pt] (7,0) -- (7,3.05); \node[naranja,right,align=left] at (7.1,1.4) {$A$};
+  \draw[gris,fill=white] (7,3.2) circle (3pt); \node[gris,above right] at (7,3.25) {$(\omega_1,\omega)$};
+  \node[below] at (0,0) {$0$}; \node[below] at (7,0) {$\omega_1$}; \node[left] at (0,3.2) {$\omega$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.54\textwidth}
+\begin{deduccion}[0.56]
+\paso{$T=[0,\omega_1]\times[0,\omega]$ es compacto de Hausdorff.}{(O4); productos.}
+\paso{Compacto de Hausdorff $\Rightarrow$ normal $+\,T_1$: \resaltar{$T_4$}.}{Capítulo 11.}
+\end{deduccion}
+\end{column}
+\end{columns}
+\pause
+%@ Ahora dos lados de la plancha sin la esquina. A es el lado derecho: omega uno por los naturales. B es el lado superior: los ordinales menores que omega uno, por omega. Son disjuntos. Y están separados: la clausura de A está dentro del lado derecho completo, que es cerrado y no toca a B; y la clausura de B está dentro del lado superior completo, que no toca a A. Las clausuras solo pueden añadir la esquina.
+\begin{deduccion}[0.62]
+\paso{$A=\{\omega_1\}\times[0,\omega)$, $B=[0,\omega_1)\times\{\omega\}$: disjuntos.}{Definición.}
+\paso{$\cl A\subseteq\{\omega_1\}\times[0,\omega]$ y $\cl B\subseteq[0,\omega_1]\times\{\omega\}$: \resaltar{$A$ y $B$ están separados}.}{Las clausuras solo añaden la esquina.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{La plancha de Tychonoff no es $T_5$}
+%@ Supongamos abiertos disjuntos U que contiene a A y V que contiene a B. Para cada natural n, el punto omega uno, n, está en U, así que hay un alfa sub n menor que omega uno tal que el segmento horizontal de alfa sub n a omega uno, a altura n, está dentro de U.
+\begin{deduccion}[0.62]
+\paso{Supongamos $U\supseteq A$, $V\supseteq B$ abiertos disjuntos.}{Hipótesis del absurdo.}
+\paso{Para cada $n<\omega$: hay $\alpha_n<\omega_1$ con $(\alpha_n,\omega_1]\times\{n\}\subseteq U$.}{(O2), (O3).}
+\pause
+%@ Aquí entra la propiedad clave de omega uno: el supremo alfa de los alfa sub n, que son numerables, sigue siendo menor que omega uno. Y su sucesor beta también. El punto beta, omega está en B, luego en V; como beta es aislado, hay un m tal que la columna de beta, de m a omega, está dentro de V.
+\paso{$\alpha=\sup_n\alpha_n<\omega_1$; \ $\beta=\alpha+1<\omega_1$.}{(O1), (O2).}
+\paso{$(\beta,\omega)\in B\subseteq V$: hay $m$ con $\{\beta\}\times(m,\omega]\subseteq V$.}{(O2), (O3).}
+\pause
+%@ Y ahora el choque. El punto beta, m más uno, está en V, por la columna. Y está en U, porque beta es mayor que alfa, que es mayor o igual que alfa sub m más uno, así que está en el segmento horizontal de la fila m más uno. U y V se cortan: contradicción. A y B están separados, pero no se pueden separar con abiertos: la plancha no es completamente normal, y no es T cinco.
+\paso{$q=(\beta,m+1)\in V$ por (4), y $q\in U$ por (2), pues $\beta>\alpha\ge\alpha_{m+1}$.}{(2), (3), (4).}
+\paso{$q\in U\cap V$: contradicción. \resaltar{$T$ es $T_4$ y no es $T_5$}.}{Reducción al absurdo.}
+\end{deduccion}
+\pause
+%@ Una lectura más: si quitamos la esquina, A y B pasan a ser cerrados de la plancha reducida, y la misma prueba muestra que no se separan. La plancha reducida es un subespacio no normal de un espacio normal: la normalidad no se hereda, y por eso T cinco, que es la normalidad hereditaria, es estrictamente más fuerte que T cuatro.
+\begin{nota}
+Sin la esquina, $A$ y $B$ son \emph{cerrados} de $T\setminus\{(\omega_1,\omega)\}$: un subespacio \clave{no normal} de un espacio normal.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Resumen de la escala}
+%@ El resumen de la escala. Las flechas verdes, de T cinco a T cero, son ciertas. Ninguna flecha roja, en sentido contrario, lo es: la plancha de Tychonoff, el plano de Sorgenfrey, la K topología, la cofinita infinita y Sierpiński son los contraejemplos.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \foreach \i/\x in {5/0,4/2.4,3/4.8,2/7.2,1/9.6,0/12}{\node[draw=azul,fill=azulclaro,rounded corners=2pt,minimum width=1.1cm,minimum height=0.7cm] (t\i) at (\x,0) {$T_{\i}$};}
+  \foreach \a/\b in {5/4,4/3,3/2,2/1,1/0}{\draw[-{Latex},thick,verde] ([yshift=4pt]t\a.east) -- ([yshift=4pt]t\b.west);
+    \draw[-{Latex},thick,rojo] ([yshift=-4pt]t\b.west) -- node[pos=0.5,font=\bfseries]{$\times$} ([yshift=-4pt]t\a.east);}
+  \node[font=\scriptsize,text=rojo,align=center] at (1.2,-0.95) {plancha de\\Tychonoff};
+  \node[font=\scriptsize,text=rojo,align=center] at (3.6,-0.95) {plano de\\Sorgenfrey};
+  \node[font=\scriptsize,text=rojo,align=center] at (6.0,-0.95) {$\RK$};
+  \node[font=\scriptsize,text=rojo,align=center] at (8.4,-0.95) {cofinita\\infinita};
+  \node[font=\scriptsize,text=rojo,align=center] at (10.8,-0.95) {Sierpiński};
+\end{tikzpicture}
+\end{center}
+\pause
+%@ Lo que enseña cada uno. Sierpiński: separar en una dirección no es separar en las dos. La cofinita: separar puntos no da abiertos disjuntos. La K topología: Hausdorff no basta para separar un punto de un cerrado. Sorgenfrey: separar puntos de cerrados no basta para separar cerrados, y se prueba contando. Tychonoff: incluso un compacto T cuatro puede no separar conjuntos separados.
+\begin{itemize}\small
+  \item Sierpiński: una dirección $\neq$ dos direcciones. \quad Cofinita: separar puntos $\neq$ abiertos disjuntos.
+  \item $\RK$: Hausdorff no separa punto y cerrado. \quad Sorgenfrey: se refuta \clave{contando} ($2^{\mathfrak c}>\mathfrak c$).
+  \item Tychonoff: un compacto $T_4$ no separa dos conjuntos separados; necesita $\omega_1$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Resumen}
+%@ Resumen final. Del taller: dos implicaciones verdaderas, tau sub X discreta implica T uno, y T cuatro implica T tres; cinco falsas, con contraejemplos mínimos, salvo la K topología. Las respuestas tres, cinco y siete dependen del convenio: declárelo siempre.
+\begin{itemize}
+  \item Taller: verdaderas la 2 (lectura discreta) y la 5; falsas la 1, 3, 4, 6 y 7.
+  \item Las respuestas 3, 5 y 7 dependen del convenio: \clave{declárelo siempre}.
+\pause
+%@ De la escala: T cinco implica T cuatro, que implica T tres, que implica T dos, que implica T uno, que implica T cero, y ningún recíproco es cierto. Solo el primero admite un contraejemplo finito; a partir de T uno, los finitos son discretos y cumplen todo. El PDF del solucionario tiene todas las demostraciones, paso a paso. Gracias por acompañarnos.
+  \item Escala: $T_5\Rightarrow T_4\Rightarrow T_3\Rightarrow T_2\Rightarrow T_1\Rightarrow T_0$; \clave{ningún recíproco} es cierto.
+  \item Solo $T_0\not\Rightarrow T_1$ admite un contraejemplo finito.
+\end{itemize}
+\vfill
+{\small\color{gris}PDF: \texttt{guia/Solucionario\_Taller\_Axiomas\_de\_separacion.pdf}}
+\end{frame}
+
+\end{document}

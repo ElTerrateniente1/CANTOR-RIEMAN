@@ -1,0 +1,445 @@
+\chapter{Taller 2, partes I y II: topologías en conjuntos finitos}
+\label{cap:12}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Resolver \emph{todos} los apartados de las partes I y II del taller 2 para \emph{todas} las familias que resultan ser topologías.
+  \item Aplicar un método fijo: (0) verificar los axiomas; (1) construir la tabla de abiertos minimales $U_x$; (2) leer en ella cerrados, derivados,
+        clausuras, interiores, fronteras, densos, vecindades y topologías relativas (teoremas~\ref{teo:reglas-finitas} y~\ref{teo:continuidad-finita}).
+  \item Comprobar cada resultado por un segundo camino (por ejemplo, $\cl A=A\cup A'$ o la partición interior--frontera--exterior).
+\end{itemize}
+\end{objetivos}
+
+\begin{historia}
+Varias de estas topologías proceden del libro de S.~Lipschutz (serie Schaum), donde $\{X,\vacio,\{a\},\{c,d\},\{a,c,d\},\{b,c,d,e\}\}$ es el ejemplo recurrente.
+En el lenguaje de Cantor (capítulo~\ref{cap:4}), el derivado $G'$ era el objeto central; aquí se ve que en un espacio finito, sin el axioma $T_1$, el derivado se
+comporta de forma muy distinta a la de $\R$: puede contener puntos que no están en el conjunto y que, sin embargo, «se acumulan» sobre él.
+\end{historia}
+
+\section{El método}
+
+\begin{observacion}[Receta para espacios finitos]\label{obs:receta}
+\begin{enumerate}
+  \item[(0)] \emph{¿Es topología?} Con el lema~\ref{lem:verificacion-finita} basta revisar pares no encajados (si $U\subseteq V$ el par no aporta nada).
+  \item[(1)] \emph{Tabla de abiertos minimales}: $U_x$ = intersección de los abiertos que contienen a $x$ (proposición~\ref{prop:abierto-minimal}).
+  \item[(2)] \emph{Lectura}, para cada punto $x$ (teorema~\ref{teo:reglas-finitas}):
+  \[ x\in\interior A\iff U_x\subseteq A,\quad x\in\cl A\iff U_x\cap A\neq\vacio,\quad x\in A'\iff U_x\cap(A\setminus\{x\})\neq\vacio. \]
+  \item[(3)] Vecindades: $N_x=\{N: U_x\subseteq N\}$ (proposición~\ref{prop:vecindades-finito}); relativa: $\tau_H=\{U\cap H: U\in\tau\}$; densos: los que cortan a todo $U_x$.
+\end{enumerate}
+\end{observacion}
+
+\section{Parte I}
+
+\begin{enunciado}{2, parte I}
+Sea $X=\{a,b,c,d,e\}$. Verifique si las siguientes son topologías sobre $X$. En caso afirmativo: (a) busque $c_0\tau$; (b) determine $G'$, si $G=\{b,e\}$;
+(c) determine la clausura de $\{a\}$, $\{b\}$ y $\{c,d\}$; (d) dado $H=\{a,c,d\}$, busque la topología relativa $\tau_H$; (e) ¿cuál de los elementos de $\tau$ es denso en
+$X$?; (f) encuentre $N_c$ y $N_e$; (g) dado $J=\{a,b,c\}$, encuentre $\interior J$; (h) encuentre $\sigma(J)$.
+\begin{align*}
+\tau_1&=\{X,\vacio,\{a\},\{c,d\},\{a,c,d\},\{b,c,d,e\}\}, & \tau_2&=\{X,\vacio,\{a\},\{c,d\},\{a,c,d\},\{b,c,d\}\},\\
+\tau_3&=\{X,\vacio,\{a\},\{c,d\},\{a,c,d\},\{a,b,d,e\}\}, & \tau_4&=\{X,\vacio,\{a\},\{b,e\},\{a,b,e\},\{b,c,d,e\}\}.
+\end{align*}
+\end{enunciado}
+
+\subsection*{Paso 0: ¿cuáles son topologías?}
+
+Las cuatro familias contienen a $X$ y a $\vacio$. Se revisan uniones e intersecciones de los pares de abiertos propios que no están encajados.
+
+\begin{proof}[$\tau_1$ es topología]
+\begin{deduccion}
+\paso{Pares encajados (no aportan): $\{a\}\subseteq\{a,c,d\}$, $\{c,d\}\subseteq\{a,c,d\}$, $\{c,d\}\subseteq\{b,c,d,e\}$.}{Si $U\subseteq V$: $U\cup V=V$, $U\cap V=U$.}
+\paso{$\{a\}$ y $\{c,d\}$: unión $\{a,c,d\}\in\tau_1$, intersección $\vacio\in\tau_1$.}{Cálculo.}
+\paso{$\{a\}$ y $\{b,c,d,e\}$: unión $X$, intersección $\vacio$.}{Cálculo.}
+\paso{$\{a,c,d\}$ y $\{b,c,d,e\}$: unión $X$, intersección $\{c,d\}\in\tau_1$.}{Cálculo.}
+\paso{$\tau_1$ es una topología.}{Lema~\ref{lem:verificacion-finita}.}
+\end{deduccion}
+\end{proof}
+
+\begin{respuesta}
+$\tau_2$ \textbf{no} es topología: $\{a\}\cup\{b,c,d\}=\{a,b,c,d\}\notin\tau_2$ (falla la unión). $\tau_3$ \textbf{no} es topología: $\{a,c,d\}\cap\{a,b,d,e\}=\{a,d\}\notin\tau_3$
+(falla la intersección; también $\{c,d\}\cap\{a,b,d,e\}=\{d\}$).
+\end{respuesta}
+
+\begin{proof}[$\tau_4$ es topología]
+\begin{deduccion}
+\paso{Pares encajados: $\{a\}\subseteq\{a,b,e\}$, $\{b,e\}\subseteq\{a,b,e\}$, $\{b,e\}\subseteq\{b,c,d,e\}$.}{No aportan.}
+\paso{$\{a\}$ y $\{b,e\}$: unión $\{a,b,e\}\in\tau_4$, intersección $\vacio$.}{Cálculo.}
+\paso{$\{a\}$ y $\{b,c,d,e\}$: unión $X$, intersección $\vacio$.}{Cálculo.}
+\paso{$\{a,b,e\}$ y $\{b,c,d,e\}$: unión $X$, intersección $\{b,e\}\in\tau_4$.}{Cálculo.}
+\paso{$\tau_4$ es una topología.}{Lema~\ref{lem:verificacion-finita}.}
+\end{deduccion}
+\end{proof}
+
+Así, los apartados (a)--(h) se resuelven para $\tau_1$ y para $\tau_4$. (Por el ejemplo~\ref{ej:tau1-tau4-homeomorfas}, ambos espacios son homeomorfos; aun así las
+respuestas difieren, porque los conjuntos $G$, $H$, $J$ son los mismos subconjuntos de $X$ y no se transforman por el homeomorfismo.)
+
+\subsection{Parte I con \texorpdfstring{$\tau_1$}{tau1}}
+
+\paragraph{Paso 1: tabla de abiertos minimales.} Los abiertos que contienen a cada punto y su intersección:
+\begin{center}\small
+\begin{tabular}{@{}c|l|c@{}}
+$x$ & abiertos que contienen a $x$ & $U_x$\\\hline
+$a$ & $\{a\}$, $\{a,c,d\}$, $X$ & $\{a\}$\\
+$b$ & $\{b,c,d,e\}$, $X$ & $\{b,c,d,e\}$\\
+$c$ & $\{c,d\}$, $\{a,c,d\}$, $\{b,c,d,e\}$, $X$ & $\{c,d\}$\\
+$d$ & $\{c,d\}$, $\{a,c,d\}$, $\{b,c,d,e\}$, $X$ & $\{c,d\}$\\
+$e$ & $\{b,c,d,e\}$, $X$ & $\{b,c,d,e\}$
+\end{tabular}
+\end{center}
+
+\paragraph{(a) $c_0\tau_1$ (familia de cerrados).} Se toma el complemento de cada abierto:
+\[ X\mapsto\vacio,\ \ \vacio\mapsto X,\ \ \{a\}\mapsto\{b,c,d,e\},\ \ \{c,d\}\mapsto\{a,b,e\},\ \ \{a,c,d\}\mapsto\{b,e\},\ \ \{b,c,d,e\}\mapsto\{a\}. \]
+\begin{respuesta}
+$c_0\tau_1=\{X,\vacio,\{b,c,d,e\},\{a,b,e\},\{b,e\},\{a\}\}$. Observe que $\{a\}$ y $\{b,c,d,e\}$ son abiertos \emph{y} cerrados.
+\end{respuesta}
+
+\paragraph{(b) Derivado de $G=\{b,e\}$.} Regla: $x\in G'\iff U_x\cap(G\setminus\{x\})\neq\vacio$.
+\begin{center}\small
+\begin{tabular}{@{}c|c|c|c|c@{}}
+$x$ & $U_x$ & $G\setminus\{x\}$ & $U_x\cap(G\setminus\{x\})$ & ¿$x\in G'$?\\\hline
+$a$ & $\{a\}$ & $\{b,e\}$ & $\vacio$ & no\\
+$b$ & $\{b,c,d,e\}$ & $\{e\}$ & $\{e\}$ & sí\\
+$c$ & $\{c,d\}$ & $\{b,e\}$ & $\vacio$ & no\\
+$d$ & $\{c,d\}$ & $\{b,e\}$ & $\vacio$ & no\\
+$e$ & $\{b,c,d,e\}$ & $\{b\}$ & $\{b\}$ & sí
+\end{tabular}
+\end{center}
+\begin{respuesta}
+$G'=\{b,e\}$. Comprobación: $G'\subseteq G$, luego $G$ es cerrado (teorema~\ref{teo:clausura-derivado}); en efecto $\{b,e\}\in c_0\tau_1$. Note el fenómeno no $T_1$: $b$ es punto de
+acumulación de un conjunto con solo \emph{dos} puntos, porque todo abierto que contiene a $b$ contiene también a $e$.
+\end{respuesta}
+
+\paragraph{(c) Clausuras.} Por definición, $\cl A$ es la intersección de los cerrados que contienen a $A$.
+\begin{deduccion}
+\paso{$\{a\}$ es cerrado: $\cl{\{a\}}=\{a\}$.}{(a): $\{a\}\in c_0\tau_1$.}
+\paso{Cerrados que contienen a $b$: $X$, $\{b,c,d,e\}$, $\{a,b,e\}$, $\{b,e\}$. Su intersección es $\{b,e\}$.}{Lista de (a).}
+\paso{Cerrados que contienen a $\{c,d\}$: $X$ y $\{b,c,d,e\}$. Intersección: $\{b,c,d,e\}$.}{Lista de (a).}
+\paso{Segundo camino: $x\in\cl{\{b\}}\iff b\in U_x$, que ocurre para $x=b,e$; y $x\in\cl{\{c,d\}}\iff U_x\cap\{c,d\}\neq\vacio$, que ocurre para $x=b,c,d,e$.}{Teorema~\ref{teo:reglas-finitas}(2) y la tabla.}
+\end{deduccion}
+\begin{respuesta}
+$\cl{\{a\}}=\{a\}$, $\quad\cl{\{b\}}=\{b,e\}$, $\quad\cl{\{c,d\}}=\{b,c,d,e\}$.
+\end{respuesta}
+
+\paragraph{(d) Topología relativa a $H=\{a,c,d\}$.}
+\begin{gather*} X\cap H=H,\quad \vacio\cap H=\vacio,\quad \{a\}\cap H=\{a\},\\ \{c,d\}\cap H=\{c,d\},\quad \{a,c,d\}\cap H=H,\quad \{b,c,d,e\}\cap H=\{c,d\}. \end{gather*}
+\begin{respuesta}
+$\tau_H=\{\vacio,\{a\},\{c,d\},H\}$ (cuatro elementos: hay trazas repetidas). Es una topología en $H$ (proposición~\ref{prop:subespacio}).
+\end{respuesta}
+
+\paragraph{(e) Abiertos densos.} $U$ es denso si $\cl U=X$, es decir, si corta a todo $U_x$. Como $U_b=U_e\supseteq U_c=U_d$, basta cortar a $U_a=\{a\}$ y a $U_c=\{c,d\}$
+(teorema~\ref{teo:reglas-finitas}(5)).
+\begin{center}\small
+\begin{tabular}{@{}l|c|c|c@{}}
+$U\in\tau_1$ & corta a $\{a\}$ & corta a $\{c,d\}$ & ¿denso?\\\hline
+$\vacio$ & no & no & no\\
+$\{a\}$ & sí & no & no ($\cl{\{a\}}=\{a\}$)\\
+$\{c,d\}$ & no & sí & no ($\cl{\{c,d\}}=\{b,c,d,e\}$)\\
+$\{a,c,d\}$ & sí & sí & \textbf{sí}\\
+$\{b,c,d,e\}$ & no & sí & no (es cerrado)\\
+$X$ & sí & sí & \textbf{sí}
+\end{tabular}
+\end{center}
+\begin{respuesta}
+Los elementos de $\tau_1$ densos en $X$ son $\{a,c,d\}$ y $X$.
+\end{respuesta}
+
+\paragraph{(f) Sistemas de vecindades $N_c$ y $N_e$.} $N_x=\{N\subseteq X: U_x\subseteq N\}$ y tiene $2^{5-\card{U_x}}$ elementos (proposición~\ref{prop:vecindades-finito}).
+\begin{respuesta}
+$N_c$: $U_c=\{c,d\}$; se añade a $\{c,d\}$ cualquier subconjunto de $\{a,b,e\}$ ($2^3=8$ vecindades):
+\[ N_c=\{\{c,d\},\{a,c,d\},\{b,c,d\},\{c,d,e\},\{a,b,c,d\},\{a,c,d,e\},\{b,c,d,e\},X\}. \]
+$N_e$: $U_e=\{b,c,d,e\}$; solo se puede añadir $a$ o no ($2^1=2$): $\ N_e=\{\{b,c,d,e\},X\}$.
+\end{respuesta}
+
+\paragraph{(g) Interior de $J=\{a,b,c\}$.} $x\in\interior J\iff U_x\subseteq J$.
+\begin{deduccion}
+\paso{$U_a=\{a\}\subseteq J$: $a\in\interior J$.}{Tabla.}
+\paso{$U_b=\{b,c,d,e\}\not\subseteq J$ ($d\notin J$); $U_c=\{c,d\}\not\subseteq J$; $d,e\notin J$.}{Tabla.}
+\paso{Segundo camino: los abiertos contenidos en $J$ son $\vacio$ y $\{a\}$; su unión es $\{a\}$.}{Definición de interior.}
+\end{deduccion}
+\begin{respuesta}
+$\interior J=\{a\}$.
+\end{respuesta}
+
+\paragraph{(h) $\sigma(J)$, leído como frontera de $J$.} $\fr J=\cl J\setminus\interior J$.
+\begin{deduccion}
+\paso{$U_x\cap J\neq\vacio$ para todo $x$: $U_a\cap J=\{a\}$, $U_b\cap J=\{b,c\}$, $U_c\cap J=U_d\cap J=\{c\}$, $U_e\cap J=\{b,c\}$.}{Tabla.}
+\paso{$\cl J=X$ ($J$ es denso, aunque no abierto).}{Teorema~\ref{teo:reglas-finitas}(2).}
+\paso{$\fr J=X\setminus\{a\}=\{b,c,d,e\}$, y $\ext J=X\setminus\cl J=\vacio$.}{(2), (g); proposición~\ref{prop:particion-ife}.}
+\end{deduccion}
+\begin{respuesta}
+$\sigma(J)=\fr J=\{b,c,d,e\}$. (Además: $\cl J=X$, $\ext J=\vacio$; comprobación: $\{a\}\cup\{b,c,d,e\}\cup\vacio=X$.)
+\end{respuesta}
+
+\subsection{Parte I con \texorpdfstring{$\tau_4$}{tau4}}
+
+\paragraph{Paso 1: tabla de abiertos minimales.}
+\begin{center}\small
+\begin{tabular}{@{}c|l|c@{}}
+$x$ & abiertos que contienen a $x$ & $U_x$\\\hline
+$a$ & $\{a\}$, $\{a,b,e\}$, $X$ & $\{a\}$\\
+$b$ & $\{b,e\}$, $\{a,b,e\}$, $\{b,c,d,e\}$, $X$ & $\{b,e\}$\\
+$c$ & $\{b,c,d,e\}$, $X$ & $\{b,c,d,e\}$\\
+$d$ & $\{b,c,d,e\}$, $X$ & $\{b,c,d,e\}$\\
+$e$ & $\{b,e\}$, $\{a,b,e\}$, $\{b,c,d,e\}$, $X$ & $\{b,e\}$
+\end{tabular}
+\end{center}
+
+\paragraph{(a)} Complementos: $\{a\}\mapsto\{b,c,d,e\}$, $\{b,e\}\mapsto\{a,c,d\}$, $\{a,b,e\}\mapsto\{c,d\}$, $\{b,c,d,e\}\mapsto\{a\}$.
+\begin{respuesta}
+$c_0\tau_4=\{X,\vacio,\{b,c,d,e\},\{a,c,d\},\{c,d\},\{a\}\}$.
+\end{respuesta}
+
+\paragraph{(b) Derivado de $G=\{b,e\}$.}
+\begin{center}\small
+\begin{tabular}{@{}c|c|c|c|c@{}}
+$x$ & $U_x$ & $G\setminus\{x\}$ & $U_x\cap(G\setminus\{x\})$ & ¿$x\in G'$?\\\hline
+$a$ & $\{a\}$ & $\{b,e\}$ & $\vacio$ & no\\
+$b$ & $\{b,e\}$ & $\{e\}$ & $\{e\}$ & sí\\
+$c$ & $\{b,c,d,e\}$ & $\{b,e\}$ & $\{b,e\}$ & sí\\
+$d$ & $\{b,c,d,e\}$ & $\{b,e\}$ & $\{b,e\}$ & sí\\
+$e$ & $\{b,e\}$ & $\{b\}$ & $\{b\}$ & sí
+\end{tabular}
+\end{center}
+\begin{respuesta}
+$G'=\{b,c,d,e\}$. Ahora $G'\not\subseteq G$: $G$ no es cerrado, y $\cl G=G\cup G'=\{b,c,d,e\}$, que sí está en $c_0\tau_4$.
+\end{respuesta}
+
+\paragraph{(c) Clausuras.}
+\begin{deduccion}
+\paso{$\{a\}$ es cerrado: $\cl{\{a\}}=\{a\}$.}{$\{a\}\in c_0\tau_4$.}
+\paso{$x\in\cl{\{b\}}\iff b\in U_x$: ocurre para $b$, $c$, $d$, $e$.}{Teorema~\ref{teo:reglas-finitas}(2).}
+\paso{Comprobación: los cerrados que contienen a $b$ son $X$ y $\{b,c,d,e\}$; la intersección es $\{b,c,d,e\}$.}{Lista de (a).}
+\paso{$\{c,d\}$ es cerrado: $\cl{\{c,d\}}=\{c,d\}$.}{$\{c,d\}\in c_0\tau_4$.}
+\end{deduccion}
+\begin{respuesta}
+$\cl{\{a\}}=\{a\}$, $\quad\cl{\{b\}}=\{b,c,d,e\}$, $\quad\cl{\{c,d\}}=\{c,d\}$.
+\end{respuesta}
+
+\paragraph{(d) $H=\{a,c,d\}$.} Trazas: $H$, $\vacio$, $\{a\}$, $\{b,e\}\cap H=\vacio$, $\{a,b,e\}\cap H=\{a\}$, $\{b,c,d,e\}\cap H=\{c,d\}$.
+\begin{respuesta}
+$\tau_H=\{\vacio,\{a\},\{c,d\},H\}$: la misma que con $\tau_1$, aunque $\tau_1\neq\tau_4$. Observe que en $\tau_4$ el conjunto $H$ es \emph{cerrado} y en $\tau_1$ es
+\emph{abierto}; la topología relativa no recuerda esa diferencia.
+\end{respuesta}
+
+\paragraph{(e) Abiertos densos.} Los minimales «mínimos» son $U_a=\{a\}$ y $U_b=U_e=\{b,e\}$ (los demás los contienen). Un abierto es denso si y solo si contiene a $a$ y corta a $\{b,e\}$.
+\begin{respuesta}
+Los elementos de $\tau_4$ densos son $\{a,b,e\}$ y $X$. ($\{a\}$ es cerrado; $\{b,e\}$ y $\{b,c,d,e\}$ no cortan a $\{a\}$.)
+\end{respuesta}
+
+\paragraph{(f) Vecindades.}
+\begin{respuesta}
+$N_c=\{\{b,c,d,e\},X\}$ ($U_c=\{b,c,d,e\}$, $2^1=2$ vecindades). $N_e$: $U_e=\{b,e\}$ y se añade cualquier subconjunto de $\{a,c,d\}$ ($2^3=8$):
+\[ N_e=\{\{b,e\},\{a,b,e\},\{b,c,e\},\{b,d,e\},\{a,b,c,e\},\{a,b,d,e\},\{b,c,d,e\},X\}. \]
+\end{respuesta}
+
+\paragraph{(g) y (h) con $J=\{a,b,c\}$.}
+\begin{deduccion}
+\paso{$U_a=\{a\}\subseteq J$; $U_b=\{b,e\}\not\subseteq J$; $U_c=\{b,c,d,e\}\not\subseteq J$; $d,e\notin J$.}{Tabla.}
+\paso{$\interior J=\{a\}$.}{Teorema~\ref{teo:reglas-finitas}(1).}
+\paso{$U_x\cap J\neq\vacio$ para todo $x$ ($U_d\cap J=\{b,c\}$, $U_e\cap J=\{b\}$): $\cl J=X$.}{Teorema~\ref{teo:reglas-finitas}(2).}
+\paso{$\fr J=\{b,c,d,e\}$, $\ext J=\vacio$.}{Proposición~\ref{prop:particion-ife}.}
+\end{deduccion}
+\begin{respuesta}
+$\interior J=\{a\}$; $\ \sigma(J)=\fr J=\{b,c,d,e\}$; $\ \cl J=X$; $\ \ext J=\vacio$.
+\end{respuesta}
+
+\section{Parte II}
+
+\begin{enunciado}{2, parte II}
+Sea $X=\{1,2,3,4,6\}$. Verifique si las siguientes son topologías sobre $X$. En caso afirmativo: (a) busque $c_0\tau$; (b) determine el conjunto derivado de
+$L=\{1,4\}$ y $M=\{2,6\}$; (c) determine la clausura de $\{1\}$, $\{1,3\}$ y $\{2,6\}$; (d) dado $P=\{1,3,4,6\}$, busque $\tau_P$; (e) encuentre $N_1$, $N_4$ y $N_6$;
+(f) encuentre $\interior P$; (g) encuentre $\sigma(L\cup M)$.
+\begin{gather*} \tau_1=\{X,\vacio,\{1\},\{1,2\},\{2,6\},\{1,6\},\{,2\},\{1,2,6\},\{6\}\},\\ \tau_2=\{X,\vacio,\{2\},\{3\},\{2,3\},\{2,4,6\},\{2,3,4,6\}\}. \end{gather*}
+\end{enunciado}
+
+\begin{cuidado}[La errata «$\{,2\}$»]
+Si se omite ese elemento, la familia no es topología: $\{1,2\}\cap\{2,6\}=\{2\}$ no estaría. Se lee como $\{2\}$, que es claramente lo que se quiso escribir: con
+él, $\tau_1$ es exactamente la familia de \emph{todos} los subconjuntos de $S=\{1,2,6\}$ más el propio $X$.
+\end{cuidado}
+
+\subsection*{Paso 0}
+
+\begin{proof}[$\tau_1=\Pa(\{1,2,6\})\cup\{X\}$ es topología]
+\begin{deduccion}
+\paso{Los ocho subconjuntos de $S=\{1,2,6\}$ ($\vacio$, $\{1\}$, $\{2\}$, $\{6\}$, $\{1,2\}$, $\{1,6\}$, $\{2,6\}$, $S$) están en $\tau_1$, y además $X$. Son $9$ elementos.}{Lectura de la lista.}
+\paso{La unión y la intersección de dos subconjuntos de $S$ son subconjuntos de $S$: están en $\tau_1$.}{Todos los subconjuntos de $S$ están.}
+\paso{Si uno de los dos es $X$: $U\cup X=X$ y $U\cap X=U$, ambos en $\tau_1$.}{Cálculo.}
+\paso{$\tau_1$ es topología.}{Lema~\ref{lem:verificacion-finita}.}
+\end{deduccion}
+\end{proof}
+
+\begin{proof}[$\tau_2$ es topología]
+\begin{deduccion}
+\paso{Pares no encajados: $\{2\},\{3\}$; $\{3\},\{2,4,6\}$; $\{2,3\},\{2,4,6\}$. (Los demás están encajados: por ejemplo $\{2\}\subseteq\{2,4,6\}$, $\{3\}\subseteq\{2,3,4,6\}$.)}{Inspección.}
+\paso{$\{2\}\cup\{3\}=\{2,3\}$, $\{2\}\cap\{3\}=\vacio$.}{En $\tau_2$.}
+\paso{$\{3\}\cup\{2,4,6\}=\{2,3,4,6\}$, $\{3\}\cap\{2,4,6\}=\vacio$.}{En $\tau_2$.}
+\paso{$\{2,3\}\cup\{2,4,6\}=\{2,3,4,6\}$, $\{2,3\}\cap\{2,4,6\}=\{2\}$.}{En $\tau_2$.}
+\paso{$\tau_2$ es topología.}{Lema~\ref{lem:verificacion-finita}.}
+\end{deduccion}
+\end{proof}
+
+\subsection{Parte II con \texorpdfstring{$\tau_1$}{tau1}}
+
+\paragraph{Tabla de abiertos minimales.} $U_1=\{1\}$, $U_2=\{2\}$, $U_6=\{6\}$ (son abiertos) y $U_3=U_4=X$ (el único abierto que contiene a $3$ o a $4$ es $X$).
+
+\paragraph{(a)} Los complementos de los subconjuntos de $S$ son los conjuntos que contienen a $\{3,4\}$; el complemento de $X$ es $\vacio$.
+\begin{respuesta}
+$c_0\tau_1=\{\vacio,\{3,4\},\{1,3,4\},\{2,3,4\},\{3,4,6\},\{1,2,3,4\},\{1,3,4,6\},\{2,3,4,6\},X\}$.
+\end{respuesta}
+
+\paragraph{(b) Derivados.} Para $3$ y $4$, $U_x=X$, que corta a cualquier conjunto con un punto distinto de $x$. Para $1,2,6$, $U_x=\{x\}$, que nunca corta a $A\setminus\{x\}$.
+\begin{deduccion}
+\paso{$x\in\{1,2,6\}$: $U_x\cap(A\setminus\{x\})=\{x\}\cap(A\setminus\{x\})=\vacio$. Ninguno de ellos es de acumulación de nada.}{Tabla.}
+\paso{$L=\{1,4\}$: $3\in L'$ ($X\cap L\neq\vacio$) y $4\in L'$ ($X\cap\{1\}\neq\vacio$).}{Regla del derivado.}
+\paso{$M=\{2,6\}$: $3,4\in M'$ por la misma razón.}{Regla del derivado.}
+\end{deduccion}
+\begin{respuesta}
+$L'=\{3,4\}$ y $M'=\{3,4\}$. En general, en este espacio el derivado de un conjunto con al menos dos puntos, o con un punto distinto de $3$ y $4$, es $\{3,4\}$.
+\end{respuesta}
+
+\paragraph{(c) Clausuras.} $\cl A=A\cup A'$, o bien $x\in\cl A\iff U_x\cap A\neq\vacio$.
+\begin{respuesta}
+$\cl{\{1\}}=\{1,3,4\}$ (los cerrados que contienen a $1$ son los que contienen a $\{1,3,4\}$); $\ \cl{\{1,3\}}=\{1,3,4\}$; $\ \cl{\{2,6\}}=\{2,6\}\cup M'=\{2,3,4,6\}$.
+\end{respuesta}
+
+\paragraph{(d) $P=\{1,3,4,6\}$.} Trazas de los nueve abiertos: $\vacio$, $\{1\}$, $\{2\}\cap P=\vacio$, $\{6\}$, $\{1,2\}\cap P=\{1\}$, $\{1,6\}$, $\{2,6\}\cap P=\{6\}$, $S\cap P=\{1,6\}$, $X\cap P=P$.
+\begin{respuesta}
+$\tau_P=\{\vacio,\{1\},\{6\},\{1,6\},P\}$.
+\end{respuesta}
+
+\paragraph{(e) Vecindades.}
+\begin{respuesta}
+$N_1=\{N\subseteq X: 1\in N\}$ ($2^4=16$ conjuntos):
+\begin{gather*} \{1\},\ \{1,2\},\ \{1,3\},\ \{1,4\},\ \{1,6\},\ \{1,2,3\},\ \{1,2,4\},\ \{1,2,6\},\\ \{1,3,4\},\ \{1,3,6\},\ \{1,4,6\},\ \{1,2,3,4\},\ \{1,2,3,6\},\ \{1,2,4,6\},\ \{1,3,4,6\},\ X. \end{gather*}
+$N_4=\{X\}$ (el único abierto que contiene a $4$ es $X$). $N_6=\{N\subseteq X: 6\in N\}$ ($16$ conjuntos):
+\begin{gather*} \{6\},\ \{1,6\},\ \{2,6\},\ \{3,6\},\ \{4,6\},\ \{1,2,6\},\ \{1,3,6\},\ \{1,4,6\},\\ \{2,3,6\},\ \{2,4,6\},\ \{3,4,6\},\ \{1,2,3,6\},\ \{1,2,4,6\},\ \{1,3,4,6\},\ \{2,3,4,6\},\ X. \end{gather*}
+\end{respuesta}
+
+\paragraph{(f) Interior de $P$.} $x\in\interior P\iff U_x\subseteq P$: vale para $1$ y $6$; no para $3$, $4$ ($U_x=X$); $2\notin P$.
+\begin{respuesta}
+$\interior P=\{1,6\}$ (el mayor abierto contenido en $P$).
+\end{respuesta}
+
+\paragraph{(g) $\sigma(L\cup M)$ con $L\cup M=\{1,2,4,6\}$.}
+\begin{deduccion}
+\paso{$\interior{(L\cup M)}=\{1,2,6\}$: los $U_x$ de $1,2,6$ están contenidos; el de $4$ es $X$.}{Regla del interior.}
+\paso{$\cl{(L\cup M)}=X$: todo $U_x$ lo corta ($U_3=X$).}{Regla de la clausura.}
+\paso{$\fr(L\cup M)=X\setminus\{1,2,6\}=\{3,4\}$, $\ext(L\cup M)=\vacio$.}{Proposición~\ref{prop:particion-ife}.}
+\end{deduccion}
+\begin{respuesta}
+$\sigma(L\cup M)=\fr(L\cup M)=\{3,4\}$.
+\end{respuesta}
+
+\subsection{Parte II con \texorpdfstring{$\tau_2$}{tau2}}
+
+\paragraph{Tabla de abiertos minimales.}
+\begin{center}\small
+\begin{tabular}{@{}c|l|c@{}}
+$x$ & abiertos que contienen a $x$ & $U_x$\\\hline
+$1$ & $X$ & $X$\\
+$2$ & $\{2\}$, $\{2,3\}$, $\{2,4,6\}$, $\{2,3,4,6\}$, $X$ & $\{2\}$\\
+$3$ & $\{3\}$, $\{2,3\}$, $\{2,3,4,6\}$, $X$ & $\{3\}$\\
+$4$ & $\{2,4,6\}$, $\{2,3,4,6\}$, $X$ & $\{2,4,6\}$\\
+$6$ & $\{2,4,6\}$, $\{2,3,4,6\}$, $X$ & $\{2,4,6\}$
+\end{tabular}
+\end{center}
+
+\paragraph{(a) Cerrados.}
+\begin{respuesta}
+$c_0\tau_2=\{\vacio,\{1\},\{1,3\},\{1,4,6\},\{1,2,4,6\},\{1,3,4,6\},X\}$ (complementos de $X$, $\{2,3,4,6\}$, $\{2,4,6\}$, $\{2,3\}$, $\{3\}$, $\{2\}$, $\vacio$).
+\end{respuesta}
+
+\paragraph{(b) Derivados.}
+\begin{center}\small
+\begin{tabular}{@{}c|c|c|c|c|c@{}}
+$x$ & $U_x$ & $U_x\cap(L\setminus\{x\})$ & ¿$x\in L'$? & $U_x\cap(M\setminus\{x\})$ & ¿$x\in M'$?\\\hline
+$1$ & $X$ & $\{4\}$ & sí & $\{2,6\}$ & sí\\
+$2$ & $\{2\}$ & $\vacio$ & no & $\vacio$ & no\\
+$3$ & $\{3\}$ & $\vacio$ & no & $\vacio$ & no\\
+$4$ & $\{2,4,6\}$ & $\vacio$ ($L\setminus\{4\}=\{1\}$) & no & $\{2,6\}$ & sí\\
+$6$ & $\{2,4,6\}$ & $\{4\}$ & sí & $\{2\}$ & sí
+\end{tabular}
+\end{center}
+\begin{respuesta}
+$L'=\{1,6\}$ y $M'=\{1,4,6\}$. Observe que $4\in L$ pero $4\notin L'$ (es un punto aislado de $L$), mientras que $6\in L'$ sin estar en $L$.
+\end{respuesta}
+
+\paragraph{(c) Clausuras.}
+\begin{respuesta}
+$\cl{\{1\}}=\{1\}$ y $\cl{\{1,3\}}=\{1,3\}$ (ambos están en $c_0\tau_2$); $\ \cl{\{2,6\}}=\{2,6\}\cup M'=\{1,2,4,6\}$ (y, en efecto, el único cerrado propio que contiene a $\{2,6\}$
+es $\{1,2,4,6\}$).
+\end{respuesta}
+
+\paragraph{(d) $P=\{1,3,4,6\}$.} Trazas: $P$, $\vacio$, $\{2\}\cap P=\vacio$, $\{3\}$, $\{2,3\}\cap P=\{3\}$, $\{2,4,6\}\cap P=\{4,6\}$, $\{2,3,4,6\}\cap P=\{3,4,6\}$.
+\begin{respuesta}
+$\tau_P=\{\vacio,\{3\},\{4,6\},\{3,4,6\},P\}$ (ejemplo~\ref{ej:relativa-finita}).
+\end{respuesta}
+
+\paragraph{(e) Vecindades.}
+\begin{respuesta}
+$N_1=\{X\}$; $\ N_4=N_6=\{\{2,4,6\},\{1,2,4,6\},\{2,3,4,6\},X\}$ ($U_4=U_6=\{2,4,6\}$, $2^2=4$ vecindades).
+\end{respuesta}
+
+\paragraph{(f)} $U_3=\{3\}\subseteq P$; $U_1=X\not\subseteq P$; $U_4=U_6=\{2,4,6\}\not\subseteq P$ porque $2\notin P$.
+\begin{respuesta}
+$\interior P=\{3\}$.
+\end{respuesta}
+
+\paragraph{(g) $L\cup M=\{1,2,4,6\}$.}
+\begin{deduccion}
+\paso{$\{1,2,4,6\}\in c_0\tau_2$: es cerrado y $\cl{(L\cup M)}=\{1,2,4,6\}$.}{(a).}
+\paso{$U_2=\{2\}$, $U_4=U_6=\{2,4,6\}$ están contenidos; $U_1=X$ no. Así $\interior{(L\cup M)}=\{2,4,6\}$.}{Regla del interior.}
+\paso{$\fr(L\cup M)=\{1,2,4,6\}\setminus\{2,4,6\}=\{1\}$; $\ext(L\cup M)=X\setminus\{1,2,4,6\}=\{3\}$.}{Proposición~\ref{prop:particion-ife}.}
+\end{deduccion}
+\begin{respuesta}
+$\sigma(L\cup M)=\fr(L\cup M)=\{1\}$. Comprobación: $\{2,4,6\}\cup\{1\}\cup\{3\}=X$.
+\end{respuesta}
+
+\section{Resumen de respuestas}
+
+\begin{center}\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}l|ll|ll@{}}
+\toprule
+ & \multicolumn{2}{c|}{\textsf{Parte I}} & \multicolumn{2}{c}{\textsf{Parte II}}\\
+ & $\tau_1$ & $\tau_4$ & $\tau_1$ (con $\{2\}$) & $\tau_2$\\\midrule
+derivados & $G'=\{b,e\}$ & $G'=\{b,c,d,e\}$ & $L'=M'=\{3,4\}$ & $L'=\{1,6\}$, $M'=\{1,4,6\}$\\
+clausuras & $\{a\},\{b,e\},\{b,c,d,e\}$ & $\{a\},\{b,c,d,e\},\{c,d\}$ & $\{1,3,4\},\{1,3,4\},\{2,3,4,6\}$ & $\{1\},\{1,3\},\{1,2,4,6\}$\\
+relativa & $\{\vacio,\{a\},\{c,d\},H\}$ & $\{\vacio,\{a\},\{c,d\},H\}$ & $\{\vacio,\{1\},\{6\},\{1,6\},P\}$ & $\{\vacio,\{3\},\{4,6\},\{3,4,6\},P\}$\\
+densos / vecindades & $\{a,c,d\},X$ & $\{a,b,e\},X$ & $\card{N_1}=\card{N_6}=16$, $N_4=\{X\}$ & $N_1=\{X\}$, $\card{N_4}=\card{N_6}=4$\\
+interior & $\interior J=\{a\}$ & $\interior J=\{a\}$ & $\interior P=\{1,6\}$ & $\interior P=\{3\}$\\
+$\sigma$ (frontera) & $\{b,c,d,e\}$ & $\{b,c,d,e\}$ & $\{3,4\}$ & $\{1\}$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\section{Prácticas propuestas}
+
+\begin{ejercicio}\nivel{1}
+Con $\tau_1$ de la parte I, calcule $\{a,b\}'$, $\cl{\{a,b\}}$, $\interior{\{b,c,d\}}$ y la topología relativa a $\{b,c,e\}$.
+\pista{$U_a=\{a\}$, $U_b=U_e=\{b,c,d,e\}$, $U_c=U_d=\{c,d\}$. $\{a,b\}'=\{e\}$, $\cl{\{a,b\}}=\{a,b,e\}$, $\interior{\{b,c,d\}}=\{c,d\}$, relativa $\{\vacio,\{c\},\{b,c,e\}\}$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{1}
+Con $\tau_2$ de la parte II, ¿qué subconjuntos de $X$ son densos? ¿Cuántos hay?
+\pista{Deben cortar a $U_2=\{2\}$ y a $U_3=\{3\}$, es decir, contener a $2$ y a $3$: son $2^3=8$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que en cualquier espacio finito $A'=\{x: U_x\cap(A\setminus\{x\})\neq\vacio\}$ y deduzca que $\{x\}'=\{y\neq x: x\in U_y\}$. Compruébelo con $\tau_4$ de la parte I y $x=b$.
+\pista{$\{b\}'=\{c,d,e\}$ en $\tau_4$: son los puntos $y\neq b$ cuyo $U_y$ contiene a $b$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Encuentre una topología en $X=\{a,b,c,d,e\}$ con exactamente $6$ abiertos que no sea homeomorfa a $\tau_1$ de la parte I.
+\pista{Por ejemplo la cadena $\{\vacio,\{a\},\{a,b\},\{a,b,c\},\{a,b,c,d\},X\}$: sus tamaños de abiertos minimales son $1,2,3,4,5$, distintos de los de $\tau_1$ (proposición~\ref{prop:homeo-finito}).}
+\end{ejercicio}
+
+\begin{resumen}
+Partes I y II del taller 2: de las seis familias, cuatro son topologías ($\tau_1$ y $\tau_4$ en la parte I; $\tau_1$, leída con $\{2\}$, y $\tau_2$ en la parte II). Todo se calcula
+con la tabla de abiertos minimales: interior ($U_x\subseteq A$), clausura ($U_x\cap A\neq\vacio$), derivado ($U_x\cap(A\setminus\{x\})\neq\vacio$), vecindades (superconjuntos de $U_x$).
+Cada resultado se comprueba con $\cl A=A\cup A'$ y con la partición interior--frontera--exterior.
+\end{resumen}
+
+\begin{video}{12}
+\texttt{Video/Cap12\_Taller2\_Partes\_I\_y\_II.mp4}: verificación de las seis familias, tabla de abiertos minimales y resolución completa de los apartados de las partes I y II.
+\end{video}

@@ -1,0 +1,277 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{estilo-videos}
+% ARCHIVO: Cap10_Axiomas_de_numerabilidad
+% TITULO: Capítulo 10. Axiomas de numerabilidad
+\fijarcapitulo{10}{Axiomas de numerabilidad}
+
+\begin{document}
+
+%@portada
+%@ Capítulo diez: axiomas de numerabilidad. La demostración de Cantor Bendixson usó un hecho aparentemente técnico: los intervalos con extremos racionales forman una base numerable de R. Hausdorff, en mil novecientos catorce, formuló axiomas de este tipo junto a sus axiomas de entornos. Los estudiamos porque son el puente hacia los axiomas de separación y la metrizabilidad.
+\portada{10}{Axiomas de numerabilidad}{Primer y segundo axioma, separabilidad y Lindelöf; sucesiones; el caso métrico; la recta y el plano de Sorgenfrey.}
+
+\begin{frame}{Plan del video}
+%@ El plan. Definiciones de primer y segundo axioma de numerabilidad, separabilidad y propiedad de Lindelöf; el teorema de la base numerable; y el caso métrico, donde tres de ellas son equivalentes.
+\begin{enumerate}
+  \item Definiciones; segundo numerable $\Rightarrow$ las demás.
+  \item Métricos: separable $\iff$ $2^{\mathrm o}$N $\iff$ Lindelöf.
+\pause
+%@ Después, cuándo bastan las sucesiones para describir la topología. Y el análisis completo de la recta de Sorgenfrey, que no es metrizable, y del plano de Sorgenfrey. Terminamos con una tabla de ejemplos.
+  \item Espacios primero numerables: las sucesiones bastan.
+  \item La recta de Sorgenfrey: separable, Lindelöf, $1^{\mathrm{er}}$N, no $2^{\mathrm o}$N.
+  \item El plano de Sorgenfrey; tabla de ejemplos.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Definiciones}
+%@ Un espacio X es primero numerable si cada punto tiene una base de entornos numerable. Es segundo numerable si la topología tiene una base numerable. Es separable si tiene un subconjunto denso a lo sumo numerable. Y es de Lindelöf si todo recubrimiento abierto tiene un subrecubrimiento a lo sumo numerable.
+\begin{defi}
+\begin{itemize}
+  \item \clave{Primero numerable} ($1^{\mathrm{er}}$N): cada punto tiene base de entornos numerable.
+  \item \clave{Segundo numerable} ($2^{\mathrm o}$N): $\tau$ tiene una base numerable.
+  \item \clave{Separable}: hay un denso a lo sumo numerable.
+  \item \clave{Lindelöf}: todo recubrimiento abierto tiene subrecubrimiento numerable.
+\end{itemize}
+\end{defi}
+\pause
+%@ Ejemplos rápidos. R con la usual cumple los cuatro: los intervalos con extremos racionales son una base numerable. Y todo espacio finito, como los del taller, cumple los cuatro trivialmente: su topología misma es una base finita.
+\begin{ejem}
+$\R$: base $\{(p,q): p,q\in\Q\}$, los cuatro. \ \clave{Finitos} (talleres): $\tau$ es una base finita: los cuatro, trivialmente.
+\end{ejem}
+\end{frame}
+
+\begin{frame}{Segundo numerable implica las demás}
+%@ Teorema: si X es segundo numerable, es primero numerable, separable y de Lindelöf. Sea B sub n una base numerable. Paso uno: los B sub n que contienen a x forman una base de entornos numerable de x.
+\begin{teo}
+$2^{\mathrm o}$N $\Rightarrow$ $1^{\mathrm{er}}$N, separable y Lindelöf.
+\end{teo}
+\begin{deduccion}[0.58]
+\paso{$\{B_n: x\in B_n\}$ base de entornos numerable.}{Def. de base: $1^{\mathrm{er}}$N.}
+\pause
+%@ Paso dos: elegimos un punto d sub n en cada B sub n no vacío. Paso tres: todo abierto no vacío contiene algún B sub n no vacío, luego corta a D: D es denso y numerable.
+\paso{Elegimos $d_n\in B_n\neq\vacio$; $D=\{d_n\}$ numerable.}{Elección numerable.}
+\paso{$U\neq\vacio$ abierto $\supseteq B_n\ni d_n$: $D$ denso.}{Separable.}
+\pause
+%@ Paso cuatro: dado un recubrimiento U, sea J el conjunto de índices n tales que B sub n está dentro de algún elemento del recubrimiento, y elegimos uno, U sub n. Paso cinco: los U sub n cubren X: si x está en U, hay un B sub n con x dentro, contenido en U, así que n está en J.
+\paso{$J=\{n: B_n\subseteq U$ para algún $U\in\U\}$; $B_n\subseteq U_n\in\U$.}{Elección.}
+\paso{$x\in U\in\U\Rightarrow x\in B_n\subseteq U$, $n\in J$, $x\in U_n$.}{Lindelöf.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{El caso métrico}
+%@ Teorema: todo espacio métrico es primero numerable, con las bolas de radio uno sobre n. Y para un métrico son equivalentes: segundo numerable, separable y Lindelöf.
+\begin{teo}
+Métrico $\Rightarrow$ $1^{\mathrm{er}}$N. En métricos: $2^{\mathrm o}$N $\iff$ separable $\iff$ Lindelöf.
+\end{teo}
+\begin{deduccion}[0.56]
+\pause
+%@ Separable implica segundo numerable: si D es denso numerable, las bolas de centro en D y radio uno sobre n forman una base. Si la bola de x y radio r está en U, tomamos dos sobre n menor que r y q en D a distancia menor que uno sobre n de x: entonces x está en la bola de q y radio uno sobre n, que está dentro de la bola de x y radio r.
+\paso{Separable $\Rightarrow2^{\mathrm o}$N: $\{B(q,\frac1n): q\in D\}$ base; $\frac2n<r$, $q\in B(x,\frac1n)$: $x\in B(q,\frac1n)\subseteq B(x,r)$.}{Triangular.}
+\pause
+%@ Lindelöf implica separable: para cada n, el recubrimiento por bolas de radio uno sobre n tiene un subrecubrimiento numerable, de centros D sub n. La unión de los D sub n es numerable y densa, porque toda bola de radio uno sobre n contiene algún centro de D sub n.
+\paso{Lindelöf $\Rightarrow$ separable: $\{B(x,\frac1n)\}_x$ tiene subrecubrimiento de centros $D_n$; $D=\bigcup D_n$ denso.}{$y\in B(c,\frac1n)\Rightarrow c\in B(y,\frac1n)$.}
+\pause
+%@ Y segundo numerable implica Lindelöf es el teorema anterior. Así se cierra el ciclo.
+\paso{$2^{\mathrm o}$N $\Rightarrow$ Lindelöf.}{Teorema anterior.}
+\end{deduccion}
+\pause
+%@ El diagrama resume las implicaciones generales. Las flechas que faltan son falsas en general, como mostrarán los ejemplos.
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth,node distance=0.6cm and 1.4cm]
+  \node[draw=azul,rounded corners] (s) {$2^{\mathrm o}$N};
+  \node[draw=regla,rounded corners,right=of s,yshift=0.6cm] (p) {$1^{\mathrm{er}}$N};
+  \node[draw=regla,rounded corners,right=of s] (d) {separable};
+  \node[draw=regla,rounded corners,right=of s,yshift=-0.6cm] (l) {Lindelöf};
+  \draw[->,azul] (s) -- (p); \draw[->,azul] (s) -- (d); \draw[->,azul] (s) -- (l);
+  \node[right=0.3cm of d,naranja,font=\footnotesize] {(en métricos, las tres de abajo son equivalentes)};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{Las sucesiones en espacios primero numerables}
+%@ Lema: si x tiene base de entornos numerable, tiene una decreciente: V n es la intersección de U uno hasta U n.
+\begin{lema}
+Base de entornos numerable $\{U_n\}\Rightarrow$ $V_n=U_1\cap\dots\cap U_n$ es base decreciente.
+\end{lema}
+\pause
+%@ Teorema. Si X es primero numerable: a, x está en la clausura de A si y solo si hay una sucesión en A que converge a x. b, f es continua si y solo si conserva límites de sucesiones.
+\begin{teo}
+$X$ $1^{\mathrm{er}}$N: (a) $x\in\cl A\iff\exists(a_n)\subseteq A$, $a_n\to x$. (b) $f$ continua $\iff$ ($x_n\to x\Rightarrow f(x_n)\to f(x)$).
+\end{teo}
+\begin{deduccion}[0.56]
+\pause
+%@ Prueba de a hacia la derecha: tomamos una base decreciente V n y elegimos a sub n en V n intersecado con A. Todo entorno N contiene algún V m, y por decrecer, todos los siguientes: a sub n está en N desde m en adelante. El recíproco vale en cualquier espacio.
+\paso{(a$\Rightarrow$) $a_n\in V_n\cap A$; $N\supseteq V_m\supseteq V_n$ ($n\ge m$): $a_n\to x$.}{Base decreciente.}
+\paso{(a$\Leftarrow$) Todo entorno de $x$ contiene términos de $A$.}{Cualquier espacio.}
+\pause
+%@ Prueba de b: hacia la derecha vale siempre. Hacia la izquierda basta ver que f de la clausura de A está en la clausura de f de A: si x está en la clausura, hay a sub n en A que converge a x, y f de a sub n converge a f de x.
+\paso{(b$\Rightarrow$) $f^{-1}(W)$ entorno de $x$.}{Cualquier espacio.}
+\paso{(b$\Leftarrow$) $x\in\cl A$: $a_n\to x$, $f(a_n)\to f(x)$, luego $f(\cl A)\subseteq\cl{f(A)}$.}{(a); caracterización (3).}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{Sin el primer axioma, las sucesiones no bastan}
+%@ Recordemos la topología conumerable de R: los abiertos son el vacío y los complementos de conjuntos numerables. Allí, las sucesiones convergentes son eventualmente constantes.
+\begin{ejem}[ (conumerable, cap.~4)]
+$\tau=\{\vacio\}\cup\{U: \R\setminus U$ numerable$\}$. Sucesiones convergentes: eventualmente constantes.
+\end{ejem}
+\pause
+%@ Sea A, R menos cero. Su clausura es R, porque los cerrados son los numerables y R. Así cero está en la clausura de A, pero ninguna sucesión de A converge a cero. Falla el apartado a.
+\begin{cuidado}
+$A=\R\setminus\{0\}$: $0\in\cl A=\R$, pero ninguna sucesión de $A$ converge a $0$.
+\end{cuidado}
+\pause
+%@ Por tanto, el espacio no es primero numerable. Directamente: si U n fuera base de entornos de x, la intersección de los U n tendría complemento numerable y contendría un y distinto de x. Entonces R menos y sería un entorno de x que no contiene ningún U n.
+\begin{deduccion}[0.6]
+\paso{$\{U_n\}$ base de entornos de $x$: $\R\setminus\bigcap U_n=\bigcup(\R\setminus U_n)$ numerable.}{Unión numerable de numerables.}
+\paso{$\exists y\neq x$, $y\in\bigcap U_n$.}{$\R$ no numerable.}
+\paso{$\R\setminus\{y\}$ entorno de $x$ sin ningún $U_n$ dentro: absurdo.}{Base de entornos.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{La recta de Sorgenfrey: no segundo numerable}
+%@ Teorema. La recta de Sorgenfrey es primero numerable, separable y de Lindelöf, pero no segundo numerable; en consecuencia, no es metrizable. Primero numerable: los intervalos de x a x más uno sobre n. Separable: todo intervalo semiabierto contiene racionales.
+\begin{teo}
+$\Rl$: $1^{\mathrm{er}}$N ($[x,x+\frac1n)$), separable ($\Q$), Lindelöf, \resaltar{no} $2^{\mathrm o}$N; luego no metrizable.
+\end{teo}
+\begin{deduccion}[0.56]
+\pause
+%@ No segundo numerable. Paso uno: sea B una base. Para cada x, el abierto de x a x más uno contiene a x, así que hay B sub x en la base con x en B sub x, dentro de x, x más uno. Paso dos: entonces x es el mínimo de B sub x.
+\paso{$\B$ base; $\forall x$ $\exists B_x\in\B$: $x\in B_x\subseteq[x,x+1)$.}{Def. de base.}
+\paso{$x=\min B_x$.}{$B_x\subseteq[x,\infty)$.}
+\pause
+%@ Paso tres: si x es distinto de y, B sub x es distinto de B sub y, porque tienen mínimos distintos. Paso cuatro: x en B sub x es inyectiva de R en la base: la base tiene al menos el cardinal del continuo, y no es numerable.
+\paso{$x\neq y\Rightarrow B_x\neq B_y$.}{Mínimos distintos.}
+\paso{$x\mapsto B_x$ inyectiva: $\card\B\ge\mathfrak c$.}{(3).}
+\end{deduccion}
+\pause
+%@ No metrizable: si lo fuera, por ser separable sería segundo numerable, por el teorema del caso métrico. Contradicción.
+\begin{nota}
+Si $\Rl$ fuera metrizable: separable $\Rightarrow2^{\mathrm o}$N (caso métrico). Contradicción.
+\end{nota}
+\end{frame}
+
+\begin{frame}{La recta de Sorgenfrey es de Lindelöf}
+%@ Basta considerar recubrimientos por básicos, intervalos a alfa, b alfa, cerrados a la izquierda. Paso uno: sea C la unión de los intervalos abiertos correspondientes, abierta en la usual. Paso dos: una subfamilia numerable cubre C, porque C es subespacio de R, segundo numerable, luego de Lindelöf.
+\begin{deduccion}[0.52]
+\paso{Recubrimiento $\{[a_\alpha,b_\alpha)\}$; $C=\bigcup(a_\alpha,b_\alpha)$.}{Abierto usual.}
+\paso{Numerables $(a_\alpha,b_\alpha)$ cubren $C$.}{$C\subseteq\R$ es $2^{\mathrm o}$N: Lindelöf.}
+\pause
+%@ Paso tres: si x no está en C, x está en algún intervalo semiabierto pero no en el abierto: x es un extremo izquierdo a alfa. Elegimos un racional q sub x entre x y b alfa. Paso cuatro: si x menor que y están fuera de C, q sub x es menor o igual que y, porque si no, y estaría en el intervalo abierto, dentro de C.
+\paso{$x\notin C\Rightarrow x=a_\alpha$; elegimos $q_x\in\Q\cap(x,b_\alpha)$.}{Densidad de $\Q$.}
+\paso{$x<y$ fuera de $C\Rightarrow q_x\le y$ (si no, $y\in(x,q_x)\subseteq C$).}{(3).}
+\pause
+%@ Paso cinco: entonces q sub x es menor que q sub y, y la función x en q sub x es inyectiva: el complemento de C es numerable. Paso seis: los intervalos del paso dos, más uno por cada punto fuera de C, forman un subrecubrimiento numerable.
+\paso{$q_x\le y<q_y$: $x\mapsto q_x$ inyectiva; $\R\setminus C$ numerable.}{(4).}
+\paso{(2) $+$ un $[a_\alpha,b_\alpha)$ por punto de $\R\setminus C$: subrecubrimiento numerable.}{(2), (5).}
+\end{deduccion}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+  \draw[regla] (0,0) -- (10,0);
+  \draw[azul,very thick] (0.5,0.15) -- (3,0.15); \draw[azul,very thick] (2,0.3) -- (4.5,0.3);
+  \fill[naranjarelleno] (4.5,0) circle (1.6pt) node[below] {$x\notin C$};
+  \draw[naranjarelleno,very thick] (4.5,0.15) -- (6.5,0.15); \fill[naranjarelleno] (4.5,0.15) circle (1.6pt);
+  \fill[verde] (5.3,0) circle (1.4pt) node[below] {$q_x$};
+  \draw[azul,very thick] (6,0.3) -- (9,0.3);
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{El plano de Sorgenfrey}
+%@ El producto de la recta de Sorgenfrey consigo misma es separable, porque Q por Q es denso, pero no de Lindelöf. La antidiagonal L, de los puntos x, menos x, es cerrada, porque su complemento es abierto incluso en la topología usual, que es menos fina.
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+\begin{ejem}
+$\Rl\times\Rl$: separable ($\Q\times\Q$), \resaltar{no} Lindelöf. $L=\{(x,-x)\}$ cerrada (ya en la usual).
+\end{ejem}
+\pause
+%@ Cada básico, x, x más uno, por menos x, menos x más uno, corta a L solo en el punto x, menos x. En efecto, t debe cumplir t mayor o igual que x y t menor o igual que x.
+\begin{nota}
+$[x,x+1)\times[-x,-x+1)\cap L=\{(x,-x)\}$: si $(t,-t)$ está, $t\ge x$ y $-t\ge-x$, luego $t=x$.
+\end{nota}
+\pause
+%@ El recubrimiento formado por el complemento de L y esos básicos, uno por cada x real, no tiene subrecubrimiento numerable: cada punto de L está solo en su básico, y hay una cantidad no numerable. En particular, L es un subespacio discreto no numerable: la separabilidad no se hereda por subespacios cerrados. Este ejemplo reaparece en el capítulo once como espacio regular y T uno no normal.
+\begin{cuidado}
+$\{\R^2\setminus L\}\cup\{[x,x+1)\times[-x,-x+1)\}_x$ sin subrecubrimiento numerable. $L$ es discreto no numerable: la separabilidad \resaltar{no} se hereda a cerrados. (Cap.~11: $T_3$ no normal.)
+\end{cuidado}
+\end{column}
+\begin{column}{0.36\textwidth}
+\begin{tikzpicture}[font=\scriptsize,scale=0.8]
+  \draw[->,regla] (-2.3,0) -- (2.4,0); \draw[->,regla] (0,-2.3) -- (0,2.4);
+  \draw[naranjarelleno,thick] (-2.1,2.1) -- (2.1,-2.1) node[below] {$L$};
+  \foreach \x in {-1.4,-0.3,0.8} {
+    \fill[azulclaro,opacity=0.9] (\x,-\x) rectangle (\x+0.9,-\x+0.9);
+    \draw[azul] (\x+0.9,-\x) -- (\x+0.9,-\x+0.9) -- (\x,-\x+0.9);
+    \draw[azul,very thick] (\x,-\x+0.9) -- (\x,-\x) -- (\x+0.9,-\x);
+    \fill[naranjarelleno] (\x,-\x) circle (1.5pt);}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Tabla de ejemplos}
+%@ La tabla resume los ejemplos. R n, el conjunto de Cantor y cualquier subespacio de R n cumplen las cuatro propiedades. Un discreto no numerable es primero numerable, pero no las otras tres. La cofinita en un no numerable es separable y Lindelöf, por ser compacta, pero no primero numerable.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textsf{Espacio} & $1^{\mathrm{er}}$\textsf{N} & $2^{\mathrm o}$\textsf{N} & \textsf{Separable} & \textsf{Lindelöf}\\
+\midrule
+$\R^n$, $\Cantor$, subespacios de $\R^n$ & \si & \si & \si & \si\\
+Finitos (talleres) & \si & \si & \si & \si\\
+Discreto no numerable & \si & \no & \no & \no\\
+Cofinita en un no numerable & \no & \no & \si & \si\\
+\pause
+%@ La conumerable en R es Lindelöf, pero no las otras tres. La recta de Sorgenfrey es todo salvo segundo numerable. El plano de Sorgenfrey pierde además la propiedad de Lindelöf. Y el espacio de funciones continuas con la norma del supremo cumple las cuatro, por el teorema de aproximación de Weierstrass, que citamos sin demostrar.
+Conumerable en $\R$ & \no & \no & \no & \si\\
+Recta de Sorgenfrey $\Rl$ & \si & \no & \si & \si\\
+Plano de Sorgenfrey $\Rl^2$ & \si & \no & \si & \no\\
+$(C[0,1],d_\infty)$ & \si & \si & \si & \si\\
+\bottomrule
+\end{tabular}
+\end{center}
+\pause
+%@ Algunas verificaciones. En la cofinita de un no numerable, todo numerable infinito es denso, porque su clausura es un cerrado infinito, es decir, todo. En la conumerable, los numerables son cerrados, así que ningún numerable es denso; y es Lindelöf porque un abierto no vacío deja fuera solo numerables puntos.
+\begin{nota}
+Cofinita: numerable infinito es denso (clausura $=$ cerrado infinito $=X$). Conumerable: numerables cerrados (no densos); Lindelöf: un abierto deja fuera numerables puntos.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Prácticas propuestas}
+%@ Prácticas propuestas. Uno: un discreto es separable si y solo si es numerable, y segundo numerable si y solo si es numerable. Dos: subespacios de segundo y primero numerables lo son; cerrados de Lindelöf son Lindelöf. Tres: en un separable, toda familia de abiertos disjuntos no vacíos es numerable.
+\begin{practica}[ 1]
+Discreto: separable $\iff$ numerable $\iff$ $2^{\mathrm o}$N.
+\end{practica}
+\begin{practica}[ 2]
+Subespacios de $2^{\mathrm o}$N ($1^{\mathrm{er}}$N) lo son; cerrados de Lindelöf son Lindelöf.
+\end{practica}
+\begin{practica}[ 3]
+Separable $\Rightarrow$ toda familia de abiertos no vacíos disjuntos es numerable.
+\end{practica}
+\pause
+%@ Cuatro: si X es segundo numerable, toda base contiene una base numerable. Cinco: Cantor Bendixson generalizado a espacios segundo numerables con puntos cerrados. Seis: R a la R con la topología producto no es primero numerable.
+\begin{practica}[ 4]
+$2^{\mathrm o}$N: toda base contiene una base numerable.
+\end{practica}
+\begin{practica}[ 5]
+$2^{\mathrm o}$N con puntos cerrados: cerrado $=$ perfecto $\sqcup$ numerable.
+\end{practica}
+\begin{practica}[ 6]
+$\R^{\R}$ (producto) no es $1^{\mathrm{er}}$N.
+\end{practica}
+\end{frame}
+
+\begin{frame}{Resumen}
+%@ Resumen. Los axiomas de numerabilidad miden cuántos abiertos hacen falta. Segundo numerable implica primero numerable, separable y Lindelöf; en métricos, las tres últimas son equivalentes. En los espacios primero numerables, las sucesiones describen clausuras y continuidad.
+\begin{itemize}
+  \item $2^{\mathrm o}$N $\Rightarrow$ $1^{\mathrm{er}}$N, separable, Lindelöf; en métricos, separable $\iff$ $2^{\mathrm o}$N $\iff$ Lindelöf.
+  \item $1^{\mathrm{er}}$N: sucesiones describen clausuras y continuidad.
+\pause
+%@ La recta de Sorgenfrey es primero numerable, separable y Lindelöf, pero no segundo numerable; por eso no es metrizable. Y su plano no es Lindelöf, con una antidiagonal discreta no numerable. En el próximo capítulo, los axiomas de separación.
+  \item $\Rl$: todo salvo $2^{\mathrm o}$N $\Rightarrow$ no metrizable; $\Rl^2$ no Lindelöf.
+  \item Finitos: cumplen los cuatro; se distinguen con la \clave{separación} (cap.~11).
+\end{itemize}
+\vfill
+{\small\color{gris}Siguiente: Capítulo 11 · Axiomas de separación.}
+\end{frame}
+
+\end{document}

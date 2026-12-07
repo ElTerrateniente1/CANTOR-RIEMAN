@@ -1,0 +1,179 @@
+% estilo-videos.sty — estilo común de las diapositivas narradas de la guía
+% «Topología general: de Cantor y Riemann a los axiomas de separación».
+% Paleta tomada del material existente (documento/generar_pdf.py).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{estilo-videos}[2026/12/06 Diapositivas narradas]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\RequirePackage[sfdefault,scale=0.95]{plex-sans}
+\RequirePackage[scaled=0.95]{newtxsf}
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage{tikz}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,decorations.markings,shapes.geometric,patterns,shapes.misc,cd,lindenmayersystems}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{booktabs,array,tabularx}
+\RequirePackage{xcolor}
+
+% ---------- Paleta ----------
+\definecolor{papel}{HTML}{FBF9F4}
+\definecolor{tinte}{HTML}{F1ECE2}
+\definecolor{tinta}{HTML}{1F2A36}
+\definecolor{texto}{HTML}{2A323C}
+\definecolor{gris}{HTML}{5F6773}
+\definecolor{regla}{HTML}{D9D3C7}
+\definecolor{azul}{HTML}{2F5D8A}
+\definecolor{azulclaro}{HTML}{E3EBF3}
+\definecolor{naranja}{HTML}{9A4E1B}
+\definecolor{naranjarelleno}{HTML}{B5652B}
+\definecolor{naranjaclaro}{HTML}{F5E6D8}
+\definecolor{verde}{HTML}{3C6E47}
+\definecolor{verdeclaro}{HTML}{E2EDE3}
+\definecolor{rojo}{HTML}{A23B3B}
+\definecolor{rojoclaro}{HTML}{F4E1DF}
+
+% ---------- Plantilla beamer ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=papel}
+\setbeamercolor{normal text}{fg=texto}
+\setbeamercolor{frametitle}{fg=tinta}
+\setbeamercolor{structure}{fg=azul}
+\setbeamercolor{alerted text}{fg=naranja}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{itemize item}{\color{naranjarelleno}\raisebox{0.15ex}{\scriptsize$\blacksquare$}}
+\setbeamertemplate{itemize subitem}{\color{azul}\raisebox{0.2ex}{\tiny$\blacktriangleright$}}
+\setbeamertemplate{enumerate item}{\color{azul}\bfseries\insertenumlabel.}
+\setlength{\leftmargini}{1.4em}
+
+\newcommand{\capitulovideo}{}
+\newcommand{\temavideo}{}
+\newcommand{\fijarcapitulo}[2]{\renewcommand{\capitulovideo}{#1}\renewcommand{\temavideo}{#2}}
+% Prefijo del encabezado y de la portada («Capítulo», o «Repaso» en los videos de repaso)
+\newcommand{\prefijovideo}{Capítulo}
+
+\setbeamertemplate{frametitle}{%
+  \vskip 0.55em
+  {\color{gris}\fontsize{7.5}{8}\selectfont\MakeUppercase{\prefijovideo\ \capitulovideo\ \textperiodcentered\ \temavideo}}\par
+  \vskip 0.1em
+  {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle}\par
+  \vskip 0.15em
+  {\color{naranjarelleno}\rule{2.2em}{1.2pt}}
+  \vskip -0.3em
+}
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{\hfill{\color{gris}\fontsize{7}{8}\selectfont Topología general · de Cantor y Riemann a los axiomas de separación\hspace{1.2em}\insertframenumber}\hspace{1.2em}}%
+  \vskip 0.6em}
+
+% ---------- Portada del capítulo ----------
+\newcommand{\portada}[3]{% #1 número, #2 título, #3 subtítulo
+  {\setbeamercolor{background canvas}{bg=tinta}
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[naranjarelleno] ($(current page.north west)+(1.1,-1.2)$) rectangle ++(0.9,-0.08);
+      \node[anchor=north west,text=regla,font=\footnotesize\bfseries,align=left] at ($(current page.north west)+(1.1,-1.45)$)
+        {TOPOLOGÍA GENERAL · GUÍA EN VIDEO};
+      \node[anchor=north west,text=white,font={\fontsize{28}{32}\selectfont\bfseries\hyphenpenalty=10000\exhyphenpenalty=10000},align=left,text width=13.5cm] (titulo)
+        at ($(current page.north west)+(1.1,-2.3)$) {\prefijovideo\ #1\\[0.2em]#2};
+      \node[anchor=north west,text=naranjaclaro,font=\large,align=left,text width=13cm]
+        at ($(titulo.south west)+(0,-0.35)$) {#3};
+      \node[anchor=south west,text=regla,font=\scriptsize,align=left]
+        at ($(current page.south west)+(1.1,0.8)$) {De Cantor y Riemann a los axiomas de separación};
+    \end{tikzpicture}
+  \end{frame}}}
+
+% ---------- Cajas ----------
+\tcbset{videobase/.style={enhanced,boxrule=0pt,arc=1.5pt,left=6pt,right=6pt,top=3pt,bottom=3pt,
+  fonttitle=\bfseries\small,coltitle=tinta,attach title to upper={\ },before skip=4pt,after skip=4pt,halign upper=flush left}}
+\newtcolorbox{defi}[1][]{videobase,colback=azulclaro,borderline west={2.5pt}{0pt}{azul},title={\color{azul}Definición#1.}}
+\newtcolorbox{teo}[1][]{videobase,colback=naranjaclaro,borderline west={2.5pt}{0pt}{naranjarelleno},title={\color{naranja}Teorema#1.}}
+\newtcolorbox{lema}[1][]{videobase,colback=naranjaclaro,borderline west={2.5pt}{0pt}{naranjarelleno},title={\color{naranja}Lema#1.}}
+\newtcolorbox{prop}[1][]{videobase,colback=naranjaclaro,borderline west={2.5pt}{0pt}{naranjarelleno},title={\color{naranja}Proposición#1.}}
+\newtcolorbox{coro}[1][]{videobase,colback=naranjaclaro,borderline west={2.5pt}{0pt}{naranjarelleno},title={\color{naranja}Corolario#1.}}
+\newtcolorbox{ejem}[1][]{videobase,colback=tinte,borderline west={2.5pt}{0pt}{gris},title={\color{tinta}Ejemplo#1.}}
+\newtcolorbox{delpdf}[1][]{videobase,colback=tinte,borderline west={2.5pt}{0pt}{naranja},title={\color{naranja}Ejemplo histórico#1.}}
+\newtcolorbox{taller}[1][]{videobase,colback=white,borderline={0.8pt}{0pt}{azul},title={\color{azul}Taller#1.}}
+\newtcolorbox{resp}[1][]{videobase,colback=verdeclaro,borderline west={2.5pt}{0pt}{verde},title={\color{verde}Respuesta#1.}}
+\newtcolorbox{nota}[1][]{videobase,colback=verdeclaro,borderline west={2.5pt}{0pt}{verde},title={\color{verde}Observación#1.}}
+\newtcolorbox{cuidado}[1][]{videobase,colback=rojoclaro,borderline west={2.5pt}{0pt}{rojo},title={\color{rojo}Cuidado#1.}}
+\newtcolorbox{historia}[1][]{videobase,colback=tinte,borderline west={2.5pt}{0pt}{azul},title={\color{azul}Historia#1.}}
+\newtcolorbox{practica}[1][]{videobase,colback=white,borderline={0.6pt}{0pt}{regla},title={\color{naranja}Práctica propuesta#1.}}
+
+% ---------- Demostraciones en formato deductivo ----------
+% \begin{deduccion} \paso{afirmación}{justificación} ... \end{deduccion}
+\newcounter{pasoded}
+% Admite \pause entre filas (en una línea propia) para revelar paso a paso.
+\newenvironment{deduccion}[1][0.56]{\setcounter{pasoded}{0}\small
+  \renewcommand{\arraystretch}{1.22}%
+  \begin{tabular}{@{}>{\color{azul}\bfseries}r@{\hspace{0.6em}}>{\raggedright\arraybackslash}p{#1\linewidth}@{\hspace{0.8em}}>{\leavevmode\color{gris}\footnotesize\raggedright\arraybackslash}p{\dimexpr0.9\linewidth-#1\linewidth\relax}@{}}}
+  {\end{tabular}\par}
+\newcommand{\paso}[2]{\stepcounter{pasoded}(\arabic{pasoded}) & #1 & #2\\}
+\newcommand{\qedv}{\hfill{\color{naranjarelleno}$\blacksquare$}}
+\newcommand{\dem}{{\color{azul}\bfseries Demostración.}\ }
+
+% ---------- Notación ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\interior}[1]{#1^{\circ}}
+\newcommand{\fr}{\partial}
+\newcommand{\vacio}{\varnothing}
+\newcommand{\ent}{\mathcal{N}}
+\newcommand{\Cantor}{\mathcal{C}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sii}{\iff}
+\newcommand{\resaltar}[1]{\ifmmode{\color{naranja}\boldsymbol{#1}}\else\leavevmode{\color{naranja}\bfseries #1}\fi}
+\newcommand{\clave}[1]{{\color{azul}\bfseries #1}}
+
+% ---------- Dibujos recursivos (los mismos que en la guía) ----------
+% Conjunto de Cantor: \dibujacantor{x0}{longitud}{etapas}{y}
+\newcommand{\separacioncantor}{0.55}
+\newcommand{\grosorcantor}{0.18}
+\newcommand{\dibujacantor}[4]{%
+  \fill (#1,#4) rectangle ++(#2,-\grosorcantor);
+  \ifnum#3>0
+    \pgfmathsetmacro{\cnL}{#2/3}%
+    \pgfmathsetmacro{\cnx}{#1+2*#2/3}%
+    \pgfmathsetmacro{\cny}{#4-\separacioncantor}%
+    \pgfmathtruncatemacro{\cnn}{#3-1}%
+    \edef\cnsig{\noexpand\dibujacantor{#1}{\cnL}{\cnn}{\cny}\noexpand\dibujacantor{\cnx}{\cnL}{\cnn}{\cny}}%
+    \cnsig
+  \fi}
+% Escalera del diablo: \escaleracantor{a}{b}{c}{d}{n}
+\newcommand{\escaleracantor}[5]{%
+  \ifnum#5=0
+    \draw (#1,#3) -- (#2,#4);
+  \else
+    \pgfmathsetmacro{\eca}{#1+(#2-#1)/3}%
+    \pgfmathsetmacro{\ecb}{#1+2*(#2-#1)/3}%
+    \pgfmathsetmacro{\ecm}{(#3+#4)/2}%
+    \pgfmathtruncatemacro{\ecn}{#5-1}%
+    \draw (\eca,\ecm) -- (\ecb,\ecm);
+    \edef\ecsig{\noexpand\escaleracantor{#1}{\eca}{#3}{\ecm}{\ecn}\noexpand\escaleracantor{\ecb}{#2}{\ecm}{#4}{\ecn}}%
+    \ecsig
+  \fi}
+% Curva de Hilbert
+\pgfdeclarelindenmayersystem{Hilbert}{
+  \rule{L -> +RF-LFL-FR+}
+  \rule{R -> -LF+RFR+FL-}}
+
+% Notación adicional
+\newcommand{\Pa}{\mathcal{P}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\Rl}{\R_{\ell}}
+\newcommand{\RK}{\R_{K}}
+\DeclareMathOperator{\id}{id}
+\newcommand{\diam}{\operatorname{diam}}
+\DeclareMathOperator{\ext}{ext}
+\newcommand{\cerr}{\mathcal{C}}
+\newcommand{\si}{{\color{verde}\checkmark}}
+\newcommand{\no}{{\color{rojo}$\times$}}
+
+\endinput

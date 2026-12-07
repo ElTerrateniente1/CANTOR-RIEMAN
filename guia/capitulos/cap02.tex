@@ -1,0 +1,408 @@
+\chapter{Espacios métricos}
+\label{cap:2}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Definir espacio métrico (Fréchet, 1906) y trabajar con los ejemplos fundamentales: $d_1$, $d_2$, $d_\infty$, discreta, uniforme.
+  \item Probar que los abiertos de un espacio métrico cumplen los tres axiomas que Hausdorff tomará como definición de topología.
+  \item Dominar convergencia, sucesiones de Cauchy y completitud, y entender por qué Cantor construyó $\R$ con sucesiones de Cauchy.
+  \item Demostrar que la continuidad $\eps$–$\delta$ equivale a la continuidad secuencial, que el límite uniforme de continuas es continuo y que la función de Weierstrass es continua.
+\end{itemize}
+\end{objetivos}
+
+\begin{historia}
+\pdfB\ resume el programa de Cauchy y Weierstrass: definir límite, continuidad y convergencia sin apoyarse en la
+intuición geométrica. Allí aparecen el criterio de convergencia de Cauchy (1821), la definición $\eps$–$\delta$ en las lecciones de
+Weierstrass de 1861, la convergencia uniforme y la función continua sin derivada presentada el 18 de julio de 1872. \pdfA\
+añade que Cantor construyó en 1872 los reales con «series fundamentales» (sucesiones de Cauchy) y que Fréchet (1906)
+llevó las nociones de punto límite y compacidad a espacios cuyos elementos no son números: los espacios métricos.
+\end{historia}
+
+\section{Definición y primeros ejemplos}
+
+\begin{definicion}[Espacio métrico]
+Una \emph{métrica} en un conjunto $X$ es una función $d\colon X\times X\to[0,\infty)$ tal que, para todos $x,y,z\in X$:
+\begin{enumerate}[label=(M\arabic*)]
+  \item $d(x,y)=0\iff x=y$;
+  \item $d(x,y)=d(y,x)$ (simetría);
+  \item $d(x,z)\le d(x,y)+d(y,z)$ (desigualdad triangular).
+\end{enumerate}
+El par $(X,d)$ es un \emph{espacio métrico}.
+\end{definicion}
+
+\begin{lema}[Desigualdad triangular inversa]\label{lem:triangular-inversa}
+$|d(x,z)-d(y,z)|\le d(x,y)$ para todos $x,y,z$.
+\end{lema}
+\begin{proof}
+Por (M3), $d(x,z)\le d(x,y)+d(y,z)$, es decir, $d(x,z)-d(y,z)\le d(x,y)$. Intercambiando $x$ e $y$ y usando (M2),
+$d(y,z)-d(x,z)\le d(x,y)$. Las dos desigualdades juntas son la afirmación.
+\end{proof}
+
+\begin{ejemplo}[Métricas en $\R^n$]
+Para $x=(x_1,\dots,x_n)$ e $y=(y_1,\dots,y_n)$:
+\[ d_1(x,y)=\sum_{i=1}^n|x_i-y_i|,\qquad d_2(x,y)=\Big(\sum_{i=1}^n(x_i-y_i)^2\Big)^{1/2},\qquad d_\infty(x,y)=\max_i|x_i-y_i|. \]
+Para $d_1$ y $d_\infty$ los axiomas se siguen de los de $|\cdot|$ en $\R$. Para la desigualdad triangular de $d_2$ (euclídea) se necesita:
+\end{ejemplo}
+
+\begin{lema}[Cauchy–Schwarz]\label{lem:cs}
+Para $a,b\in\R^n$, $\big|\sum_ia_ib_i\big|\le\big(\sum_ia_i^2\big)^{1/2}\big(\sum_ib_i^2\big)^{1/2}$.
+\end{lema}
+\begin{proof}
+\begin{deduccion}
+\paso{Si $b=0$ no hay nada que probar. Sea $b\neq0$ y $p(t)=\sum_i(a_i+tb_i)^2$ para $t\in\R$.}{Definición auxiliar.}
+\paso{$p(t)\ge0$ para todo $t$.}{Suma de cuadrados.}
+\paso{$p(t)=A+2Bt+Ct^2$ con $A=\sum a_i^2$, $B=\sum a_ib_i$, $C=\sum b_i^2>0$.}{Desarrollar el cuadrado.}
+\paso{Un polinomio de grado $2$ con coeficiente principal positivo que no toma valores negativos tiene discriminante $\le0$: $4B^2-4AC\le0$.}{(2), (3): si el discriminante fuera positivo, $p$ sería negativo entre sus dos raíces.}
+\paso{$B^2\le AC$, es decir, $|B|\le\sqrt A\sqrt C$.}{(4).}
+\end{deduccion}
+\end{proof}
+
+\begin{proposicion}\label{prop:d2-metrica}
+$d_2$ es una métrica en $\R^n$.
+\end{proposicion}
+\begin{proof}
+(M1) y (M2) son inmediatas. Para (M3), con $u=x-y$ y $v=y-z$ (de modo que $u+v=x-z$) y $\|w\|=(\sum w_i^2)^{1/2}$:
+\[ \|u+v\|^2=\|u\|^2+2\sum_iu_iv_i+\|v\|^2\ \le\ \|u\|^2+2\|u\|\|v\|+\|v\|^2=(\|u\|+\|v\|)^2, \]
+por el lema~\ref{lem:cs}. Tomando raíces, $d_2(x,z)\le d_2(x,y)+d_2(y,z)$.
+\end{proof}
+
+\begin{proposicion}[Comparación de las tres métricas]\label{prop:comparacion}
+Para todos $x,y\in\R^n$: $\ d_\infty(x,y)\le d_2(x,y)\le d_1(x,y)\le n\,d_\infty(x,y)$.
+\end{proposicion}
+\begin{proof}
+Sea $c_i=|x_i-y_i|$ y $M=\max_ic_i$. Entonces $M^2\le\sum c_i^2$ (la suma contiene al término máximo), luego $d_\infty\le d_2$.
+Además $\big(\sum c_i\big)^2=\sum c_i^2+\sum_{i\neq j}c_ic_j\ge\sum c_i^2$, luego $d_2\le d_1$. Finalmente $\sum c_i\le nM$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.25,font=\small]
+  \foreach \cx/\nom in {0/{$d_1$},3.2/{$d_2$},6.4/{$d_\infty$}}{
+    \draw[gris,->] (\cx-1.3,0) -- (\cx+1.3,0); \draw[gris,->] (\cx,-1.3) -- (\cx,1.3);
+    \node[below] at (\cx,-1.35) {\nom};}
+  \fill[azul!20,draw=azul,thick] (1,0) -- (0,1) -- (-1,0) -- (0,-1) -- cycle;
+  \fill[azul!20,draw=azul,thick] (3.2,0) circle (1);
+  \fill[azul!20,draw=azul,thick] (5.4,-1) rectangle (7.4,1);
+\end{tikzpicture}\\[0.2em]
+{\small Bolas unidad $B(0,1)$ en $\R^2$: un rombo, un disco y un cuadrado. Cada una contiene una versión reducida de las otras.}
+\end{center}
+
+\begin{ejemplo}[Métrica discreta]
+En cualquier conjunto $X$, $d(x,y)=1$ si $x\neq y$ y $d(x,x)=0$. Para (M3): si $x\neq z$, el lado derecho $d(x,y)+d(y,z)$ vale al menos
+$1$, porque $y$ no puede ser igual a $x$ y a $z$ a la vez.
+\end{ejemplo}
+
+\begin{ejemplo}[Métrica uniforme]\label{ej:uniforme}
+En el conjunto $C[a,b]$ de funciones continuas $[a,b]\to\R$, $d_\infty(f,g)=\sup_{x\in[a,b]}|f(x)-g(x)|$ (el supremo es un máximo por el
+teorema de Weierstrass del valor extremo, capítulo~\ref{cap:9}). La desigualdad triangular se obtiene punto a punto:
+$|f(x)-h(x)|\le|f(x)-g(x)|+|g(x)-h(x)|\le d_\infty(f,g)+d_\infty(g,h)$, y se toma supremo en $x$. Fréchet consideró precisamente
+espacios de este tipo, cuyos «puntos» son funciones. También $d_1(f,g)=\int_a^b|f-g|$ es una métrica en $C[a,b]$ (para (M1) se
+usa que una función continua no negativa con integral nula es idénticamente nula).
+\end{ejemplo}
+
+\begin{ejemplo}[Subespacio métrico]
+Si $(X,d)$ es métrico e $Y\subseteq X$, la restricción $d|_{Y\times Y}$ es una métrica en $Y$. Así $\Q$, $[0,1]$ o el conjunto de Cantor
+heredan la métrica de $\R$.
+\end{ejemplo}
+
+\section{Bolas y conjuntos abiertos}
+
+\begin{definicion}
+La \emph{bola abierta} de centro $x$ y radio $r>0$ es $B(x,r)=\{y\in X: d(x,y)<r\}$. Un conjunto $U\subseteq X$ es \emph{abierto} si para
+cada $x\in U$ existe $r>0$ con $B(x,r)\subseteq U$.
+\end{definicion}
+
+\begin{proposicion}\label{prop:bolas-abiertas}
+Toda bola abierta es un conjunto abierto.
+\end{proposicion}
+\begin{proof}
+\begin{deduccion}
+\paso{Sea $y\in B(x,r)$ y $s=r-d(x,y)$.}{Hipótesis; $s>0$ porque $d(x,y)<r$.}
+\paso{Sea $z\in B(y,s)$: $d(y,z)<s$.}{Introducción de $\forall$.}
+\paso{$d(x,z)\le d(x,y)+d(y,z)<d(x,y)+s=r$.}{(M3) y (2).}
+\paso{$z\in B(x,r)$; luego $B(y,s)\subseteq B(x,r)$.}{(3) para todo $z$.}
+\end{deduccion}
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1,font=\small]
+  \fill[azul!12,draw=azul,thick] (0,0) circle (2);
+  \fill (0,0) circle (1.3pt) node[below left] {$x$};
+  \fill (1.1,0.6) circle (1.3pt) node[below] {$y$};
+  \draw[naranjarelleno,thick] (1.1,0.6) circle ({2-sqrt(1.1^2+0.6^2)});
+  \draw[gris,dashed] (0,0) -- (1.1,0.6);
+  \draw[naranja,->] (1.1,0.6) -- ++(30:{2-sqrt(1.1^2+0.6^2)}) node[right,font=\scriptsize] {$s=r-d(x,y)$};
+  \node[azul] at (-1.2,1.75) {$B(x,r)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{teorema}[Los abiertos de un espacio métrico]\label{teo:abiertos-metricos}
+Sea $\T_d$ la familia de abiertos de $(X,d)$. Entonces:
+\begin{enumerate}[label=(A\arabic*)]
+  \item $\vacio\in\T_d$ y $X\in\T_d$;
+  \item la unión de cualquier familia de elementos de $\T_d$ está en $\T_d$;
+  \item la intersección de dos (y por inducción, de un número finito de) elementos de $\T_d$ está en $\T_d$.
+\end{enumerate}
+\end{teorema}
+\begin{proof}
+(A1) $\vacio$ cumple la definición vacuamente; para $X$ sirve cualquier radio. (A2) Si $x\in\bigcup_iU_i$, entonces $x\in U_j$ para algún
+$j$, y existe $r$ con $B(x,r)\subseteq U_j\subseteq\bigcup_iU_i$. (A3) Si $x\in U\cap V$, hay $r_1,r_2>0$ con $B(x,r_1)\subseteq U$ y
+$B(x,r_2)\subseteq V$; con $r=\min(r_1,r_2)$ se tiene $B(x,r)\subseteq U\cap V$.
+\end{proof}
+
+\begin{cuidado}[Las intersecciones infinitas no sirven]
+$\bigcap_{n\in\N}\big(-\tfrac1n,\tfrac1n\big)=\{0\}$, que no es abierto en $\R$. La prueba de (A3) falla porque $\inf_n\frac1n=0$ no es un radio
+válido: el mínimo de finitos números positivos es positivo, el ínfimo de infinitos puede no serlo.
+\end{cuidado}
+
+\begin{definicion}
+Dos métricas $d$ y $d'$ en $X$ son \emph{topológicamente equivalentes} si definen los mismos abiertos. Son \emph{fuertemente
+equivalentes} si existen $\alpha,\beta>0$ con $\alpha\,d\le d'\le\beta\,d$.
+\end{definicion}
+
+\begin{proposicion}\label{prop:equivalentes}
+Métricas fuertemente equivalentes son topológicamente equivalentes. En particular, $d_1$, $d_2$ y $d_\infty$ definen los mismos abiertos
+en $\R^n$ (la \emph{topología usual}).
+\end{proposicion}
+\begin{proof}
+Si $d'\le\beta d$, entonces $B_d(x,r/\beta)\subseteq B_{d'}(x,r)$; por tanto todo $d'$-abierto es $d$-abierto. Simétricamente con $\alpha d\le d'$.
+Para $\R^n$ se aplica la proposición~\ref{prop:comparacion}.
+\end{proof}
+
+\begin{ejemplo}
+La métrica acotada $\bar d(x,y)=\min\{d(x,y),1\}$ es topológicamente equivalente a $d$ (las bolas de radio $r<1$ coinciden) aunque, si $d$
+no es acotada, no son fuertemente equivalentes. Ser acotado no es, por tanto, una propiedad topológica.
+\end{ejemplo}
+
+\section{Convergencia, sucesiones de Cauchy y completitud}
+
+\begin{definicion}
+Una sucesión $(x_n)$ en $(X,d)$ \emph{converge} a $x$, $x_n\to x$, si $\forall\eps>0\ \exists N\ \forall n\ge N:\ d(x_n,x)<\eps$. Equivalentemente: cada bola
+$B(x,\eps)$ contiene a todos los términos salvo un número finito. Es \emph{de Cauchy} si $\forall\eps>0\ \exists N\ \forall m,n\ge N:\ d(x_m,x_n)<\eps$.
+\end{definicion}
+
+\begin{proposicion}[Unicidad del límite]\label{prop:unicidad-limite-metrico}
+En un espacio métrico, una sucesión tiene a lo sumo un límite.
+\end{proposicion}
+\begin{proof}
+Si $x_n\to x$ y $x_n\to y$ con $x\neq y$, sea $\eps=d(x,y)/2>0$. Para $n$ grande $d(x_n,x)<\eps$ y $d(x_n,y)<\eps$, luego
+$d(x,y)\le d(x,x_n)+d(x_n,y)<2\eps=d(x,y)$: contradicción. (Las bolas $B(x,\eps)$ y $B(y,\eps)$ son disjuntas: esta es, en germen, la
+propiedad de Hausdorff, capítulo~\ref{cap:11}.)
+\end{proof}
+
+\begin{proposicion}
+Toda sucesión convergente es de Cauchy, y toda sucesión de Cauchy es acotada.
+\end{proposicion}
+\begin{proof}
+Si $x_n\to x$ y $\eps>0$, hay $N$ con $d(x_n,x)<\eps/2$ para $n\ge N$; entonces $d(x_m,x_n)\le d(x_m,x)+d(x,x_n)<\eps$. Si $(x_n)$ es de Cauchy,
+con $\eps=1$ hay $N$ tal que $d(x_n,x_N)<1$ para $n\ge N$; así todos los términos están en la bola de centro $x_N$ y radio
+$1+\max\{d(x_1,x_N),\dots,d(x_{N-1},x_N)\}$.
+\end{proof}
+
+\begin{definicion}
+$(X,d)$ es \emph{completo} si toda sucesión de Cauchy en $X$ converge en $X$.
+\end{definicion}
+
+\begin{ejemplopdf}[$\Q$ no es completo: el hueco de $\sqrt2$]\label{ej:Q-no-completo}
+Sea $x_1=2$ y $x_{n+1}=\frac{x_n}{2}+\frac{1}{x_n}$ (método de Newton para $x^2=2$). Todos los $x_n$ son racionales, la sucesión es de Cauchy en $\Q$
+y no converge en $\Q$.
+\end{ejemplopdf}
+\begin{proof}
+\begin{deduccion}
+\paso{$x_n\in\Q$ y $x_n>0$ para todo $n$.}{Inducción: operaciones racionales sobre racionales positivos.}
+\paso{$x_{n+1}^2-2=\big(\frac{x_n}2-\frac1{x_n}\big)^2\ge0$, luego $x_{n+1}^2\ge2$ para todo $n$.}{Desarrollar: $\big(\frac{x_n}{2}+\frac1{x_n}\big)^2-2=\frac{x_n^2}4-1+\frac1{x_n^2}$.}
+\paso{$x_{n}-x_{n+1}=\frac{x_n}2-\frac1{x_n}=\frac{x_n^2-2}{2x_n}\ge0$: la sucesión es decreciente.}{(2) (y $x_1^2=4\ge2$).}
+\paso{Decreciente y acotada inferiormente por $0$: converge en $\R$ a un $L\ge\sqrt2>0$.}{Completitud de $\R$ (axioma del supremo).}
+\paso{Pasando al límite en la recurrencia: $L=\frac L2+\frac1L$, luego $L^2=2$.}{Continuidad de las operaciones en $\R$.}
+\paso{$(x_n)$ es de Cauchy en $\R$ y, con la misma métrica, en $\Q$.}{(4): convergente $\Rightarrow$ de Cauchy.}
+\paso{Si $x_n\to q\in\Q$, por unicidad del límite en $\R$ sería $q=L$ y $q^2=2$, imposible.}{Proposición~\ref{prop:unicidad-limite-metrico}, (5) y teorema~\ref{teo:raiz2}.}
+\end{deduccion}
+\end{proof}
+
+\begin{ejemplopdf}[Los reales de Cantor: «series fundamentales», 1872]
+\pdfA\ (sección 3.1) recuerda que Cantor construyó los números reales a partir de sucesiones de Cauchy de racionales. La idea, con el
+lenguaje de este curso:
+\begin{enumerate}
+  \item Sea $\mathcal S$ el conjunto de sucesiones de Cauchy de racionales y $(a_n)\sim(b_n)\iff a_n-b_n\to0$. Es una relación de equivalencia
+        (la transitividad es la desigualdad triangular).
+  \item Se \emph{define} $\R=\mathcal S/{\sim}$. Cada racional $q$ se identifica con la clase de la sucesión constante $(q,q,\dots)$.
+  \item Suma y producto se definen término a término: $[(a_n)]+[(b_n)]=[(a_n+b_n)]$, $[(a_n)]\cdot[(b_n)]=[(a_nb_n)]$; hay que comprobar que no
+        dependen de los representantes (porque las sucesiones de Cauchy son acotadas). El orden: $[(a_n)]>0$ si existen $c\in\Q_{>0}$ y $N$ con
+        $a_n\ge c$ para $n\ge N$.
+  \item Teorema: con estas operaciones $\R$ es un cuerpo ordenado, $\Q$ es denso en él y toda sucesión de Cauchy de $\R$ converge.
+\end{enumerate}
+La clase del ejemplo anterior es $\sqrt2$: el «hueco» de $\Q$ se rellena con la propia sucesión que lo detectaba. Aquí solo se esboza la
+construcción; la verificación completa de los axiomas de cuerpo ordenado es larga y rutinaria (puede verse, por ejemplo, en los textos de
+análisis real). La misma idea, aplicada a cualquier espacio métrico, produce su \emph{completado}.
+\end{ejemplopdf}
+
+\begin{proposicion}\label{prop:cerrado-completo}
+Sea $(X,d)$ completo e $Y\subseteq X$. Entonces $Y$ (con la métrica restringida) es completo si y solo si $Y$ es cerrado en $X$, es decir,
+si contiene los límites de sus sucesiones convergentes.
+\end{proposicion}
+\begin{proof}
+Si $Y$ es cerrado y $(y_n)$ es de Cauchy en $Y$, también lo es en $X$; converge a algún $x\in X$, y $x\in Y$ por ser cerrado. Si $Y$ es completo
+e $y_n\to x\in X$ con $y_n\in Y$, la sucesión es de Cauchy en $Y$ y converge a algún $y\in Y$; por unicidad del límite $x=y\in Y$.
+\end{proof}
+
+\section{Continuidad \texorpdfstring{$\eps$–$\delta$}{epsilon-delta}}
+
+\begin{definicion}
+$f\colon(X,d)\to(Y,\rho)$ es \emph{continua en $a$} si $\forall\eps>0\ \exists\delta>0\ \forall x:\ d(x,a)<\delta\Rightarrow\rho(f(x),f(a))<\eps$; es decir,
+$f(B(a,\delta))\subseteq B(f(a),\eps)$. Es \emph{continua} si lo es en todo punto.
+\end{definicion}
+
+\begin{teorema}[Continuidad secuencial]\label{teo:continuidad-secuencial}
+$f$ es continua en $a$ si y solo si para toda sucesión $x_n\to a$ se cumple $f(x_n)\to f(a)$.
+\end{teorema}
+\begin{proof}
+($\Rightarrow$) Sea $\eps>0$, $\delta$ el de la definición y $N$ tal que $d(x_n,a)<\delta$ para $n\ge N$. Entonces $\rho(f(x_n),f(a))<\eps$ para $n\ge N$.
+($\Leftarrow$) Por contrarrecíproco, usando la negación del ejemplo~\ref{ej:negacion-continuidad}:
+\begin{deduccion}
+\paso{Supongamos que $f$ no es continua en $a$: existe $\eps>0$ tal que para todo $\delta>0$ hay $x$ con $d(x,a)<\delta$ y $\rho(f(x),f(a))\ge\eps$.}{Negación de la definición.}
+\paso{Para cada $n\in\N$, con $\delta=\frac1n$, se elige $x_n$ con $d(x_n,a)<\frac1n$ y $\rho(f(x_n),f(a))\ge\eps$.}{Particularizar $\forall\delta$ en $\delta=1/n$.}
+\paso{$x_n\to a$.}{$d(x_n,a)<1/n\to0$.}
+\paso{$f(x_n)\not\to f(a)$.}{Todos los términos están fuera de $B(f(a),\eps)$.}
+\paso{Hay una sucesión $x_n\to a$ con $f(x_n)\not\to f(a)$.}{(3), (4): contrarrecíproco.}
+\end{deduccion}
+\end{proof}
+
+\begin{proposicion}\label{prop:distancia-conjunto}
+Para $\vacio\neq A\subseteq X$, la función $d_A(x)=d(x,A)=\inf_{a\in A}d(x,a)$ cumple $|d_A(x)-d_A(y)|\le d(x,y)$; en particular es continua.
+\end{proposicion}
+\begin{proof}
+Para todo $a\in A$, $d_A(x)\le d(x,a)\le d(x,y)+d(y,a)$. Tomando ínfimo en $a$: $d_A(x)\le d(x,y)+d_A(y)$. Intercambiando $x$ e $y$ se obtiene la
+otra desigualdad. Una función $1$-lipschitziana es continua con $\delta=\eps$.
+\end{proof}
+Esta función será la herramienta para demostrar que todo espacio métrico es normal (capítulo~\ref{cap:11}).
+
+\section{Convergencia uniforme y la función de Weierstrass}
+
+\begin{definicion}
+Una sucesión de funciones $f_n\colon X\to\R$ converge \emph{puntualmente} a $f$ si $f_n(x)\to f(x)$ para cada $x$, y \emph{uniformemente} si
+$\sup_{x\in X}|f_n(x)-f(x)|\to0$: el mismo $N$ sirve para todos los $x$.
+\end{definicion}
+
+\begin{ejemplo}
+$f_n(x)=x^n$ en $[0,1]$ converge puntualmente a $f(x)=0$ si $x<1$ y $f(1)=1$, que es discontinua. La convergencia no es uniforme:
+$\sup_{x\in[0,1)}|x^n-0|=1$ para todo $n$.
+\end{ejemplo}
+
+\begin{teorema}[Límite uniforme de funciones continuas]\label{teo:limite-uniforme}
+Si $f_n\colon(X,d)\to\R$ son continuas y $f_n\to f$ uniformemente, entonces $f$ es continua.
+\end{teorema}
+\begin{proof}
+Argumento «$\eps/3$». Sea $a\in X$ y $\eps>0$.
+\begin{deduccion}
+\paso{Existe $N$ con $|f_N(x)-f(x)|<\eps/3$ para \emph{todo} $x\in X$.}{Convergencia uniforme.}
+\paso{Existe $\delta>0$ con $|f_N(x)-f_N(a)|<\eps/3$ si $d(x,a)<\delta$.}{Continuidad de $f_N$ en $a$.}
+\paso{Si $d(x,a)<\delta$: $|f(x)-f(a)|\le|f(x)-f_N(x)|+|f_N(x)-f_N(a)|+|f_N(a)-f(a)|$.}{Desigualdad triangular en $\R$.}
+\paso{$<\eps/3+\eps/3+\eps/3=\eps$.}{(1) en $x$ y en $a$; (2).}
+\end{deduccion}
+El paso (1) usa el \emph{mismo} $N$ en $x$ y en $a$; con convergencia solo puntual, $N$ dependería de $x$ y el argumento se rompe, como muestra
+el ejemplo $x^n$.
+\end{proof}
+
+\begin{teorema}[Criterio M de Weierstrass]\label{teo:criterio-M}
+Sean $g_k\colon X\to\R$ con $|g_k(x)|\le M_k$ para todo $x$ y $\sum_kM_k<\infty$. Entonces $\sum_kg_k$ converge uniformemente en $X$.
+\end{teorema}
+\begin{proof}
+Sea $S_n=\sum_{k\le n}g_k$. Para $m>n$ y todo $x$: $|S_m(x)-S_n(x)|\le\sum_{k=n+1}^mM_k\le\sum_{k>n}M_k\to0$. Para cada $x$, $(S_n(x))$ es de Cauchy en $\R$, que es
+completo, y converge a un $S(x)$. Haciendo $m\to\infty$: $|S(x)-S_n(x)|\le\sum_{k>n}M_k$ para todo $x$, cota que no depende de $x$ y tiende a $0$.
+\end{proof}
+
+\begin{ejemplopdf}[La función de Weierstrass, 1872]\label{ej:weierstrass}
+Sean $0<a<1$ y $b$ un entero impar. La función
+\[ W(x)=\sum_{n=0}^{\infty}a^n\cos(b^n\pi x) \]
+es continua en todo $\R$. Si además $ab>1+\frac{3\pi}{2}$ (la condición de Weierstrass), $W$ no es derivable en ningún punto.
+\end{ejemplopdf}
+\begin{proof}[Demostración de la continuidad]
+\begin{deduccion}
+\paso{Cada $g_n(x)=a^n\cos(b^n\pi x)$ es continua.}{Composición de continuas.}
+\paso{$|g_n(x)|\le a^n$ para todo $x$.}{$|\cos|\le1$.}
+\paso{$\sum_na^n=\frac1{1-a}<\infty$.}{Serie geométrica con $0<a<1$.}
+\paso{$\sum g_n$ converge uniformemente en $\R$.}{Teorema~\ref{teo:criterio-M} con $M_n=a^n$.}
+\paso{Las sumas parciales son continuas y convergen uniformemente a $W$; luego $W$ es continua.}{(1), (4) y teorema~\ref{teo:limite-uniforme}.}
+\end{deduccion}
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=13cm,height=5.2cm,axis lines=middle,xmin=-1,xmax=1,ymin=-2.2,ymax=2.2,xtick={-1,-0.5,0.5,1},ytick={-2,-1,1,2},
+  tick label style={font=\scriptsize},samples=900,domain=-1:1,no markers,legend style={font=\scriptsize,draw=none,fill=none,at={(0.99,0.99)},anchor=north east}]
+  \addplot[gris!70,thin] {cos(deg(pi*x))+0.5*cos(deg(3*pi*x))};
+  \addplot[azul,thick] {cos(deg(pi*x))+0.5*cos(deg(3*pi*x))+0.25*cos(deg(9*pi*x))+0.125*cos(deg(27*pi*x))+0.0625*cos(deg(81*pi*x))};
+  \legend{$n\le1$,$n\le4$}
+\end{axis}
+\end{tikzpicture}\\
+{\small Sumas parciales con $a=\tfrac12$, $b=3$. Cada término añade oscilaciones $3$ veces más rápidas y $2$ veces más pequeñas.}
+\end{center}
+
+\begin{observacion}[Lo que no se demuestra aquí]
+La no derivabilidad en todo punto requiere un análisis fino de los cocientes incrementales y se omite. Weierstrass la probó bajo la condición
+$ab>1+\frac{3\pi}2$; G. H. Hardy (1916) la extendió a $ab\ge1$, que cubre el dibujo ($ab=\frac32$). El mensaje que \pdfB\ destaca es
+epistemológico: «continuo» no implica «liso», y por eso la intuición geométrica deja de ser criterio de verdad.
+\end{observacion}
+
+\section{Prácticas propuestas}
+
+\begin{ejercicio}\nivel{1}
+Pruebe que en un espacio métrico discreto todo subconjunto es abierto y que una sucesión converge si y solo si es finalmente constante.
+\pista{$B(x,\frac12)=\{x\}$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{1}
+Demuestre que $\rho(x,y)=\dfrac{|x-y|}{1+|x-y|}$ es una métrica en $\R$, acotada por $1$, topológicamente equivalente a la usual.
+\pista{La función $t\mapsto\frac{t}{1+t}$ es creciente y subaditiva en $[0,\infty)$: $\frac{s+t}{1+s+t}\le\frac{s}{1+s}+\frac{t}{1+t}$. Para la equivalencia compare bolas: $\rho<r\iff|x-y|<\frac{r}{1-r}$ si $r<1$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{1}
+Dibuje las bolas $B(0,1)$ de $d_1$, $d_2$ y $d_\infty$ en $\R^2$ y compruebe gráficamente las inclusiones $B_{1}(0,1)\subseteq B_2(0,1)\subseteq B_\infty(0,1)\subseteq B_1(0,2)$. ¿Qué desigualdades de la proposición~\ref{prop:comparacion} expresan?
+\pista{$d\le d'$ implica $B_{d'}(x,r)\subseteq B_d(x,r)$: la métrica más grande tiene bolas más pequeñas.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+En $C[0,1]$ sea $f_n(x)=x^n$. Pruebe que $d_1(f_n,0)\to0$ pero $d_\infty(f_n,0)=1$ para todo $n$. Deduzca que $d_1$ y $d_\infty$ no son topológicamente equivalentes en $C[0,1]$.
+\pista{$\int_0^1x^n\,dx=\frac1{n+1}$. Si definieran los mismos abiertos, tendrían las mismas sucesiones convergentes (la convergencia se expresa con abiertos: capítulo~\ref{cap:3}).}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+(Métrica $p$-ádica.) Fijado un primo $p$, para $n\in\Z\setminus\{0\}$ sea $v_p(n)$ el exponente de $p$ en $n$ y $d_p(m,n)=p^{-v_p(m-n)}$, $d_p(n,n)=0$. Pruebe que $d_p$ es una métrica en $\Z$ que cumple la desigualdad ultramétrica $d(x,z)\le\max\{d(x,y),d(y,z)\}$ y que, en ella, todo punto de una bola es centro de esa bola.
+\pista{$v_p(a+b)\ge\min\{v_p(a),v_p(b)\}$. Si $y\in B(x,r)$ y $z\in B(y,r)$, la ultramétrica da $d(x,z)<r$; y viceversa.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que $(0,1)$ con la métrica usual no es completo pero que existe una biyección continua con inversa continua entre $(0,1)$ y $\R$, que sí lo es. ¿Qué indica esto sobre la completitud como propiedad topológica?
+\pista{$x_n=\frac1n$ es de Cauchy sin límite en $(0,1)$. La función $x\mapsto\tan(\pi(x-\frac12))$ es un homeomorfismo. La completitud depende de la métrica, no solo de la topología.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Demuestre que la función distancia $d\colon X\times X\to\R$ es continua cuando en $X\times X$ se usa la métrica $D((x,y),(x',y'))=d(x,x')+d(y,y')$.
+\pista{Use el lema~\ref{lem:triangular-inversa} dos veces: $|d(x,y)-d(x',y')|\le d(x,x')+d(y,y')$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que $F(x)=\sum_{n\ge1}\dfrac{\sin(n^2x)}{n^2}$ define una función continua en $\R$. Estudie después si la serie obtenida derivando término a término converge en $x=0$, y saque una conclusión sobre la derivación de series.
+\pista{Criterio M con $M_n=1/n^2$. La serie derivada es $\sum\cos(n^2x)$, que en $x=0$ es $\sum1$, divergente: la derivación término a término no está garantizada sin convergencia uniforme de las derivadas.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{3}
+Demuestre que $(C[a,b],d_\infty)$ es completo.
+\pista{Si $(f_n)$ es de Cauchy para $d_\infty$, para cada $x$ la sucesión $(f_n(x))$ es de Cauchy en $\R$; defina $f(x)$ como su límite. Pase al límite en $|f_m(x)-f_n(x)|<\eps$ para ver que la convergencia es uniforme y aplique el teorema~\ref{teo:limite-uniforme}.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{3}
+Complete los detalles del punto 3 de la construcción de Cantor: si $(a_n)\sim(a'_n)$ y $(b_n)\sim(b'_n)$, entonces $(a_nb_n)\sim(a'_nb'_n)$.
+\pista{$a_nb_n-a'_nb'_n=a_n(b_n-b'_n)+b'_n(a_n-a'_n)$ y las sucesiones de Cauchy son acotadas.}
+\end{ejercicio}
+
+\begin{resumen}
+Una métrica permite definir bolas, y con ellas abiertos que cumplen tres axiomas: $\vacio$ y $X$ son abiertos, uniones arbitrarias y
+intersecciones finitas de abiertos son abiertas. Métricas distintas pueden dar los mismos abiertos. Las sucesiones de Cauchy detectan
+huecos ($\Q$ no es completo), y rellenarlos es la construcción de Cantor de $\R$. La continuidad $\eps$–$\delta$ equivale a la secuencial, y el
+límite uniforme de continuas es continuo: así se prueba que la función de Weierstrass es continua.
+\end{resumen}
+
+\begin{video}{2}
+\texttt{Video/Cap02\_Espacios\_metricos.mp4}: axiomas de métrica, Cauchy–Schwarz, bolas y abiertos, por qué fallan las intersecciones
+infinitas, $\Q$ no completo, continuidad secuencial, el argumento $\eps/3$ y la función de Weierstrass.
+\end{video}

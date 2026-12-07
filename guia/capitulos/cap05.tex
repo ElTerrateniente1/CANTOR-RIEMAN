@@ -1,0 +1,267 @@
+\chapter{El conjunto de Cantor y el teorema de Cantor–Bendixson}
+\label{cap:5}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Construir el conjunto ternario de Cantor $\Cantor$ y caracterizarlo por desarrollos en base $3$.
+  \item Demostrar sus propiedades: compacto, perfecto, sin intervalos (nunca denso), de longitud total cero, no numerable y totalmente disconexo.
+  \item Construir la función de Cantor («escalera del diablo») y usarla para ver que $\card{\Cantor}=\mathfrak c$.
+  \item Demostrar el teorema de Cantor–Bendixson: todo cerrado de $\R$ es unión de un perfecto y de un numerable.
+\end{itemize}
+\end{objetivos}
+
+\begin{historia}
+\pdfA\ (sección 3.4) cuenta que en 1883 Cantor intentó definir el continuo solo con conceptos de conjuntos: un continuo sería un conjunto
+\emph{perfecto} y \emph{conexo}. Para mostrar que «perfecto» no basta presentó en una nota el conjunto ternario: se quita el tercio central abierto de
+$[0,1]$, luego el de cada pedazo, y así indefinidamente; lo que queda es perfecto y no numerable, pero no contiene ningún intervalo. El
+mismo documento recoge el teorema de Cantor–Bendixson (1883–1884) y advierte que H. J. S. Smith (1875) y Volterra (1881) habían dado
+construcciones parecidas: el aporte de Cantor fue darle un papel teórico central.
+\end{historia}
+
+\section{Construcción}
+
+\begin{definicion}
+Sea $C_0=[0,1]$ y, para $n\ge0$, $C_{n+1}=\frac13C_n\ \cup\ \big(\frac23+\frac13C_n\big)$. El \emph{conjunto de Cantor} es $\Cantor=\bigcap_{n\ge0}C_n$.
+\end{definicion}
+
+Así $C_1=[0,\frac13]\cup[\frac23,1]$, $C_2=[0,\frac19]\cup[\frac29,\frac13]\cup[\frac23,\frac79]\cup[\frac89,1]$, y en cada paso se quita el tercio central abierto de cada
+intervalo que queda.
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+  \renewcommand{\separacioncantor}{0.5}\renewcommand{\grosorcantor}{0.16}
+  \begin{scope}[fill=azul]\dibujacantor{0}{13.5}{5}{0}\end{scope}
+  \foreach \n in {0,...,5}{\node[left] at (0,-0.5*\n-0.08) {$C_{\n}$};}
+  \foreach \x/\l in {0/0,4.5/\frac13,9/\frac23,13.5/1}{\draw[gris] (\x,-2.75) -- (\x,-2.85) node[below] {$\l$};}
+\end{tikzpicture}
+\end{center}
+
+\begin{proposicion}\label{prop:Cn}
+$C_n$ es la unión de $2^n$ intervalos cerrados disjuntos de longitud $3^{-n}$; su longitud total es $(2/3)^n$. Los extremos de esos intervalos
+pertenecen a $\Cantor$.
+\end{proposicion}
+\begin{proof}
+Inducción en $n$: si $C_n$ tiene $2^n$ intervalos de longitud $3^{-n}$, las dos copias reducidas $\frac13C_n\subseteq[0,\frac13]$ y $\frac23+\frac13C_n\subseteq[\frac23,1]$ son disjuntas y
+tienen $2^n$ intervalos de longitud $3^{-n-1}$ cada una. Un extremo de un intervalo de $C_n$ es extremo de un intervalo de $C_{n+1}$ (el tercio que se
+quita es interior), luego está en todos los $C_m$ con $m\ge n$, y también en los $C_m$ con $m<n$ porque $C_n\subseteq C_m$.
+\end{proof}
+
+\begin{observacion}[Longitud quitada]
+En el paso $n$ se quitan $2^{n-1}$ intervalos de longitud $3^{-n}$. Total: $\sum_{n\ge1}\frac{2^{n-1}}{3^n}=\frac13\sum_{k\ge0}\big(\frac23\big)^k=\frac13\cdot\frac{1}{1-2/3}=1$. Se
+quita «toda la longitud» y, sin embargo, quedan tantos puntos como en $[0,1]$.
+\end{observacion}
+
+\section{Caracterización ternaria}
+
+Todo $x\in[0,1]$ se escribe $x=\sum_{k\ge1}\frac{a_k}{3^k}=0{,}a_1a_2a_3\dots_{(3)}$ con $a_k\in\{0,1,2\}$. Los únicos números con dos desarrollos son los de la
+forma $\frac{m}{3^n}$, que tienen uno terminado en ceros y otro terminado en doses (por ejemplo, $\frac13=0{,}1000\dots_{(3)}=0{,}0222\dots_{(3)}$).
+
+\begin{teorema}\label{teo:ternario}
+$x\in\Cantor$ si y solo si $x$ admite un desarrollo ternario con todas sus cifras en $\{0,2\}$. Ese desarrollo es único.
+\end{teorema}
+\begin{proof}
+\begin{deduccion}
+\paso{Afirmación auxiliar: $x\in C_n\iff x$ tiene un desarrollo ternario cuyas $n$ primeras cifras están en $\{0,2\}$.}{Se prueba por inducción en (2)–(3).}
+\paso{$n=0$: no hay condición y $C_0=[0,1]$.}{Caso base.}
+\paso{$x\in C_{n+1}\iff x=\frac{y}{3}$ o $x=\frac{2+y}{3}$ con $y\in C_n$; si $y=0{,}b_1b_2\dots$, entonces $x=0{,}0b_1b_2\dots$ o $x=0{,}2b_1b_2\dots$}{Definición de $C_{n+1}$; dividir entre $3$ desplaza las cifras.}
+\paso{Si $x\in\Cantor$, para cada $n$ alguno de los (a lo sumo dos) desarrollos de $x$ tiene sus $n$ primeras cifras en $\{0,2\}$.}{(1) aplicado a cada $n$.}
+\paso{Uno de los dos desarrollos sirve para infinitos $n$, y por tanto para todos (si las $n$ primeras cifras están en $\{0,2\}$, también las $m<n$).}{Principio del palomar.}
+\paso{Recíprocamente, si un desarrollo tiene todas las cifras en $\{0,2\}$, $x\in C_n$ para todo $n$.}{(1).}
+\paso{Unicidad: si $x$ tiene dos desarrollos, como mucho uno usa solo las cifras $0$ y $2$.}{Ver la explicación debajo.}
+\end{deduccion}
+Para (7): si $x$ tiene dos desarrollos, son de la forma $0{,}a_1\dots a_{n-1}\,c\,000\dots$ y $0{,}a_1\dots a_{n-1}\,(c-1)\,222\dots$ con $c\in\{1,2\}$. Si $c=1$, el
+primero contiene un $1$; si $c=2$, el segundo contiene la cifra $c-1=1$.
+\end{proof}
+
+\begin{ejemplopdf}[¿Quién está en el conjunto de Cantor?]\label{ej:quien-en-C}
+\begin{enumerate}
+  \item $\frac13=0{,}0222\dots_{(3)}\in\Cantor$ (es extremo de un intervalo quitado).
+  \item $\frac14\in\Cantor$ y \emph{no} es extremo de ningún intervalo quitado: $0{,}020202\dots_{(3)}=\sum_{k\ge1}\frac{2}{9^k}=\frac{2/9}{1-1/9}=\frac14$.
+  \item $\frac34=0{,}202020\dots_{(3)}=\sum_{k\ge1}\frac{2\cdot3}{9^k}=\frac{6/9}{8/9}=\frac34\in\Cantor$.
+  \item $\frac12=0{,}1111\dots_{(3)}$ (único desarrollo) $\notin\Cantor$; en efecto $\frac12\in(\frac13,\frac23)$, el primer tercio quitado.
+  \item $\frac1{10}=0{,}\overline{0022}_{(3)}\in\Cantor$: multiplicando por $3$ sucesivamente, $0{,}3\to0$, $0{,}9\to0$, $2{,}7\to2$, $2{,}1\to2$, y se repite.
+\end{enumerate}
+El cálculo de cifras ternarias es el algoritmo: $a_k=\lfloor3x_{k-1}\rfloor$, $x_k=3x_{k-1}-a_k$, con $x_0=x$.
+\end{ejemplopdf}
+
+\section{Propiedades topológicas}
+
+\begin{teorema}\label{teo:propiedades-C}
+El conjunto de Cantor $\Cantor$, con la topología de $\R$:
+\begin{enumerate}[label=(\alph*)]
+  \item es cerrado, acotado y no vacío (y por tanto compacto, capítulo~\ref{cap:9});
+  \item tiene interior vacío: no contiene ningún intervalo; es nunca denso;
+  \item es perfecto: $\Cantor'=\Cantor$;
+  \item tiene longitud total cero: para todo $\eps>0$ se cubre con finitos intervalos de longitud total menor que $\eps$;
+  \item es totalmente disconexo: entre dos puntos suyos siempre hay un punto que no está en $\Cantor$.
+\end{enumerate}
+\end{teorema}
+\begin{proof}
+(a) Cada $C_n$ es unión finita de cerrados, luego cerrado (C3); $\Cantor$ es intersección de cerrados (C2). Está en $[0,1]$ y contiene a $0$.
+
+(b) y (e). Sean $x<y$ en $[0,1]$ y $n$ con $3^{-n}<y-x$. Si $x,y\in\Cantor\subseteq C_n$, no pueden estar en el mismo intervalo de $C_n$ (que mide $3^{-n}$); entre sus
+dos intervalos hay un hueco de $[0,1]\setminus C_n$, que contiene puntos $z$ con $x<z<y$, $z\notin\Cantor$. En particular ningún intervalo $[x,y]$ está contenido
+en $\Cantor$, y como $\Cantor$ es cerrado, $\interior{(\cl\Cantor)}=\interior\Cantor=\vacio$.
+
+(c) en formato deductivo:
+\begin{deduccion}
+\paso{$\Cantor'\subseteq\Cantor$.}{$\Cantor$ es cerrado (teorema~\ref{teo:clausura-derivado}).}
+\paso{Sea $x\in\Cantor$ y $\eps>0$; sea $n$ con $3^{-n}<\eps$.}{Propiedad arquimediana.}
+\paso{$x$ está en uno de los $2^n$ intervalos de $C_n$, digamos $I=[a,a+3^{-n}]$.}{$x\in C_n$; proposición~\ref{prop:Cn}.}
+\paso{Los extremos $a$ y $a+3^{-n}$ están en $\Cantor$, y al menos uno es distinto de $x$.}{Proposición~\ref{prop:Cn}.}
+\paso{Ese extremo está a distancia $\le3^{-n}<\eps$ de $x$.}{Ambos están en $I$.}
+\paso{Todo entorno $(x-\eps,x+\eps)$ contiene puntos de $\Cantor$ distintos de $x$: $x\in\Cantor'$.}{(2)–(5).}
+\paso{$\Cantor=\Cantor'$.}{(1), (6).}
+\end{deduccion}
+
+(d) $\Cantor\subseteq C_n$, que es unión de $2^n$ intervalos de longitud total $(2/3)^n\to0$.
+\end{proof}
+
+\section{La función de Cantor y la no numerabilidad}
+
+\begin{definicion}
+Para $x=\sum_k\frac{a_k}{3^k}\in\Cantor$ con $a_k\in\{0,2\}$ (desarrollo único), sea $\varphi(x)=\sum_k\frac{a_k/2}{2^k}$: se cambian los doses por unos y se lee el
+resultado en base $2$.
+\end{definicion}
+
+\begin{proposicion}\label{prop:phi}
+$\varphi\colon\Cantor\to[0,1]$ es sobreyectiva, no decreciente y continua. En consecuencia $\card{\Cantor}=\mathfrak c$.
+\end{proposicion}
+\begin{proof}
+\begin{deduccion}
+\paso{$\varphi$ está bien definida.}{Unicidad del desarrollo con cifras $0$ y $2$ (teorema~\ref{teo:ternario}).}
+\paso{Sobreyectiva: si $y=0{,}b_1b_2\dots_{(2)}$, entonces $y=\varphi\big(\sum 2b_k3^{-k}\big)$.}{Todo $y\in[0,1]$ tiene desarrollo binario.}
+\paso{No decreciente: si $x<x'$ en $\Cantor$, en la primera cifra en que difieren $x$ tiene $0$ y $x'$ tiene $2$; entonces $\varphi(x)\le\varphi(x')$.}{Comparación lexicográfica de desarrollos (en binario puede haber igualdad, p. ej. en los extremos de un hueco).}
+\paso{Continua: si $|x-x'|<3^{-n}$ y ambos están en $\Cantor$, están en el mismo intervalo de $C_n$, luego comparten las $n$ primeras cifras, y $|\varphi(x)-\varphi(x')|\le2^{-n}$.}{Dos intervalos distintos de $C_n$ distan al menos $3^{-n}$.}
+\paso{$\mathfrak c=\card{[0,1]}\le\card{\Cantor}\le\card{\R}=\mathfrak c$.}{(2): una sobreyección permite elegir una inyección $[0,1]\to\Cantor$; Cantor–Schröder–Bernstein.}
+\end{deduccion}
+\end{proof}
+
+\begin{observacion}[La escalera del diablo]
+En los extremos de cada hueco $\varphi$ toma el mismo valor (por ejemplo $\varphi(\frac13)=\varphi(0{,}0222\dots)=0{,}0111\dots_{(2)}=\frac12=\varphi(0{,}2_{(3)})=\varphi(\frac23)$).
+Extendiéndola como constante en cada hueco se obtiene una función continua y no decreciente $\varphi\colon[0,1]\to[0,1]$, con $\varphi(0)=0$, $\varphi(1)=1$,
+derivada nula en todo $[0,1]\setminus\Cantor$ y que, sin embargo, sube de $0$ a $1$: toda la subida ocurre en un conjunto de longitud cero.
+\end{observacion}
+
+\begin{center}
+\begin{tikzpicture}[scale=5.2,font=\scriptsize]
+  \draw[gris,->] (0,0) -- (1.05,0); \draw[gris,->] (0,0) -- (0,1.05);
+  \foreach \x/\l in {0.3333/\frac13,0.6667/\frac23,1/1}{\draw[gris] (\x,0) -- (\x,-0.015) node[below] {$\l$};}
+  \foreach \y/\l in {0.5/\frac12,1/1}{\draw[gris] (0,\y) -- (-0.015,\y) node[left] {$\l$};}
+  \begin{scope}[naranjarelleno,thick]\escaleracantor{0}{1}{0}{1}{6}\end{scope}
+\end{tikzpicture}\\
+{\small Aproximación de la función de Cantor: constante en cada intervalo quitado.}
+\end{center}
+
+\begin{ejemplopdf}[Respuesta a la pregunta de Cantor: ¿basta «perfecto»?]
+$\Cantor$ es perfecto (teorema~\ref{teo:propiedades-C}(c)) y tiene tantos puntos como $[0,1]$ (proposición~\ref{prop:phi}), pero no contiene ningún intervalo y entre
+dos puntos cualesquiera hay huecos: es «polvo» de puntos. Por eso Cantor añadió la conexión a su definición de continuo (capítulo~\ref{cap:8}).
+\end{ejemplopdf}
+
+\begin{ejemplo}[Un Cantor «gordo»]
+Si en el paso $n$ se quita de cada uno de los $2^{n-1}$ intervalos un intervalo central abierto de longitud $4^{-n}$, se quita en total
+$\sum_{n\ge1}2^{n-1}4^{-n}=\frac12$. El conjunto resultante (de Smith–Volterra–Cantor) es cerrado, perfecto y sin intervalos, como $\Cantor$, pero de longitud
+total $\frac12$. «Pequeño» en sentido topológico (nunca denso) y «grande» en sentido métrico (longitud positiva) son nociones independientes.
+\end{ejemplo}
+
+\section{Puntos de condensación y el teorema de Cantor–Bendixson}
+
+\begin{definicion}
+$x\in\R$ es un \emph{punto de condensación} de $A\subseteq\R$ si todo entorno de $x$ contiene una cantidad \emph{no numerable} de puntos de $A$.
+\end{definicion}
+
+\begin{teorema}[Cantor–Bendixson]\label{teo:cantor-bendixson}
+Todo conjunto cerrado $F\subseteq\R$ se escribe como unión disjunta $F=P\cup S$ con $P$ perfecto y $S$ a lo sumo numerable.
+\end{teorema}
+\begin{proof}
+Sea $P$ el conjunto de puntos de condensación de $F$ y $S=F\setminus P$. Sea $\mathcal I$ la familia (numerable) de intervalos abiertos con extremos racionales.
+\begin{deduccion}
+\paso{$P\subseteq F$.}{Un punto de condensación de $F$ es punto de acumulación de $F$, y $F$ es cerrado.}
+\paso{Si $x\in S$, hay un entorno de $x$ con a lo sumo numerables puntos de $F$, y dentro de él un $I\in\mathcal I$ con $x\in I$ y $I\cap F$ a lo sumo numerable.}{Definición; densidad de $\Q$.}
+\paso{$S\subseteq\bigcup\{I\cap F: I\in\mathcal I,\ I\cap F\text{ a lo sumo numerable}\}$, unión numerable de conjuntos a lo sumo numerables: $S$ es a lo sumo numerable.}{(2) y corolario~\ref{cor:uniones}.}
+\paso{$P$ es cerrado: si $x\in\cl P$ y $U$ es un entorno abierto de $x$, $U$ contiene algún $p\in P$, y $U$ es entorno de $p$, así que $U\cap F$ es no numerable. Luego $x\in P$.}{Teorema~\ref{teo:clausura-entornos}.}
+\paso{$P$ no tiene puntos aislados: sea $x\in P$ y $U$ un entorno de $x$. $U\cap F$ es no numerable y $U\cap F=(U\cap P)\cup(U\cap S)$.}{Definición; $F=P\cup S$.}
+\paso{$U\cap S$ es a lo sumo numerable, luego $U\cap P$ es no numerable; en particular contiene puntos distintos de $x$.}{(3), (5).}
+\paso{$P'=P$: $P'\subseteq P$ por (4) y $P\subseteq P'$ por (6).}{Teorema~\ref{teo:clausura-derivado}.}
+\end{deduccion}
+\end{proof}
+
+\begin{ejemplo}
+(a) $F=\{0\}\cup\{\frac1n\}\cup[2,3]$: $P=[2,3]$, $S=\{0\}\cup\{\frac1n\}$. (b) $F=\Cantor$: $P=\Cantor$, $S=\vacio$. (c) Un cerrado numerable como $\{0\}\cup\{\frac1m+\frac1n\}\cup\{\frac1m\}$
+tiene $P=\vacio$: todo él es la parte numerable. En este último caso los derivados sucesivos llegan a $\vacio$ en finitos pasos; en general, para un
+cerrado numerable se llega a $\vacio$ tras una cantidad numerable (posiblemente transfinita) de derivaciones, que es lo que motivó los
+ordinales de Cantor.
+\end{ejemplo}
+
+\begin{teorema}\label{teo:perfecto-c}
+Todo conjunto perfecto no vacío $P\subseteq\R$ tiene cardinal $\mathfrak c$. En consecuencia, todo cerrado de $\R$ es a lo sumo numerable o tiene cardinal $\mathfrak c$.
+\end{teorema}
+\begin{proof}[Esquema]
+Se construye un «árbol de Cantor» dentro de $P$. A cada palabra finita $s$ de ceros y unos se le asigna un intervalo cerrado $I_s$ de longitud $\le2^{-\text{long}(s)}$
+cuyo interior corta a $P$, de modo que $I_{s0}$ e $I_{s1}$ son disjuntos y están contenidos en $I_s$: es posible porque el interior de $I_s$ contiene al menos dos
+puntos de $P$ (que no tiene puntos aislados), y alrededor de cada uno se toma un intervalo pequeño. Para cada sucesión $\sigma\in\{0,1\}^\N$, los intervalos
+$I_{\sigma_1}\supseteq I_{\sigma_1\sigma_2}\supseteq\cdots$ se encajan; su intersección es un punto, que está en $P$ porque es límite de puntos de $P$ y $P$ es cerrado. Sucesiones
+distintas se separan en algún nivel y dan puntos distintos: hay una inyección $\{0,1\}^\N\to P$. La segunda afirmación sigue del teorema~\ref{teo:cantor-bendixson}:
+si $F$ es no numerable, $P\neq\vacio$.
+\end{proof}
+
+\begin{observacion}
+El teorema~\ref{teo:perfecto-c} dice que los cerrados de $\R$ cumplen la hipótesis del continuo: no hay cerrados de cardinal intermedio. Este resultado
+de Cantor y Bendixson fue uno de los primeros avances hacia esa hipótesis, que en general es independiente de los axiomas (capítulo~\ref{cap:1}).
+\end{observacion}
+
+\section{Prácticas propuestas}
+
+\begin{ejercicio}\nivel{1}
+Decida si pertenecen a $\Cantor$: $\frac19$, $\frac{5}{9}$, $\frac1{13}$, $\frac{3}{10}$, $\frac{2}{3}+\frac1{27}$. Dé el desarrollo ternario de cada uno.
+\pista{$\frac19=0{,}01=0{,}00222\dots$ (sí); $\frac59=0{,}12=0{,}11222\dots$ (no); $\frac1{13}=0{,}\overline{002}$ (sí); $\frac3{10}=0{,}\overline{0220}$ (sí: compruébelo con el algoritmo); $\frac23+\frac1{27}=0{,}201$ y $0{,}200222\dots$ (sí).}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{1}
+Calcule $\varphi(\frac14)$, $\varphi(\frac34)$ y $\varphi(\frac1{10})$, donde $\varphi$ es la función de Cantor.
+\pista{$\frac14=0{,}\overline{02}_{(3)}\mapsto0{,}\overline{01}_{(2)}=\frac13$. Del mismo modo $\varphi(\frac34)=\frac23$ y $\varphi(\frac1{10})=0{,}\overline{0011}_{(2)}=\frac15$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{1}
+Pruebe que todo punto de $\Cantor$ es límite de una sucesión de extremos de intervalos quitados y que el conjunto de esos extremos es numerable. ¿Por qué no contradice esto que $\Cantor$ sea no numerable?
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Demuestre que la función de Cantor extendida a $[0,1]$ es continua usando solo que es no decreciente y que su imagen es todo $[0,1]$.
+\pista{Una función monótona solo puede tener discontinuidades de salto, y un salto dejaría un intervalo fuera de la imagen.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que el «Cantor gordo» del ejemplo tiene longitud $\frac12$, es perfecto y no contiene intervalos.
+\pista{Para «sin intervalos», compruebe que los intervalos que quedan en el paso $n$ tienen longitud menor que $2^{-n}$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que la descomposición del teorema de Cantor–Bendixson es única: si $F=P_1\cup S_1=P_2\cup S_2$ con $P_i$ perfectos y $S_i$ numerables disjuntos de $P_i$, entonces $P_1=P_2$.
+\pista{Si $x\in P$ (perfecto) y $U\ni x$ es un intervalo abierto, $\cl{P\cap U}$ es perfecto, no vacío y está contenido en $P\cap\cl U$; por el teorema~\ref{teo:perfecto-c} es no numerable. Así todo punto de $P_i$ es de condensación de $F$, y recíprocamente un punto de condensación de $F$ está en $\cl{P_i}=P_i$ porque $S_i$ es numerable.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Encuentre $P$ y $S$ para $F=\Cantor\cup\{2+\frac1n: n\in\N\}\cup\{2\}$ y para $F=\{0\}\cup\{\frac1n\}\cup\big(\Cantor+3\big)$.
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{3}
+Pruebe que $\Cantor+\Cantor=\{x+y: x,y\in\Cantor\}=[0,2]$.
+\pista{Basta ver que $\frac12\Cantor+\frac12\Cantor=[0,1]$. Si $x=0{,}a_1a_2\dots$ e $y=0{,}b_1b_2\dots$ con cifras en $\{0,2\}$, entonces $\frac{x+y}2$ tiene cifras $\frac{a_k+b_k}2\in\{0,1,2\}$, y toda sucesión de cifras $0,1,2$ se obtiene así.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{3}
+Pruebe que $\Cantor$ es autosemejante: $\Cantor=\frac13\Cantor\cup\big(\frac23+\frac13\Cantor\big)$, y que es el único compacto no vacío de $\R$ con esa propiedad. (Use el teorema del punto fijo de Banach en el espacio de compactos con la métrica de Hausdorff; es un ejercicio de ampliación.)
+\end{ejercicio}
+
+\begin{resumen}
+El conjunto de Cantor se obtiene quitando tercios centrales. Sus puntos son los de desarrollo ternario con cifras $0$ y $2$. Es compacto,
+perfecto, sin intervalos, de longitud cero, totalmente disconexo y tiene cardinal $\mathfrak c$. Con él Cantor mostró que «perfecto» no basta para ser un
+continuo. El teorema de Cantor–Bendixson descompone todo cerrado de $\R$ en un núcleo perfecto (los puntos de condensación) y un resto numerable,
+de donde los cerrados no numerables tienen cardinal $\mathfrak c$.
+\end{resumen}
+
+\begin{video}{5}
+\texttt{Video/Cap05\_Conjunto\_de\_Cantor\_y\_Cantor-Bendixson.mp4}: construcción animada, longitud quitada, desarrollo ternario, por qué $\frac14\in\Cantor$,
+perfecto paso a paso, la escalera del diablo y la demostración de Cantor–Bendixson.
+\end{video}

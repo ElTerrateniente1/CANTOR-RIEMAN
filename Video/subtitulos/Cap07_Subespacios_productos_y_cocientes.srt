@@ -1,0 +1,1460 @@
+1
+00:00:00,350 --> 00:00:01,550
+Capítulo siete:
+
+2
+00:00:01,600 --> 00:00:04,466
+subespacios, productos y cocientes.
+
+3
+00:00:04,516 --> 00:00:09,965
+Riemann asignó a cada superficie un
+orden de conexión, dado por el
+
+4
+00:00:10,015 --> 00:00:14,215
+número de cortes que la vuelven
+simplemente conexa:
+
+5
+00:00:14,265 --> 00:00:18,464
+el toro necesita dos cortes, y
+queda un rectángulo.
+
+6
+00:00:18,514 --> 00:00:22,630
+La topología cociente recorre
+ese camino al revés:
+
+7
+00:00:22,680 --> 00:00:27,129
+pega los lados de un
+rectángulo para fabricar el toro.
+
+8
+00:00:27,179 --> 00:00:33,212
+En este video aprendemos a construir
+topologías nuevas a partir de otras:
+
+9
+00:00:33,262 --> 00:00:39,044
+la relativa, que el taller llama tau sub
+H, la producto y la cociente.
+
+10
+00:00:40,194 --> 00:00:40,870
+El plan.
+
+11
+00:00:40,920 --> 00:00:43,682
+Primero, la topología relativa:
+
+12
+00:00:43,732 --> 00:00:48,943
+definición, propiedades, ejemplos en
+la recta y un cálculo
+
+13
+00:00:48,993 --> 00:00:53,025
+completo en un espacio finito del taller dos.
+
+14
+00:00:53,075 --> 00:00:58,195
+Luego, la topología producto,
+finita e infinita, frente a
+
+15
+00:00:58,245 --> 00:01:02,368
+la topología caja, con su propiedad universal.
+
+16
+00:01:03,518 --> 00:01:08,149
+Después, el conjunto
+de Cantor como producto de copias de
+
+17
+00:01:08,199 --> 00:01:11,845
+cero uno, y su homeomorfismo con su cuadrado.
+
+18
+00:01:11,895 --> 00:01:16,772
+Finalmente, la topología
+cociente, las superficies obtenidas
+
+19
+00:01:16,822 --> 00:01:21,864
+pegando lados de un cuadrado, la recta
+con dos orígenes, y los
+
+20
+00:01:21,914 --> 00:01:25,888
+cortes de Riemann
+con la característica de Euler.
+
+21
+00:01:27,038 --> 00:01:31,533
+Sea X un espacio con
+topología tau, e Y un subconjunto.
+
+22
+00:01:31,583 --> 00:01:35,416
+La topología relativa en Y
+está formada por las
+
+23
+00:01:35,466 --> 00:01:38,887
+intersecciones de los abiertos de X con Y.
+
+24
+00:01:38,937 --> 00:01:41,696
+Con ella, Y es un subespacio de X.
+
+25
+00:01:42,846 --> 00:01:43,742
+Proposición.
+
+26
+00:01:43,792 --> 00:01:46,107
+a, tau sub Y es una topología.
+
+27
+00:01:46,157 --> 00:01:50,286
+b, si B es una base
+de tau, las intersecciones de los
+
+28
+00:01:50,336 --> 00:01:53,676
+básicos con Y forman una base de tau sub Y.
+
+29
+00:01:53,726 --> 00:01:58,959
+c, los cerrados de Y son las
+intersecciones de cerrados de X con Y.
+
+30
+00:01:59,009 --> 00:02:04,872
+d, la clausura de A dentro de
+Y es la clausura de A en X intersecada con Y.
+
+31
+00:02:06,022 --> 00:02:09,827
+Y si Y es abierto en X, los abiertos de Y son
+
+32
+00:02:09,877 --> 00:02:13,767
+exactamente los abiertos de X contenidos en Y;
+
+33
+00:02:13,817 --> 00:02:17,107
+si Y es cerrado, lo mismo con cerrados.
+
+34
+00:02:17,157 --> 00:02:17,878
+La razón:
+
+35
+00:02:17,928 --> 00:02:24,388
+la intersección de dos abiertos es abierta, y
+la de dos cerrados es cerrada.
+
+36
+00:02:25,538 --> 00:02:26,837
+Demostración de a.
+
+37
+00:02:26,887 --> 00:02:31,633
+El vacío es vacío intersecado con Y, e
+Y es X intersecado con Y.
+
+38
+00:02:31,683 --> 00:02:35,530
+Las uniones de trazas
+son la traza de la unión, y la
+
+39
+00:02:35,580 --> 00:02:39,876
+intersección de dos trazas es la
+traza de la intersección.
+
+40
+00:02:41,026 --> 00:02:41,141
+b.
+
+41
+00:02:41,191 --> 00:02:47,562
+Si x está en U intersecado con Y,
+hay un básico B con x en B contenido en U, y
+
+42
+00:02:47,612 --> 00:02:53,572
+entonces x está en B intersecado
+con Y, contenido en U intersecado con Y.
+
+43
+00:02:54,722 --> 00:02:54,824
+c.
+
+44
+00:02:54,874 --> 00:02:58,461
+El complemento en
+Y de U intersecado con Y es el
+
+45
+00:02:58,511 --> 00:03:01,492
+complemento de U en X intersecado con Y.
+
+46
+00:03:02,642 --> 00:03:02,737
+d.
+
+47
+00:03:02,787 --> 00:03:07,900
+La clausura de A intersecada
+con Y es un cerrado de Y que contiene a A.
+
+48
+00:03:07,950 --> 00:03:14,590
+Y si F intersecado con Y contiene a A,
+con F cerrado de X, entonces F contiene a la clausura
+
+49
+00:03:14,640 --> 00:03:19,971
+de A, y F intersecado con Y contiene a la
+clausura de A intersecada con Y.
+
+50
+00:03:20,021 --> 00:03:23,316
+Así es el menor cerrado de Y que contiene a A.
+
+51
+00:03:24,466 --> 00:03:27,236
+Propiedad universal del subespacio:
+
+52
+00:03:27,286 --> 00:03:32,635
+una función f de Z en Y es continua si y
+solo si su composición con
+
+53
+00:03:32,685 --> 00:03:37,631
+la inclusión en X es continua, porque
+la preimagen de U por la
+
+54
+00:03:37,681 --> 00:03:41,741
+composición es la
+preimagen de U intersecado con Y.
+
+55
+00:03:41,791 --> 00:03:48,348
+En particular, la restricción de una
+función continua a un subespacio es continua.
+
+56
+00:03:49,498 --> 00:03:50,187
+Ejemplos.
+
+57
+00:03:50,237 --> 00:03:57,327
+El intervalo de cero a un medio, cerrado en cero,
+es abierto en el subespacio cero uno,
+
+58
+00:03:57,377 --> 00:04:03,483
+porque es la intersección del
+abierto de menos uno a un medio con cero uno.
+
+59
+00:04:03,533 --> 00:04:05,043
+No es abierto en R.
+
+60
+00:04:05,093 --> 00:04:08,408
+Ser abierto depende del espacio ambiente.
+
+61
+00:04:09,558 --> 00:04:15,988
+Los enteros, y el conjunto de los uno sobre n,
+son subespacios discretos de R.
+
+62
+00:04:16,038 --> 00:04:19,228
+Por ejemplo, el punto n es la traza del
+
+63
+00:04:19,278 --> 00:04:23,132
+intervalo de n menos un medio
+a n más un medio.
+
+64
+00:04:24,282 --> 00:04:29,088
+En cambio, el cero junto con los uno
+sobre n no es discreto:
+
+65
+00:04:29,138 --> 00:04:35,402
+todo abierto relativo que contiene
+a cero contiene casi todos los uno sobre n.
+
+66
+00:04:35,452 --> 00:04:37,668
+El punto cero no es abierto.
+
+67
+00:04:38,818 --> 00:04:44,888
+Y en un espacio métrico, la topología de la
+métrica restringida coincide con la
+
+68
+00:04:44,938 --> 00:04:49,846
+relativa, porque la bola
+en Y es la bola en X intersecada con Y.
+
+69
+00:04:49,896 --> 00:04:50,465
+Cuidado:
+
+70
+00:04:50,515 --> 00:04:56,740
+si Y no es abierto, un abierto de
+Y puede no ser abierto en X, como el ejemplo a.
+
+71
+00:04:57,890 --> 00:05:02,321
+Ahora un cálculo completo como los del taller.
+
+72
+00:05:02,371 --> 00:05:06,315
+X es uno, dos, tres, cuatro, seis, con la
+
+73
+00:05:06,365 --> 00:05:11,089
+topología tau dos
+de la parte dos del taller dos:
+
+74
+00:05:11,139 --> 00:05:18,006
+X, vacío, dos, tres, dos tres, dos cuatro
+seis, y dos tres cuatro seis.
+
+75
+00:05:18,056 --> 00:05:22,097
+Tomamos P igual a uno, tres, cuatro, seis.
+
+76
+00:05:22,147 --> 00:05:26,968
+Intersecamos cada
+uno de los siete abiertos con P.
+
+77
+00:05:28,118 --> 00:05:30,418
+X intersecado con P es P.
+
+78
+00:05:30,468 --> 00:05:32,391
+Vacío con P es vacío.
+
+79
+00:05:32,441 --> 00:05:36,526
+Dos con P es vacío, porque dos no está en P.
+
+80
+00:05:36,576 --> 00:05:38,312
+Tres con P es tres.
+
+81
+00:05:39,462 --> 00:05:41,599
+Dos tres con P es tres.
+
+82
+00:05:41,649 --> 00:05:45,117
+Dos cuatro seis con P es cuatro seis.
+
+83
+00:05:45,167 --> 00:05:49,776
+Y dos tres cuatro seis con P es
+tres cuatro seis.
+
+84
+00:05:50,926 --> 00:05:52,998
+Eliminando repeticiones:
+
+85
+00:05:53,048 --> 00:05:58,390
+tau sub P es vacío, tres,
+cuatro seis, tres cuatro seis, y P.
+
+86
+00:05:58,440 --> 00:06:02,811
+Cinco abiertos, menos que los
+siete de tau, porque
+
+87
+00:06:02,861 --> 00:06:06,966
+abiertos distintos
+pueden tener la misma traza.
+
+88
+00:06:07,016 --> 00:06:11,828
+Observe que cuatro seis es abierto
+en P sin serlo en X.
+
+89
+00:06:12,978 --> 00:06:14,257
+Regla práctica:
+
+90
+00:06:14,307 --> 00:06:19,307
+las trazas de los abiertos
+minimales, U sub x intersecado
+
+91
+00:06:19,357 --> 00:06:23,559
+con P para x en P,
+forman una base de tau sub P.
+
+92
+00:06:23,609 --> 00:06:27,635
+Aquí U sub uno es X, U sub tres es tres, U sub
+
+93
+00:06:27,685 --> 00:06:31,178
+cuatro y U sub seis son dos cuatro seis.
+
+94
+00:06:31,228 --> 00:06:37,380
+Sus trazas son P, tres y cuatro seis, y
+generan exactamente tau sub P.
+
+95
+00:06:38,530 --> 00:06:42,358
+La topología producto en X por Y
+es la generada por
+
+96
+00:06:42,408 --> 00:06:45,705
+la base de los rectángulos abiertos U por V.
+
+97
+00:06:45,755 --> 00:06:50,952
+Es base porque la intersección
+de dos rectángulos es otro rectángulo.
+
+98
+00:06:52,102 --> 00:06:53,059
+Proposición.
+
+99
+00:06:53,109 --> 00:06:56,837
+a, las proyecciones son continuas y abiertas.
+
+100
+00:06:56,887 --> 00:07:00,530
+b, una función con valores en el producto es
+
+101
+00:07:00,580 --> 00:07:04,643
+continua si y solo
+si sus dos componentes lo son.
+
+102
+00:07:04,693 --> 00:07:09,512
+c, la topología producto en R por R
+es la usual del plano.
+
+103
+00:07:09,562 --> 00:07:15,136
+d, la clausura de A por B
+es la clausura de A por la clausura de B.
+
+104
+00:07:16,286 --> 00:07:16,878
+Pruebas.
+
+105
+00:07:16,928 --> 00:07:17,038
+a:
+
+106
+00:07:17,088 --> 00:07:20,810
+la preimagen de
+U por la proyección es U por Y,
+
+107
+00:07:20,860 --> 00:07:23,939
+y la imagen de un básico no vacío es U.
+
+108
+00:07:23,989 --> 00:07:24,100
+b:
+
+109
+00:07:24,150 --> 00:07:29,155
+la preimagen de un rectángulo U por V
+es la intersección de las
+
+110
+00:07:29,205 --> 00:07:34,130
+preimágenes por las componentes, y
+basta comprobar en básicos.
+
+111
+00:07:34,180 --> 00:07:34,290
+c:
+
+112
+00:07:34,340 --> 00:07:40,388
+los productos de intervalos abiertos son las
+bolas de la métrica del máximo.
+
+113
+00:07:40,438 --> 00:07:40,549
+d:
+
+114
+00:07:40,599 --> 00:07:46,246
+un punto está en la clausura
+si todo rectángulo que lo contiene corta a
+
+115
+00:07:46,296 --> 00:07:50,900
+A por B, y eso equivale
+a que cada lado corte a su factor.
+
+116
+00:07:52,050 --> 00:07:56,670
+En espacios finitos, el
+abierto minimal del punto x y en el
+
+117
+00:07:56,720 --> 00:08:00,627
+producto es el producto de los
+abiertos minimales:
+
+118
+00:08:00,677 --> 00:08:02,210
+U sub x por U sub y.
+
+119
+00:08:02,260 --> 00:08:06,563
+En efecto, ese rectángulo
+es abierto, y todo básico que
+
+120
+00:08:06,613 --> 00:08:10,204
+contiene a x y contiene a U sub x por U sub y.
+
+121
+00:08:11,354 --> 00:08:12,004
+Ejemplo:
+
+122
+00:08:12,054 --> 00:08:17,782
+el espacio de Sierpiński,
+cero uno con abiertos vacío, uno y todo.
+
+123
+00:08:17,832 --> 00:08:20,584
+Su cuadrado tiene cuatro puntos.
+
+124
+00:08:20,634 --> 00:08:24,873
+El abierto minimal
+de uno uno es el propio punto;
+
+125
+00:08:24,923 --> 00:08:27,325
+el de uno cero es uno por S;
+
+126
+00:08:27,375 --> 00:08:29,776
+el de cero uno es S por uno;
+
+127
+00:08:29,826 --> 00:08:32,052
+y el de cero cero es todo.
+
+128
+00:08:32,102 --> 00:08:35,116
+Es una topología con seis abiertos.
+
+129
+00:08:36,266 --> 00:08:41,663
+La gráfica de una función continua f de
+X en Y es homeomorfa a X:
+
+130
+00:08:41,713 --> 00:08:48,367
+la función que manda x en el par
+x, f de x es continua por la parte b, biyectiva
+
+131
+00:08:48,417 --> 00:08:53,898
+sobre la gráfica, y su inversa es la
+restricción de la proyección.
+
+132
+00:08:53,948 --> 00:08:58,507
+Por ejemplo, la gráfica
+de la función de Weierstrass es
+
+133
+00:08:58,557 --> 00:09:03,284
+homeomorfa a R, aunque
+no tenga tangente en ningún punto.
+
+134
+00:09:04,434 --> 00:09:11,356
+Para una familia arbitraria de espacios X sub i,
+la topología producto es la generada
+
+135
+00:09:11,406 --> 00:09:16,852
+por la subbase de las preimágenes de
+abiertos por las proyecciones.
+
+136
+00:09:16,902 --> 00:09:21,199
+Sus básicos son productos de
+abiertos donde todos los
+
+137
+00:09:21,249 --> 00:09:25,956
+factores, salvo un número finito,
+son el espacio completo.
+
+138
+00:09:26,006 --> 00:09:32,272
+La topología caja, en cambio, permite
+restringir todos los factores a la vez.
+
+139
+00:09:33,422 --> 00:09:36,837
+Teorema, propiedad universal del producto:
+
+140
+00:09:36,887 --> 00:09:43,025
+con la topología producto, una
+función f hacia el producto es continua si y
+
+141
+00:09:43,075 --> 00:09:48,140
+solo si cada componente,
+p sub i compuesta con f, es continua.
+
+142
+00:09:48,190 --> 00:09:49,708
+Hacia la izquierda:
+
+143
+00:09:49,758 --> 00:09:54,905
+la preimagen de un subbásico es la
+preimagen por la componente,
+
+144
+00:09:54,955 --> 00:09:58,948
+que es abierta, y
+basta comprobar en una subbase.
+
+145
+00:10:00,098 --> 00:10:02,192
+La caja es demasiado fina.
+
+146
+00:10:02,242 --> 00:10:07,386
+La función diagonal de R
+en R a la N, que manda t en t, t, t, y
+
+147
+00:10:07,436 --> 00:10:12,004
+así, tiene todas sus
+componentes iguales a la identidad:
+
+148
+00:10:12,054 --> 00:10:15,055
+es continua en la topología producto.
+
+149
+00:10:15,105 --> 00:10:21,733
+Pero en la caja, el producto de los intervalos
+de menos uno sobre n a uno sobre n
+
+150
+00:10:21,783 --> 00:10:27,258
+es abierto, y su preimagen
+es solo el cero, que no es abierto en R.
+
+151
+00:10:27,308 --> 00:10:30,968
+Por eso la topología correcta es la producto.
+
+152
+00:10:32,118 --> 00:10:32,730
+Teorema.
+
+153
+00:10:32,780 --> 00:10:39,433
+Sea D el conjunto cero uno con la
+topología discreta, y D a la N con la producto.
+
+154
+00:10:39,483 --> 00:10:45,308
+La función psi, que manda la sucesión a en
+la suma de dos a sub k sobre
+
+155
+00:10:45,358 --> 00:10:50,356
+tres a la k, es un homeomorfismo
+sobre el conjunto de Cantor.
+
+156
+00:10:51,506 --> 00:10:52,208
+Paso uno:
+
+157
+00:10:52,258 --> 00:10:56,721
+psi es biyectiva, porque
+cada punto de Cantor tiene un
+
+158
+00:10:56,771 --> 00:11:00,733
+único desarrollo
+ternario con cifras cero y dos.
+
+159
+00:11:00,783 --> 00:11:01,485
+Paso dos:
+
+160
+00:11:01,535 --> 00:11:04,995
+los básicos de D a la N son los cilindros:
+
+161
+00:11:05,045 --> 00:11:09,424
+las sucesiones que
+empiezan por una palabra finita s.
+
+162
+00:11:10,574 --> 00:11:11,330
+Paso tres:
+
+163
+00:11:11,380 --> 00:11:15,682
+psi del cilindro s es el conjunto
+de Cantor dentro del
+
+164
+00:11:15,732 --> 00:11:19,551
+intervalo I sub s
+de la etapa n, de dirección s.
+
+165
+00:11:19,601 --> 00:11:20,518
+Paso cuatro:
+
+166
+00:11:20,568 --> 00:11:25,756
+ese trozo es abierto en Cantor, porque
+los demás intervalos de la
+
+167
+00:11:25,806 --> 00:11:30,028
+etapa n están a distancia al
+menos tres a la menos n.
+
+168
+00:11:31,178 --> 00:11:32,117
+Paso cinco:
+
+169
+00:11:32,167 --> 00:11:33,466
+psi es abierta.
+
+170
+00:11:33,516 --> 00:11:34,366
+Paso seis:
+
+171
+00:11:34,416 --> 00:11:35,805
+psi es continua:
+
+172
+00:11:35,855 --> 00:11:41,381
+si tres a la menos n es
+menor que épsilon, psi del cilindro de
+
+173
+00:11:41,431 --> 00:11:46,597
+las n primeras cifras
+de a está dentro de la bola de radio
+
+174
+00:11:46,647 --> 00:11:50,824
+épsilon, porque
+I sub s mide tres a la menos n.
+
+175
+00:11:50,874 --> 00:11:51,813
+Paso siete:
+
+176
+00:11:51,863 --> 00:11:56,400
+biyectiva, continua
+y abierta, luego homeomorfismo.
+
+177
+00:11:57,550 --> 00:11:58,932
+Ejemplo histórico.
+
+178
+00:11:58,982 --> 00:12:03,067
+En mil ochocientos
+setenta y siete, Cantor entrelazó
+
+179
+00:12:03,117 --> 00:12:07,043
+cifras para emparejar
+el segmento con el cuadrado;
+
+180
+00:12:07,093 --> 00:12:09,906
+esa biyección no puede ser continua.
+
+181
+00:12:09,956 --> 00:12:13,247
+Pero en el conjunto de Cantor sí funciona:
+
+182
+00:12:13,297 --> 00:12:17,541
+separar las cifras de lugar impar
+y de lugar par da un
+
+183
+00:12:17,591 --> 00:12:21,756
+homeomorfismo del conjunto de
+Cantor con su cuadrado.
+
+184
+00:12:22,906 --> 00:12:28,827
+Es biyectiva, y lleva cilindros
+en productos de cilindros, y al revés:
+
+185
+00:12:28,877 --> 00:12:30,703
+es continua y abierta.
+
+186
+00:12:30,753 --> 00:12:37,100
+Por el teorema anterior, el conjunto de
+Cantor es homeomorfo a su cuadrado.
+
+187
+00:12:38,250 --> 00:12:38,898
+Moraleja:
+
+188
+00:12:38,948 --> 00:12:45,409
+la idea de entrelazar cifras de mil
+ochocientos setenta y siete no es continua en el
+
+189
+00:12:45,459 --> 00:12:50,990
+segmento, porque el segmento
+y el cuadrado tienen dimensiones distintas;
+
+190
+00:12:51,040 --> 00:12:55,331
+en el conjunto de Cantor sí lo es,
+porque el conjunto de
+
+191
+00:12:55,381 --> 00:12:58,664
+Cantor no tiene dimensión que se lo impida.
+
+192
+00:12:59,814 --> 00:13:02,981
+Sea q una función sobreyectiva de X en Y.
+
+193
+00:13:03,031 --> 00:13:06,669
+La topología cociente en Y
+está formada por los
+
+194
+00:13:06,719 --> 00:13:09,964
+conjuntos cuya preimagen por q es abierta.
+
+195
+00:13:10,014 --> 00:13:14,358
+Si hay una relación de
+equivalencia, X sobre la relación
+
+196
+00:13:14,408 --> 00:13:17,889
+lleva la topología cociente de la proyección:
+
+197
+00:13:17,939 --> 00:13:23,460
+un conjunto de clases es abierto si la
+unión de esas clases es abierta.
+
+198
+00:13:24,610 --> 00:13:29,891
+Tau sub q es una topología, porque la
+preimagen respeta uniones,
+
+199
+00:13:29,941 --> 00:13:35,722
+intersecciones y complementos, y es la más
+fina que hace continua a q.
+
+200
+00:13:35,772 --> 00:13:40,054
+Una aplicación continua
+y sobreyectiva es aplicación
+
+201
+00:13:40,104 --> 00:13:43,636
+cociente si la topología de Y es tau sub q;
+
+202
+00:13:43,686 --> 00:13:47,468
+basta, por ejemplo, que sea abierta o cerrada.
+
+203
+00:13:48,618 --> 00:13:52,050
+Teorema, propiedad universal del cociente.
+
+204
+00:13:52,100 --> 00:13:56,362
+Si q es aplicación
+cociente, g de Y en Z es continua
+
+205
+00:13:56,412 --> 00:13:59,927
+si y solo si g compuesta con q es continua.
+
+206
+00:13:59,977 --> 00:14:04,570
+En particular, toda f
+continua y constante en las clases
+
+207
+00:14:04,620 --> 00:14:08,632
+induce una única
+f barra continua en el cociente.
+
+208
+00:14:08,682 --> 00:14:10,539
+La prueba es una línea:
+
+209
+00:14:10,589 --> 00:14:17,504
+la preimagen de W por g compuesta con
+q es la preimagen por q de la preimagen por g,
+
+210
+00:14:17,554 --> 00:14:22,976
+y esta es abierta en Y si
+y solo si su preimagen por q es abierta.
+
+211
+00:14:24,126 --> 00:14:28,980
+En el cuadrado unidad se identifican
+los lados según flechas:
+
+212
+00:14:29,030 --> 00:14:33,483
+lados con la misma letra se pegan
+respetando el sentido.
+
+213
+00:14:33,533 --> 00:14:39,272
+Pegando los lados verticales
+en el mismo sentido se obtiene el cilindro;
+
+214
+00:14:39,322 --> 00:14:42,568
+en sentido contrario, la banda de Möbius.
+
+215
+00:14:43,718 --> 00:14:46,911
+Pegando además los lados horizontales:
+
+216
+00:14:46,961 --> 00:14:51,007
+si ambos pares van en el mismo
+sentido, el toro.
+
+217
+00:14:51,057 --> 00:14:55,616
+Si los horizontales
+se invierten, la botella de Klein.
+
+218
+00:14:55,666 --> 00:14:59,968
+Y si ambos pares se
+invierten, el plano proyectivo.
+
+219
+00:15:01,118 --> 00:15:01,720
+Ejemplo:
+
+220
+00:15:01,770 --> 00:15:04,328
+la circunferencia como cociente.
+
+221
+00:15:04,378 --> 00:15:09,056
+En el intervalo cero uno
+se identifica el cero con el uno.
+
+222
+00:15:09,106 --> 00:15:13,376
+La función e de t,
+coseno de dos pi t, seno de dos pi
+
+223
+00:15:13,426 --> 00:15:16,718
+t, es continua y constante en las clases;
+
+224
+00:15:16,768 --> 00:15:22,749
+induce una e barra continua y
+biyectiva del cociente en la circunferencia.
+
+225
+00:15:22,799 --> 00:15:26,662
+Como el cociente
+es compacto y la circunferencia
+
+226
+00:15:26,712 --> 00:15:30,085
+es de Hausdorff, e barra es homeomorfismo.
+
+227
+00:15:30,135 --> 00:15:34,079
+Sin la identificación,
+la biyección del intervalo
+
+228
+00:15:34,129 --> 00:15:37,584
+semiabierto en la circunferencia no lo era.
+
+229
+00:15:38,734 --> 00:15:39,657
+Proposición.
+
+230
+00:15:39,707 --> 00:15:45,741
+Sea T el cuadrado con los lados
+opuestos identificados en el mismo sentido.
+
+231
+00:15:45,791 --> 00:15:52,959
+Entonces T es homeomorfo al producto
+de dos circunferencias, y también a la superficie de
+
+232
+00:15:53,009 --> 00:15:58,556
+revolución dada por la parametrización
+Phi, con radios r menor que R.
+
+233
+00:15:59,706 --> 00:16:00,275
+Prueba.
+
+234
+00:16:00,325 --> 00:16:05,753
+F de s t, igual a e de s,
+e de t, es continua por la propiedad
+
+235
+00:16:05,803 --> 00:16:10,436
+del producto, y vale lo mismo en
+puntos equivalentes.
+
+236
+00:16:10,486 --> 00:16:17,063
+Induce F barra continua y biyectiva de T en
+el producto de circunferencias.
+
+237
+00:16:17,113 --> 00:16:22,895
+T es compacto, y el producto, dentro de
+R cuatro, es de Hausdorff:
+
+238
+00:16:22,945 --> 00:16:25,104
+F barra es homeomorfismo.
+
+239
+00:16:25,154 --> 00:16:27,225
+Con Phi se razona igual:
+
+240
+00:16:27,275 --> 00:16:31,996
+el par de ángulos módulo dos pi se
+recupera del punto.
+
+241
+00:16:33,146 --> 00:16:37,933
+En X igual a R por cero uno, dos
+copias de la recta, se
+
+242
+00:16:37,983 --> 00:16:42,945
+identifica x cero con
+x uno para todo x distinto de cero.
+
+243
+00:16:42,995 --> 00:16:48,046
+El cociente parece la
+recta, salvo que tiene dos orígenes:
+
+244
+00:16:48,096 --> 00:16:50,596
+cero sub cero y cero sub uno.
+
+245
+00:16:51,746 --> 00:16:56,632
+Todo abierto que contiene a cero sub
+cero contiene las clases
+
+246
+00:16:56,682 --> 00:17:00,677
+de un intervalo menos épsilon
+épsilon sin el cero;
+
+247
+00:17:00,727 --> 00:17:02,862
+lo mismo para cero sub uno.
+
+248
+00:17:02,912 --> 00:17:07,312
+Por eso dos entornos
+de los orígenes siempre se cortan.
+
+249
+00:17:08,462 --> 00:17:09,373
+Conclusión:
+
+250
+00:17:09,423 --> 00:17:16,276
+cada punto tiene un entorno homeomorfo a R,
+pero el espacio no es de Hausdorff.
+
+251
+00:17:16,326 --> 00:17:20,121
+Los cocientes pueden destruir la separación.
+
+252
+00:17:20,171 --> 00:17:24,315
+Además, la sucesión
+de las clases de uno sobre n
+
+253
+00:17:24,365 --> 00:17:27,548
+converge a los dos orígenes a la vez.
+
+254
+00:17:28,698 --> 00:17:30,819
+Ejemplo histórico resuelto.
+
+255
+00:17:30,869 --> 00:17:34,759
+En el modelo del
+cuadrado, sea a la imagen de los
+
+256
+00:17:34,809 --> 00:17:38,297
+lados verticales y b la de los horizontales:
+
+257
+00:17:38,347 --> 00:17:41,996
+dos circunferencias que se cortan en un punto.
+
+258
+00:17:42,046 --> 00:17:45,614
+Entonces el toro menos a y b es homeomorfo al
+
+259
+00:17:45,664 --> 00:17:49,394
+cuadrado abierto,
+que es homeomorfo a un disco:
+
+260
+00:17:49,444 --> 00:17:53,816
+tras los dos cortes
+queda una pieza simplemente conexa.
+
+261
+00:17:54,966 --> 00:17:55,657
+Paso uno:
+
+262
+00:17:55,707 --> 00:18:01,671
+la proyección es inyectiva en
+el cuadrado abierto, cuya imagen es el toro
+
+263
+00:18:01,721 --> 00:18:06,860
+menos a y b, porque las
+identificaciones solo afectan al borde.
+
+264
+00:18:08,010 --> 00:18:08,760
+Paso dos:
+
+265
+00:18:08,810 --> 00:18:15,783
+el cuadrado abierto es abierto y
+saturado, es decir, unión de clases completas.
+
+266
+00:18:15,833 --> 00:18:20,761
+Si U es abierto dentro
+de él, la preimagen de pi de U es
+
+267
+00:18:20,811 --> 00:18:24,673
+U, abierta, así que pi de U es abierto en T:
+
+268
+00:18:24,723 --> 00:18:26,984
+pi restringida es abierta.
+
+269
+00:18:28,134 --> 00:18:29,034
+Paso tres:
+
+270
+00:18:29,084 --> 00:18:33,595
+pi restringida es
+biyectiva, continua y abierta:
+
+271
+00:18:33,645 --> 00:18:34,925
+homeomorfismo.
+
+272
+00:18:34,975 --> 00:18:36,066
+Paso cuatro:
+
+273
+00:18:36,116 --> 00:18:42,052
+el cuadrado abierto es homeomorfo al
+plano, y al disco abierto.
+
+274
+00:18:43,202 --> 00:18:48,863
+Si una superficie compacta se descompone
+en V vértices, E aristas y
+
+275
+00:18:48,913 --> 00:18:53,552
+F caras, su característica de
+Euler es V menos E más F.
+
+276
+00:18:54,702 --> 00:18:58,331
+Toro, cuadrado a b a inversa b inversa:
+
+277
+00:18:58,381 --> 00:19:02,293
+los cuatro vértices se identifican en uno;
+
+278
+00:19:02,343 --> 00:19:04,840
+hay dos aristas y una cara.
+
+279
+00:19:04,890 --> 00:19:08,519
+Ji igual a uno menos dos más uno, cero.
+
+280
+00:19:08,569 --> 00:19:10,688
+Esfera, como tetraedro:
+
+281
+00:19:10,738 --> 00:19:13,896
+cuatro menos seis más cuatro, dos.
+
+282
+00:19:13,946 --> 00:19:15,877
+Doble toro, octógono:
+
+283
+00:19:15,927 --> 00:19:19,367
+un vértice, cuatro aristas, una cara:
+
+284
+00:19:19,417 --> 00:19:21,348
+ji igual a menos dos.
+
+285
+00:19:22,498 --> 00:19:29,428
+Para superficies cerradas orientables, ji es dos
+menos dos p, donde p es el género.
+
+286
+00:19:29,478 --> 00:19:33,548
+El número de cortes cerrados de
+Riemann es dos p.
+
+287
+00:19:34,698 --> 00:19:35,535
+Honestidad:
+
+288
+00:19:35,585 --> 00:19:42,714
+que ji no dependa de la descomposición,
+y el teorema de clasificación de superficies, son
+
+289
+00:19:42,764 --> 00:19:48,360
+resultados de topología algebraica que
+aquí se enuncian sin demostrar.
+
+290
+00:19:48,410 --> 00:19:52,716
+La clasificación rigurosa llegó ya
+en el siglo veinte.
+
+291
+00:19:53,866 --> 00:19:55,694
+Prácticas propuestas.
+
+292
+00:19:55,744 --> 00:19:56,052
+Una:
+
+293
+00:19:56,102 --> 00:20:01,418
+si Y es abierto en X y
+U es abierto en Y, U es abierto en X;
+
+294
+00:20:01,468 --> 00:20:04,369
+contraejemplo si Y no es abierto.
+
+295
+00:20:04,419 --> 00:20:04,726
+Dos:
+
+296
+00:20:04,776 --> 00:20:10,361
+describa la topología relativa de cero
+junto a los uno sobre n,
+
+297
+00:20:10,411 --> 00:20:14,832
+y la de Z heredada de Sorgenfrey
+y de la cofinita.
+
+298
+00:20:15,982 --> 00:20:16,323
+Tres:
+
+299
+00:20:16,373 --> 00:20:20,150
+el interior de A
+por B es el interior de A por el
+
+300
+00:20:20,200 --> 00:20:24,055
+interior de B, y la diagonal del
+plano es cerrada.
+
+301
+00:20:24,105 --> 00:20:24,602
+Cuatro:
+
+302
+00:20:24,652 --> 00:20:30,929
+calcule la característica de Euler
+de la botella de Klein y del plano proyectivo.
+
+303
+00:20:30,979 --> 00:20:31,398
+Cinco:
+
+304
+00:20:31,448 --> 00:20:37,412
+el disco cerrado con su borde colapsado a un
+punto es homeomorfo a la esfera.
+
+305
+00:20:38,562 --> 00:20:41,301
+Seis, sobre espacios finitos:
+
+306
+00:20:41,351 --> 00:20:48,514
+con tau dos del taller, calcule la topología
+relativa en uno, dos, cuatro y
+
+307
+00:20:48,564 --> 00:20:54,092
+en dos, tres, seis, usando la tabla
+de abiertos minimales.
+
+308
+00:20:55,242 --> 00:20:55,836
+Resumen.
+
+309
+00:20:55,886 --> 00:21:00,669
+La topología relativa toma
+intersecciones con el subespacio;
+
+310
+00:21:00,719 --> 00:21:06,468
+en espacios finitos se calcula
+con las trazas de los abiertos minimales.
+
+311
+00:21:06,518 --> 00:21:11,704
+La producto es la más gruesa que hace
+continuas las proyecciones,
+
+312
+00:21:11,754 --> 00:21:15,892
+y tiene la propiedad
+universal que la caja no tiene.
+
+313
+00:21:17,042 --> 00:21:20,710
+La cociente es la más fina que
+hace continua la
+
+314
+00:21:20,760 --> 00:21:24,192
+proyección, con la propiedad universal dual.
+
+315
+00:21:24,242 --> 00:21:28,068
+El conjunto de Cantor es el
+producto de copias de
+
+316
+00:21:28,118 --> 00:21:31,233
+cero uno, y es homeomorfo a su cuadrado.
+
+317
+00:21:31,283 --> 00:21:35,189
+El toro es el cuadrado con lados
+opuestos pegados;
+
+318
+00:21:35,239 --> 00:21:38,195
+cortarlo por a y b deja un disco, y su
+
+319
+00:21:38,245 --> 00:21:42,546
+característica de Euler
+cero corresponde al género uno.
+
+320
+00:21:42,596 --> 00:21:46,344
+En el próximo capítulo
+estudiaremos la conexión.

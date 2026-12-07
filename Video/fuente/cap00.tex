@@ -1,0 +1,469 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{estilo-videos}
+% ARCHIVO: Cap00_Introduccion_Konigsberg_y_demostraciones
+% TITULO: Capítulo 0. Introducción: de Königsberg a Hausdorff y el arte de demostrar
+\fijarcapitulo{0}{Introducción y métodos de demostración}
+
+\begin{document}
+
+%@portada
+%@ Bienvenidos a la guía en video de topología general. Este es el capítulo cero: una introducción que hace dos cosas. Primero, sitúa la topología en su historia, desde los puentes de Königsberg hasta la definición de espacio topológico de Hausdorff. Segundo, repasa el lenguaje lógico y los métodos de demostración que usaremos en todo el curso. Terminaremos resolviendo con rigor el problema de Euler.
+\portada{0}{De Königsberg a Hausdorff}{Lenguaje lógico, deducción natural, métodos de demostración y la solución de Euler (1736).}
+
+\begin{frame}{Plan del video}
+%@ Este es el plan. Empezamos con un mapa histórico en cinco hitos y con la pregunta de qué estudia la topología.
+\begin{enumerate}
+  \item Cinco hitos: de Euler (1736) a Hausdorff (1914).
+  \item ¿Qué estudia la topología? Invariantes.
+\pause
+%@ Después repasamos el lenguaje lógico: conectivos, tablas de verdad, cuantificadores y, sobre todo, cómo se niega una frase con varios cuantificadores.
+  \item Conectivos, tablas de verdad y cuantificadores.
+\pause
+%@ Luego presentamos un sistema de deducción natural y los métodos de demostración: directa, doble inclusión, contrarrecíproco, reducción al absurdo e inducción. Cada uno con un ejemplo completo en formato deductivo.
+  \item Deducción natural y métodos de demostración.
+\pause
+%@ Y por último, el problema de los puentes de Königsberg: el modelo como multigrafo, el lema de los apretones de manos, el teorema de Euler y la solución.
+  \item Königsberg: el primer razonamiento «topológico».
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Cinco hitos}
+%@ La historia que acompaña a esta guía se resume en cinco hitos. Uno: Euler, en 1736, resuelve el problema de los puentes de Königsberg atendiendo solo a qué regiones conecta cada puente. Dos: Cauchy y Weierstrass, entre 1821 y 1872, dan rigor al análisis, es decir, precisan qué significa acercarse a un punto.
+\centering
+\begin{tikzpicture}[x=1.14cm,y=1cm,font=\small]
+  \draw[regla,line width=1.2pt] (0,0) -- (10,0);
+  \foreach \x/\a/\t/\c in {0/1736/Euler: Königsberg/gris,
+                           2.4/1821--72/Cauchy · Weierstrass/gris,
+                           4.8/1851--83/Riemann · Cantor/naranjarelleno,
+                           7.4/1906/Fréchet: métricos/azul,
+                           9.8/1914/Hausdorff: topológicos/azul}{
+    \fill[\c] (\x,0) circle (4pt);
+    \node[above=6pt,font=\bfseries\small,text=tinta] at (\x,0) {\a};
+    \node[below=6pt,text width=2.2cm,align=center,font=\scriptsize,text=texto] at (\x,0) {\t};
+  }
+\end{tikzpicture}
+
+\vspace{1em}
+\pause
+%@ Tres: Riemann y Cantor, entre 1851 y 1883, se preguntan cómo es el espacio en el que uno se acerca. Riemann piensa en la forma de las superficies; Cantor, en la textura de los conjuntos de puntos. Cuatro: Fréchet, en 1906, define los espacios métricos abstractos. Cinco: Hausdorff, en 1914, define los espacios topológicos mediante entornos.
+\begin{nota}
+Cauchy y Weierstrass: \emph{qué significa acercarse}. Riemann y Cantor: \emph{cómo es el espacio en que uno se acerca}.
+La topología general responde a ambas con una sola estructura: una familia de conjuntos \clave{abiertos}.
+\end{nota}
+\pause
+%@ La guía recorre estos hitos en orden lógico, no cronológico. Primero las herramientas, conjuntos y métricas. Luego la abstracción de Hausdorff. Y sobre ella, las nociones de Cantor y Riemann convertidas en teoremas. La parte final resuelve los talleres del curso.
+\small Orden de la guía: conjuntos y métricas $\to$ espacios topológicos $\to$ Cantor, continuidad, conexión, compacidad, numerabilidad, separación $\to$ talleres resueltos.
+\end{frame}
+
+\begin{frame}{¿Qué estudia la topología?}
+%@ La geometría euclídea estudia lo que se conserva por movimientos rígidos: longitudes, ángulos, áreas. La topología estudia lo que se conserva por deformaciones continuas con inversa continua, llamadas homeomorfismos. Por ejemplo, una circunferencia y un cuadrado son topológicamente iguales: se puede deformar una en el otro sin romper ni pegar.
+\centering
+\begin{tikzpicture}[font=\small,scale=0.85]
+  \draw[azul,thick] (0,0) circle (0.8);
+  \draw[-{Stealth},gris,thick] (1.2,0) -- (2.4,0) node[midway,above]{$\cong$};
+  \draw[azul,thick] (2.8,-0.75) rectangle ++(1.5,1.5);
+  \node[below,text=verde] at (2.2,-1.1) {homeomorfos};
+\pause
+%@ En cambio, una circunferencia y un segmento no son homeomorfos. Una forma de verlo, que demostraremos en el capítulo de conexión: si a un segmento se le quita un punto interior, queda partido en dos piezas; a una circunferencia se le quita cualquier punto y sigue en una pieza.
+  \draw[azul,thick] (6.6,0) circle (0.8);
+  \node at (8,0) {$\not\cong$};
+  \draw[azul,thick] (8.6,0) -- (10.6,0);
+  \fill[papel,draw=rojo,thick] (9.6,0) circle (2.5pt);
+  \node[below,text=rojo] at (8.6,-1.1) {no homeomorfos};
+\end{tikzpicture}
+\vspace{0.6em}
+\pause
+%@ Las propiedades que sobreviven a toda deformación de ese tipo se llaman invariantes topológicos. En el curso veremos varios: el número de piezas, que es la conexión; la compacidad, que generaliza ser cerrado y acotado; las propiedades de numerabilidad; y la capacidad de separar puntos con abiertos, que son los axiomas de separación, el punto de llegada del curso.
+\begin{defi}[ (informal)]
+Un \clave{invariante topológico} es una propiedad que, si la tiene un espacio, la tiene todo espacio homeomorfo a él:
+conexión, compacidad, numerabilidad, axiomas de separación\ldots
+\end{defi}
+\end{frame}
+
+\begin{frame}{Conectivos y tablas de verdad}
+%@ Pasamos al lenguaje lógico. Si P y Q son proposiciones, tenemos la negación, no P; la conjunción, P y Q; la disyunción, P o Q, que es inclusiva; la implicación, si P entonces Q; y la doble implicación, P si y solo si Q.
+\begin{center}
+\begin{tabular}{cc|ccccc}
+$P$ & $Q$ & $\neg P$ & $P\wedge Q$ & $P\vee Q$ & $P\Rightarrow Q$ & $P\iff Q$\\\hline
+V&V&F&V&V&V&V\\
+V&F&F&F&V&\resaltar{F}&F\\
+F&V&V&F&V&V&F\\
+F&F&V&F&F&V&V
+\end{tabular}
+\end{center}
+\pause
+%@ Fíjese en la columna de la implicación: es falsa en un único caso, cuando P es verdadera y Q es falsa. Si P es falsa, la implicación es verdadera, sea cual sea Q. Esto se llama verdad vacua, y aparece constantemente en topología: por ejemplo, el conjunto vacío cumple cualquier propiedad del tipo «para todo punto del conjunto, se cumple tal cosa».
+\begin{nota}
+$P\Rightarrow Q$ solo es falsa cuando $P$ es verdadera y $Q$ falsa. Si $P$ es falsa, la implicación es verdadera
+(\emph{verdad vacua}): por eso $\vacio$ cumple «$\forall x\in\vacio,\ \dots$».
+\end{nota}
+\end{frame}
+
+\begin{frame}{Tres equivalencias que se usan sin cesar}
+%@ De la tabla salen tres equivalencias que usaremos todo el tiempo. La primera es el contrarrecíproco: P implica Q equivale a no Q implica no P.
+\begin{columns}[t]
+\begin{column}{0.5\textwidth}
+\vspace{0.3em}\centerline{$(P\Rightarrow Q)\equiv(\neg Q\Rightarrow\neg P)$}
+\centerline{\small\color{gris}contrarrecíproco}
+\pause
+%@ La segunda dice cómo se niega una implicación: no es cierto que P implique Q exactamente cuando P es verdadera y Q es falsa. Es decir, para refutar una implicación hay que exhibir un caso en que la hipótesis se cumple y la conclusión no. Eso es un contraejemplo, y es lo que haremos en el taller de axiomas de separación.
+\vspace{0.6em}\centerline{$\neg(P\Rightarrow Q)\equiv P\wedge\neg Q$}
+\centerline{\small\color{gris}negación $=$ contraejemplo}
+\pause
+%@ La tercera: el si y solo si equivale a las dos implicaciones. Por eso, para demostrar una equivalencia se prueban las dos direcciones por separado.
+\vspace{0.6em}\centerline{$(P\iff Q)\equiv(P\Rightarrow Q)\wedge(Q\Rightarrow P)$}
+\centerline{\small\color{gris}dos direcciones}
+\end{column}
+\begin{column}{0.48\textwidth}
+\pause
+%@ Verifiquemos la segunda con la tabla de verdad. En cada fila calculamos P implica Q, su negación, y P y no Q. Las dos últimas columnas coinciden fila a fila: falso, verdadero, falso, falso. Luego son equivalentes.
+\vspace{0.6em}
+\centering\small
+\begin{tabular}{cc|c|c|c}
+$P$ & $Q$ & $P\Rightarrow Q$ & $\neg(P\Rightarrow Q)$ & $P\wedge\neg Q$\\\hline
+V&V&V&F&F\\ V&F&F&V&V\\ F&V&V&F&F\\ F&F&V&F&F
+\end{tabular}
+\end{column}
+\end{columns}
+\vspace{0.4em}
+\pause
+%@ Cuidado con no confundir el contrarrecíproco con el recíproco, Q implica P, que en general no es equivalente. Por ejemplo, todo espacio te cuatro es te tres, pero no todo te tres es te cuatro.
+\begin{cuidado}
+El \emph{recíproco} $Q\Rightarrow P$ \textbf{no} equivale a $P\Rightarrow Q$. Ej.: $T_4\Rightarrow T_3$ es cierto; $T_3\Rightarrow T_4$ es falso (cap.~11).
+\end{cuidado}
+\end{frame}
+
+\begin{frame}{Cuantificadores y su negación}
+%@ Los cuantificadores son dos: para todo, y existe. Sus reglas de negación son simétricas: negar que todos cumplen P es afirmar que existe uno que no cumple P; negar que existe uno que cumple P es afirmar que todos cumplen no P.
+\[ \neg\,\forall x\,P(x)\equiv\exists x\,\neg P(x),\qquad \neg\,\exists x\,P(x)\equiv\forall x\,\neg P(x). \]
+\pause
+%@ La regla práctica para frases con varios cuantificadores: se recorre la frase de izquierda a derecha, se cambia cada para todo por existe y cada existe por para todo, y al final se niega la condición.
+\begin{nota}[ (regla práctica)]
+Recorra la frase de izquierda a derecha: cambie cada $\forall$ por $\exists$ y cada $\exists$ por $\forall$; al final, niegue la condición.
+\end{nota}
+\pause
+%@ Y el orden de los cuantificadores importa. Para todo x existe y mayor que x es verdadera en los reales: dado x, basta y igual a x más uno. Pero existe y tal que para todo x, y es mayor que x, es falsa: diría que hay un real mayor que todos los reales, incluido él mismo.
+\begin{center}
+$\forall x\ \exists y\ (y>x)$ \ \si\ verdadera \qquad $\exists y\ \forall x\ (y>x)$ \ \no\ falsa
+\end{center}
+\end{frame}
+
+\begin{frame}{Ejemplo: negar la continuidad \texorpdfstring{$\eps$–$\delta$}{epsilon-delta}}
+%@ Apliquemos la regla a la definición de continuidad. Una función f de los reales en los reales es continua en a si para todo épsilon positivo existe delta positivo tal que, para todo x, si la distancia de x a a es menor que delta, entonces la distancia de f de x a f de a es menor que épsilon. Vamos a negarla paso a paso, en formato deductivo: a la izquierda la afirmación, a la derecha la regla que la justifica.
+\[ \forall\eps>0\ \exists\delta>0\ \forall x\ \big(|x-a|<\delta\Rightarrow|f(x)-f(a)|<\eps\big) \]
+\begin{deduccion}[0.6]
+\pause
+%@ Paso uno: escribimos la negación de toda la frase.
+\paso{$\neg\,\forall\eps\ \exists\delta\ \forall x\,(\dots)$}{Se niega la frase.}
+\pause
+%@ Paso dos: la negación atraviesa el primer para todo y lo convierte en existe.
+\paso{$\exists\eps\ \neg\,\exists\delta\ \forall x\,(\dots)$}{$\neg\forall\equiv\exists\neg$}
+\pause
+%@ Paso tres: atraviesa el existe delta, que se convierte en para todo delta.
+\paso{$\exists\eps\ \forall\delta\ \neg\,\forall x\,(\dots)$}{$\neg\exists\equiv\forall\neg$}
+\pause
+%@ Paso cuatro: atraviesa el para todo x, que se convierte en existe x.
+\paso{$\exists\eps\ \forall\delta\ \exists x\ \neg\big(|x-a|<\delta\Rightarrow|f(x)-f(a)|<\eps\big)$}{$\neg\forall\equiv\exists\neg$}
+\pause
+%@ Paso cinco: la negación de una implicación es la hipótesis y la negación de la conclusión. Resultado: existe un épsilon positivo tal que para todo delta positivo hay un x a distancia menor que delta de a cuya imagen está a distancia mayor o igual que épsilon de f de a. En palabras: hay una tolerancia que ningún delta consigue garantizar.
+\paso{$\exists\eps\ \forall\delta\ \exists x\ \big(|x-a|<\delta\ \wedge\ |f(x)-f(a)|\ge\eps\big)$}{$\neg(P\Rightarrow Q)\equiv P\wedge\neg Q$}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{Aplicación: la función signo no es continua en \texorpdfstring{$0$}{0}}
+%@ Usemos esa negación. La función signo vale menos uno para negativos, cero en cero y uno para positivos. Vamos a probar que no es continua en cero, exhibiendo el épsilon que ningún delta consigue garantizar.
+\begin{columns}[c]
+\begin{column}{0.42\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.9,font=\small]
+  \draw[-{Stealth},gris] (-2.2,0) -- (2.3,0) node[right]{$x$};
+  \draw[-{Stealth},gris] (0,-1.5) -- (0,1.6);
+  \draw[azul,very thick] (-2.1,-1) -- (-0.05,-1);
+  \draw[azul,very thick] (0.05,1) -- (2.1,1);
+  \fill[azul] (0,0) circle (2pt);
+  \draw[azul,fill=papel] (0,1) circle (2pt) (0,-1) circle (2pt);
+  \fill[naranjaclaro,opacity=0.6] (-0.6,-1.4) rectangle (0.6,1.4);
+  \node[font=\scriptsize,text=naranja] at (0.9,-1.3) {$(-\delta,\delta)$};
+  \draw[rojo,dashed] (-2.1,0.5) -- (2.1,0.5) node[right,font=\scriptsize]{$\eps=\frac12$};
+  \draw[rojo,dashed] (-2.1,-0.5) -- (2.1,-0.5);
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.56\textwidth}
+\begin{deduccion}[0.55]
+\pause
+%@ Tomamos épsilon igual a un medio.
+\paso{$\eps=\tfrac12$.}{Introducción de $\exists$.}
+\pause
+%@ Sea delta positivo arbitrario. Esto es introducir un para todo: no elegimos delta, nos lo dan.
+\paso{Sea $\delta>0$ arbitrario.}{Introducción de $\forall$.}
+\pause
+%@ Elegimos x igual a delta medios. Entonces la distancia de x a cero es delta medios, que es menor que delta.
+\paso{$x=\delta/2$: $|x-0|<\delta$.}{Introducción de $\exists$.}
+\pause
+%@ Y el signo de x es uno, el signo de cero es cero, y su distancia es uno, que es mayor o igual que un medio. Hemos verificado la negación de la continuidad: la función signo no es continua en cero.
+\paso{$|\mathrm{sgn}(x)-\mathrm{sgn}(0)|=1\ge\tfrac12$.}{Cálculo. Luego no es continua en $0$.}
+\end{deduccion}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Un sistema de deducción natural}
+%@ Un sistema de deducción es un conjunto de reglas para pasar de afirmaciones ya establecidas a otras nuevas. El de deducción natural, de Gentzen, de 1934, tiene para cada conectivo una regla de introducción, que dice cómo se demuestra, y una de eliminación, que dice cómo se usa. Empecemos por la conjunción, la disyunción y la implicación.
+\small
+\begin{tabular}{@{}>{\bfseries}l p{5.1cm} p{5.6cm}@{}}
+\toprule
+ & \textsf{Para demostrarlo (introducción)} & \textsf{Para usarlo (eliminación)}\\\midrule
+$P\wedge Q$ & Demostrar $P$ y demostrar $Q$. & De $P\wedge Q$ se obtiene $P$ (y $Q$).\\
+$P\vee Q$ & Demostrar $P$, o bien $Q$. & Por casos: si $P\Rightarrow R$ y $Q\Rightarrow R$, entonces $R$.\\
+$P\Rightarrow Q$ & Suponer $P$ y deducir $Q$. & \emph{Modus ponens}: de $P$ y $P\Rightarrow Q$, $Q$.\\
+\pause
+%@ Para demostrar una negación, no P, se supone P y se llega a una contradicción. Para demostrar un para todo, se toma un elemento arbitrario, sin propiedades especiales, y se demuestra la propiedad para él. Para usar un para todo, se particulariza a un elemento concreto. Para demostrar un existe, se exhibe un testigo. Para usar un existe, se le pone nombre a un elemento que cumple la propiedad, y se sigue.
+$\neg P$ & Suponer $P$ y llegar a contradicción. & De $P$ y $\neg P$, cualquier cosa.\\
+$\forall x\,P(x)$ & Tomar $x$ \emph{arbitrario} y probar $P(x)$. & Particularizar: $P(a)$.\\
+$\exists x\,P(x)$ & Exhibir un $a$ con $P(a)$. & «Sea $a$ tal que $P(a)$» y seguir.\\
+\bottomrule
+\end{tabular}
+\pause
+%@ Con estas seis parejas de reglas, más la reducción al absurdo y el principio de inducción, se escriben todas las demostraciones de la guía. En la columna de justificaciones del formato deductivo diremos, cuando ayude, qué regla se está usando.
+\vspace{0.5em}
+\begin{nota}
+Más la \clave{reducción al absurdo} (si $\neg P$ lleva a contradicción, entonces $P$) y la \clave{inducción}. Formato deductivo: \emph{afirmación} $\mid$ \emph{justificación}.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Doble inclusión: las leyes de De Morgan}
+%@ Primer método: la demostración directa y la doble inclusión. Para probar que dos conjuntos son iguales, se prueba que cada uno está contenido en el otro. Lo aplicamos a la ley de De Morgan para familias: el complemento de una unión es la intersección de los complementos.
+\begin{prop}[ (De Morgan)]
+$X\setminus\bigcup_{i\in I}A_i=\bigcap_{i\in I}(X\setminus A_i)$ \quad y \quad $X\setminus\bigcap_{i\in I}A_i=\bigcup_{i\in I}(X\setminus A_i)$.
+\end{prop}
+\begin{deduccion}[0.58]
+\pause
+%@ Paso uno: tomamos x arbitrario en el complemento de la unión.
+\paso{Sea $x\in X\setminus\bigcup_iA_i$.}{Introducción de $\forall$.}
+\pause
+%@ Paso dos: por definición, x está en X y no existe ningún índice i con x en A sub i.
+\paso{$x\in X$ y no existe $i$ con $x\in A_i$.}{Def. de diferencia y unión.}
+\pause
+%@ Paso tres: no existe equivale a para todo no. Luego, para todo i, x no está en A sub i.
+\paso{Para todo $i$: $x\notin A_i$.}{$\neg\exists\equiv\forall\neg$.}
+\pause
+%@ Paso cuatro: entonces x está en cada complemento, y por tanto en su intersección. Esto prueba una inclusión.
+\paso{Para todo $i$: $x\in X\setminus A_i$; luego $x\in\bigcap_i(X\setminus A_i)$.}{Def. de intersección.}
+\pause
+%@ Paso cinco y seis: recíprocamente, si x está en todos los complementos, no está en ningún A sub i, luego no está en la unión. Las dos inclusiones dan la igualdad.
+\paso{Recíprocamente, $x\in\bigcap_i(X\setminus A_i)\Rightarrow\forall i\ x\notin A_i\Rightarrow x\notin\bigcup_iA_i$.}{$\forall\neg\equiv\neg\exists$; doble inclusión.}
+\end{deduccion}
+\pause
+%@ La segunda ley se obtiene aplicando la primera a la familia de complementos. Esta proposición es la razón por la que los axiomas de los abiertos, uniones arbitrarias e intersecciones finitas, se traducen en los axiomas de los cerrados: intersecciones arbitrarias y uniones finitas.
+\small\emph{Consecuencia (cap.~4):} abiertos (uniones arbitrarias, intersecciones finitas) $\leftrightarrow$ cerrados (intersecciones arbitrarias, uniones finitas).
+\end{frame}
+
+\begin{frame}{Contrarrecíproco y reducción al absurdo}
+%@ Segundo método: el contrarrecíproco. Proposición: si n al cuadrado es par, entonces n es par. En vez de probarlo directamente, probamos que si n es impar, n al cuadrado es impar. Si n es dos k más uno, n al cuadrado es cuatro k cuadrado más cuatro k más uno, que es dos veces algo, más uno: impar.
+\begin{prop}
+Si $n\in\Z$ y $n^2$ es par, entonces $n$ es par.
+\end{prop}
+\dem Contrarrecíproco: $n=2k+1\ \Rightarrow\ n^2=4k^2+4k+1=2(2k^2+2k)+1$ es impar.\qedv
+\pause
+%@ Tercer método: la reducción al absurdo. Teorema: no existe un racional cuyo cuadrado sea dos.
+\begin{teo}
+No existe $q\in\Q$ con $q^2=2$.
+\end{teo}
+\begin{deduccion}[0.58]
+\pause
+%@ Paso uno: suponemos lo contrario. q es m sobre n, con m y n enteros, n distinto de cero, y la fracción irreducible, es decir, el máximo común divisor de m y n es uno.
+\paso{Supongamos $q=m/n$, $\gcd(m,n)=1$, $q^2=2$.}{Hipótesis del absurdo.}
+\pause
+%@ Paso dos: multiplicando por n cuadrado, m cuadrado es dos n cuadrado, que es par. Por la proposición anterior, m es par: m es dos k.
+\paso{$m^2=2n^2$ es par $\Rightarrow$ $m=2k$.}{Proposición anterior.}
+\pause
+%@ Paso tres: sustituyendo, cuatro k cuadrado es dos n cuadrado, así que n cuadrado es dos k cuadrado, par, y n es par.
+\paso{$4k^2=2n^2\Rightarrow n^2=2k^2\Rightarrow n$ par.}{Sustitución; proposición.}
+\pause
+%@ Paso cuatro: dos divide a m y a n, contra que el máximo común divisor es uno. La suposición es falsa. Este hecho reaparece en el capítulo dos: la sucesión uno, uno coma cuatro, uno coma cuarenta y uno, etcétera, es de Cauchy pero no converge en los racionales.
+\paso{$2\mid m$ y $2\mid n$: contradicción con $\gcd(m,n)=1$.}{Reducción al absurdo.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{Inducción: \texorpdfstring{$\card{\Pa(X)}=2^n$}{|P(X)|=2^n}}
+%@ Cuarto método: la inducción. Proposición: si X tiene n elementos, su conjunto de partes tiene dos elevado a n elementos.
+\begin{prop}
+Si $\card X=n$, entonces $\card{\Pa(X)}=2^n$.
+\end{prop}
+\pause
+%@ Caso base: si n es cero, X es vacío y sus partes son solo el vacío: un elemento, que es dos a la cero.
+\textbf{Base.} $n=0$: $X=\vacio$, $\Pa(X)=\{\vacio\}$, $1=2^0$.\\[0.4em]
+\pause
+%@ Paso inductivo: suponemos el resultado para conjuntos de n elementos y tomamos X igual a Y unión un punto a que no está en Y. Cada subconjunto de X, o no contiene a a, y entonces es un subconjunto de Y, o sí lo contiene, y entonces es S unión a, con S subconjunto de Y, de manera única. Hay dos a la n de cada tipo: en total, dos a la n más uno.
+\textbf{Paso.} $X=Y\cup\{a\}$, $a\notin Y$, $\card Y=n$. Los subconjuntos de $X$ se reparten en
+\[ \underbrace{\{S: S\subseteq Y\}}_{2^n\ \text{(no contienen a $a$)}}\ \cup\ \underbrace{\{S\cup\{a\}: S\subseteq Y\}}_{2^n\ \text{(contienen a $a$)}}\quad\Rightarrow\quad 2^{n+1}.\]
+\pause
+%@ Una conexión con lo que viene: una topología es una familia de subconjuntos, es decir, un elemento de las partes de las partes de X. Si X tiene tres elementos, hay doscientas cincuenta y seis familias, pero solo veintinueve son topologías. Las contaremos una por una en el capítulo trece, al resolver la parte tres del taller dos.
+\begin{nota}
+Con $\card X=3$ hay $2^{2^3}=256$ familias de subconjuntos, pero solo \resaltar{29} topologías (capítulo~13).
+\end{nota}
+\end{frame}
+
+\begin{frame}{Los puentes de Königsberg (Euler, 1736)}
+%@ Llegamos al ejemplo histórico. El río Pregel dividía la ciudad de Königsberg en cuatro regiones: la isla Kneiphof, que llamamos A; las orillas norte, B, y sur, C; y la zona oriental entre los dos brazos del río, D. Siete puentes las unían. La pregunta: ¿se puede dar un paseo que cruce cada puente exactamente una vez?
+\begin{columns}[c]
+\begin{column}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85,v/.style={circle,fill=tinta,text=white,inner sep=1pt,minimum size=15pt,font=\bfseries\small}]
+  \node[v] (B) at (0,2.2) {B};
+  \node[v] (A) at (0,0) {A};
+  \node[v] (C) at (0,-2.2) {C};
+  \node[v] (D) at (3,0) {D};
+  \draw[azul,thick] (A) to[bend left=25] (B);
+  \draw[azul,thick] (A) to[bend right=25] (B);
+  \draw[azul,thick] (A) to[bend left=25] (C);
+  \draw[azul,thick] (A) to[bend right=25] (C);
+  \draw[azul,thick] (A) -- (D);
+  \draw[azul,thick] (B) -- (D);
+  \draw[azul,thick] (C) -- (D);
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.5\textwidth}
+\small
+\begin{itemize}
+  \item $A$: isla Kneiphof; $B$, $C$: orillas norte y sur; $D$: zona oriental.
+  \item Dos puentes $A$--$B$, dos $A$--$C$, uno $A$--$D$, uno $B$--$D$, uno $C$--$D$.
+\end{itemize}
+\pause
+%@ La idea de Euler: lo único que importa es qué regiones une cada puente. Ni las longitudes, ni la forma de las orillas. Cada región se convierte en un vértice y cada puente en una arista. Deformar el mapa no cambia el problema. Por eso este razonamiento se considera el germen de la topología y de la teoría de grafos.
+\begin{nota}
+Región $\mapsto$ vértice; puente $\mapsto$ arista. Deformar el mapa \emph{no cambia} el problema: es un razonamiento «topológico».
+\end{nota}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Definiciones y lema de los apretones de manos}
+%@ Formalicemos. Un multigrafo es un conjunto finito de vértices y uno finito de aristas, cada una con dos extremos, admitiendo aristas repetidas. El grado de un vértice es el número de extremos de aristas en él. Un camino euleriano es una sucesión que alterna vértices y aristas y usa cada arista exactamente una vez.
+\begin{defi}
+\clave{Multigrafo}: vértices $V$ y aristas $E$ (finitos), cada arista con dos extremos (se admiten repetidas). \clave{Grado} $\deg(v)$: extremos de aristas en $v$.
+\clave{Camino euleriano}: $v_0,e_1,v_1,\dots,e_m,v_m$ que usa cada arista \emph{exactamente una vez}.
+\end{defi}
+\pause
+%@ Lema de los apretones de manos: la suma de los grados es el doble del número de aristas. En consecuencia, el número de vértices de grado impar es par.
+\begin{lema}[ (apretones de manos)]
+$\sum_{v\in V}\deg(v)=2\card E$. Por tanto, el número de vértices de grado impar es par.
+\end{lema}
+\pause
+%@ Demostración: cada arista tiene exactamente dos extremos, así que aporta dos a la suma de los grados. Sumando sobre las aristas obtenemos dos veces el número de aristas. Y si hubiera un número impar de vértices de grado impar, la suma de los grados sería impar, contra la igualdad. Por eso, en cualquier reunión, el número de personas que dieron la mano a un número impar de asistentes es par.
+\dem Cada arista aporta $2$ a la suma (sus dos extremos). Si hubiera un número impar de grados impares, la suma sería impar.\qedv
+\end{frame}
+
+\begin{frame}{Teorema de Euler}
+%@ Ahora el teorema de Euler: si un multigrafo tiene un camino euleriano, entonces tiene cero o dos vértices de grado impar. Si tiene cero, el camino es cerrado; si tiene dos, empieza en uno y termina en el otro.
+\begin{teo}[ (Euler)]
+Si un multigrafo tiene un camino euleriano, tiene $0$ o $2$ vértices de grado impar.
+\end{teo}
+\begin{deduccion}[0.6]
+\pause
+%@ Paso uno: sea un camino euleriano y v un vértice cualquiera.
+\paso{Sea $v_0,e_1,\dots,e_m,v_m$ euleriano y $v\in V$.}{Hipótesis.}
+\pause
+%@ Paso dos: cada vez que el camino pasa por v en una posición intermedia, usa dos aristas distintas en v: una para llegar y otra para salir.
+\paso{Cada paso intermedio por $v$ usa dos aristas en $v$ (llega y sale).}{Definición de camino.}
+\pause
+%@ Paso tres: como el camino usa cada arista una vez y las usa todas, el grado de v es dos por el número de pasos intermedios, más uno si v es el inicio, más uno si v es el final.
+\paso{$\deg(v)=2\cdot(\text{pasos})+[v=v_0]+[v=v_m]$.}{(2); usa todas las aristas, una vez.}
+\pause
+%@ Paso cuatro: si v no es ni el inicio ni el final, su grado es par.
+\paso{Si $v\neq v_0,v_m$: $\deg(v)$ par.}{(3).}
+\pause
+%@ Paso cinco: si el camino es cerrado, el inicio suma uno más uno, dos, y todos los grados son pares. Si no es cerrado, el inicio y el final tienen grado impar y los demás par: exactamente dos impares.
+\paso{$v_0=v_m$: todos pares. $v_0\neq v_m$: exactamente dos impares.}{(3), (4).}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{Solución: el paseo es imposible}
+%@ Calculemos los grados en Königsberg. A tiene cinco: dos puentes a B, dos a C y uno a D. B tiene tres, C tiene tres y D tiene tres.
+\begin{columns}[c]
+\begin{column}{0.4\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.75,v/.style={circle,fill=tinta,text=white,inner sep=1pt,minimum size=14pt,font=\bfseries\small}]
+  \node[v] (B) at (0,2.2) {B};
+  \node[v] (A) at (0,0) {A};
+  \node[v] (C) at (0,-2.2) {C};
+  \node[v] (D) at (3,0) {D};
+  \draw[azul,thick] (A) to[bend left=25] (B);
+  \draw[azul,thick] (A) to[bend right=25] (B);
+  \draw[azul,thick] (A) to[bend left=25] (C);
+  \draw[azul,thick] (A) to[bend right=25] (C);
+  \draw[azul,thick] (A) -- (D);
+  \draw[azul,thick] (B) -- (D);
+  \draw[azul,thick] (C) -- (D);
+  \node[right=3pt,font=\scriptsize,text=naranja] at (B.east) {$3$};
+  \node[left=8pt,font=\scriptsize,text=naranja] at (A.west) {$5$};
+  \node[right=3pt,font=\scriptsize,text=naranja] at (C.east) {$3$};
+  \node[right=3pt,font=\scriptsize,text=naranja] at (D.east) {$3$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.58\textwidth}
+\begin{deduccion}[0.5]
+\paso{$\deg A=5$, $\deg B=\deg C=\deg D=3$.}{Contar puentes.}
+\pause
+%@ Comprobación con el lema: cinco más tres más tres más tres es catorce, que es el doble de siete puentes. Cuadra.
+\paso{$5+3+3+3=14=2\cdot7$.}{Lema de los apretones.}
+\pause
+%@ Hay cuatro vértices de grado impar. Por el teorema de Euler, en su forma contrarrecíproca, si el número de impares no es cero ni dos, no hay camino euleriano. El paseo es imposible.
+\paso{Hay $4$ vértices impares $\notin\{0,2\}$.}{Contrarrecíproco del teorema.}
+\paso{\resaltar{No existe el paseo.}}{Modus ponens.}
+\end{deduccion}
+\end{column}
+\end{columns}
+\pause
+%@ Un matiz histórico. Euler demostró la condición necesaria. El recíproco, que un multigrafo conexo con cero o dos vértices impares sí tiene camino euleriano, se atribuye a Hierholzer, cuya prueba se publicó póstumamente en 1873. La palabra clave es conexo: la conexión será uno de los invariantes centrales del curso.
+\begin{nota}[ (recíproco)]
+Un multigrafo \emph{conexo} con $0$ o $2$ impares sí tiene camino euleriano (Hierholzer, publicado en 1873).
+\end{nota}
+\end{frame}
+
+\begin{frame}{¿Por qué es un argumento topológico?}
+%@ ¿Por qué decimos que este argumento es topológico? Porque la respuesta no depende de longitudes, ángulos ni de la forma de las orillas. Solo depende de un dato combinatorio, la paridad de los grados, que no cambia si el mapa se deforma.
+\begin{itemize}
+  \item La respuesta no depende de longitudes ni de formas, solo de \emph{qué está conectado con qué}.
+\pause
+%@ Ese es el germen de la noción de invariante: un número o propiedad que no cambia bajo las transformaciones permitidas, y que por eso sirve para demostrar imposibilidades. Si dos situaciones tienen invariantes distintos, no pueden ser equivalentes.
+  \item \clave{Invariante}: la paridad de los grados. No cambia al deformar el mapa.
+\pause
+%@ Esta es la estrategia de todo el curso. Por ejemplo, en el capítulo catorce probaremos que dos espacios finitos no son homeomorfos porque uno tiene seis abiertos y el otro siete: el número de abiertos es un invariante.
+  \item Estrategia del curso: para probar que dos espacios \emph{no} son homeomorfos, encontrar un invariante que los distinga (p.~ej., el número de abiertos, cap.~14).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Prácticas propuestas}
+%@ Antes del resumen, las prácticas propuestas del capítulo. Uno: niegue las frases para todo x existe y mayor que x, y existe y para todo x, y mayor que x, y la definición de convergencia de una sucesión. Dos: pruebe por contrarrecíproco que si n al cuadrado es múltiplo de tres, n lo es, y deduzca que raíz de tres es irracional.
+\small
+\begin{practica}[ 1]
+Niegue: $\forall x\,\exists y\,(y>x)$; $\exists y\,\forall x\,(y>x)$; «$a_n\to L$». ¿Cuál es verdadera?
+\end{practica}
+\begin{practica}[ 2]
+Si $3\mid n^2$ entonces $3\mid n$ (contrarrecíproco). Deduzca $\sqrt3\notin\Q$ en formato deductivo.
+\end{practica}
+\pause
+%@ Tres: variantes de Königsberg. ¿Cuántos puentes hay que añadir para que exista el paseo? ¿Y para que sea cerrado? Pista: cada puente nuevo cambia la paridad de dos vértices. Cuatro: demuestre el recíproco del teorema de Euler con el algoritmo de Hierholzer. Las pistas de todas las prácticas están en el apéndice de la guía.
+\begin{practica}[ 3]
+¿Cuántos puentes hay que añadir en Königsberg para que exista el paseo? ¿Y para que sea cerrado?
+\end{practica}
+\begin{practica}[ 4]
+Demuestre el recíproco de Euler para multigrafos conexos con todos los grados pares (Hierholzer).
+\end{practica}
+\end{frame}
+
+\begin{frame}{Resumen}
+%@ Resumen. La topología estudia lo que no cambia bajo deformaciones continuas. Para trabajar con rigor hay que dominar la negación de frases con cuantificadores, la negación de implicaciones, que produce contraejemplos, y un repertorio de métodos: directo, doble inclusión, contrarrecíproco, absurdo e inducción.
+\begin{itemize}
+  \item Negar: $\neg\forall\equiv\exists\neg$, $\neg\exists\equiv\forall\neg$, $\neg(P\Rightarrow Q)\equiv P\wedge\neg Q$.
+  \item Métodos: directo, doble inclusión, contrarrecíproco, absurdo, inducción.
+\pause
+%@ Y el problema de Königsberg muestra en miniatura la estrategia del curso: encontrar un invariante que demuestre que dos situaciones no pueden ser equivalentes. En el próximo video, el capítulo uno: conjuntos, funciones y cardinalidad, con los resultados de Cantor de 1874.
+  \item Königsberg: un \clave{invariante} (paridad de grados) demuestra una imposibilidad.
+\end{itemize}
+\vspace{0.8em}
+\centering\color{gris}\small Siguiente: Capítulo 1 · Conjuntos, funciones y cardinalidad.
+\end{frame}
+
+\end{document}

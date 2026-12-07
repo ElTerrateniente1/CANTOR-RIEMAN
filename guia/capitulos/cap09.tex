@@ -1,0 +1,288 @@
+\chapter{Compacidad}
+\label{cap:9}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Definir la compacidad por recubrimientos abiertos y por la propiedad de intersección finita.
+  \item Demostrar Heine–Borel, el lema del tubo, el teorema del valor extremo y que una biyección continua de un compacto en un Hausdorff es homeomorfismo.
+  \item Demostrar el teorema de Bolzano–Weierstrass (citado en los PDF) y las equivalencias de la compacidad en espacios métricos (Fréchet).
+  \item Construir la compactificación por un punto y obtener la esfera de Riemann $\C\cup\{\infty\}\cong S^2$.
+\end{itemize}
+\end{objetivos}
+
+\begin{historia}
+Según \pdfB, Bolzano (1817) y Weierstrass probaron que todo conjunto infinito y acotado de reales tiene un punto límite; \pdfA\ señala que Fréchet (1906) llevó la
+compacidad a espacios cuyos elementos no son números. La definición con recubrimientos abiertos que se usa hoy se consolidó después, en la escuela de
+Alexandroff y Urysohn en los años 1920 (llamaban «bicompactos» a estos espacios); conviene tenerlo en cuenta al leer textos antiguos, donde «compacto» puede
+significar «secuencialmente compacto». En espacios métricos ambas nociones coinciden (teorema~\ref{teo:compacidad-metrica}).
+\end{historia}
+
+\section{Definición}
+
+\begin{definicion}
+Un \emph{recubrimiento abierto} de $X$ es una familia de abiertos cuya unión es $X$. $X$ es \emph{compacto} si todo recubrimiento abierto tiene un subrecubrimiento finito. Un
+subconjunto es compacto si lo es con la topología relativa; equivalentemente, si todo recubrimiento de él por abiertos de $X$ tiene una subfamilia finita que lo cubre.
+\end{definicion}
+
+\begin{proposicion}[Propiedad de intersección finita]\label{prop:PIF}
+$X$ es compacto si y solo si toda familia de cerrados con la propiedad de intersección finita (toda subfamilia finita tiene intersección no vacía) tiene intersección no vacía.
+\end{proposicion}
+\begin{proof}
+Por complementos: $\{F_i\}$ tiene intersección vacía $\iff\{X\setminus F_i\}$ es un recubrimiento abierto; y una subfamilia finita de cerrados con intersección vacía corresponde a un
+subrecubrimiento finito.
+\end{proof}
+
+\begin{ejemplo}
+(a) Todo espacio finito, y todo espacio con la topología indiscreta, es compacto. (b) Todo conjunto con la topología cofinita es compacto: dado un recubrimiento, un abierto $U_0$ no vacío
+deja fuera solo finitos puntos, y cada uno se cubre con un abierto más. (c) $\R$ no es compacto: $\{(-n,n)\}$ no tiene subrecubrimiento finito. (d) $(0,1]$ no es compacto: $\{(\frac1n,1]\}$.
+(e) Un discreto infinito no es compacto: $\{\{x\}\}_{x\in X}$. (f) $K=\{0\}\cup\{\frac1n\}$ sí es compacto: el abierto que contiene a $0$ contiene todos los $\frac1n$ salvo finitos, y cada uno de esos se
+cubre con un abierto.
+\end{ejemplo}
+
+\section{Heine–Borel y propiedades básicas}
+
+\begin{teorema}[Heine–Borel]\label{teo:heine-borel}
+Todo intervalo cerrado $[a,b]\subseteq\R$ es compacto.
+\end{teorema}
+\begin{proof}
+Sea $\U$ un recubrimiento de $[a,b]$ por abiertos de $\R$.
+\begin{deduccion}
+\paso{Sea $C=\{x\in[a,b]: [a,x]\text{ se cubre con finitos elementos de }\U\}$. $a\in C$ y $C$ está acotado por $b$.}{Un $U\in\U$ contiene a $a$.}
+\paso{Sea $s=\sup C$; $a\le s\le b$.}{Axioma del supremo.}
+\paso{Sea $U_0\in\U$ con $s\in U_0$, y $\delta>0$ con $(s-\delta,s+\delta)\subseteq U_0$.}{$\U$ cubre $[a,b]$; $U_0$ abierto.}
+\paso{Hay $x\in C$ con $s-\delta<x\le s$; $[a,x]$ se cubre con $U_1,\dots,U_k$.}{Definición de supremo.}
+\paso{$U_0,U_1,\dots,U_k$ cubren $[a,y]$ para todo $y\in[a,b]$ con $y<s+\delta$.}{$[x,y]\subseteq(s-\delta,s+\delta)\subseteq U_0$.}
+\paso{$s\in C$, y si $s<b$ habría puntos de $C$ mayores que $s$; luego $s=b\in C$.}{(5) con $y=s$ y con $y=\min(b,s+\frac\delta2)$.}
+\end{deduccion}
+\end{proof}
+
+\begin{proposicion}\label{prop:cerrado-compacto}
+(a) Un cerrado de un compacto es compacto. (b) La imagen continua de un compacto es compacta. (c) La unión finita de compactos es compacta.
+\end{proposicion}
+\begin{proof}
+(a) Si $F\subseteq X$ es cerrado y $\U$ lo recubre con abiertos de $X$, entonces $\U\cup\{X\setminus F\}$ recubre $X$; un subrecubrimiento finito, sin $X\setminus F$, cubre $F$. (b) Si $\{V_i\}$ cubre $f(X)$,
+$\{f^{-1}(V_i)\}$ cubre $X$; finitos bastan, y sus $V_i$ cubren $f(X)$. (c) Se juntan los subrecubrimientos finitos.
+\end{proof}
+
+\begin{definicion}[provisional; ver capítulo~\ref{cap:11}]
+$X$ es \emph{de Hausdorff} si para cada par de puntos distintos $x\neq y$ existen abiertos disjuntos $U\ni x$ y $V\ni y$. Todo espacio métrico lo es (con $U=B(x,r)$, $V=B(y,r)$,
+$r=\frac{d(x,y)}2$).
+\end{definicion}
+
+\begin{proposicion}\label{prop:compacto-cerrado}
+En un espacio de Hausdorff, todo compacto $K$ es cerrado. Más aún, si $x\notin K$, existen abiertos disjuntos $U\ni x$ y $V\supseteq K$.
+\end{proposicion}
+\begin{proof}
+\begin{deduccion}
+\paso{Sea $x\notin K$. Para cada $y\in K$ hay abiertos disjuntos $U_y\ni x$ y $V_y\ni y$.}{Hausdorff.}
+\paso{$\{V_y\}_{y\in K}$ cubre $K$; existen $y_1,\dots,y_n$ con $K\subseteq V=V_{y_1}\cup\dots\cup V_{y_n}$.}{$K$ compacto.}
+\paso{$U=U_{y_1}\cap\dots\cap U_{y_n}$ es un abierto que contiene a $x$.}{Intersección finita (A3).}
+\paso{$U\cap V=\vacio$.}{Cada $U_{y_i}$ es disjunto de $V_{y_i}$, y $U\subseteq U_{y_i}$.}
+\paso{$U\subseteq X\setminus K$; luego $X\setminus K$ es abierto y $K$ es cerrado.}{(4) y $K\subseteq V$; proposición~\ref{prop:abierto-entorno}.}
+\end{deduccion}
+El paso (3) es donde se usa que el subrecubrimiento es \emph{finito}: la intersección de infinitos $U_y$ podría no ser abierta.
+\end{proof}
+
+\begin{teorema}[Compacto en Hausdorff]\label{teo:compacto-hausdorff}
+Si $X$ es compacto, $Y$ es de Hausdorff y $f\colon X\to Y$ es continua y biyectiva, entonces $f$ es un homeomorfismo.
+\end{teorema}
+\begin{proof}
+Basta ver que $f$ es cerrada (proposición~\ref{prop:biyeccion-abierta}). Si $F\subseteq X$ es cerrado, es compacto (proposición~\ref{prop:cerrado-compacto}(a)); $f(F)$ es compacto (b); y un compacto en
+un Hausdorff es cerrado (proposición~\ref{prop:compacto-cerrado}).
+\end{proof}
+
+Este teorema completa la respuesta a Dedekind del capítulo~\ref{cap:8}: una biyección continua $[0,1]\to[0,1]^2$ sería un homeomorfismo, y eso es imposible.
+
+\begin{lema}[Lema del tubo]\label{lem:tubo}
+Si $Y$ es compacto, $x_0\in X$ y $N$ es un abierto de $X\times Y$ que contiene a $\{x_0\}\times Y$, existe un abierto $W\ni x_0$ con $W\times Y\subseteq N$.
+\end{lema}
+\begin{proof}
+Para cada $y\in Y$ hay un básico $U_y\times V_y\subseteq N$ que contiene a $(x_0,y)$. Los $V_y$ cubren $Y$; finitos, $V_{y_1},\dots,V_{y_n}$, bastan. $W=U_{y_1}\cap\dots\cap U_{y_n}$ es abierto, contiene a $x_0$, y
+$W\times Y\subseteq\bigcup_i(U_{y_i}\times V_{y_i})\subseteq N$.
+\end{proof}
+
+\begin{teorema}\label{teo:producto-compactos}
+El producto de dos (luego de finitos) espacios compactos es compacto. En consecuencia, un subconjunto de $\R^n$ es compacto si y solo si es cerrado y acotado.
+\end{teorema}
+\begin{proof}
+Sea $\U$ un recubrimiento abierto de $X\times Y$. Para cada $x\in X$, el «tubo» $\{x\}\times Y\cong Y$ es compacto y se cubre con finitos elementos de $\U$, cuya unión $N_x$ es un abierto que lo
+contiene; por el lema~\ref{lem:tubo} hay $W_x$ con $W_x\times Y\subseteq N_x$. Los $W_x$ cubren $X$; finitos bastan, y los correspondientes elementos de $\U$ (finitos por cada $x$) cubren $X\times Y$.
+Para $\R^n$: si $K$ es cerrado y acotado, está en un cubo $[-M,M]^n$, compacto por lo anterior y por Heine–Borel; se aplica la proposición~\ref{prop:cerrado-compacto}(a). Recíprocamente, un compacto
+de $\R^n$ es cerrado (proposición~\ref{prop:compacto-cerrado}) y acotado (lo cubren las bolas $B(0,k)$, y finitas bastan).
+\end{proof}
+
+\begin{observacion}
+El \emph{teorema de Tychonoff} afirma que un producto \emph{arbitrario} de compactos es compacto con la topología producto. Su demostración usa el axioma de elección (de hecho, es
+equivalente a él) y no se incluye. Para $\{0,1\}^\N$ no hace falta: es homeomorfo al conjunto de Cantor (teorema~\ref{teo:cantor-producto}), que es cerrado y acotado en $\R$.
+\end{observacion}
+
+\begin{teorema}[Valor extremo de Weierstrass]\label{teo:valor-extremo}
+Si $X$ es compacto y $f\colon X\to\R$ es continua, $f$ alcanza un máximo y un mínimo.
+\end{teorema}
+\begin{proof}
+$f(X)$ es compacto en $\R$, luego cerrado y acotado; $\sup f(X)$ existe y, por ser $f(X)$ cerrado, pertenece a $f(X)$. Igual con el ínfimo.
+\end{proof}
+
+\begin{ejemplo}[La compacidad depende de la topología]
+$[0,1]$ no es compacto en $\Rl$: $\{[0,1-\frac1n)\}_{n\ge2}\cup\{[1,2)\}$ es un recubrimiento abierto sin subrecubrimiento finito (el $1$ solo está en $[1,2)$ y los $[0,1-\frac1n)$ no alcanzan a
+cubrir $[0,1)$ con finitos).
+\end{ejemplo}
+
+\section{Bolzano–Weierstrass y compacidad en espacios métricos}
+
+\begin{ejemplopdf}[Teorema de Bolzano–Weierstrass]\label{ej:bolzano-weierstrass}
+Todo subconjunto infinito y acotado $A\subseteq\R$ tiene al menos un punto de acumulación.
+\end{ejemplopdf}
+\begin{proof}[Demostración por bisección]
+\begin{deduccion}
+\paso{$A\subseteq I_0=[a_0,b_0]$.}{$A$ acotado.}
+\paso{Al partir $I_n$ en dos mitades cerradas, alguna contiene infinitos puntos de $A$; sea $I_{n+1}$ esa mitad.}{Si ambas tuvieran finitos, $I_n\cap A$ sería finito.}
+\paso{$I_0\supseteq I_1\supseteq\cdots$, con longitud $(b_0-a_0)2^{-n}\to0$, y cada $I_n$ contiene infinitos puntos de $A$.}{Construcción.}
+\paso{Existe $x\in\bigcap_nI_n$.}{Intervalos encajados (o proposición~\ref{prop:PIF} en el compacto $I_0$).}
+\paso{Todo entorno $(x-\eps,x+\eps)$ contiene algún $I_n$ (el de longitud $<\eps$), y por tanto infinitos puntos de $A$: $x\in A'$.}{(3), (4).}
+\end{deduccion}
+\end{proof}
+
+\begin{proposicion}\label{prop:compacto-punto-limite}
+En un espacio compacto, todo subconjunto infinito tiene un punto de acumulación.
+\end{proposicion}
+\begin{proof}
+Si $A$ no tuviera puntos de acumulación, cada $x\in X$ tendría un abierto $U_x$ con $U_x\cap A\subseteq\{x\}$. Finitos $U_x$ cubren $X$, y cada uno contiene a lo sumo un punto de $A$: $A$ sería finito.
+\end{proof}
+
+\begin{definicion}
+Un espacio métrico es \emph{secuencialmente compacto} si toda sucesión tiene una subsucesión convergente; y \emph{totalmente acotado} si para todo $\eps>0$ se cubre con finitas bolas de
+radio $\eps$. Un \emph{número de Lebesgue} de un recubrimiento $\U$ es un $\delta>0$ tal que todo subconjunto de diámetro menor que $\delta$ está contenido en algún elemento de $\U$.
+\end{definicion}
+
+\begin{teorema}[Compacidad en espacios métricos]\label{teo:compacidad-metrica}
+Para un espacio métrico $(X,d)$ son equivalentes: (1) compacto; (2) todo subconjunto infinito tiene punto de acumulación; (3) secuencialmente compacto; (4) completo y
+totalmente acotado.
+\end{teorema}
+\begin{proof}
+\begin{deduccion}
+\paso{(1)$\Rightarrow$(2).}{Proposición~\ref{prop:compacto-punto-limite}.}
+\paso{(2)$\Rightarrow$(3): si $(x_n)$ toma finitos valores, uno se repite infinitas veces (subsucesión constante). Si no, el conjunto de valores tiene un punto de acumulación $x$, y se eligen $n_1<n_2<\cdots$ con $d(x_{n_k},x)<\frac1k$.}{Cada bola $B(x,\frac1k)$ contiene infinitos términos (proposición~\ref{prop:cantor-infinitos}).}
+\paso{(3)$\Rightarrow$(4), completitud: una sucesión de Cauchy con una subsucesión convergente a $x$ converge a $x$.}{Desigualdad triangular con $\eps/2$.}
+\paso{(3)$\Rightarrow$(4), acotación total: si para algún $\eps$ ninguna familia finita de bolas $B(\cdot,\eps)$ cubriera $X$, se construiría $(x_n)$ con $x_{n+1}\notin\bigcup_{i\le n}B(x_i,\eps)$; sus términos distan $\ge\eps$ dos a dos y no hay subsucesión convergente.}{Contrarrecíproco.}
+\paso{(4)$\Rightarrow$(3): dada $(x_n)$, finitas bolas de radio $1$ cubren $X$ y una contiene infinitos términos; dentro, finitas de radio $\frac12$\dots\ Por diagonalización se obtiene una subsucesión de Cauchy, que converge.}{Acotación total y completitud.}
+\paso{(3)$\Rightarrow$ todo recubrimiento abierto $\U$ tiene número de Lebesgue.}{Lema~\ref{lem:lebesgue}.}
+\paso{(3)$\Rightarrow$(1): sea $\delta$ un número de Lebesgue de $\U$ y cubramos $X$ con finitas bolas de radio $\delta/3$ (diámetro $<\delta$); cada una está en algún elemento de $\U$.}{(4) y (6).}
+\end{deduccion}
+\end{proof}
+
+\begin{lema}[Número de Lebesgue]\label{lem:lebesgue}
+Si $(X,d)$ es secuencialmente compacto, todo recubrimiento abierto $\U$ tiene un número de Lebesgue.
+\end{lema}
+\begin{proof}
+Si no, para cada $n$ habría un conjunto $A_n$ de diámetro $<\frac1n$ no contenido en ningún $U\in\U$; se elige $x_n\in A_n$. Una subsucesión converge a algún $x$, que está en un $U\in\U$ con
+$B(x,\eps)\subseteq U$. Para $k$ grande, $d(x_{n_k},x)<\frac\eps2$ y $\diam A_{n_k}<\frac\eps2$, así que $A_{n_k}\subseteq B(x,\eps)\subseteq U$: contradicción.
+\end{proof}
+
+\begin{teorema}[Continuidad uniforme, Heine]\label{teo:heine}
+Si $X$ es métrico compacto y $f\colon X\to Y$ es continua (con $Y$ métrico), entonces $f$ es uniformemente continua.
+\end{teorema}
+\begin{proof}
+Dado $\eps>0$, los conjuntos $f^{-1}(B(y,\frac\eps2))$ forman un recubrimiento abierto de $X$; sea $\delta$ un número de Lebesgue. Si $d(x,x')<\delta$, el conjunto $\{x,x'\}$ está en uno de ellos, y
+$\rho(f(x),f(x'))<\eps$.
+\end{proof}
+
+\begin{proposicion}\label{prop:distancia-compacto}
+Si $A$ es compacto, $B$ es cerrado y $A\cap B=\vacio$ en un métrico, entonces $d(A,B)=\inf\{d(a,b)\}>0$.
+\end{proposicion}
+\begin{proof}
+$a\mapsto d(a,B)$ es continua (proposición~\ref{prop:distancia-conjunto}) y positiva en $A$ (si $d(a,B)=0$, $a\in\cl B=B$). En el compacto $A$ alcanza un mínimo positivo.
+\end{proof}
+
+\section{Compactificación por un punto y la esfera de Riemann}
+
+\begin{definicion}
+$X$ es \emph{localmente compacto} si cada punto tiene un entorno compacto. Dado un espacio de Hausdorff $X$, su \emph{compactificación por un punto} (de Alexandroff) es $X^*=X\cup\{\infty\}$
+con la topología formada por los abiertos de $X$ y los conjuntos $X^*\setminus K$ con $K\subseteq X$ compacto.
+\end{definicion}
+
+\begin{teorema}\label{teo:alexandroff}
+$X^*$ es compacto, $X$ es un subespacio abierto de $X^*$, y $X^*$ es de Hausdorff si y solo si $X$ es localmente compacto y de Hausdorff.
+\end{teorema}
+\begin{proof}
+Que es una topología se comprueba con (A1)–(A3) usando que los compactos de un Hausdorff son cerrados y que uniones finitas e intersecciones de cerrados con compactos son
+compactas. Compacidad: en un recubrimiento, algún abierto contiene a $\infty$ y es de la forma $X^*\setminus K$; los finitos abiertos que cubren $K$ completan el subrecubrimiento. Hausdorff:
+dos puntos de $X$ se separan en $X$; para separar $x\in X$ de $\infty$ hace falta un entorno compacto $K$ de $x$: $\interior K$ y $X^*\setminus K$ son disjuntos. Recíprocamente, si se separan $x$ e
+$\infty$ con $U\ni x$ y $X^*\setminus K\ni\infty$ disjuntos, entonces $U\subseteq K$ y $K$ es un entorno compacto de $x$.
+\end{proof}
+
+\begin{ejemplopdf}[La esfera de Riemann: $\C\cup\{\infty\}\cong S^2$]\label{ej:esfera-riemann}
+Sea $\sigma\colon S^2\setminus\{N\}\to\C$ la proyección estereográfica (ejemplo~\ref{ej:estereografica} y su práctica), $\sigma(X,Y,Z)=\frac{X+iY}{1-Z}$. Extendida con $\sigma(N)=\infty$, es un homeomorfismo
+$S^2\to\C^*=\C\cup\{\infty\}$.
+\end{ejemplopdf}
+\begin{proof}
+\begin{deduccion}
+\paso{$\sigma^{-1}(z)=\Big(\dfrac{2\,\mathrm{Re}\,z}{|z|^2+1},\dfrac{2\,\mathrm{Im}\,z}{|z|^2+1},\dfrac{|z|^2-1}{|z|^2+1}\Big)$ y $\sigma^{-1}(\infty)=N$ define una biyección $\C^*\to S^2$.}{Cálculo del ejemplo~\ref{ej:estereografica} en una dimensión más.}
+\paso{$\sigma^{-1}$ es continua en cada $z\in\C$.}{Funciones racionales.}
+\paso{Continuidad en $\infty$: si $|z|>R$, la tercera coordenada $\frac{|z|^2-1}{|z|^2+1}>\frac{R^2-1}{R^2+1}$, cerca de $1$; los entornos $\{|z|>R\}\cup\{\infty\}=\C^*\setminus\cl{B(0,R)}$ van a entornos de $N$.}{Los entornos de $\infty$ son complementos de compactos, que están en discos cerrados.}
+\paso{$\C^*$ es compacto (teorema~\ref{teo:alexandroff}) y $S^2\subseteq\R^3$ es de Hausdorff.}{$\C\cong\R^2$ es localmente compacto.}
+\paso{$\sigma^{-1}$ es homeomorfismo.}{Teorema~\ref{teo:compacto-hausdorff}.}
+\end{deduccion}
+\end{proof}
+
+\begin{observacion}
+En la esfera de Riemann el punto $\infty$ no es especial: funciones como $z\mapsto\frac1z$ (con $0\mapsto\infty$, $\infty\mapsto0$) son homeomorfismos de $\C^*$. Es la superficie de Riemann compacta más
+sencilla, de género $0$ (capítulo~\ref{cap:7}). Del mismo modo, $\R^*\cong S^1$ y $\N^*\cong\{0\}\cup\{\frac1n\}$.
+\end{observacion}
+
+\section{Prácticas propuestas}
+
+\begin{ejercicio}\nivel{1}
+Pruebe que $\Q\cap[0,1]$ no es compacto dando un recubrimiento abierto sin subrecubrimiento finito.
+\pista{Use un irracional $r\in(0,1)$: los conjuntos $\{q: |q-r|>\frac1n\}$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{1}
+Pruebe con la propiedad de intersección finita el teorema de Cantor: si $F_1\supseteq F_2\supseteq\cdots$ son cerrados no vacíos de un compacto, $\bigcap_nF_n\neq\vacio$. ¿Falla en $\R$ con $F_n=[n,\infty)$? ¿Por qué no contradice el teorema?
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que la bola unidad cerrada de $(C[0,1],d_\infty)$ es cerrada y acotada pero no compacta.
+\pista{Construya funciones «tienda» $f_n$ con soportes disjuntos y máximo $1$: $d_\infty(f_n,f_m)=1$ si $n\neq m$, sin subsucesión de Cauchy.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que $f(x)=x^2$ no es uniformemente continua en $\R$ y que sí lo es en todo $[a,b]$.
+\pista{Con $x_n=n$, $x'_n=n+\frac1n$: $|x_n-x'_n|\to0$ y $|x_n^2-x_n'^2|\ge2$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que en un espacio de Hausdorff dos compactos disjuntos tienen entornos abiertos disjuntos.
+\pista{Aplique la proposición~\ref{prop:compacto-cerrado} a cada punto de uno de ellos y extraiga un subrecubrimiento finito. Será el primer paso para probar que los compactos de Hausdorff son normales (capítulo~\ref{cap:11}).}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que $\N^*\cong\{0\}\cup\{\frac1n\}$ y $\R^*\cong S^1$.
+\pista{Defina la biyección y aplique el teorema~\ref{teo:compacto-hausdorff} después de comprobar la continuidad en el punto del infinito.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que todo espacio métrico compacto es separable (tiene un subconjunto denso numerable).
+\pista{Para cada $n$, finitas bolas de radio $\frac1n$ lo cubren; reúna sus centros.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{3}
+Pruebe que todo subconjunto compacto de $\Rl$ es a lo sumo numerable.
+\pista{Para $x\in K$, la familia $\{(-\infty,x-\frac1n)\}_{n\in\N}\cup\{[x,\infty)\}$ es un recubrimiento abierto de $K$ en $\Rl$; un subrecubrimiento finito da $n$ con $(x-\frac1n,x)\cap K=\vacio$. Elija un racional $q_x$ en ese intervalo. Si $x<y$ están en $K$, entonces $x\le q_y$, así que $q_x<x\le q_y$: la función $x\mapsto q_x$ es inyectiva y $K$ es a lo sumo numerable.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{3}
+Sea $X$ compacto y de Hausdorff y $f\colon X\to Y$ continua y sobreyectiva sobre un Hausdorff $Y$. Pruebe que $f$ es una aplicación cociente.
+\end{ejercicio}
+
+\begin{resumen}
+Compacto significa que todo recubrimiento abierto tiene un subrecubrimiento finito. Los intervalos cerrados lo son (Heine–Borel), y en $\R^n$ los compactos son los
+cerrados y acotados. La compacidad pasa a cerrados, imágenes continuas y productos; en Hausdorff los compactos son cerrados, y por eso una biyección continua de un
+compacto en un Hausdorff es homeomorfismo. En métricos, compacto equivale a secuencialmente compacto y a completo más totalmente acotado; Bolzano–Weierstrass
+es el caso de $\R$. Añadiendo un punto en el infinito, el plano complejo se convierte en la esfera de Riemann.
+\end{resumen}
+
+\begin{video}{9}
+\texttt{Video/Cap09\_Compacidad.mp4}: recubrimientos, Heine–Borel paso a paso, compactos y Hausdorff, lema del tubo, valor extremo, el cierre de la respuesta a Dedekind,
+Bolzano–Weierstrass por bisección, equivalencias métricas y la esfera de Riemann.
+\end{video}

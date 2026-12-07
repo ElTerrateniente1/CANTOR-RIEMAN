@@ -1,0 +1,333 @@
+\chapter{Subespacios, productos y cocientes}
+\label{cap:7}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Construir nuevas topologías a partir de otras: relativa (subespacio, la $\tau_H$ de los talleres), producto (finito e infinito) y cociente.
+  \item Demostrar las propiedades universales que caracterizan las funciones continuas hacia un producto y desde un cociente.
+  \item Probar que el conjunto de Cantor es homeomorfo a $\{0,1\}^\N$ y a $\Cantor\times\Cantor$.
+  \item Presentar el toro, el cilindro, la banda de Möbius y otras superficies como cocientes del cuadrado, y leer con este lenguaje los cortes y el género de Riemann.
+\end{itemize}
+\end{objetivos}
+
+\begin{historia}
+\pdfA\ (sección 2.3 y figura 1) explica que Riemann (1857) asignó a cada superficie un orden de conexión, fijado por el número de cortes necesarios
+para volverla simplemente conexa: una superficie cerrada con $p$ asas requiere $2p$ cortes. En el toro, dos cortes cerrados $a$ y $b$ lo transforman en
+un rectángulo, y el número $p=1$ ---el \emph{género}, nombre que le dio Clebsch en 1865--- no cambia al deformar la superficie. La topología cociente
+recorre ese camino al revés: \emph{pega} los lados de un rectángulo para fabricar el toro.
+\end{historia}
+
+\section{Topología relativa (subespacio)}
+
+\begin{definicion}
+Si $(X,\T)$ es un espacio e $Y\subseteq X$, la \emph{topología relativa} en $Y$ es $\T_Y=\{U\cap Y: U\in\T\}$. Con ella, $Y$ es un \emph{subespacio} de $X$.
+\end{definicion}
+
+\begin{proposicion}\label{prop:subespacio}
+(a) $\T_Y$ es una topología. (b) Si $\B$ es base de $\T$, $\{B\cap Y: B\in\B\}$ es base de $\T_Y$. (c) Los cerrados de $Y$ son los $F\cap Y$ con $F$ cerrado en $X$.
+(d) Para $A\subseteq Y$, la clausura de $A$ en $Y$ es $\cl A\cap Y$.
+\end{proposicion}
+\begin{proof}
+(a) $\vacio=\vacio\cap Y$, $Y=X\cap Y$; $\bigcup(U_i\cap Y)=(\bigcup U_i)\cap Y$; $(U\cap Y)\cap(V\cap Y)=(U\cap V)\cap Y$. (b) Si $x\in U\cap Y$ hay $B$ con $x\in B\subseteq U$, y
+$x\in B\cap Y\subseteq U\cap Y$. (c) $Y\setminus(U\cap Y)=(X\setminus U)\cap Y$. (d) $\cl A\cap Y$ es cerrado en $Y$ y contiene a $A$; si $F\cap Y\supseteq A$ con $F$ cerrado, entonces
+$F\supseteq\cl A$ y $F\cap Y\supseteq\cl A\cap Y$.
+\end{proof}
+
+\begin{proposicion}\label{prop:cerrado-en-cerrado}
+Si $Y$ es cerrado (resp. abierto) en $X$, los cerrados (resp. abiertos) de $Y$ son exactamente los cerrados (resp. abiertos) de $X$ contenidos en $Y$.
+\end{proposicion}
+\begin{proof}
+Un cerrado de $Y$ es $F\cap Y$ con $F$ cerrado en $X$: intersección de dos cerrados de $X$. Igual con abiertos.
+\end{proof}
+
+\begin{ejemplo}
+(a) $[0,\frac12)=(-1,\frac12)\cap[0,1]$ es abierto en $[0,1]$ aunque no lo es en $\R$. (b) $\Z$ y $\{\frac1n\}$ son subespacios discretos de $\R$: $\{n\}=(n-\frac12,n+\frac12)\cap\Z$.
+(c) $\{0\}\cup\{\frac1n\}$ no es discreto: todo abierto relativo que contiene a $0$ contiene casi todos los $\frac1n$. (d) Si $(X,d)$ es métrico, la topología de la
+métrica restringida a $Y$ coincide con la relativa, porque $B_Y(y,r)=B_X(y,r)\cap Y$.
+\end{ejemplo}
+
+\begin{ejemplo}[Topología relativa en un espacio finito]\label{ej:relativa-finita}
+En $X=\{1,2,3,4,6\}$ con $\tau=\{X,\vacio,\{2\},\{3\},\{2,3\},\{2,4,6\},\{2,3,4,6\}\}$ (taller 2, II, $\tau_2$) y $P=\{1,3,4,6\}$ se intersecan con $P$ los siete abiertos:
+\begin{gather*} X\cap P=P,\quad \vacio\cap P=\vacio,\quad \{2\}\cap P=\vacio,\quad \{3\}\cap P=\{3\},\\ \{2,3\}\cap P=\{3\},\quad \{2,4,6\}\cap P=\{4,6\},\quad \{2,3,4,6\}\cap P=\{3,4,6\}. \end{gather*}
+Eliminando repeticiones, $\tau_P=\{\vacio,\{3\},\{4,6\},\{3,4,6\},P\}$. Observe que $\{4,6\}$ es abierto en $P$ sin serlo en $X$, y que la topología relativa tiene
+\emph{menos} elementos que $\tau$ porque abiertos distintos pueden tener la misma traza. La regla práctica: $\tau_P$ se obtiene con la tabla de abiertos minimales,
+pues $\{U_x\cap P: x\in P\}$ es base de $\tau_P$ (proposición~\ref{prop:subespacio}(b)).
+\end{ejemplo}
+
+\begin{proposicion}[Propiedad universal del subespacio]\label{prop:universal-sub}
+Sea $i\colon Y\hookrightarrow X$ la inclusión. Una función $f\colon Z\to Y$ es continua si y solo si $i\circ f\colon Z\to X$ es continua. En particular, la restricción de una
+función continua a un subespacio es continua.
+\end{proposicion}
+\begin{proof}
+$(i\circ f)^{-1}(U)=f^{-1}(U\cap Y)$ y todo abierto de $Y$ es de la forma $U\cap Y$. La restricción $g|_Y=g\circ i$ es composición de continuas ($i^{-1}(U)=U\cap Y$).
+\end{proof}
+
+\section{Topología producto}
+
+\subsection{Productos finitos}
+\begin{definicion}
+La \emph{topología producto} en $X\times Y$ es la generada por la base $\{U\times V: U\text{ abierto en }X,\ V\text{ abierto en }Y\}$. (Cumple (B2) porque
+$(U\times V)\cap(U'\times V')=(U\cap U')\times(V\cap V')$.)
+\end{definicion}
+
+\begin{proposicion}\label{prop:producto-finito}
+(a) Las proyecciones $p_X,p_Y$ son continuas y abiertas. (b) Una función $f=(f_1,f_2)\colon Z\to X\times Y$ es continua si y solo si $f_1=p_X\circ f$ y $f_2=p_Y\circ f$ lo son.
+(c) La topología producto de $\R\times\R$ es la usual de $\R^2$. (d) $\cl{A\times B}=\cl A\times\cl B$.
+\end{proposicion}
+\begin{proof}
+(a) $p_X^{-1}(U)=U\times Y$; la imagen de un básico $U\times V\neq\vacio$ es $U$. (b) ($\Rightarrow$) composición. ($\Leftarrow$) $f^{-1}(U\times V)=f_1^{-1}(U)\cap f_2^{-1}(V)$, abierto; basta con
+básicos (teorema~\ref{teo:caract-continuidad}(5)). (c) Los productos de intervalos abiertos son las bolas de $d_\infty$ y forman base de la topología usual
+(proposición~\ref{prop:equivalentes}). (d) $(x,y)\in\cl{A\times B}\iff$ todo básico $U\times V\ni(x,y)$ corta a $A\times B\iff$ todo $U\ni x$ corta a $A$ y todo $V\ni y$ corta a $B$.
+\end{proof}
+
+\begin{ejemplo}[La gráfica de una función continua]
+Si $f\colon X\to Y$ es continua, su gráfica $G_f=\{(x,f(x))\}\subseteq X\times Y$ es homeomorfa a $X$: $x\mapsto(x,f(x))$ es continua por (b), biyectiva sobre $G_f$, y su inversa
+es la restricción de $p_X$. En particular, la gráfica de la función de Weierstrass (capítulo~\ref{cap:2}) es homeomorfa a $\R$, pese a no tener tangente en ningún punto.
+\end{ejemplo}
+
+\subsection{Productos infinitos: producto frente a caja}
+\begin{definicion}
+Sea $\{X_i\}_{i\in I}$ una familia de espacios y $X=\prod_iX_i$, con proyecciones $p_i$. La \emph{topología producto} es la generada por la subbase
+$\{p_i^{-1}(U_i): i\in I,\ U_i\text{ abierto en }X_i\}$; sus básicos son los $\prod_iU_i$ con $U_i$ abierto y $U_i=X_i$ \emph{salvo para finitos índices}. La
+\emph{topología caja} tiene por base todos los $\prod_iU_i$ con $U_i$ abiertos, sin restricción.
+\end{definicion}
+
+\begin{teorema}[Propiedad universal del producto]\label{teo:universal-producto}
+Con la topología producto, $f\colon Z\to\prod X_i$ es continua si y solo si cada $p_i\circ f$ es continua.
+\end{teorema}
+\begin{proof}
+($\Rightarrow$) Cada $p_i$ es continua ($p_i^{-1}(U_i)$ es subbásico) y la composición de continuas es continua. ($\Leftarrow$) Para un subbásico, $f^{-1}(p_i^{-1}(U_i))=(p_i\circ f)^{-1}(U_i)$ es abierto; se aplica el teorema~\ref{teo:caract-continuidad}(5).
+\end{proof}
+
+\begin{ejemplo}[La caja es demasiado fina]\label{ej:caja}
+Sea $f\colon\R\to\R^\N$, $f(t)=(t,t,t,\dots)$. Cada componente es la identidad, luego $f$ es continua con la topología producto. Con la topología caja, $B=\prod_n(-\frac1n,\frac1n)$
+es abierto, y $f^{-1}(B)=\{t: |t|<\frac1n\ \forall n\}=\{0\}$, que no es abierto en $\R$: $f$ no es continua. Por eso la topología «correcta» es la producto.
+\end{ejemplo}
+
+\begin{teorema}[El conjunto de Cantor como producto]\label{teo:cantor-producto}
+Sea $D=\{0,1\}$ con la topología discreta y $D^\N$ con la producto. La función $\psi\colon D^\N\to\Cantor$, $\psi(a)=\sum_{k\ge1}\frac{2a_k}{3^k}$, es un homeomorfismo.
+\end{teorema}
+\begin{proof}
+\begin{deduccion}
+\paso{$\psi$ es biyectiva.}{Teorema~\ref{teo:ternario}: cada punto de $\Cantor$ tiene un único desarrollo con cifras $0$ y $2$.}
+\paso{Los básicos de $D^\N$ son los cilindros $[s]=\{a: a_1=s_1,\dots,a_n=s_n\}$ con $s$ una palabra finita.}{Definición de la topología producto con factores discretos.}
+\paso{$\psi([s])=\Cantor\cap I_s$, donde $I_s$ es el intervalo de $C_n$ de «dirección» $s$.}{Construcción de $C_n$.}
+\paso{$\Cantor\cap I_s$ es abierto en $\Cantor$: los demás intervalos de $C_n$ están a distancia $\ge3^{-n}$, así que $\Cantor\cap I_s=\Cantor\cap(I_s)_{3^{-n-1}}$ (un entorno abierto de $I_s$).}{Proposición~\ref{prop:Cn}.}
+\paso{$\psi$ es abierta: lleva básicos a abiertos.}{(3), (4).}
+\paso{$\psi$ es continua: si $x=\psi(a)$ y $\eps>0$, con $3^{-n}<\eps$ se tiene $\psi([a_1\dots a_n])\subseteq\Cantor\cap I_{a_1\dots a_n}\subseteq B(x,\eps)$.}{$I_s$ tiene longitud $3^{-n}$.}
+\paso{$\psi$ es homeomorfismo.}{Proposición~\ref{prop:biyeccion-abierta}.}
+\end{deduccion}
+\end{proof}
+
+\begin{ejemplopdf}[El entrelazado de Cantor, ahora continuo]\label{ej:cantor-cuadrado}
+$\Cantor\cong\Cantor\times\Cantor$. En efecto, $D^\N\to D^\N\times D^\N$, $(a_1,a_2,a_3,\dots)\mapsto\big((a_1,a_3,\dots),(a_2,a_4,\dots)\big)$ es biyectiva, y es continua y abierta
+porque lleva cilindros en productos de cilindros. Es exactamente la idea de entrelazar cifras de 1877 (ejemplo~\ref{ej:segmento-cuadrado}), que para $[0,1]$ no puede ser
+continua y para el conjunto de Cantor sí es un homeomorfismo: el conjunto de Cantor «no tiene dimensión» que se lo impida.
+\end{ejemplopdf}
+
+\section{Topología cociente}
+
+\begin{definicion}
+Sea $q\colon X\to Y$ una función sobreyectiva. La \emph{topología cociente} en $Y$ es $\T_q=\{V\subseteq Y: q^{-1}(V)\text{ es abierto en }X\}$. Si $\sim$ es una relación de equivalencia en $X$,
+$X/{\sim}$ lleva la topología cociente de la proyección $\pi(x)=[x]$: un conjunto de clases es abierto si la unión de esas clases es abierta en $X$.
+\end{definicion}
+
+$\T_q$ es una topología (por la proposición~\ref{prop:preimagen}) y es la más fina que hace continua a $q$. Una aplicación continua y sobreyectiva $q$ es una
+\emph{aplicación cociente} si la topología de $Y$ es $\T_q$; esto ocurre, por ejemplo, si $q$ es además abierta o cerrada.
+
+\begin{teorema}[Propiedad universal del cociente]\label{teo:universal-cociente}
+Sea $q\colon X\to Y$ una aplicación cociente. Una función $g\colon Y\to Z$ es continua si y solo si $g\circ q$ es continua. En particular, si $f\colon X\to Z$ es continua y constante
+en cada clase, induce una única $\bar f\colon X/{\sim}\to Z$ continua con $\bar f\circ\pi=f$.
+\end{teorema}
+\begin{proof}
+$(g\circ q)^{-1}(W)=q^{-1}(g^{-1}(W))$, y $g^{-1}(W)$ es abierto en $Y$ si y solo si su preimagen por $q$ es abierta en $X$ (definición de $\T_q$).
+\end{proof}
+
+\subsection{Superficies a partir del cuadrado}
+
+En $[0,1]^2$ se identifican puntos de los lados según flechas: lados con la misma letra se pegan respetando el sentido de las flechas.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.35,font=\scriptsize,
+  fl/.style={decoration={markings,mark=at position 0.58 with {\arrow{Stealth}}},postaction={decorate},thick},
+  fl2/.style={decoration={markings,mark=at position 0.5 with {\arrow{Stealth}},mark=at position 0.66 with {\arrow{Stealth}}},postaction={decorate},thick}]
+  % cilindro
+  \begin{scope}[shift={(0,0)}]
+    \fill[azulclaro] (0,0) rectangle (1.4,1.4);
+    \draw[fl,azul] (0,0) -- (0,1.4); \draw[fl,azul] (1.4,0) -- (1.4,1.4);
+    \draw[gris] (0,0) -- (1.4,0) (0,1.4) -- (1.4,1.4);
+    \node[left,azul] at (0,0.7) {$a$}; \node[right,azul] at (1.4,0.7) {$a$};
+    \node at (0.7,-0.3) {cilindro};
+  \end{scope}
+  % Möbius
+  \begin{scope}[shift={(2.3,0)}]
+    \fill[azulclaro] (0,0) rectangle (1.4,1.4);
+    \draw[fl,azul] (0,0) -- (0,1.4); \draw[fl,azul] (1.4,1.4) -- (1.4,0);
+    \draw[gris] (0,0) -- (1.4,0) (0,1.4) -- (1.4,1.4);
+    \node[left,azul] at (0,0.7) {$a$}; \node[right,azul] at (1.4,0.7) {$a$};
+    \node at (0.7,-0.3) {banda de Möbius};
+  \end{scope}
+  % toro
+  \begin{scope}[shift={(4.6,0)}]
+    \fill[naranjaclaro] (0,0) rectangle (1.4,1.4);
+    \draw[fl,azul] (0,0) -- (0,1.4); \draw[fl,azul] (1.4,0) -- (1.4,1.4);
+    \draw[fl2,naranjarelleno] (0,0) -- (1.4,0); \draw[fl2,naranjarelleno] (0,1.4) -- (1.4,1.4);
+    \node[left,azul] at (0,0.7) {$a$}; \node[right,azul] at (1.4,0.7) {$a$};
+    \node[below,naranja] at (0.7,0) {$b$}; \node[above,naranja] at (0.7,1.4) {$b$};
+    \node at (0.7,-0.45) {toro};
+  \end{scope}
+  % Klein
+  \begin{scope}[shift={(6.9,0)}]
+    \fill[azulclaro] (0,0) rectangle (1.4,1.4);
+    \draw[fl,azul] (0,0) -- (0,1.4); \draw[fl,azul] (1.4,0) -- (1.4,1.4);
+    \draw[fl2,naranjarelleno] (0,0) -- (1.4,0); \draw[fl2,naranjarelleno] (1.4,1.4) -- (0,1.4);
+    \node[left,azul] at (0,0.7) {$a$}; \node[right,azul] at (1.4,0.7) {$a$};
+    \node[below,naranja] at (0.7,0) {$b$}; \node[above,naranja] at (0.7,1.4) {$b$};
+    \node at (0.7,-0.45) {botella de Klein};
+  \end{scope}
+  % plano proyectivo
+  \begin{scope}[shift={(9.2,0)}]
+    \fill[azulclaro] (0,0) rectangle (1.4,1.4);
+    \draw[fl,azul] (0,0) -- (0,1.4); \draw[fl,azul] (1.4,1.4) -- (1.4,0);
+    \draw[fl2,naranjarelleno] (0,0) -- (1.4,0); \draw[fl2,naranjarelleno] (1.4,1.4) -- (0,1.4);
+    \node[left,azul] at (0,0.7) {$a$}; \node[right,azul] at (1.4,0.7) {$a$};
+    \node[below,naranja] at (0.7,0) {$b$}; \node[above,naranja] at (0.7,1.4) {$b$};
+    \node at (0.7,-0.45) {plano proyectivo};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{ejemplo}[La circunferencia como cociente]\label{ej:circunferencia-cociente}
+En $[0,1]$ se identifica $0\sim1$. La función $e(t)=(\cos2\pi t,\sin2\pi t)$ es continua y constante en las clases, luego induce $\bar e\colon[0,1]/{\sim}\to S^1$ continua
+(teorema~\ref{teo:universal-cociente}), que es biyectiva. Como $[0,1]/{\sim}$ es compacto (imagen continua de $[0,1]$) y $S^1$ es de Hausdorff, $\bar e$ es un homeomorfismo
+(teorema~\ref{teo:compacto-hausdorff}). Compárese con el ejemplo~\ref{ej:biyeccion-no-homeo}: sin la identificación, la biyección $[0,1)\to S^1$ no era homeomorfismo.
+\end{ejemplo}
+
+\begin{proposicion}[El toro]\label{prop:toro}
+Sea $T=[0,1]^2/{\sim}$ con $(0,t)\sim(1,t)$ y $(s,0)\sim(s,1)$. Entonces $T\cong S^1\times S^1$, y también es homeomorfo a la superficie de revolución
+\[ \Phi(s,t)=\big((R+r\cos2\pi t)\cos2\pi s,\ (R+r\cos2\pi t)\sin2\pi s,\ r\sin2\pi t\big),\qquad 0<r<R. \]
+\end{proposicion}
+\begin{proof}
+$F(s,t)=(e(s),e(t))$ es continua (proposición~\ref{prop:producto-finito}(b)) y toma el mismo valor en puntos equivalentes; induce $\bar F\colon T\to S^1\times S^1$ continua y
+biyectiva. $T$ es compacto y $S^1\times S^1\subseteq\R^4$ es de Hausdorff; por el teorema~\ref{teo:compacto-hausdorff}, $\bar F$ es homeomorfismo. Para $\Phi$ se razona igual:
+es continua, constante en las clases e inyectiva en el cociente (el par de ángulos $(2\pi s,2\pi t)$ módulo $2\pi$ se recupera del punto).
+\end{proof}
+
+\begin{ejemplo}[Un cociente que no es de Hausdorff: la recta con dos orígenes]\label{ej:dos-origenes}
+En $X=\R\times\{0,1\}$ se identifica $(x,0)\sim(x,1)$ para $x\neq0$. El cociente se parece a $\R$ salvo en que tiene dos «orígenes» $0_0=[(0,0)]$ y $0_1=[(0,1)]$. Todo
+abierto que contiene a $0_0$ contiene las clases de $(-\eps,\eps)\setminus\{0\}$ para algún $\eps$, y lo mismo para $0_1$: dos entornos de los orígenes siempre se cortan.
+Cada punto tiene un entorno homeomorfo a $\R$, pero el espacio no es de Hausdorff (capítulo~\ref{cap:11}): los cocientes pueden destruir la separación.
+\end{ejemplo}
+
+\section{Ejemplo histórico resuelto: los cortes de Riemann y el género}
+
+\begin{ejemplopdf}[El toro con los cortes $a$ y $b$]\label{ej:cortes-toro}
+En el modelo $T=[0,1]^2/{\sim}$, sea $a$ la imagen de los lados verticales y $b$ la de los horizontales (son dos circunferencias que se cortan en un punto). Entonces
+$T\setminus(a\cup b)$ es homeomorfo al cuadrado abierto $(0,1)^2$, que es homeomorfo a un disco: tras los dos cortes queda una pieza «simplemente conexa».
+\end{ejemplopdf}
+\begin{proof}
+\begin{deduccion}
+\paso{$\pi\colon[0,1]^2\to T$ es inyectiva en $(0,1)^2$ y $\pi((0,1)^2)=T\setminus(a\cup b)$.}{Las identificaciones solo afectan al borde del cuadrado.}
+\paso{$(0,1)^2$ es abierto y \emph{saturado} (es unión de clases completas), así que $\pi$ restringida a él es abierta: si $U\subseteq(0,1)^2$ es abierto, $\pi^{-1}(\pi(U))=U$ es abierto y $\pi(U)$ es abierto en $T$.}{Definición de topología cociente.}
+\paso{$\pi|_{(0,1)^2}\colon(0,1)^2\to T\setminus(a\cup b)$ es biyectiva, continua y abierta: homeomorfismo.}{(1), (2), proposición~\ref{prop:biyeccion-abierta}.}
+\paso{$(0,1)^2\cong\R^2\cong$ disco abierto.}{Producto de homeomorfismos $(0,1)\cong\R$; práctica del capítulo~\ref{cap:6}.}
+\end{deduccion}
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \begin{scope}
+    \fill[naranjaclaro] (0,0) ellipse (2.2 and 1.1);
+    \draw[tinta,thick] (0,0) ellipse (2.2 and 1.1);
+    \draw[tinta,thick] (-0.9,0.08) .. controls (-0.4,-0.25) and (0.4,-0.25) .. (0.9,0.08);
+    \draw[tinta,thick] (-0.7,-0.03) .. controls (-0.3,0.2) and (0.3,0.2) .. (0.7,-0.03);
+    \draw[azul,thick] (0,0) ellipse (1.6 and 0.62);
+    \node[azul] at (1.25,0.62) {$b$};
+    \draw[naranjarelleno,thick] (0,-0.21) .. controls (0.25,-0.4) and (0.25,-0.95) .. (0,-1.1);
+    \draw[naranjarelleno,thick,dashed] (0,-0.21) .. controls (-0.25,-0.4) and (-0.25,-0.95) .. (0,-1.1);
+    \node[naranja] at (0.4,-0.75) {$a$};
+  \end{scope}
+  \draw[->,gris,thick] (2.6,0) -- node[above,font=\scriptsize] {cortar} (3.8,0);
+  \draw[<-,gris,thick] (2.6,-0.35) -- node[below,font=\scriptsize] {pegar (cociente)} (3.8,-0.35);
+  \begin{scope}[shift={(4.3,-1)}]
+    \fill[naranjaclaro] (0,0) rectangle (2.2,2);
+    \draw[naranjarelleno,thick] (0,0) -- (0,2) (2.2,0) -- (2.2,2);
+    \draw[azul,thick] (0,0) -- (2.2,0) (0,2) -- (2.2,2);
+    \node[left,naranja] at (0,1) {$a$}; \node[right,naranja] at (2.2,1) {$a$};
+    \node[below,azul] at (1.1,0) {$b$}; \node[above,azul] at (1.1,2) {$b$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{definicion}[Característica de Euler]
+Si una superficie compacta se descompone en $V$ vértices, $E$ aristas y $F$ caras poligonales (pegadas a lo largo de aristas), su \emph{característica de Euler} es $\chi=V-E+F$.
+\end{definicion}
+
+\begin{ejemplopdf}[Género y característica de Euler]\label{ej:genero}
+\begin{enumerate}
+  \item \textbf{Toro}, cuadrado $aba^{-1}b^{-1}$: los cuatro vértices del cuadrado se identifican en uno solo, hay dos aristas ($a$, $b$) y una cara: $\chi=1-2+1=0$.
+  \item \textbf{Esfera}, como superficie de un tetraedro: $\chi=4-6+4=2$.
+  \item \textbf{Doble toro}, octógono $aba^{-1}b^{-1}cdc^{-1}d^{-1}$: los ocho vértices se identifican en uno, hay cuatro aristas y una cara: $\chi=1-4+1=-2$.
+\end{enumerate}
+Para superficies cerradas orientables, $\chi=2-2p$, donde $p$ es el género: $p=0$ (esfera), $p=1$ (toro), $p=2$ (doble toro). El número de cortes cerrados de Riemann es $2p$:
+$0$, $2$ y $4$ respectivamente; en el octógono, los cortes son $a,b,c,d$.
+\end{ejemplopdf}
+
+\begin{observacion}[Lo que se enuncia sin demostrar]
+Que $\chi$ no depende de la descomposición elegida (y es, por tanto, un invariante topológico) y que toda superficie cerrada orientable es homeomorfa a una
+esfera con $p$ asas (teorema de clasificación) son resultados de topología algebraica, fuera del alcance de este curso. Como recuerda \pdfA\ (sección 6), la
+clasificación rigurosa de las superficies llegó ya en el siglo XX. También es un hecho conocido, que no se demuestra aquí, que la superficie de Riemann
+compacta de $w^2=(z-e_1)(z-e_2)(z-e_3)$, con $e_i$ distintos, es un toro: el ejemplo histórico de género $1$ ligado a las integrales elípticas.
+\end{observacion}
+
+\section{Prácticas propuestas}
+
+\begin{ejercicio}\nivel{1}
+Pruebe que si $Y$ es abierto en $X$ y $U$ es abierto en $Y$, entonces $U$ es abierto en $X$. Dé un contraejemplo si $Y$ no es abierto.
+\pista{Proposición~\ref{prop:cerrado-en-cerrado}. Contraejemplo: $Y=[0,1]$, $U=[0,\frac12)$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{1}
+Describa la topología relativa en $Y=\{0\}\cup\{\frac1n\}$ heredada de $\R$, y en $Y=\Z$ heredada de $\Rl$ y de la cofinita de $\R$.
+\pista{En $\Rl$, $\Z$ es discreto; en la cofinita, la relativa es la cofinita de $\Z$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{1}
+Pruebe que $\interior{(A\times B)}=\interior A\times\interior B$ en $X\times Y$ y que la diagonal $\Delta=\{(x,x)\}$ de $\R^2$ es cerrada.
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Calcule la característica de Euler de la botella de Klein ($aba\,b^{-1}$) y del plano proyectivo ($abab$) contando cuántas clases de vértices produce cada identificación.
+\pista{Klein: un vértice, dos aristas, una cara: $\chi=0$. Plano proyectivo: los vértices quedan en dos clases: $\chi=2-2+1=1$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que la topología producto en $\R^\N$ es metrizable mediante $D(x,y)=\sup_n\frac{\min\{|x_n-y_n|,1\}}{n}$, y que en ella $x^{(k)}\to x$ si y solo si cada coordenada converge.
+\pista{Dado un básico $\prod U_n$ con $U_n=\R$ para $n>N$, encuentre una bola de $D$ dentro; y al revés, $B_D(x,\eps)$ contiene un básico que solo restringe las coordenadas $n\le1/\eps$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que en la recta con dos orígenes las sucesiones pueden tener dos límites: $\big[(\frac1n,0)\big]$ converge a $0_0$ y a $0_1$.
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que $D^2/S^1$ (el disco cerrado con su borde colapsado a un punto) es homeomorfo a $S^2$.
+\pista{Construya $f\colon D^2\to S^2$ continua que lleve el borde al polo norte y sea biyectiva en el interior (por ejemplo, usando coordenadas polares y la latitud). Aplique la propiedad universal y el teorema~\ref{teo:compacto-hausdorff}.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{3}
+Pruebe que $\Cantor\cong\Cantor^\N$ y deduzca que $\Cantor^\N$ es compacto y totalmente disconexo.
+\pista{$(D^\N)^\N\cong D^{\N\times\N}\cong D^\N$ usando una biyección $\N\times\N\to\N$ (proposición~\ref{prop:NxN}). Compruebe que lleva cilindros en básicos.}
+\end{ejercicio}
+
+\begin{resumen}
+La topología relativa toma intersecciones con el subespacio; la producto es la más gruesa que hace continuas las proyecciones (y tiene la propiedad universal
+que la caja no tiene); la cociente es la más fina que hace continua la proyección (y tiene la propiedad universal dual). El conjunto de Cantor es el producto
+$\{0,1\}^\N$ y, por tanto, homeomorfo a su cuadrado. El toro es el cuadrado con lados opuestos pegados; cortarlo por $a$ y $b$ deja un disco, como en la figura de
+Riemann del PDF, y su característica de Euler $0$ corresponde al género $1$.
+\end{resumen}
+
+\begin{video}{7}
+\texttt{Video/Cap07\_Subespacios\_productos\_y\_cocientes.mp4}: subespacio, producto y caja, $\Cantor\cong\{0,1\}^\N\cong\Cantor\times\Cantor$, superficies por identificación, el toro con
+los cortes de Riemann, característica de Euler y la recta con dos orígenes.
+\end{video}

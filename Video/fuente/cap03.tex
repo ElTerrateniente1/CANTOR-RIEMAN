@@ -1,0 +1,390 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{estilo-videos}
+% ARCHIVO: Cap03_Espacios_topologicos_bases_y_entornos
+% TITULO: Capítulo 3. Espacios topológicos, bases y entornos
+\fijarcapitulo{3}{Espacios topológicos, bases y entornos}
+
+\begin{document}
+
+%@portada
+%@ Capítulo tres: espacios topológicos, bases y entornos. Es el capítulo central de la teoría: aquí las tres propiedades de los abiertos métricos se convierten en definición. Veremos los ejemplos fundamentales, cómo verificar que una familia finita es una topología, bases y subbases, el abierto minimal de los espacios finitos, que es la herramienta clave de los talleres, y los entornos, que fueron el punto de partida de Hausdorff en 1914.
+\portada{3}{Espacios topológicos, bases y entornos}{Definición, ejemplos, verificación en familias finitas, bases y subbases, abierto minimal y sistema de vecindades.}
+
+\begin{frame}{Plan del video}
+%@ El plan tiene seis partes. Uno, la definición. Dos, los ejemplos fundamentales: discreta, indiscreta, Sierpiński, punto particular, partición, cofinita, Sorgenfrey y la K topología. Tres, el lema de verificación para familias finitas, que se usa en todos los talleres.
+\begin{enumerate}
+  \item Definición de topología.
+  \item Ejemplos: discreta, indiscreta, Sierpiński, punto particular, partición, cofinita, $\Rl$, $\RK$.
+  \item Cómo verificar (o refutar) que una familia finita es topología.
+\pause
+%@ Cuatro, comparación de topologías y bases y subbases, con el procedimiento para generar una topología desde una subbase finita. Cinco, el abierto minimal U sub x. Seis, entornos o vecindades, el sistema de vecindades de un punto y los axiomas originales de Hausdorff.
+  \item Comparación; bases y subbases (procedimiento finito).
+  \item Espacios finitos: el \clave{abierto minimal} $U_x$.
+  \item Entornos, sistema de vecindades $N_x$ y los axiomas de Hausdorff (1914).
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Definición de espacio topológico}
+%@ Una topología en un conjunto X es una familia tau de subconjuntos de X que cumple tres axiomas. A uno: el vacío y X están en tau. A dos: la unión de cualquier familia de elementos de tau está en tau. A tres: la intersección de dos elementos de tau está en tau. Los elementos de tau se llaman abiertos.
+\begin{defi}[ (topología)]
+$\tau\subseteq\Pa(X)$ con: \ (A1) $\vacio,X\in\tau$; \ (A2) $\{U_i\}\subseteq\tau\Rightarrow\bigcup_iU_i\in\tau$ (familia \emph{arbitraria}); \ (A3) $U,V\in\tau\Rightarrow U\cap V\in\tau$.
+\end{defi}
+\pause
+%@ Por inducción, A tres da que la intersección de un número finito de abiertos es abierta. Y el teorema del capítulo dos dice exactamente que los abiertos de un espacio métrico forman una topología. Un espacio es metrizable si su topología proviene de alguna métrica.
+\begin{nota}
+(A3) $\Rightarrow$ intersecciones \emph{finitas}. Los abiertos métricos forman una topología (cap.~2). \clave{Metrizable}: $\tau=\tau_d$ para alguna métrica $d$.
+\end{nota}
+\pause
+%@ Sobre la notación de los talleres. Escriben tau para la topología; tau sub H para la topología relativa a H; N sub p para el sistema de vecindades de p; y c cero tau, que interpretamos como la familia de cerrados. Esa interpretación es nuestra: el taller no la define, y la explicamos en el capítulo cuatro.
+\begin{cuidado}[ (notación de los talleres)]
+$\tau_H$: relativa (cap.~7); \ $N_p$: sistema de vecindades; \ $c_0\tau$: \emph{interpretado} como la familia de cerrados (cap.~4).
+\end{cuidado}
+\end{frame}
+
+\begin{frame}{Discreta, indiscreta y Sierpiński}
+%@ En cualquier conjunto hay dos topologías extremas: la discreta, en la que todo subconjunto es abierto, y la indiscreta, en la que solo el vacío y X lo son. La discreta proviene de la métrica discreta.
+\begin{ejem}
+\clave{Discreta} $\Pa(X)$; \ \clave{indiscreta} $\{\vacio,X\}$.
+\end{ejem}
+\pause
+%@ La indiscreta, con al menos dos puntos, no es metrizable. En un métrico, si x es distinto de y, la bola de centro x y radio d de x y es un abierto que contiene a x y no a y. En la indiscreta, el único abierto que contiene a x es X entero, que también contiene a y.
+\begin{prop}
+Si $\card X\ge2$, la indiscreta no es metrizable. \ \dem $B(x,d(x,y))\ni x$, $\not\ni y$; en la indiscreta solo $X\ni x$.\qedv
+\end{prop}
+\pause
+%@ El espacio de Sierpiński: dos puntos, con abiertos el vacío, uno solo de los puntos, y el total. En un conjunto de dos puntos hay exactamente cuatro topologías: la indiscreta, la discreta, y las dos de Sierpiński, que son iguales salvo renombrar los puntos. Sierpiński será el contraejemplo estrella del taller de separación: es te cero y no es te uno.
+\begin{ejem}[ (Sierpiński)]
+$X=\{a,b\}$, $\tau=\{\vacio,\{a\},X\}$. En $\{a,b\}$ hay \resaltar{4} topologías: $\{\vacio,X\}$, $\Pa(X)$, $\{\vacio,\{a\},X\}$, $\{\vacio,\{b\},X\}$.
+\end{ejem}
+\end{frame}
+
+\begin{frame}{Verificación en familias finitas}
+%@ En los talleres siempre se pregunta: ¿es tau una topología sobre X? Para familias finitas hay un criterio simple. Lema: si tau es finita y contiene al vacío y a X, entonces es topología si y solo si es cerrada para uniones e intersecciones de dos en dos.
+\begin{lema}[ (verificación finita)]
+$\tau$ finita, $\vacio,X\in\tau$. Entonces $\tau$ es topología $\iff$ $U\cup V\in\tau$ y $U\cap V\in\tau$ para todo par $U,V\in\tau$.
+\end{lema}
+\begin{deduccion}[0.58]
+\pause
+%@ La ida es un caso particular de A dos y A tres.
+\paso{($\Rightarrow$) Caso particular de (A2), (A3).}{Definición.}
+\pause
+%@ La vuelta. Una unión arbitraria de elementos de tau tiene a lo sumo tantos elementos distintos como tau: es en realidad una unión finita, U uno hasta U k, porque repetir un conjunto no cambia la unión.
+\paso{($\Leftarrow$) Toda unión es unión de finitos $U_1,\dots,U_k$ distintos.}{$\tau$ finita.}
+\pause
+%@ Y una unión de k conjuntos se obtiene por inducción, uniendo de dos en dos. La unión de la familia vacía es el vacío, que está en tau. Así vale A dos, y A tres es la hipótesis.
+\paso{$(U_1\cup\dots\cup U_{k-1})\cup U_k\in\tau$.}{Inducción; de dos en dos.}
+\end{deduccion}
+\pause
+%@ Cómo se demuestra que una familia no es topología: basta un contraejemplo, dos elementos cuya unión o intersección no está, o que falte el vacío o X. Para demostrar que sí lo es, hay que revisar todos los pares. Truco: si U está contenido en V, el par no aporta nada, porque la unión es V y la intersección es U.
+\begin{cuidado}
+\emph{No} es topología: basta \textbf{un} par que falle (o que falte $\vacio$ o $X$). \emph{Sí} es: revisar \textbf{todos} los pares; los pares encajados $U\subseteq V$ no aportan nada.
+\end{cuidado}
+\end{frame}
+
+\begin{frame}{Ejemplo: ¿es topología?}
+%@ Ejemplo. En X igual a a b c, la familia vacío, a, b, X no es topología: a unión b es a b, que no está. Falla A dos.
+\begin{ejem}
+$X=\{a,b,c\}$: $\{\vacio,\{a\},\{b\},X\}$ \no: $\{a\}\cup\{b\}=\{a,b\}\notin$. \quad $\{\vacio,\{a\},\{a,b\},X\}$ \si: cadena.
+\end{ejem}
+\pause
+%@ En cambio, vacío, a, a b, X sí lo es: es una cadena, todos los pares están encajados. Ahora un ejemplo del taller dos: X igual a a b c d e y tau igual a X, vacío, a, c d, a c d, b c d e. Revisemos solo los pares no encajados.
+\small
+$\tau=\{X,\vacio,\{a\},\{c,d\},\{a,c,d\},\{b,c,d,e\}\}$ (taller 2, I, $\tau_1$). Pares no encajados:
+\begin{deduccion}[0.5]
+\pause
+%@ a con c d: la unión es a c d y la intersección es vacía; ambas están.
+\paso{$\{a\},\{c,d\}$: $\cup=\{a,c,d\}$, $\cap=\vacio$.}{Están.}
+\pause
+%@ a con b c d e: la unión es X y la intersección vacía. Están.
+\paso{$\{a\},\{b,c,d,e\}$: $\cup=X$, $\cap=\vacio$.}{Están.}
+\pause
+%@ a c d con b c d e: la unión es X y la intersección es c d. Están. Y c d está contenido en los otros, así que no hay más pares que revisar.
+\paso{$\{a,c,d\},\{b,c,d,e\}$: $\cup=X$, $\cap=\{c,d\}$.}{Están.}
+\paso{$\{c,d\}\subseteq\{a,c,d\},\{b,c,d,e\}$.}{Encajados.}
+\end{deduccion}
+\par\smallskip
+\pause
+%@ Conclusión: es topología. De las doscientas cincuenta y seis familias de subconjuntos de un conjunto de tres puntos, solo veintinueve son topologías. Las construiremos todas en el capítulo trece.
+\resaltar{Es topología.} \ Recuento: en $3$ puntos hay $2^{2^3}=256$ familias y solo $29$ topologías (cap.~13).
+\end{frame}
+
+\begin{frame}{Punto particular y topología de una partición}
+%@ Topología del punto particular: fijado p, son abiertos el vacío y todos los conjuntos que contienen a p. Es topología: una unión de conjuntos que contienen a p contiene a p, y la intersección de dos también. Atención: si se omite el vacío, deja de ser topología. Esa es exactamente la trampa del problema siete de la parte tres del taller dos.
+\begin{ejem}[ (punto particular)]
+$\tau^p=\{\vacio\}\cup\{A: p\in A\}$. Sin $\vacio$, \emph{no} es topología (taller 2, III.7).
+\end{ejem}
+\pause
+%@ Topología de una partición: si partimos X en bloques, las uniones de bloques forman una topología. La intersección de dos uniones de bloques es la unión de los bloques comunes, porque los bloques son disjuntos. Cada bloque es abierto y cerrado a la vez. En los enteros con los bloques dos n menos uno, dos n, obtenemos la topología del problema seis del taller.
+\begin{ejem}[ (partición)]
+$\tau=\{$uniones de bloques$\}$. Cada bloque es abierto y cerrado. En $\Z$ con bloques $\{2n-1,2n\}$: taller 2, III.6.
+\end{ejem}
+\pause
+%@ Estas dos familias son también las que aparecen en el taller de axiomas de separación: la partición da espacios regulares que no son te uno.
+\begin{nota}
+Particiones: regulares y no $T_1$ (cap.~15, ejercicio 7).
+\end{nota}
+\end{frame}
+
+\begin{frame}{La topología cofinita}
+%@ La topología cofinita: los abiertos son el vacío y los conjuntos de complemento finito. Probemos que es topología.
+\begin{ejem}
+$\tau_{cf}=\{\vacio\}\cup\{U: X\setminus U\text{ finito}\}$ es una topología.
+\end{ejem}
+\begin{deduccion}[0.58]
+\pause
+%@ A uno: el vacío está por definición, y el complemento de X es vacío, que es finito.
+\paso{$\vacio\in\tau_{cf}$; $X\setminus X=\vacio$ finito.}{(A1).}
+\pause
+%@ A dos: si todos los U i son vacíos, la unión es vacía. Si no, hay un U j no vacío, y el complemento de la unión es la intersección de los complementos, por De Morgan, contenida en el complemento de U j, que es finito.
+\paso{$X\setminus\bigcup U_i=\bigcap(X\setminus U_i)\subseteq X\setminus U_j$ finito.}{De Morgan: (A2).}
+\pause
+%@ A tres: si alguno es vacío, la intersección es vacía. Si no, el complemento de la intersección es la unión de dos finitos, que es finita.
+\paso{$X\setminus(U\cap V)=(X\setminus U)\cup(X\setminus V)$ finito.}{De Morgan: (A3).}
+\end{deduccion}
+\pause
+%@ Si X es finito, la cofinita es la discreta. Si X es infinito, dos abiertos no vacíos siempre se cortan, porque X no es unión de dos finitos. Veremos que por eso la cofinita de un conjunto infinito es te uno pero no Hausdorff, y por tanto no es metrizable. La topología conumerable es análoga, con complementos a lo sumo numerables.
+\begin{nota}
+$X$ finito: $\tau_{cf}$ discreta. $X$ infinito: dos abiertos no vacíos se cortan $\Rightarrow$ $T_1$ no $T_2$ (cap.~11).
+\end{nota}
+\end{frame}
+
+\begin{frame}{Topologías en \texorpdfstring{$\R$}{R}: usual, Sorgenfrey y \texorpdfstring{$K$}{K}}
+%@ Tres topologías en los reales. La usual: U es abierto si cada punto tiene un intervalo centrado dentro de U.
+\begin{ejem}[ (usual)]
+$U$ abierto $\iff\forall x\in U\ \exists r$: $(x-r,x+r)\subseteq U$.
+\end{ejem}
+\pause
+%@ La recta de Sorgenfrey, o topología del límite inferior: generada por los intervalos semiabiertos a, b, cerrado a la izquierda. Será una fuente inagotable de contraejemplos en conexión, numerabilidad y separación.
+\begin{ejem}[ (Sorgenfrey $\Rl$)]
+Base $\{[a,b): a<b\}$: $U$ abierto $\iff\forall x\in U\ \exists b>x$: $[x,b)\subseteq U$.
+\end{ejem}
+\pause
+%@ La K topología: con K el conjunto de los uno sobre n, la base son los intervalos abiertos y los intervalos abiertos menos K. Será el contraejemplo del ejercicio seis del taller de separación: es Hausdorff pero no regular.
+\begin{ejem}[ ($K$-topología $\RK$)]
+$K=\{\frac1n\}$; base: $(a,b)$ y $(a,b)\setminus K$. Contraejemplo de $T_2\not\Rightarrow T_3$ (cap.~15).
+\end{ejem}
+\end{frame}
+
+\begin{frame}{Comparación de topologías}
+%@ Si tau está contenida en tau prima, decimos que tau prima es más fina. Dos topologías son comparables si una contiene a la otra. La indiscreta es la menos fina y la discreta la más fina.
+\begin{defi}
+$\tau\subseteq\tau'$: $\tau'$ \clave{más fina}. Comparables si una contiene a la otra. Indiscreta $\subseteq\tau\subseteq$ discreta.
+\end{defi}
+\pause
+%@ Ejemplo en los reales: la cofinita está estrictamente contenida en la usual. El complemento de un conjunto finito es una unión de intervalos abiertos, y el intervalo cero uno es abierto usual pero no cofinito, porque su complemento es infinito.
+\begin{ejem}
+$\tau_{cf}\subsetneq\tau_{usual}$ en $\R$: $\R\setminus\{a_1<\dots<a_k\}=(-\infty,a_1)\cup\dots\cup(a_k,\infty)$; $(0,1)$ no es cofinito.
+\end{ejem}
+\pause
+%@ Y en el taller dos, parte tres, problema cuatro, se compararán todas las parejas de topologías de un conjunto de tres puntos: de cuatrocientas seis parejas, ciento sesenta y tres son comparables.
+\begin{nota}
+Taller 2, III.4: entre las $29$ topologías de $\{a,b,c\}$, de $\binom{29}{2}=406$ parejas, $163$ son comparables (cap.~13).
+\end{nota}
+\end{frame}
+
+\begin{frame}{Bases}
+%@ Una familia B es una base si cumple dos condiciones. B uno: todo punto está en algún elemento de B. B dos: si x está en la intersección de dos básicos, hay un tercer básico que contiene a x y está dentro de la intersección. La topología generada por B son los U tales que cada punto de U tiene un básico que lo contiene dentro de U.
+\begin{defi}
+(B1) todo $x$ está en algún $B\in\B$; \ (B2) $x\in B_1\cap B_2\Rightarrow\exists B_3$: $x\in B_3\subseteq B_1\cap B_2$.
+\ $\tau_\B=\{U: \forall x\in U\ \exists B\in\B,\ x\in B\subseteq U\}$.
+\end{defi}
+\begin{teo}
+$\tau_\B$ es una topología, y es la familia de todas las uniones de elementos de $\B$.
+\end{teo}
+\begin{deduccion}[0.58]
+\pause
+%@ A uno: el vacío, vacuamente, y X por B uno. A dos: si x está en la unión, está en algún U j, que contiene un básico alrededor de x.
+\paso{(A1) $\vacio$ vacuamente; $X$ por (B1). (A2): $x\in U_j\supseteq B\ni x$.}{Def. de $\tau_\B$.}
+\pause
+%@ A tres: si x está en U intersección V, hay básicos B uno y B dos alrededor de x dentro de U y de V, y por B dos un B tres dentro de su intersección.
+\paso{(A3) $x\in B_1\subseteq U$, $x\in B_2\subseteq V$; (B2) da $B_3\subseteq U\cap V$.}{(B2).}
+\pause
+%@ Finalmente, cada abierto es la unión de los básicos B sub x elegidos en cada uno de sus puntos.
+\paso{$U=\bigcup_{x\in U}B_x$.}{Doble inclusión.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{Comparar con bases: \texorpdfstring{$\Rl$}{Rl} y \texorpdfstring{$\RK$}{RK}}
+%@ Lema: tau está contenida en tau prima si y solo si, para cada básico B de tau y cada x en B, hay un básico de tau prima que contiene a x y está dentro de B.
+\begin{lema}
+$\tau\subseteq\tau'\iff\forall B\in\B\ \forall x\in B\ \exists B'\in\B'$: $x\in B'\subseteq B$.
+\end{lema}
+\begin{prop}
+$\Rl$ y $\RK$ son estrictamente más finas que la usual, y no son comparables entre sí.
+\end{prop}
+\begin{deduccion}[0.58]
+\pause
+%@ Uno: si x está en a b, entonces x está en x b, cerrado a la izquierda, contenido en a b. Luego la usual está contenida en Sorgenfrey. Y cero uno semiabierto es de Sorgenfrey pero no usual: todo intervalo abierto que contiene al cero contiene negativos.
+\paso{$x\in[x,b)\subseteq(a,b)$; $[0,1)\notin\tau_{usual}$.}{Lema; negativos cerca de $0$.}
+\pause
+%@ Dos: todo intervalo abierto es básico de la K topología, luego la usual está contenida. Y menos uno uno menos K no es usual: todo intervalo que contiene al cero contiene algún uno sobre n.
+\paso{$(a,b)$ básico de $\RK$; $(-1,1)\setminus K\notin\tau_{usual}$.}{Arquimediana.}
+\pause
+%@ Tres: no son comparables. Diez once semiabierto es de Sorgenfrey y no de la K topología, porque cerca de diez los básicos de K contienen puntos menores que diez. Y menos uno uno menos K no es de Sorgenfrey, porque todo cero c semiabierto contiene algún uno sobre n.
+\paso{$[10,11)\notin\tau_K$; \ $(-1,1)\setminus K\notin\tau_\ell$.}{Lema; arquimediana.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{Subbases y el procedimiento finito}
+%@ Una subbase es una familia cualquiera de subconjuntos. La topología generada son las uniones de intersecciones finitas de elementos de la subbase: es la topología menos fina que la contiene. Por ejemplo, las semirrectas abiertas generan la topología usual de los reales, porque a b es la intersección de dos semirrectas.
+\begin{defi}
+$\mathcal S\subseteq\Pa(X)$; $\tau(\mathcal S)$ = uniones de intersecciones finitas de elementos de $\mathcal S$ (la menos fina que contiene a $\mathcal S$).
+\end{defi}
+\pause
+%@ Procedimiento en un conjunto finito, que usaremos en los problemas nueve y diez del taller dos. Paso uno: formar todas las intersecciones finitas; por convenio, la intersección de la familia vacía es X. Así se obtiene una base. Paso dos: formar todas las uniones, incluida la vacía. Paso tres: verificar con el lema de los pares.
+\begin{nota}[ (procedimiento)]
+(1) Intersecciones finitas (la vacía $=X$) $\to$ base. \ (2) Todas las uniones (la vacía $=\vacio$). \ (3) Comprobar con el lema de los pares.
+\end{nota}
+\pause
+%@ Ejemplo: X igual a a b c d, S igual a a b y b c. Intersecciones: X, a b, b c, y su intersección b. Uniones: vacío, b, a b, b c, a b c y X. Seis abiertos. El punto d solo está en X.
+\begin{ejem}
+$X=\{a,b,c,d\}$, $\mathcal S=\{\{a,b\},\{b,c\}\}$. Base: $\{X,\{a,b\},\{b,c\},\{b\}\}$. \ Topología: $\{\vacio,\{b\},\{a,b\},\{b,c\},\{a,b,c\},X\}$.
+\end{ejem}
+\pause
+%@ Y una proposición que es el problema doce del taller: si B es base de tau y B uno contiene a B y está contenida en tau, entonces B uno también es base. Basta el lema criterio: todo abierto y todo punto suyo tienen un básico de B, que también está en B uno.
+\begin{prop}[ (taller 2, III.12)]
+$\B$ base de $\tau$ y $\B\subseteq\B_1\subseteq\tau$ $\Rightarrow$ $\B_1$ es base de $\tau$.
+\end{prop}
+\end{frame}
+
+\begin{frame}{Espacios finitos: el abierto minimal \texorpdfstring{$U_x$}{U\_x}}
+%@ Llegamos a la herramienta más útil para los talleres. En un espacio con un número finito de abiertos, el abierto minimal de x es la intersección de todos los abiertos que contienen a x.
+\begin{defi}
+$\tau$ finita: \quad $U_x=\bigcap\{U\in\tau: x\in U\}$.
+\end{defi}
+\begin{prop}
+(a) $U_x$ es el \emph{menor} abierto que contiene a $x$; \ (b) $y\in U_x\Rightarrow U_y\subseteq U_x$; \ (c) $\{U_x\}$ es base y está en \emph{toda} base; \ (d) $U$ abierto $\iff U_x\subseteq U$ $\forall x\in U$.
+\end{prop}
+\begin{deduccion}[0.6]
+\pause
+%@ a: U sub x es intersección de finitos abiertos, luego abierto por A tres; contiene a x y está contenido en cualquier abierto que contenga a x.
+\paso{(a) Intersección finita de abiertos $\ni x$.}{(A3).}
+\pause
+%@ b: si y está en U sub x, entonces U sub x es un abierto que contiene a y, y como U sub y es el menor, U sub y está contenido en U sub x.
+\paso{(b) $U_x$ es abierto $\ni y$, luego $U_y\subseteq U_x$.}{(a).}
+\pause
+%@ c: todo abierto U y x en U cumplen x en U sub x contenido en U, así que los minimales forman una base. Si B es otra base, hay un básico entre x y U sub x, que por minimalidad es U sub x. Luego U sub x está en toda base.
+\paso{(c) $x\in U_x\subseteq U$; si $x\in B\subseteq U_x$, $B=U_x$.}{Criterio de base.}
+\pause
+%@ d: si cada punto de U tiene su minimal dentro de U, entonces U es la unión de esos minimales, que es abierta.
+\paso{(d) $U=\bigcup_{x\in U}U_x$.}{(A2).}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{Ejemplo: la tabla de abiertos minimales}
+%@ Volvamos a la topología tau uno del taller dos. Para cada punto listamos los abiertos que lo contienen y los intersecamos.
+\small
+$\tau=\{X,\vacio,\{a\},\{c,d\},\{a,c,d\},\{b,c,d,e\}\}$
+\begin{center}
+\begin{tabular}{c|l|c}
+$x$ & abiertos que contienen a $x$ & $U_x$\\\hline
+$a$ & $\{a\}$, $\{a,c,d\}$, $X$ & $\{a\}$\\
+\pause
+%@ El punto a está en a, en a c d y en X: su minimal es a. El punto b está solo en b c d e y en X: su minimal es b c d e.
+$b$ & $\{b,c,d,e\}$, $X$ & $\{b,c,d,e\}$\\
+\pause
+%@ Los puntos c y d están en c d, a c d, b c d e y X: su minimal es c d. Y e, igual que b, tiene minimal b c d e.
+$c$, $d$ & $\{c,d\}$, $\{a,c,d\}$, $\{b,c,d,e\}$, $X$ & $\{c,d\}$\\
+$e$ & $\{b,c,d,e\}$, $X$ & $\{b,c,d,e\}$
+\end{tabular}
+\end{center}
+\pause
+%@ Con esta tabla haremos todos los cálculos de los capítulos cuatro, seis y doce: clausura, interior, derivado, continuidad. Por ejemplo, un conjunto es abierto si y solo si contiene el minimal de cada uno de sus puntos.
+\begin{nota}
+Con esta tabla se calculan clausura, interior, derivado y continuidad (caps.~4, 6, 12).
+\end{nota}
+\pause
+%@ Una observación de Alexandroff, de 1937: en un espacio finito, la relación x precede a y si x está en U sub y es reflexiva y transitiva. Una topología finita es lo mismo que un preorden. No la usaremos más allá de esta observación.
+\small\color{gris} Alexandroff (1937): en un finito, $x\preceq y\iff x\in U_y$ es un preorden; topologías finitas $=$ preórdenes.
+\end{frame}
+
+\begin{frame}{Entornos (vecindades)}
+%@ Un conjunto N es entorno, o vecindad, de x si hay un abierto U con x en U contenido en N. La familia de entornos de x se denota N sub x en los talleres: el sistema de vecindades. Una base de entornos es una subfamilia tal que todo entorno contiene alguno de ella.
+\begin{defi}
+$N$ es \clave{entorno} de $x$ si $\exists U$ abierto: $x\in U\subseteq N$. \ $N_x$ (o $\ent(x)$): sistema de vecindades.
+\end{defi}
+\pause
+%@ Proposición: en un espacio finito, los entornos de x son exactamente los superconjuntos de U sub x, y hay dos elevado al cardinal de X menos el cardinal de U sub x. Porque un superconjunto de U sub x se obtiene añadiendo cualquier subconjunto de los puntos que faltan.
+\begin{prop}
+$\tau$ finita: $N_x=\{N: U_x\subseteq N\}$, y $\card{N_x}=2^{\card X-\card{U_x}}$.
+\end{prop}
+\pause
+%@ En el ejemplo, los entornos de e son b c d e y X: dos elevado a cinco menos cuatro, dos entornos. Los entornos de c son los ocho superconjuntos de c d.
+\begin{ejem}
+$N_e=\{\{b,c,d,e\},X\}$ ($2^{5-4}=2$); \ $N_c$: los $2^{5-2}=8$ superconjuntos de $\{c,d\}$.
+\end{ejem}
+\pause
+%@ Y una proposición básica: U es abierto si y solo si es entorno de cada uno de sus puntos. Si es abierto, él mismo sirve; y si es entorno de cada punto, es la unión de los abiertos correspondientes.
+\begin{prop}
+$U$ abierto $\iff$ $U$ es entorno de cada uno de sus puntos.
+\end{prop}
+\end{frame}
+
+\begin{frame}{Propiedades de los entornos (V1)--(V4)}
+%@ Teorema. Para todo x: V uno, hay entornos y todos contienen a x. V dos, un superconjunto de un entorno es entorno. V tres, la intersección de dos entornos es entorno. V cuatro, todo entorno N contiene un entorno M tal que N es entorno de cada punto de M.
+\begin{teo}
+(V1) $N_x\neq\vacio$, $x\in N$; \ (V2) $N\in N_x$, $N\subseteq M\Rightarrow M\in N_x$; \ (V3) $N_1\cap N_2\in N_x$; \ (V4) $\forall N\in N_x\ \exists M\in N_x$: $N\in N_y$ $\forall y\in M$.
+\end{teo}
+\pause
+%@ Las propiedades se prueban directamente: X es entorno; el mismo abierto sirve para el superconjunto; la intersección de los abiertos sirve para la intersección; y para V cuatro, M igual al abierto U entre x y N.
+\dem (V1) $X$; (V2) mismo $U$; (V3) $U_1\cap U_2$; (V4) $M=U$.\qedv
+\pause
+%@ Lo notable es el recíproco: si a cada punto se le asigna una familia que cumple V uno a V cuatro, hay una única topología cuyos entornos son exactamente esas familias: los abiertos son los conjuntos que son entorno de cada uno de sus puntos. Por eso una topología se puede definir por entornos, como hizo Hausdorff.
+\begin{nota}[ (recíproco)]
+Si cada $x$ tiene una familia con (V1)--(V4), hay \emph{una única} topología con esos entornos: $\tau=\{U: U\in N_x\ \forall x\in U\}$.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Los axiomas de Hausdorff (1914)}
+%@ Ejemplo histórico. Hausdorff no partía de todos los entornos sino de entornos abiertos asignados a cada punto. Sus axiomas, como suelen transcribirse, son cuatro. A: cada punto tiene al menos un entorno, que lo contiene. B: si U x y V x son entornos de x, hay un entorno W x contenido en su intersección.
+\begin{delpdf}[ (Hausdorff, 1914)]
+(A) cada $x$ tiene un entorno $U_x\ni x$; \ (B) $U_x,V_x\Rightarrow\exists W_x\subseteq U_x\cap V_x$;
+\pause
+%@ C: si y está en U x, hay un entorno U y contenido en U x. D: si x es distinto de y, hay entornos disjuntos.
+(C) $y\in U_x\Rightarrow\exists U_y\subseteq U_x$; \ (D) $x\neq y\Rightarrow\exists U_x\cap U_y=\vacio$.
+\end{delpdf}
+\pause
+%@ Lectura moderna. A y B son B uno y B dos: la familia de todos los entornos básicos es una base. C dice que cada básico es abierto en la topología generada. Y D no forma parte de la definición actual de espacio topológico: es el axioma de separación te dos, y los espacios que lo cumplen se llaman hoy espacios de Hausdorff. Lo estudiaremos en el capítulo once.
+\begin{nota}
+(A), (B) $=$ (B1), (B2): base. \ (C): los básicos son abiertos. \ (D) \emph{no} es parte de la definición actual: es $T_2$, «espacio de Hausdorff» (cap.~11).
+\end{nota}
+\pause
+%@ Ejemplos de bases de entornos: en un métrico, las bolas de radio uno sobre n, una base numerable; en Sorgenfrey, los intervalos x, x más uno sobre n, cerrados a la izquierda.
+\small Bases de entornos: $\{B(x,\frac1n)\}$ en un métrico; $\{[x,x+\frac1n)\}$ en $\Rl$.
+\end{frame}
+
+\begin{frame}{Prácticas propuestas}
+%@ Prácticas propuestas. Uno: liste las cuatro topologías de un conjunto de dos puntos y compruebe que hay veintinueve en uno de tres. Dos: pruebe que la intersección de dos topologías es topología, y que la unión no lo es en general.
+\small
+\begin{practica}[ 1]
+Liste las topologías de $\{a,b\}$ (son $4$) y verifique que $\{a,b,c\}$ tiene $29$ (cap.~13).
+\end{practica}
+\begin{practica}[ 2]
+La intersección de dos topologías es topología; la unión, en general, no.
+\end{practica}
+\pause
+%@ Tres: en un conjunto finito, defina x precede a y si x está en U sub y, y pruebe que es un preorden. Cuatro: halle la topología generada por la subbase uno dos, dos tres y cuatro en el conjunto uno dos tres cuatro: tiene diez abiertos. Las pistas están en el apéndice.
+\begin{practica}[ 3]
+En un finito, $x\preceq y\iff x\in U_y$ es reflexiva y transitiva.
+\end{practica}
+\begin{practica}[ 4]
+Topología generada por $\mathcal S=\{\{1,2\},\{2,3\},\{4\}\}$ en $\{1,2,3,4\}$ (tiene $10$ abiertos).
+\end{practica}
+\end{frame}
+
+\begin{frame}{Resumen}
+%@ Resumen. Una topología es una familia con el vacío y el total, cerrada por uniones arbitrarias e intersecciones finitas. En familias finitas, basta revisar los pares; para refutar, basta un par que falle.
+\begin{itemize}
+  \item (A1)--(A3). Familias finitas: revisar pares; refutar con \emph{un} par.
+  \item Ejemplos: discreta, indiscreta, Sierpiński, punto particular, partición, cofinita, $\Rl$, $\RK$.
+\pause
+%@ Las bases generan topologías por uniones, y las subbases por uniones de intersecciones finitas. En espacios finitos, el abierto minimal U sub x es la base mínima, y los entornos de x son los superconjuntos de U sub x. Próximo video: clausura, interior y conjunto derivado, con las reglas de cálculo en espacios finitos.
+  \item Bases y subbases; procedimiento finito.
+  \item Finitos: $U_x$ (base mínima), $N_x=\{N\supseteq U_x\}$, $\card{N_x}=2^{\card X-\card{U_x}}$.
+  \item Entornos (V1)--(V4); Hausdorff 1914 y el axioma (D) $=T_2$.
+\end{itemize}
+\vspace{0.4em}
+\centering\color{gris}\small Siguiente: Capítulo 4 · Clausura, interior y conjunto derivado.
+\end{frame}
+
+\end{document}

@@ -1,0 +1,634 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{estilo-videos}
+% ARCHIVO: Cap11_Axiomas_de_separacion
+% TITULO: Capítulo 11. Axiomas de separación
+\fijarcapitulo{11}{Axiomas de separación}
+
+\begin{document}
+
+%@portada
+%@ Capítulo once: axiomas de separación. El cuarto axioma de entornos de Hausdorff, de mil novecientos catorce, decía: si x es distinto de y, existen entornos disjuntos. Formaba parte de su definición de espacio topológico. La topología posterior lo separó de la definición y lo convirtió en el primero de una escala de axiomas. Varios hechos anteriores dependían, sin decirlo, de ellos: la unicidad del límite, o que una biyección continua del segmento en el cuadrado sea homeomorfismo. Este capítulo es la base teórica del taller de axiomas de separación.
+\portada{11}{Axiomas de separación}{$T_0$, $T_1$, Hausdorff, regular, normal; el convenio del taller; espacios finitos; $\RK$, Sorgenfrey y Jones; lema de Urysohn, Tietze y metrización.}
+
+\begin{frame}{Plan del video}
+%@ El plan. Definiciones y dibujos de los axiomas, y el convenio del taller, que es crucial. Luego T cero y T uno, los espacios de Hausdorff, los regulares, qué se pierde sin T uno, y la clasificación completa en espacios finitos.
+\begin{enumerate}
+  \item Definiciones, dibujos y \clave{convenios} (el del taller).
+  \item $T_0$, $T_1$, $T_2$; regulares; \clave{sin $T_1$}: qué se pierde; \clave{espacios finitos}.
+  \item $\RK$: Hausdorff no regular.
+\pause
+%@ Después, los espacios normales: métricos, compactos de Hausdorff, regulares de Lindelöf y la recta de Sorgenfrey; y el plano de Sorgenfrey, que no es normal, con el lema de Jones. Finalmente, el lema de Urysohn completo, la jerarquía, el teorema de Tietze, la metrización y la tabla final.
+  \item Normales: métricos, compactos $T_2$, regulares Lindelöf, $\Rl$; el plano de Sorgenfrey y Jones.
+  \item Lema de Urysohn, jerarquía, Tietze, metrización; tabla final.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Definiciones}
+%@ Un espacio es T cero si para cada par de puntos distintos hay un abierto que contiene a uno y no al otro. Es T uno si para cada par x, y hay un abierto que contiene a x y no a y, y otro que contiene a y y no a x. Es T dos, o de Hausdorff, si cada par de puntos distintos tiene abiertos disjuntos que los contienen.
+\small
+\begin{tabular}{@{}>{\bfseries\color{azul}}l p{12cm}@{}}
+$T_0$ & $x\neq y$: un abierto contiene a uno de ellos y no al otro.\\
+$T_1$ & $x\neq y$: un abierto contiene a $x$ y no a $y$ (y otro, a $y$ y no a $x$).\\
+$T_2$ & $x\neq y$: abiertos \resaltar{disjuntos} $U\ni x$, $V\ni y$ (Hausdorff).\\
+\pause
+%@ Regular: para cada cerrado F y cada x fuera de F hay abiertos disjuntos que contienen a x y a F. T tres: regular y T uno. Completamente regular: hay una función continua al intervalo cero uno que vale cero en x y uno en F; T tres y medio, o de Tychonoff, si además es T uno.
+regular & $F$ cerrado, $x\notin F$: abiertos disjuntos $U\ni x$, $V\supseteq F$.\\
+$T_3$ & regular $+$ $T_1$.\\
+compl.\ reg. & $\exists f\colon X\to[0,1]$ continua, $f(x)=0$, $f|_F=1$; \ $T_{3\frac12}$: compl.\ regular $+$ $T_1$.\\
+\pause
+%@ Normal: dos cerrados disjuntos tienen abiertos disjuntos que los contienen. Y T cuatro: normal y T uno.
+normal & $A,B$ cerrados disjuntos: abiertos disjuntos $U\supseteq A$, $V\supseteq B$.\\
+$T_4$ & normal $+$ $T_1$.
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Qué se separa en cada caso}
+%@ En T uno, cada punto tiene un abierto que evita al otro, pero los abiertos pueden cortarse. En T dos, los abiertos son disjuntos. En T tres se separa un punto de un cerrado. En T cuatro, dos cerrados.
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,scale=0.86]
+  \foreach \x/\t in {0/T_1,3.6/T_2,7.2/T_3,10.8/T_4}{\draw[regla,rounded corners] (\x,0) rectangle ++(3.2,2.2); \node[above,font=\small\bfseries,text=tinta] at (\x+1.6,2.2) {$\t$};}
+  \fill (0.9,1.1) circle (1.4pt) node[below] {$x$}; \fill (2.3,1.1) circle (1.4pt) node[below] {$y$};
+  \draw[azul,thick] (0.95,1.25) ellipse (0.55 and 0.6); \draw[naranjarelleno,thick] (2.25,1.0) ellipse (0.55 and 0.6);
+  \fill (4.4,1.1) circle (1.4pt) node[below] {$x$}; \fill (6.0,1.1) circle (1.4pt) node[below] {$y$};
+  \draw[azul,thick] (4.4,1.1) circle (0.6); \draw[naranjarelleno,thick] (6.0,1.1) circle (0.6);
+  \fill (7.9,1.1) circle (1.4pt) node[below] {$x$};
+  \fill[naranjaclaro,draw=naranjarelleno] (9.6,1.1) ellipse (0.55 and 0.75); \node at (9.6,1.1) {$F$};
+  \draw[azul,thick] (7.9,1.1) circle (0.5); \draw[naranjarelleno,thick] (9.6,1.1) ellipse (0.8 and 0.98);
+  \fill[azulclaro,draw=azul] (11.6,1.1) ellipse (0.45 and 0.7); \node at (11.6,1.1) {$A$};
+  \fill[naranjaclaro,draw=naranjarelleno] (13.2,1.1) ellipse (0.45 and 0.7); \node at (13.2,1.1) {$B$};
+  \draw[azul,thick] (11.6,1.1) ellipse (0.7 and 0.95); \draw[naranjarelleno,thick] (13.2,1.1) ellipse (0.7 and 0.95);
+\end{tikzpicture}
+\end{center}
+\pause
+%@ Veremos la jerarquía: T cuatro implica T tres y medio, que implica T tres, que implica T dos, que implica T uno, que implica T cero. Ninguna flecha se invierte. Y, muy importante, sin T uno la escala se rompe: normal no implica regular, y regular no implica T uno.
+\begin{teo}[ (jerarquía; se prueba con Urysohn)]
+$T_4\Rightarrow T_{3\frac12}\Rightarrow T_3\Rightarrow T_2\Rightarrow T_1\Rightarrow T_0$; \ ninguna se invierte.
+\end{teo}
+\begin{cuidado}
+Sin $T_1$ se rompe: normal $\not\Rightarrow$ regular; regular $\not\Rightarrow T_1$ (ni $T_0$).
+\end{cuidado}
+\end{frame}
+
+\begin{frame}{Convenios: hay tres en uso}
+%@ Cuidado: los libros no coinciden, y la respuesta a algunas preguntas del taller depende del convenio. En el convenio de esta guía y del taller, que es el de Lipschutz y Willard, regular y normal no incluyen T uno; T tres es regular más T uno, y T cuatro es normal más T uno. El taller pregunta por separado si normal implica regular, si T cuatro implica T tres, y si regular implica T uno: esas preguntas solo tienen interés con este convenio.
+\begin{cuidado}[ (convenios)]
+\begin{itemize}
+  \item \clave{Guía y taller} (Lipschutz, Willard): regular y normal \resaltar{sin} $T_1$; $T_3=$ regular $+T_1$; $T_4=$ normal $+T_1$.
+\pause
+%@ En el convenio de Munkres, regular y normal ya incluyen que los puntos sean cerrados; con él, regular implica T uno y normal implica regular son verdaderas.
+  \item \clave{Munkres}: regular y normal ya incluyen puntos cerrados; ahí regular $\Rightarrow T_1$ y normal $\Rightarrow$ regular son verdaderas.
+\pause
+%@ Steen y Seebach llaman T tres a separar punto y cerrado sin T uno, y regular a T tres más T cero. Con él, regular implica T uno también es verdadera.
+  \item \clave{Steen y Seebach}: $T_3=$ separar punto y cerrado; regular $=T_3+T_0$; ahí regular $\Rightarrow T_1$ es verdadera.
+\end{itemize}
+\end{cuidado}
+\pause
+%@ Moraleja: al consultar otra fuente, compruebe su convenio antes de comparar enunciados. En este video y en el taller usamos el primero.
+\begin{nota}
+Antes de comparar enunciados entre libros, compruebe el convenio. Aquí: el del taller.
+\end{nota}
+\end{frame}
+
+\begin{frame}{$T_0$ y $T_1$}
+%@ Proposición: son equivalentes: a, X es T uno; b, todo unipuntual es cerrado; c, todo finito es cerrado; d, la topología es más fina que la cofinita.
+\begin{prop}
+Equivalen: (a) $T_1$; (b) $\{x\}$ cerrado $\forall x$; (c) todo finito es cerrado; (d) $\tau\supseteq$ cofinita.
+\end{prop}
+\begin{deduccion}[0.6]
+\pause
+%@ a implica b: para cada y distinto de x hay un abierto U sub y que contiene a y y no a x; el complemento de x es la unión de los U sub y, abierto. b implica c: un finito es unión finita de puntos.
+\paso{(a)$\Rightarrow$(b): $X\setminus\{x\}=\bigcup_{y\neq x}U_y$, $y\in U_y\not\ni x$.}{(A2).}
+\paso{(b)$\Rightarrow$(c): finito $=$ unión finita de puntos.}{(C3).}
+\pause
+%@ c implica d: los abiertos cofinitos son complementos de finitos, que son cerrados. d implica a: X menos y es un abierto cofinito que contiene a x y no a y.
+\paso{(c)$\Rightarrow$(d): cofinitos $=$ complementos de finitos.}{Definición.}
+\paso{(d)$\Rightarrow$(a): $X\setminus\{y\}\ni x$ abierto, $\not\ni y$.}{Definición de $T_1$.}
+\end{deduccion}
+\pause
+%@ Ejemplos. Un indiscreto de dos o más puntos no es T cero. El espacio de Sierpiński es T cero, porque el abierto uno distingue los puntos, pero no es T uno, porque uno no es cerrado. Y la cofinita es la menos fina de las topologías T uno.
+\begin{ejem}
+Indiscreto ($\ge2$ puntos): no $T_0$. Sierpiński $\{\vacio,\{1\},S\}$: $T_0$, no $T_1$. Cofinita: la menos fina $T_1$.
+\end{ejem}
+\pause
+%@ Consecuencia clave para el taller: todo espacio T uno finito es discreto. Todo subconjunto es finito, luego cerrado, y su complemento también: todo subconjunto es abierto.
+\begin{prop}[ (finitos)]
+$X$ finito y $T_1$ $\Rightarrow$ $X$ \resaltar{discreto}. \ (Todo subconjunto y su complemento son finitos, luego cerrados.)
+\end{prop}
+\end{frame}
+
+\begin{frame}{Espacios de Hausdorff}
+%@ Ejemplo histórico: el axioma D de Hausdorff es literalmente la condición T dos. Por eso Hausdorff obtenía la unicidad de los límites dentro de su definición de espacio.
+\begin{delpdf}[ (Hausdorff, 1914)]
+Axioma (D): «si $x\neq y$, hay entornos $U_x$, $U_y$ disjuntos» $=T_2$. Límites únicos.
+\end{delpdf}
+\pause
+%@ Proposición. a, X es de Hausdorff si y solo si la diagonal es cerrada en X por X. b, en un Hausdorff toda sucesión tiene a lo sumo un límite. c, subespacios y productos de Hausdorff son Hausdorff. d, si f y g son continuas con valores en un Hausdorff, el conjunto donde coinciden es cerrado; si coinciden en un denso, coinciden en todo X.
+\begin{prop}
+(a) $T_2\iff\Delta$ cerrada en $X\times X$. (b) Límites únicos. (c) Subespacios y productos. (d) $\{f=g\}$ cerrado; si $f=g$ en un denso, $f=g$.
+\end{prop}
+\begin{deduccion}[0.58]
+\pause
+%@ a: un punto x, y fuera de la diagonal tiene un básico U por V disjunto de la diagonal si y solo si U y V son disjuntos. b: si x sub n tiende a x y a y distintos, y U, V los separan, casi todos los términos estarían en ambos.
+\paso{(a) $(U\times V)\cap\Delta=\{(z,z): z\in U\cap V\}$.}{Básicos.}
+\paso{(b) Casi todos los $x_n$ en $U$ y en $V$: imposible.}{$U\cap V=\vacio$.}
+\pause
+%@ c: en un subespacio se intersecan U y V; en un producto, si x e y difieren en la coordenada i, se usan las preimágenes de abiertos que separan esas coordenadas. d: el conjunto donde f y g coinciden es la preimagen de la diagonal por el par f, g; y un cerrado que contiene a un denso es todo.
+\paso{(c) $U\cap Y$, $V\cap Y$; productos: $p_i^{-1}(U_i)$, $p_i^{-1}(V_i)$.}{Definiciones.}
+\paso{(d) $\{f=g\}=(f,g)^{-1}(\Delta_Y)$; cerrado $\supseteq D$ $\Rightarrow\supseteq\cl D=X$.}{(a).}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{$T_1$ que no es $T_2$}
+%@ Ejemplo a: un conjunto infinito con la cofinita es T uno, y dos abiertos no vacíos siempre se cortan: no es T dos. En ella, una sucesión de puntos distintos converge a todos los puntos.
+\begin{ejem}
+(a) Cofinita en un infinito: $T_1$; dos abiertos no vacíos se cortan: no $T_2$. Sucesiones inyectivas convergen a \resaltar{todo} punto.
+\end{ejem}
+\pause
+%@ Ejemplo b: la recta con dos orígenes. Los puntos son cerrados, porque cada clase tiene preimagen cerrada, pero los dos orígenes no se separan. Es localmente homeomorfa a R y no es de Hausdorff: por eso la definición de variedad exige T dos explícitamente.
+\begin{ejem}
+(b) Recta con dos orígenes (cap.~7): $T_1$, localmente $\cong\R$, no $T_2$. Por eso las variedades exigen $T_2$.
+\end{ejem}
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \draw[azul,very thick] (-4,0) -- (-0.08,0); \draw[azul,very thick] (0.08,0) -- (4,0);
+  \fill[naranjarelleno] (0,0.32) circle (2.2pt) node[above] {$0_1$};
+  \fill[naranjarelleno] (0,-0.32) circle (2.2pt) node[below] {$0_0$};
+  \draw[naranjarelleno,line width=3pt,opacity=0.45] (-1.0,0) -- (1.0,0);
+\end{tikzpicture}
+\end{center}
+\pause
+%@ Y la historia: la unicidad del límite de Cauchy y Weierstrass necesita T dos. En la cofinita, sin T dos, los límites dejan de ser únicos.
+\begin{nota}
+La unicidad del límite (Cauchy, Weierstrass) depende de $T_2$.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Espacios regulares}
+%@ Proposición: X es regular si y solo si para todo x y todo abierto U que contiene a x hay un abierto V con x en V y la clausura de V dentro de U.
+\begin{prop}
+Regular $\iff$ $\forall x\in U$ abierto $\exists V$ abierto: $x\in V\subseteq\cl V\subseteq U$.
+\end{prop}
+\begin{deduccion}[0.58]
+\pause
+%@ Hacia la derecha: se separa x del cerrado X menos U con abiertos disjuntos V y W. V está en el complemento de W, que es cerrado, luego la clausura de V también, y está dentro de U. Hacia la izquierda: dado x fuera de F, se aplica a U igual al complemento de F; V y el complemento de la clausura de V separan.
+\paso{($\Rightarrow$) $V\ni x$, $W\supseteq X\setminus U$ disjuntos: $\cl V\subseteq X\setminus W\subseteq U$.}{$X\setminus W$ cerrado.}
+\paso{($\Leftarrow$) $U=X\setminus F$: $V$ y $X\setminus\cl V$ separan $x$ de $F$.}{Hipótesis.}
+\end{deduccion}
+\pause
+%@ Proposición: los subespacios y los productos de dos regulares son regulares. En un subespacio, si x no está en F igual a la clausura de F intersecada con Y, x no está en la clausura de F; se separa en X y se interseca. En el producto, se usan las clausuras de los rectángulos.
+\begin{prop}
+Subespacios y productos (de dos) regulares son regulares. \ (Producto: $\cl{V\times V'}=\cl V\times\cl{V'}\subseteq U\times U'$.)
+\end{prop}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+  \draw[naranjarelleno,thick] (0,0) ellipse (2.2 and 0.9); \node[naranja] at (1.8,0.75) {$U$};
+  \fill[azulclaro] (0,0) ellipse (1.2 and 0.5); \draw[azul,thick] (0,0) ellipse (1.2 and 0.5); \node[azul] at (0.95,0.0) {$\cl V$};
+  \fill (0,0) circle (1.4pt) node[left] {$x$};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{Regular sin $T_1$: qué se pierde (I)}
+%@ Proposición. a, un indiscreto es regular y normal, y con dos o más puntos no es T cero. b, todo regular y T cero es T dos, y por tanto T tres.
+\begin{prop}
+(a) Indiscreto: regular y normal; con $\ge2$ puntos, no $T_0$. (b) Regular $+\,T_0\Rightarrow T_2$ (luego $T_3$).
+\end{prop}
+\begin{deduccion}[0.56]
+\pause
+%@ Prueba de a. En el indiscreto los cerrados son el vacío y X. Si x no está en F, F es vacío, y X y vacío separan. Dos cerrados disjuntos: uno es vacío; se separan igual. Y si x es distinto de y, el único abierto que contiene a uno es X, que contiene a ambos: no es T cero.
+\paso{(a) Cerrados: $\vacio$, $X$. $x\notin F\Rightarrow F=\vacio$: $X$, $\vacio$ separan.}{Vacuamente.}
+\paso{Único abierto $\ni x$: $X\ni y$. No $T_0$.}{Def. de $T_0$.}
+\pause
+%@ Prueba de b. Sean x distinto de y. Por T cero, hay un abierto U que contiene a uno y no al otro; digamos x en U, y fuera. F, el complemento de U, es cerrado, contiene a y y no a x. Por regularidad hay abiertos disjuntos V con x y W que contiene a F, luego a y: x e y quedan separados.
+\paso{(b) $x\in U\not\ni y$ (s.p.g.).}{$T_0$.}
+\paso{$F=X\setminus U$ cerrado, $y\in F$, $x\notin F$.}{Def. de cerrado.}
+\paso{$V\ni x$, $W\supseteq F\ni y$ disjuntos: $T_2$.}{Regularidad.}
+\end{deduccion}
+\pause
+%@ Moraleja: en presencia de T cero, regular ya fuerza T dos. Por eso un regular que no es T uno tiene que fallar incluso T cero, como el indiscreto o una partición.
+\begin{nota}
+Un regular no $T_1$ falla incluso $T_0$ (indiscreto, particiones).
+\end{nota}
+\end{frame}
+
+\begin{frame}{Regular sin $T_1$: qué se pierde (II)}
+%@ c, todo normal y T uno es regular; es decir, T cuatro implica T tres. Si X es T uno, x es un cerrado; dados x fuera de F, se separan los cerrados disjuntos x y F por normalidad.
+\begin{prop}
+(c) Normal $+\,T_1\Rightarrow$ regular: $T_4\Rightarrow T_3$. \ (d) Sierpiński: $T_0$ y normal, \resaltar{no} regular.
+\end{prop}
+\begin{deduccion}[0.56]
+\paso{(c) $\{x\}$ cerrado; $\{x\}$ y $F$ cerrados disjuntos: se separan.}{$T_1$; normalidad.}
+\pause
+%@ d, el espacio de Sierpiński: X cero uno, abiertos vacío, uno y X; cerrados vacío, cero y X. No hay dos cerrados disjuntos no vacíos, porque cero solo es disjunto del vacío: es normal vacuamente.
+\paso{(d) $\tau=\{\vacio,\{1\},X\}$; cerrados $\vacio,\{0\},X$: normal vacuamente.}{Lista de cerrados.}
+\pause
+%@ Pero uno no está en el cerrado cero, y el único abierto que contiene a cero es X, que contiene a uno: no es regular. Así, normal no implica regular cuando falta T uno.
+\paso{$1\notin\{0\}$; único abierto $\supseteq\{0\}$: $X\ni1$. No regular.}{Lista de abiertos.}
+\end{deduccion}
+\pause
+%@ Resumen de lo que falla sin T uno: normal no implica regular, por Sierpiński; regular no implica T uno, por el indiscreto. Con T uno todo vuelve a su sitio: T cuatro implica T tres implica T dos.
+\begin{cuidado}
+Sin $T_1$: normal $\not\Rightarrow$ regular (Sierpiński); regular $\not\Rightarrow T_1$ (indiscreto). Con $T_1$: $T_4\Rightarrow T_3\Rightarrow T_2$.
+\end{cuidado}
+\end{frame}
+
+\begin{frame}{Espacios finitos: la clasificación completa}
+%@ Proposición sobre espacios finitos. a, X es T uno si y solo si es discreto, y entonces es T cuatro. b, X es regular si y solo si todo abierto es cerrado, si y solo si los abiertos minimales forman una partición de X.
+\begin{prop}[ (finitos)]
+(a) $T_1\iff$ discreto ($\Rightarrow T_4$). (b) Regular $\iff$ todo abierto es cerrado $\iff$ los $U_x$ forman una \resaltar{partición}.
+\end{prop}
+\begin{deduccion}[0.5]
+\pause
+%@ Prueba de b hacia la derecha. Paso uno: por la caracterización, con U igual a U sub x, hay un abierto V con x en V y su clausura dentro de U sub x. Paso dos: V contiene a U sub x por minimalidad, así que la clausura de U sub x está en U sub x: U sub x es cerrado. Paso tres: todo abierto es unión finita de minimales, luego cerrado.
+\paso{$x\in V\subseteq\cl V\subseteq U_x$.}{Regularidad.}
+\paso{$U_x\subseteq V$: $\cl{U_x}\subseteq U_x$, cerrado.}{Minimalidad.}
+\paso{Abierto $=\bigcup_{x\in U}U_x$: unión finita de cerrados.}{(C3).}
+\pause
+%@ Paso cuatro: si y está en U sub x, x está en U sub y; si no, x estaría en el complemento de U sub y, abierto, y U sub x estaría dentro de él, contra y en ambos. Paso cinco: entonces U sub x es U sub y: dos minimales coinciden o son disjuntos.
+\paso{$y\in U_x\Rightarrow x\in U_y$ (si no, $U_x\subseteq X\setminus U_y$).}{Minimalidad.}
+\paso{$y\in U_x\Rightarrow U_x=U_y$: partición.}{(4).}
+\pause
+%@ Hacia la izquierda: si los minimales son bloques de una partición, todo abierto, unión de bloques, es cerrado. Dados x fuera de un cerrado F, F es unión de bloques que no contienen a x: U sub x y F separan.
+\paso{($\Leftarrow$) Bloques: abiertos y cerrados; $U_x$ y $F$ separan.}{Partición.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{Ejemplo: las 29 topologías de $\{a,b,c\}$}
+%@ En X igual a a, b, c hay veintinueve topologías. Las regulares son exactamente las cinco de partición: la discreta, la indiscreta, y las tres de la forma vacío, x, y z, X. Solo la discreta es T uno; las otras cuatro son regulares y no T uno.
+\begin{ejem}
+$29$ topologías en $\{a,b,c\}$. \clave{Regulares}: las $5$ de partición: discreta, indiscreta, $\{\vacio,\{x\},\{y,z\},X\}$ (tres). Solo la discreta es $T_1$.
+\end{ejem}
+\pause
+%@ Clasifiquemos tres topologías. La primera, vacío, a, X: cerrados vacío, b c, y X. No hay dos cerrados disjuntos no vacíos: es normal. No es regular: a no está en b c, y el único abierto que contiene a b c es X. Y no es T cero: b y c no se distinguen.
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Topología en $\{a,b,c\}$ & $T_0$ & $T_1$ & $T_2$ & regular & normal\\
+\midrule
+$\{\vacio,\{a\},X\}$ & \no & \no & \no & \no & \si\\
+\pause
+%@ La segunda, vacío, a, a b, X: es T cero, porque a se distingue con a, y b de c con a b. Cerrados: vacío, c, b c, X; todos los no vacíos contienen a c, así que es normal. No es regular: a no está en b c, pero el único abierto que contiene a b c es X.
+$\{\vacio,\{a\},\{a,b\},X\}$ & \si & \no & \no & \no & \si\\
+\pause
+%@ La tercera, la partición vacío, a, b c, X: es regular y normal, porque los abiertos son también cerrados. No es T cero: b y c no se distinguen.
+$\{\vacio,\{a\},\{b,c\},X\}$ & \no & \no & \no & \si & \si\\
+\bottomrule
+\end{tabular}
+\end{center}
+\pause
+%@ Todo esto se comprobó exhaustivamente con el programa verificar talleres de la guía: de las veintinueve, veintiuna son normales y no regulares.
+\begin{nota}
+Comprobado con \texttt{guia/verificar\_talleres.py}: $21$ de las $29$ son normales y no regulares.
+\end{nota}
+\end{frame}
+
+\begin{frame}{$\RK$: Hausdorff y no regular}
+%@ La topología K en R tiene por base los intervalos abiertos y los intervalos abiertos menos K, donde K es el conjunto de los uno sobre n. Es de Hausdorff, porque es más fina que la usual. Pero no es regular.
+\begin{ejem}
+$\RK$: base $(a,b)$ y $(a,b)\setminus K$, $K=\{\frac1n\}$. Más fina que la usual: $T_2$. \resaltar{No regular}.
+\end{ejem}
+\begin{deduccion}[0.5]
+\pause
+%@ Paso uno: K es cerrado, porque su complemento es unión de básicos. Paso dos: cero no está en K; supongamos abiertos disjuntos U que contiene a K y V que contiene a cero.
+\paso{$K$ cerrado: $\R\setminus K=\bigcup_{a<b}\big((a,b)\setminus K\big)$.}{Unión de básicos.}
+\paso{$0\notin K$; supongamos $U\supseteq K$, $V\ni0$ disjuntos.}{Absurdo.}
+\pause
+%@ Paso tres: V contiene un básico con cero, que contiene a, b menos K, con a negativo y b positivo. Paso cuatro: elegimos n con uno sobre n menor que b. Como uno sobre n está en U, hay un intervalo c d alrededor de uno sobre n dentro de U.
+\paso{$V\supseteq(a,b)\setminus K$, $a<0<b$.}{Básicos con $0$.}
+\paso{$\frac1n<b$; $(c,d)\ni\frac1n$, $(c,d)\subseteq U$.}{Arquimediana; base.}
+\pause
+%@ Paso cinco: la intersección de c d con a b es un intervalo abierto que contiene a uno sobre n, y contiene puntos z fuera de K, porque K no contiene intervalos. Paso seis: z está en U y en V: contradicción.
+\paso{$(c,d)\cap(a,b)$ contiene $z\notin K$.}{$K$ no contiene intervalos.}
+\paso{$z\in U\cap V$: \resaltar{contradicción}.}{(2).}
+\end{deduccion}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,xscale=1.3]
+  \draw[regla] (-1.2,0) -- (6,0);
+  \foreach \n in {1,...,12} {\fill[naranjarelleno] ({5/\n},0) circle (1.1pt);}
+  \fill (0,0) circle (1.4pt) node[below] {$0$};
+  \draw[azul,very thick] (-0.8,0.18) -- (2.2,0.18); \node[azul] at (-0.8,0.38) {$V\supseteq(a,b)\setminus K$};
+  \draw[naranjarelleno,very thick] (1.45,-0.2) -- (2.0,-0.2); \node[naranja,below] at (1.72,-0.2) {$(c,d)\ni\frac1n$};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{Espacios normales: caracterización y métricos}
+%@ Proposición: X es normal si y solo si para todo cerrado A y todo abierto U que lo contiene hay un abierto V con A en V y la clausura de V en U. La prueba es la misma que en el caso regular, cambiando el punto por el cerrado.
+\begin{prop}
+Normal $\iff$ $\forall A$ cerrado $\subseteq U$ abierto $\exists V$: $A\subseteq V\subseteq\cl V\subseteq U$.
+\end{prop}
+\pause
+%@ Teorema: tres familias de espacios normales. a, todo métrico es T cuatro. b, todo compacto de Hausdorff es T cuatro. c, todo regular de Lindelöf es normal; en particular todo regular segundo numerable.
+\begin{teo}
+(a) Métrico $\Rightarrow T_4$. (b) Compacto $T_2\Rightarrow T_4$. (c) Regular Lindelöf $\Rightarrow$ normal (p.~ej. regular $2^{\mathrm o}$N).
+\end{teo}
+\pause
+%@ Prueba de a. Sean A y B cerrados disjuntos. U es el conjunto de puntos más cerca de A que de B, y V el de los más cerca de B. Son abiertos, por ser preimágenes por la función continua d A menos d B; disjuntos; y A está en U porque la distancia de a a B es positiva, al ser B cerrado y a fuera de B.
+\begin{deduccion}[0.58]
+\paso{$U=\{d(x,A)<d(x,B)\}$, $V=\{d(x,A)>d(x,B)\}$: abiertos disjuntos.}{$d_A-d_B$ continua.}
+\paso{$a\in A$: $d(a,A)=0<d(a,B)$; luego $A\subseteq U$; igual $B\subseteq V$.}{$B$ cerrado, $a\notin B$.}
+\paso{Puntos cerrados: $T_4$.}{Métrico es $T_1$.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{Compactos de Hausdorff y regulares de Lindelöf}
+%@ Prueba de b. Sean A y B cerrados disjuntos de un compacto de Hausdorff; son compactos. Para cada a en A hay abiertos disjuntos U sub a con a, y V sub a que contiene a B. Finitos U sub a cubren A; la intersección de los V correspondientes es un abierto que contiene a B, disjunto de la unión.
+\begin{deduccion}[0.55]
+\paso{(b) $A,B$ compactos; $U_a\ni a$, $V_a\supseteq B$ disjuntos.}{Compacto en Hausdorff (cap.~9).}
+\paso{$A\subseteq U=U_{a_1}\cup\dots\cup U_{a_n}$; $V=\bigcap V_{a_i}\supseteq B$; $U\cap V=\vacio$.}{$A$ compacto.}
+\pause
+%@ Prueba de c, con un truco. Por regularidad, cada a en A tiene un abierto U con clausura disjunta de B, y cada b en B uno V con clausura disjunta de A. Por Lindelöf, bastan numerables: U n y V n.
+\paso{(c) $a\in U$, $\cl U\cap B=\vacio$; $b\in V$, $\cl V\cap A=\vacio$.}{Regularidad.}
+\paso{$A\subseteq\bigcup U_n$, $B\subseteq\bigcup V_n$.}{Lindelöf (cerrados).}
+\pause
+%@ El truco de quitar lo anterior: U n prima es U n menos las clausuras de V uno hasta V n, y V n prima es V n menos las clausuras de U uno hasta U n. Son abiertos. Su unión U prima contiene a A, y V prima contiene a B.
+\paso{$U_n'=U_n\setminus\bigcup_{i\le n}\cl{V_i}$, $V_n'=V_n\setminus\bigcup_{i\le n}\cl{U_i}$.}{Abierto menos cerrado.}
+\paso{$U'=\bigcup U'_n\supseteq A$, $V'=\bigcup V'_n\supseteq B$.}{$\cl{V_i}\cap A=\vacio$.}
+\pause
+%@ Finalmente, si x estuviera en U j prima y en V k prima con j menor o igual que k, x estaría en U j, pero V k prima excluye la clausura de U j. El caso k menor o igual que j es simétrico. Así U prima y V prima son disjuntos.
+\paso{$x\in U'_j\cap V'_k$, $j\le k$: $x\in U_j$, pero $V'_k\cap\cl{U_j}=\vacio$. Simétrico.}{Quitar lo anterior.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{La recta de Sorgenfrey es normal}
+%@ Proposición: la recta de Sorgenfrey es normal. Es T uno, por ser más fina que la usual. Sean A y B cerrados disjuntos. Para cada a en A hay x sub a mayor que a con el intervalo a, x sub a disjunto de B; igual para cada b en B.
+\begin{prop}
+$\Rl$ es normal (y $T_1$): $T_4$.
+\end{prop}
+\begin{deduccion}[0.56]
+\paso{$a\in A$: $[a,x_a)\cap B=\vacio$; $b\in B$: $[b,x_b)\cap A=\vacio$.}{$A,B$ cerrados.}
+\paso{$U=\bigcup_a[a,x_a)\supseteq A$, $V=\bigcup_b[b,x_b)\supseteq B$.}{Abiertos.}
+\pause
+%@ Si un intervalo de A cortara a uno de B y, por ejemplo, a fuera menor que b, entonces b estaría en a, x sub a, que no corta a B. Contradicción. El caso b menor que a es simétrico. Así U y V son disjuntos.
+\paso{Si $[a,x_a)\cap[b,x_b)\neq\vacio$ y $a<b$: $b\in[a,x_a)$, contra $[a,x_a)\cap B=\vacio$.}{Intervalos semiabiertos.}
+\paso{$U\cap V=\vacio$.}{(3) y simetría.}
+\end{deduccion}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+  \draw[regla] (0,0) -- (10,0);
+  \foreach \p/\q in {0.6/1.6,3.2/4.0,6.8/7.5} {\draw[azul,very thick] (\p,0.15) -- (\q,0.15); \fill[azul] (\p,0.15) circle (1.5pt); \fill[azul] (\p,0) circle (1.2pt);}
+  \foreach \p/\q in {2.1/2.9,4.6/6.2,8.2/9.3} {\draw[naranjarelleno,very thick] (\p,0.15) -- (\q,0.15); \fill[naranjarelleno] (\p,0.15) circle (1.5pt); \fill[naranjarelleno] (\p,0) circle (1.2pt);}
+  \node[azul] at (0.6,-0.3) {$a$}; \node[naranja] at (2.1,-0.3) {$b$};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{El lema de Jones (1937)}
+%@ Lema de Jones. Si X es separable y normal, y D es cerrado y discreto, entonces dos elevado al cardinal de D es menor o igual que dos elevado a alef cero.
+\begin{lema}[ (Jones)]
+$X$ separable y normal, $D$ cerrado y discreto $\Rightarrow2^{\card D}\le2^{\aleph_0}$.
+\end{lema}
+\begin{deduccion}[0.52]
+\pause
+%@ Paso uno: sea S denso numerable. Todo subconjunto E de D es cerrado en X, porque D es discreto y cerrado. Paso dos: por normalidad, hay abiertos disjuntos U sub E que contiene a E y V sub E que contiene a D menos E. Paso tres: definimos Phi de E como U sub E intersecado con S.
+\paso{$S$ denso numerable; todo $E\subseteq D$ es cerrado en $X$.}{$D$ discreto y cerrado.}
+\paso{$U_E\supseteq E$, $V_E\supseteq D\setminus E$ disjuntos.}{Normalidad.}
+\paso{$\Phi(E)=U_E\cap S\in\Pa(S)$.}{Definición.}
+\pause
+%@ Paso cuatro: si E es distinto de E prima, sea p en E y no en E prima. Entonces p está en U sub E y en V sub E prima, abierto no vacío. Paso cinco: ese abierto contiene un punto s de S; como V sub E prima es disjunto de U sub E prima, s no está en U sub E prima: s está en Phi de E y no en Phi de E prima.
+\paso{$p\in E\setminus E'$: $p\in U_E\cap V_{E'}\neq\vacio$.}{(2).}
+\paso{$s\in S\cap U_E\cap V_{E'}$: $s\in\Phi(E)\setminus\Phi(E')$.}{$S$ denso.}
+\pause
+%@ Paso seis: Phi es inyectiva de partes de D en partes de S, así que dos a la D es menor o igual que dos a la S, que es dos a la alef cero.
+\paso{$\Phi$ inyectiva: $2^{\card D}\le2^{\card S}=2^{\aleph_0}$.}{(4), (5).}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{El plano de Sorgenfrey no es normal}
+%@ Teorema. El plano de Sorgenfrey es T tres, de hecho T tres y medio, pero no es normal. Es regular por ser producto de regulares, y T uno por ser producto de T uno. Es separable, y la antidiagonal L es cerrada, discreta y de cardinal el continuo.
+\begin{teo}
+$\Rl\times\Rl$ es $T_3$ (incluso $T_{3\frac12}$) y \resaltar{no normal}. El producto de dos $T_4$ puede no ser normal.
+\end{teo}
+\begin{deduccion}[0.58]
+\paso{Regular y $T_1$.}{Producto de regulares y de $T_1$.}
+\paso{Separable; $L=\{(x,-x)\}$ cerrada, discreta, $\card L=\mathfrak c$.}{Cap.~10.}
+\pause
+%@ Si fuera normal, el lema de Jones daría dos a la c menor o igual que dos a la alef cero, que es c. Pero el teorema de Cantor dice que dos a la c es mayor que c. Contradicción.
+\paso{Normal $\Rightarrow2^{\mathfrak c}\le2^{\aleph_0}=\mathfrak c$.}{Jones.}
+\paso{$2^{\mathfrak c}>\mathfrak c$: \resaltar{contradicción}.}{Teorema de Cantor (cap.~1).}
+\end{deduccion}
+\pause
+%@ Observación: la prueba no exhibe dos cerrados concretos que no se puedan separar: cuenta. Hay demasiados pares de cerrados para tan pocos abiertos distintos sobre el denso. Es un argumento de cardinalidad en la tradición de Cantor.
+\begin{nota}
+No exhibe cerrados concretos: \clave{cuenta}. $2^{\mathfrak c}$ pares de cerrados frente a $2^{\aleph_0}$ trazas en el denso: tradición de Cantor.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Lema de Urysohn: enunciado y paso 1}
+%@ Lema de Urysohn. Si X es normal y A y B son cerrados disjuntos, existe una función continua f de X en cero uno con f igual a cero en A y uno en B.
+\begin{teo}[ (lema de Urysohn)]
+$X$ normal, $A,B$ cerrados disjuntos $\Rightarrow\exists f\colon X\to[0,1]$ continua, $f|_A=0$, $f|_B=1$.
+\end{teo}
+\pause
+%@ Sea D el conjunto de los racionales diádicos k sobre dos a la n del intervalo cero uno. Paso uno: construimos abiertos U sub r, para r diádico, con A dentro de U cero, U uno igual al complemento de B, y si p es menor que q, la clausura de U sub p dentro de U sub q.
+\begin{nota}
+Diádicos $D=\{\frac{k}{2^n}\}\cap[0,1]$. Objetivo: $A\subseteq U_0$, $U_1=X\setminus B$, \ $p<q\Rightarrow\cl{U_p}\subseteq U_q$ \ $(\ast)$.
+\end{nota}
+\begin{deduccion}[0.52]
+\pause
+%@ U uno es el complemento de B, un abierto que contiene a A. Elegimos U cero con A dentro, y su clausura dentro de U uno, por la caracterización de normalidad.
+\paso{$U_1=X\setminus B\supseteq A$; $A\subseteq U_0\subseteq\cl{U_0}\subseteq U_1$.}{Caracterización de normal.}
+\pause
+%@ Supongamos definidos los U r para denominador dos a la n. Cada nuevo r, dos k más uno sobre dos a la n más uno, está entre dos consecutivos p y q, con la clausura de U p dentro de U q. Elegimos U r con la clausura de U p dentro de U r y la clausura de U r dentro de U q.
+\paso{Nuevo $r=\frac{2k+1}{2^{n+1}}$ entre $p=\frac{k}{2^n}$ y $q=\frac{k+1}{2^n}$.}{Inducción.}
+\paso{$\cl{U_p}\subseteq U_r\subseteq\cl{U_r}\subseteq U_q$.}{Normal con $\cl{U_p}$ y $U_q$.}
+\paso{Se cumple $(\ast)$ con denominador $2^{n+1}$; y $U_r=X$ si $r>1$.}{Transitividad.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{Lema de Urysohn: la función}
+%@ La figura muestra la familia: abiertos encajados entre A y el complemento de B, como curvas de nivel. f de x será el primer nivel r en el que x entra.
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,scale=0.8]
+  \fill[naranjaclaro] (0,0) rectangle (11,3.4);
+  \fill[white] (8.6,0.3) rectangle (10.7,3.1); \node at (9.65,1.7) {$B$ ($f=1$)};
+  \draw[naranjarelleno,thick] (8.6,0.3) rectangle (10.7,3.1);
+  \foreach \r/\l in {7.9/U_1,6.4/U_{3/4},4.9/U_{1/2},3.4/U_{1/4},2.0/U_0}{
+    \draw[azul,thick,rounded corners=12pt] (0.25,0.3) rectangle (\r,3.1);
+    \node[azul,anchor=north east] at (\r-0.05,3.05) {$\l$};}
+  \fill[azulclaro,draw=azul] (0.5,0.6) rectangle (1.5,2.6); \node at (1.0,1.6) {$A$};
+\end{tikzpicture}
+\end{center}
+\pause
+%@ Paso dos: f de x es el ínfimo de los diádicos r con x en U sub r. Vale entre cero y uno; vale cero en A, porque A está en U cero; y uno en B, porque B no corta a ningún U r con r menor o igual que uno.
+\begin{defi}[ (paso 2)]
+$f(x)=\inf\{r: x\in U_r\}$. \ $0\le f\le1$; $f|_A=0$ ($A\subseteq U_0$); $f|_B=1$ ($U_r\subseteq X\setminus B$, $r\le1$).
+\end{defi}
+\pause
+%@ Paso tres, dos desigualdades. Uno: si x está en la clausura de U r, f de x es menor o igual que r, porque x está en todos los U s con s mayor que r. Dos: si x no está en U r, f de x es mayor o igual que r, porque los U s con s menor o igual que r están dentro de U r.
+\begin{deduccion}[0.5]
+\paso{$x\in\cl{U_r}\Rightarrow f(x)\le r$.}{$\cl{U_r}\subseteq U_s$ $\forall s>r$; diádicos densos.}
+\paso{$x\notin U_r\Rightarrow f(x)\ge r$.}{$s\le r\Rightarrow U_s\subseteq U_r$.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{Lema de Urysohn: continuidad}
+%@ Paso cuatro, continuidad. Sea x cero y un intervalo c d alrededor de f de x cero. Elegimos diádicos p y q con c menor que p menor que f de x cero menor que q menor que d. Sea W igual a U q menos la clausura de U p.
+\begin{nota}
+$f(x_0)\in(c,d)$; diádicos $c<p<f(x_0)<q<d$ (se omite $p$ si $f(x_0)=0$, y $q$ si $f(x_0)=1$). \ $W=U_q\setminus\cl{U_p}$.
+\end{nota}
+\begin{deduccion}[0.5]
+\pause
+%@ x cero está en U q y no en la clausura de U p, por los contrarrecíprocos de las dos desigualdades. Así x cero está en W, que es abierto.
+\paso{$x_0\in U_q$, $x_0\notin\cl{U_p}$: $x_0\in W$ abierto.}{Contrarrecíprocos de (1), (2).}
+\pause
+%@ Si x está en W: x está en U q, luego en su clausura, y f de x es menor o igual que q, menor que d. Y x no está en la clausura de U p, luego tampoco en U p, y f de x es mayor o igual que p, mayor que c.
+\paso{$x\in W$: $f(x)\le q<d$ y $f(x)\ge p>c$.}{(1), (2).}
+\paso{$f(W)\subseteq(c,d)$: continua en $x_0$.}{Continuidad local.}
+\end{deduccion}
+\pause
+%@ En un métrico, la función de Urysohn es explícita: f de x es la distancia a A sobre la suma de las distancias a A y a B. Y el recíproco vale: si existe tal f, las preimágenes de cero a un medio y de un medio a uno separan. Así, el lema de Urysohn caracteriza los espacios normales.
+\begin{nota}
+Métricos: $f(x)=\dfrac{d(x,A)}{d(x,A)+d(x,B)}$. Recíproco: $f^{-1}([0,\frac12))$, $f^{-1}((\frac12,1])$ separan: Urysohn \clave{caracteriza} la normalidad.
+\end{nota}
+\end{frame}
+
+\begin{frame}{La jerarquía}
+%@ Corolario: T cuatro implica T tres y medio, que implica T tres, que implica T dos, que implica T uno, que implica T cero. T cuatro implica T tres y medio: en un T uno, x es cerrado; se aplica Urysohn a x y F.
+\begin{coro}
+$T_4\Rightarrow T_{3\frac12}\Rightarrow T_3\Rightarrow T_2\Rightarrow T_1\Rightarrow T_0$.
+\end{coro}
+\begin{deduccion}[0.56]
+\paso{$T_4\Rightarrow T_{3\frac12}$: Urysohn con $\{x\}$ y $F$.}{$\{x\}$ cerrado ($T_1$).}
+\pause
+%@ T tres y medio implica T tres: si f de x es cero y f vale uno en F, las preimágenes de cero a un medio y de un medio a uno separan. T tres implica T dos: se separa x del cerrado y. Y T dos implica T uno implica T cero son inmediatas.
+\paso{$T_{3\frac12}\Rightarrow T_3$: $f^{-1}([0,\frac12))$, $f^{-1}((\frac12,1])$.}{Continuidad.}
+\paso{$T_3\Rightarrow T_2$: separar $x$ del cerrado $\{y\}$.}{$T_1$.}
+\paso{$T_2\Rightarrow T_1\Rightarrow T_0$.}{Inmediato.}
+\end{deduccion}
+\pause
+%@ Ninguna se invierte. T cero no T uno: Sierpiński. T uno no T dos: la cofinita y la recta con dos orígenes. T dos no T tres: R K. T tres y medio no T cuatro: el plano de Sorgenfrey. Y T tres no T tres y medio existe, con ejemplos delicados que no incluimos.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+$T_0\not\Rightarrow T_1$: Sierpiński & $T_1\not\Rightarrow T_2$: cofinita, dos orígenes\\
+$T_2\not\Rightarrow T_3$: $\RK$ & $T_{3\frac12}\not\Rightarrow T_4$: plano de Sorgenfrey\\
+\multicolumn{2}{@{}l}{$T_3\not\Rightarrow T_{3\frac12}$: sacacorchos de Tychonoff, ejemplo de Mysior (1981); sin construcción aquí.}
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{Teorema de extensión de Tietze}
+%@ Teorema de Tietze. Si X es normal, A es cerrado y f de A en menos uno uno es continua, existe F en todo X, continua, con F igual a f en A. Lo mismo con R en lugar de menos uno uno.
+\begin{teo}[ (Tietze)]
+$X$ normal, $A$ cerrado, $f\colon A\to[-1,1]$ continua $\Rightarrow\exists F\colon X\to[-1,1]$ continua, $F|_A=f$. (También con $\R$.)
+\end{teo}
+\pause
+%@ Lema de aproximación. Si g de A en menos r, r es continua, hay h en X con valores entre menos r tercios y r tercios, con g menos h menor o igual que dos r tercios en A. Se aplica Urysohn a los cerrados donde g es menor que menos r tercios y mayor que r tercios.
+\begin{lema}[ (aproximación)]
+$g\colon A\to[-r,r]$ $\Rightarrow\exists h\colon X\to[-\frac r3,\frac r3]$ con $|g-h|\le\frac{2r}3$ en $A$. \ (Urysohn con $g^{-1}([-r,-\frac r3])$ y $g^{-1}([\frac r3,r])$.)
+\end{lema}
+\begin{deduccion}[0.56]
+\pause
+%@ Iteración. Con f y r uno, h uno. Con f menos h uno y dos tercios, h dos. Inductivamente, h n está acotada por un tercio de dos tercios a la n menos uno, y f menos la suma de los h k es menor que dos tercios a la n.
+\paso{$|h_n|\le\frac13(\frac23)^{n-1}$, $|f-\sum_{k\le n}h_k|\le(\frac23)^n$ en $A$.}{Lema, inducción.}
+\pause
+%@ La serie de los h k converge uniformemente por el criterio M de Weierstrass, y su suma F es continua. Además F está acotada por la serie geométrica, que suma uno, y F es f en A.
+\paso{$F=\sum h_k$ uniforme: continua.}{Criterio M.}
+\paso{$|F|\le\sum\frac13(\frac23)^{k-1}=1$; $F|_A=f$.}{Geométrica.}
+\end{deduccion}
+\pause
+%@ La hipótesis A cerrado es necesaria: seno de uno sobre x en el intervalo de cero a uno, abierto en cero, no se extiende continuamente a cero uno.
+\begin{cuidado}
+$A$ cerrado es necesario: $\sin\frac1x$ en $(0,1]$ no se extiende a $[0,1]$.
+\end{cuidado}
+\end{frame}
+
+\begin{frame}{Metrización de Urysohn}
+%@ Teorema de metrización de Urysohn, que enunciamos sin demostración completa: todo espacio T tres segundo numerable es metrizable. La idea: es normal por ser regular de Lindelöf; con Urysohn se construye una sucesión de funciones que separan puntos de cerrados, y la función que manda x en la sucesión de valores es un homeomorfismo sobre un subespacio del cubo de Hilbert, que es metrizable.
+\begin{teo}[ (Urysohn; idea)]
+$T_3$ y $2^{\mathrm o}$N $\Rightarrow$ metrizable. \ Idea: normal; $f_n$ de Urysohn; $x\mapsto(f_n(x))_n\in[0,1]^{\N}$ es un embebimiento.
+\end{teo}
+\pause
+%@ La hipótesis T uno no se puede quitar: un indiscreto de dos puntos es regular y segundo numerable, pero no es metrizable. Para segundo numerables: metrizable si y solo si T tres. Y la recta de Sorgenfrey, normal pero no metrizable, no contradice el teorema, porque no es segundo numerable.
+\begin{cuidado}
+Sin $T_1$ falla: indiscreto de dos puntos (regular, $2^{\mathrm o}$N, no metrizable). $\Rl$ es $T_4$ y no metrizable: no es $2^{\mathrm o}$N.
+\end{cuidado}
+\pause
+%@ En particular, todo compacto de Hausdorff segundo numerable es metrizable: el conjunto de Cantor, el toro, la esfera de Riemann.
+\begin{nota}
+Compacto $T_2$ y $2^{\mathrm o}$N $\Rightarrow$ metrizable: $\Cantor$, el toro, $\C\cup\{\infty\}$.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Tabla final}
+%@ La tabla final. El indiscreto y la partición son regulares y normales, sin T cero. Sierpiński es T cero y normal, no regular. La cofinita infinita y la recta con dos orígenes son T uno y no T dos.
+\begin{center}\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\textsf{Espacio} & $T_0$ & $T_1$ & $T_2$ & \textsf{reg.} & \textsf{norm.} & $T_3$ & $T_{3\frac12}$ & $T_4$\\
+\midrule
+Indiscreto ($\ge2$ puntos) & \no & \no & \no & \si & \si & \no & \no & \no\\
+Partición $\{\vacio,\{a\},\{b,c\},X\}$ & \no & \no & \no & \si & \si & \no & \no & \no\\
+Sierpiński & \si & \no & \no & \no & \si & \no & \no & \no\\
+Cofinita (infinito) & \si & \si & \no & \no & \no & \no & \no & \no\\
+Recta con dos orígenes & \si & \si & \no & \no & \no & \no & \no & \no\\
+\pause
+%@ R K es Hausdorff y no regular. El plano de Sorgenfrey es T tres y medio y no normal. Y la recta de Sorgenfrey, los métricos, los compactos de Hausdorff y el conjunto de Cantor lo cumplen todo.
+$\RK$ & \si & \si & \si & \no & \no & \no & \no & \no\\
+Plano de Sorgenfrey & \si & \si & \si & \si & \no & \si & \si & \no\\
+$\Rl$, métricos, compactos $T_2$, $\Cantor$ & \si & \si & \si & \si & \si & \si & \si & \si\\
+\bottomrule
+\end{tabular}
+\end{center}
+\pause
+%@ Justificación de las columnas de regular y normal para los T uno que no son T tres: si fueran regulares serían T tres, y si fueran normales serían T cuatro, luego T tres y T dos. Y sobre herencia: T cero hasta T tres y medio pasan a subespacios y a productos arbitrarios; T cuatro no pasa a productos ni a subespacios en general, aunque sí a subespacios cerrados.
+\begin{nota}
+$T_1$ y no $T_3$ $\Rightarrow$ ni regular ni normal. Herencia: $T_0$--$T_{3\frac12}$ pasan a subespacios y productos; $T_4$ no (sí a cerrados). Referencia: Steen y Seebach.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Prácticas propuestas}
+%@ Prácticas propuestas. Uno: X es T cero si y solo si puntos distintos tienen clausuras distintas; halle las topologías T cero en dos puntos. Dos: el conjunto de puntos fijos de una continua en un Hausdorff es cerrado. Tres: todo cerrado de un normal es normal.
+\begin{practica}[ 1]
+$T_0\iff\cl{\{x\}}\neq\cl{\{y\}}$ si $x\neq y$. Topologías $T_0$ en $\{a,b\}$.
+\end{practica}
+\begin{practica}[ 2]
+$X$ Hausdorff, $f$ continua: $\{x: f(x)=x\}$ es cerrado.
+\end{practica}
+\begin{practica}[ 3]
+Todo subespacio cerrado de un normal es normal.
+\end{practica}
+\pause
+%@ Cuatro, al estilo del taller: clasifique vacío, a, X; vacío, a, a b, X; y vacío, a, b c, X en a b c. Cinco: en un normal, cerrados disjuntos tienen entornos de clausuras disjuntas.
+\begin{practica}[ 4]
+Clasifique $\{\vacio,\{a\},X\}$, $\{\vacio,\{a\},\{a,b\},X\}$, $\{\vacio,\{a\},\{b,c\},X\}$ en $\{a,b,c\}$ (compruebe la tabla del video).
+\end{practica}
+\begin{practica}[ 5]
+Normal: cerrados disjuntos tienen entornos con \emph{clausuras} disjuntas.
+\end{practica}
+\end{frame}
+
+\begin{frame}{Prácticas propuestas (continuación)}
+%@ Seis: la recta de Sorgenfrey es de Tychonoff, de dos maneras. Siete: todo localmente compacto de Hausdorff es de Tychonoff. Ocho: en R K, uno sobre n no converge a cero. Nueve: los racionales y los irracionales de la antidiagonal son cerrados disjuntos del plano de Sorgenfrey. Diez: la versión real de Tietze.
+\begin{practica}[ 6]
+$\Rl$ es de Tychonoff (normalidad; o indicadoras de $[a,b)$).
+\end{practica}
+\begin{practica}[ 7]
+Localmente compacto $T_2\Rightarrow T_{3\frac12}$ (use $X^*$).
+\end{practica}
+\begin{practica}[ 8]
+En $\RK$, $\frac1n\not\to0$. ¿Qué dice esto de $\cl K$?
+\end{practica}
+\begin{practica}[ 9]
+En $\Rl^2$: $\{(x,-x): x\in\Q\}$ y $\{(x,-x): x\notin\Q\}$ son cerrados disjuntos.
+\end{practica}
+\begin{practica}[ 10]
+Tietze real: $f\colon A\to\R$ se extiende (componga con $\R\cong(-1,1)$ y corrija).
+\end{practica}
+\end{frame}
+
+\begin{frame}{Resumen}
+%@ Resumen. Los axiomas de separación miden qué se puede separar con abiertos: puntos, en T cero, T uno y T dos; un punto y un cerrado, en regular, T tres y T tres y medio; o dos cerrados, en normal y T cuatro. Sin T uno la escala se rompe: hay normales no regulares y regulares no T uno. En espacios finitos, T uno es discreto y regular es partición.
+\begin{itemize}
+  \item Puntos ($T_0,T_1,T_2$); punto y cerrado (regular, $T_3$, $T_{3\frac12}$); cerrados (normal, $T_4$).
+  \item Sin $T_1$: normal $\not\Rightarrow$ regular, regular $\not\Rightarrow T_1$. Finitos: $T_1=$ discreto; regular $=$ partición.
+\pause
+%@ El axioma D de Hausdorff es T dos y garantiza límites únicos. Los métricos, los compactos de Hausdorff y los regulares de Lindelöf son normales. Ninguna implicación se invierte. El lema de Urysohn convierte la separación por abiertos en separación por funciones, y da Tietze y la metrización. En los próximos cuatro videos resolvemos, paso a paso, todos los ejercicios de los dos talleres.
+  \item Normales: métricos, compactos $T_2$, regulares Lindelöf, $\Rl$; $\Rl^2$ no (Jones).
+  \item Urysohn $\Rightarrow$ jerarquía, Tietze, metrización.
+\end{itemize}
+\vfill
+{\small\color{gris}Siguiente: Capítulo 12 · Taller 2, partes I y II.}
+\end{frame}
+
+\end{document}

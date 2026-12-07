@@ -1,0 +1,382 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{estilo-videos}
+% ARCHIVO: Cap15_Taller_Axiomas_de_separacion
+% TITULO: Capítulo 15. Taller de axiomas de separación
+\fijarcapitulo{15}{Taller de axiomas de separación}
+
+\begin{document}
+
+%@portada
+%@ Capítulo quince: el taller de axiomas de separación. Son siete implicaciones, y en cada una hay que decidir si es verdadera, y entonces demostrarla, o falsa, y entonces dar un contraejemplo. Veremos que casi todas se refutan con espacios de dos o tres puntos, salvo una, que exige un espacio infinito. Y veremos que dos de las respuestas dependen del convenio sobre qué significan regular y normal.
+\portada{15}{Taller de axiomas de separación}{Siete implicaciones: demostrar o refutar. Contraejemplos mínimos, la $K$-topología y el problema de los convenios.}
+
+\begin{frame}{Plan del video}
+%@ El plan. Primero, el enunciado, un repaso de la escala de separación y el convenio que usaremos. Luego, tres herramientas para espacios finitos, que nos darán los contraejemplos.
+\begin{enumerate}
+  \item Enunciado; la escala $T_0,\dots,T_4$; el convenio.
+  \item Herramientas para espacios finitos.
+\pause
+%@ Después, los siete ejercicios, uno por uno. El sexto, T dos implica T tres, se lleva tres diapositivas: es el único que necesita un espacio infinito, la K topología de los reales. Cerramos con la tabla de respuestas y las prácticas.
+  \item Ejercicios 1--5: Sierpiński, $\tau_X$, normal y regular, $\{X,\vacio,A,B\}$, $T_4\Rightarrow T_3$.
+  \item Ejercicio 6: $T_2\not\Rightarrow T_3$ con $\RK$.
+  \item Ejercicio 7: regular $\not\Rightarrow T_1$; tabla final y prácticas.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Enunciado}
+%@ El enunciado. Sea tau una topología sobre un conjunto X no vacío. Si la implicación se verifica, presente una demostración; de lo contrario, un contraejemplo. Uno: T cero implica T uno. Dos: si tau es tau sub X, el espacio es T uno. Tres: normal implica regular. Cuatro: si A y B son disjuntos, X, vacío, A, B es una topología.
+\begin{taller}[ (axiomas de separación)]
+Sea $\tau$ topología sobre $X\neq\vacio$. Si la implicación se verifica, demuéstrela; si no, dé un contraejemplo.
+\begin{enumerate}
+  \item Si $(X,\tau)$ es $T_0$, entonces es $T_1$.
+  \item Si $\tau=\tau_X$, entonces $(X,\tau)$ es $T_1$.
+  \item Si $(X,\tau)$ es normal, entonces es regular.
+  \item ($A,B\subseteq X$.) Si $A\cap B=\vacio$, entonces $\{X,\vacio,A,B\}$ es topología.
+\pause
+%@ Cinco: T cuatro implica T tres. Seis: T dos implica T tres. Siete: regular implica T uno.
+  \item Si $(X,\tau)$ es $T_4$, entonces es $T_3$.
+  \item Si $(X,\tau)$ es $T_2$, entonces es $T_3$.
+  \item Si $(X,\tau)$ es regular, entonces es $T_1$.
+\end{enumerate}
+\end{taller}
+\end{frame}
+
+\begin{frame}{Recordatorio: la escala de separación}
+%@ Repaso. T cero: para dos puntos distintos hay un abierto que contiene a uno y no al otro. T uno: para cada uno de los dos puntos hay un abierto que lo contiene y no contiene al otro; equivale a que los singuletes sean cerrados. T dos, o Hausdorff: los dos puntos tienen entornos abiertos disjuntos.
+\begin{defi}
+\small
+$T_0$: $x\neq y\Rightarrow\exists$ abierto que contiene a uno y no al otro. \ $T_1$: $\exists U\ni x$ con $y\notin U$ (y viceversa) $\iff$ los $\{x\}$ son cerrados. \ $T_2$: $\exists U\ni x$, $V\ni y$ abiertos disjuntos.
+\end{defi}
+\pause
+%@ Regular: un punto y un cerrado que no lo contiene se separan con abiertos disjuntos. Normal: dos cerrados disjuntos se separan con abiertos disjuntos. T tres es regular más T uno; T cuatro es normal más T uno.
+\begin{defi}
+\small
+\clave{Regular}: $x\notin F$ cerrado $\Rightarrow\exists U\ni x$, $V\supseteq F$ abiertos disjuntos. \ \clave{Normal}: $F,G$ cerrados disjuntos $\Rightarrow\exists U\supseteq F$, $V\supseteq G$ abiertos disjuntos. \ $T_3=$ regular $+\,T_1$; \ $T_4=$ normal $+\,T_1$.
+\end{defi}
+\pause
+%@ Cuidado con el convenio. Usamos el del capítulo once, que es el único que da sentido a que el taller pregunte por separado normal implica regular, y T cuatro implica T tres. En Munkres, regular y normal ya incluyen la condición de que los puntos sean cerrados; en el catálogo de Steen y Seebach los nombres T tres y regular aparecen intercambiados respecto a este convenio. Los ejercicios tres y siete cambian de respuesta según el convenio.
+\begin{cuidado}[ (convenio)]
+Aquí regular y normal \textbf{no} incluyen $T_1$. Munkres: sí lo incluyen. Steen--Seebach: «$T_3$» es la mera separación punto--cerrado y «regular» $=T_3+T_0$. Los ejercicios 3 y 7 dependen de esto.
+\end{cuidado}
+\end{frame}
+
+\begin{frame}{Herramientas para espacios finitos}
+%@ Tres herramientas para espacios finitos, demostradas en el capítulo once. Primera: un espacio finito T uno es discreto. En efecto, todo subconjunto es finito, luego unión finita de puntos cerrados, luego cerrado; y su complemento también: todo subconjunto es abierto.
+\begin{prop}[ (espacios finitos)]
+(a) $X$ finito y $T_1$ $\Rightarrow$ $X$ discreto (y entonces es $T_4$).
+\end{prop}
+\begin{deduccion}[0.56]
+\paso{Todo $A\subseteq X$ es finito: $A=\bigcup_{x\in A}\{x\}$ es cerrado.}{$T_1$; unión finita de cerrados.}
+\paso{$X\setminus A$ también es cerrado: $A$ es abierto.}{(1) aplicado a $X\setminus A$.}
+\end{deduccion}
+\pause
+%@ Segunda: un espacio finito es regular si y solo si todo abierto es cerrado, si y solo si los abiertos minimales forman una partición. Tercera, en general: si los únicos abiertos que contienen a un punto o a un cerrado son grandes, no hay separación posible. La técnica será buscar contraejemplos mínimos, de dos o tres puntos.
+\begin{prop}
+(b) $X$ finito: regular $\iff$ todo abierto es cerrado $\iff$ los $U_x$ forman una partición de $X$.
+\end{prop}
+\begin{nota}
+Técnica: el \clave{contraejemplo mínimo}. Casi todo se refuta con $2$ o $3$ puntos; solo el ejercicio 6 pide un espacio infinito.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Ejercicio 1: $T_0\Rightarrow T_1$ es falso}
+%@ Ejercicio uno. Falso. Contraejemplo: el espacio de Sierpiński, dos puntos a y b, con abiertos vacío, a, y X. Es topología: la unión de a con X es X, y su intersección es a.
+\begin{columns}[c]
+\begin{column}{0.3\textwidth}
+\centering
+\begin{tikzpicture}[font=\small,scale=1.25]
+  \draw[regla,thick,rounded corners=12pt] (-0.6,-0.65) rectangle (2.6,0.65); \node[gris] at (2.4,0.9) {$X$};
+  \draw[azul,thick] (0,0) circle (0.4); \node[azul] at (-0.55,0.85) {$\{a\}$};
+  \fill (0,0) circle (1.6pt); \node[below=1pt] at (0,0) {$a$}; \fill (2,0) circle (1.6pt); \node[below=1pt] at (2,0) {$b$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.68\textwidth}
+\begin{deduccion}[0.56]
+\paso{$\tau=\{\vacio,\{a\},X\}$ es topología.}{$\{a\}\cup X=X$, $\{a\}\cap X=\{a\}$.}
+\pause
+%@ Es T cero: para el único par de puntos, el abierto a contiene a a y no a b.
+\paso{$T_0$: $\{a\}\ni a$, $b\notin\{a\}$.}{Definición de $T_0$.}
+\pause
+%@ No es T uno: haría falta un abierto que contenga a b y no a a. Pero el único abierto que contiene a b es X, que contiene a a. Dicho de otro modo, el singulete a no es cerrado, porque su complemento b no es abierto.
+\paso{No $T_1$: el único abierto $\ni b$ es $X\ni a$.}{Lista de abiertos.}
+\paso{Equivalente: $\{a\}$ no es cerrado ($\{b\}\notin\tau$).}{$T_1\iff$ puntos cerrados.}
+\end{deduccion}
+\end{column}
+\end{columns}
+\pause
+%@ Respuesta: falso. T cero separa en una dirección; T uno exige separar en las dos. En espacios finitos, T cero equivale a que los abiertos minimales de puntos distintos sean distintos, y T uno equivale a la topología discreta.
+\begin{resp}[ (1): \textbf{falso}]
+Sierpiński $\{\vacio,\{a\},X\}$ es $T_0$ y no $T_1$. $T_0$ separa en \emph{una} dirección; $T_1$, en las \emph{dos}. Finito: $T_0\iff U_x\neq U_y$ si $x\neq y$; $T_1\iff$ discreto.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Ejercicio 2: $\tau=\tau_X\Rightarrow T_1$}
+%@ Ejercicio dos. El enunciado no define tau sub X. Lo leemos como la topología discreta, la de todos los subconjuntos, la misma lectura que en el problema diez de la parte tres del taller dos. Como la respuesta depende de la lectura, analizaremos también las otras.
+\begin{cuidado}[ (qué es $\tau_X$)]
+No está definida en el enunciado. Lectura principal: la \textbf{discreta} $\Pa(X)$ (como en III.10 del taller 2). Se analizan también otras lecturas.
+\end{cuidado}
+\pause
+%@ Con la discreta es verdadero. Sean x distinto de y. El singulete x es abierto, contiene a x y no a y; y el singulete y contiene a y y no a x. Es T uno. De hecho es T cuatro: los singuletes son disjuntos, y dos cerrados disjuntos son abiertos y se separan a sí mismos.
+\begin{deduccion}[0.58]
+\paso{$x\neq y$; $\{x\},\{y\}\in\Pa(X)=\tau$.}{Todo subconjunto es abierto.}
+\paso{$\{x\}\ni x$, $y\notin\{x\}$ y viceversa: \resaltar{$T_1$}.}{Definición.}
+\paso{Más: $\{x\}\cap\{y\}=\vacio$ ($T_2$); $F,G$ cerrados disjuntos son abiertos: normal, luego $T_4$.}{Definiciones.}
+\end{deduccion}
+\pause
+%@ Respuesta: verdadero, con tau sub X la discreta.
+\begin{resp}[ (2): \textbf{verdadero} (lectura discreta)]
+Si $\tau=\Pa(X)$, el espacio es $T_1$; de hecho es $T_4$.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Ejercicio 2: otras lecturas de $\tau_X$}
+%@ Otras lecturas. Si tau sub X fuera la topología indiscreta, vacío y X, la implicación sería falsa en cuanto X tenga dos puntos: el único abierto que contiene a x es X, que también contiene a y. Con un solo punto sería verdadera de forma trivial.
+\begin{ejem}[ (lectura indiscreta)]
+$\tau_X=\{\vacio,X\}$, $\card X\ge2$: el único abierto $\ni x$ es $X\ni y$: \textbf{falso}. (Con $\card X=1$, verdadero trivialmente.)
+\end{ejem}
+\pause
+%@ Si fuera la topología del punto particular p, formada por el vacío y los conjuntos que contienen a p, también sería falsa con dos o más puntos: todo abierto no vacío contiene a p, así que ningún abierto contiene a un x distinto de p sin contener a p.
+\begin{ejem}[ (punto particular)]
+$\tau_p=\{\vacio\}\cup\{A: p\in A\}$, $\card X\ge2$, $x\neq p$: todo abierto $\ni x$ contiene a $p$: \textbf{falso}.
+\end{ejem}
+\pause
+%@ Moraleja: la respuesta al ejercicio dos depende de la lectura del símbolo. Con la discreta, que es la lectura más natural, es verdadero. Al entregar el taller conviene escribir explícitamente qué se entiende por tau sub X.
+\begin{nota}
+La respuesta depende de qué es $\tau_X$: conviene \clave{declarar la lectura} antes de responder.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Ejercicio 3: normal $\Rightarrow$ regular es falso}
+%@ Ejercicio tres. Falso con el convenio del taller. De nuevo Sierpiński. Sus cerrados son X, b, que es el complemento de a, y vacío.
+\begin{deduccion}[0.58]
+\paso{Cerrados de Sierpiński: $X$, $\{b\}$, $\vacio$.}{Complementos de $\vacio,\{a\},X$.}
+\pause
+%@ Es normal: en cualquier par de cerrados disjuntos uno de ellos es vacío, porque b y X se cortan. Y un par formado por F y vacío se separa con X y vacío.
+\paso{Pares disjuntos: uno es $\vacio$; $(F,\vacio)$ se separa con $X,\vacio$: \resaltar{normal}.}{$\{b\}\cap X\neq\vacio$.}
+\pause
+%@ No es regular: el punto a no está en el cerrado b. Un abierto que contenga a b es X, que contiene a a. No hay abiertos disjuntos que separen a de b.
+\paso{$a\notin\{b\}$; el único abierto $V\supseteq\{b\}$ es $X\ni a$: \resaltar{no regular}.}{Lista de abiertos.}
+\end{deduccion}
+\pause
+%@ Por qué falla: la normalidad separa cerrados, y para separar el punto a como cerrado haría falta que a fuera cerrado, lo que es T uno. Con T uno sí vale: es el ejercicio cinco. Con el convenio de Munkres, donde normal incluye T uno, la respuesta sería verdadero. Por computadora: de las veintinueve topologías de tres puntos, veintiuna son normales sin ser regulares.
+\begin{resp}[ (3): \textbf{falso} (convenio del taller)]
+Sierpiński es normal y no regular. Falla porque $\{a\}$ no es cerrado: con $T_1$ sí vale (ej.~5). Con Munkres sería verdadero. En $\{a,b,c\}$: $21$ de $29$ topologías son normales y no regulares.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Ejercicio 4: $A\cap B=\vacio\Rightarrow\{X,\vacio,A,B\}$ topología}
+%@ Ejercicio cuatro. Falso. Contraejemplo: X igual a uno, dos, tres; A igual a uno; B igual a dos. Son disjuntos. Pero la unión, uno dos, no está en la familia: falla el axioma de uniones.
+\begin{columns}[c]
+\begin{column}{0.32\textwidth}
+\centering
+\begin{tikzpicture}[font=\small]
+  \draw[regla,thick,rounded corners=10pt] (-0.5,-0.6) rectangle (3.0,0.6); \node[gris] at (2.8,0.85) {$X$};
+  \draw[azul,thick] (0,0) circle (0.35); \draw[naranjarelleno,thick] (1.25,0) circle (0.35);
+  \fill (0,0) circle (1.6pt) node[below=1pt] {$1$}; \fill (1.25,0) circle (1.6pt) node[below=1pt] {$2$}; \fill (2.5,0) circle (1.6pt) node[below=1pt] {$3$};
+  \node[azul] at (0,0.6) {$A$}; \node[naranja] at (1.25,0.6) {$B$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.66\textwidth}
+\begin{deduccion}[0.6]
+\paso{$A=\{1\}$, $B=\{2\}$: $A\cap B=\vacio$.}{Elección.}
+\paso{$A\cup B=\{1,2\}\notin\{X,\vacio,\{1\},\{2\}\}$.}{Lista.}
+\paso{Falla (A2): \resaltar{no es topología}.}{Axioma de uniones.}
+\end{deduccion}
+\end{column}
+\end{columns}
+\pause
+%@ Cuándo sí. Por el teorema del problema trece de la parte tres, con A y B disjuntos la familia es topología si y solo si A unión B es X, es decir, son complementarios, o uno de los dos es vacío, y entonces están encajados. La implicación correcta es: si A y B son disjuntos y su unión es X, la familia es topología. En ese caso A y B son a la vez abiertos y cerrados.
+\begin{resp}[ (4): \textbf{falso}]
+$\{1\},\{2\}$ en $\{1,2,3\}$. Con $A\cap B=\vacio$: topología $\iff$ $A\cup B=X$ o $A=\vacio$ o $B=\vacio$ (teorema de III.13). Versión verdadera: $A\cap B=\vacio$ y $A\cup B=X$ $\Rightarrow$ topología (con $A,B$ abiertos y cerrados).
+\end{resp}
+\end{frame}
+
+\begin{frame}{Ejercicio 5: $T_4\Rightarrow T_3$ es verdadero}
+%@ Ejercicio cinco. Verdadero. Sea X un espacio T cuatro: normal y T uno. Ya es T uno; falta ver que es regular. Sean F un cerrado y x un punto fuera de F.
+\begin{deduccion}[0.56]
+\paso{$X$ normal y $T_1$.}{Hipótesis; definición de $T_4$.}
+\paso{Falta: $X$ regular.}{$T_3=$ regular $+\,T_1$.}
+\paso{Sea $F$ cerrado, $x\notin F$.}{Introducción de $\forall$.}
+\pause
+%@ Paso clave: como X es T uno, el singulete x es cerrado. Además es disjunto de F, porque x no está en F.
+\paso{\resaltar{$\{x\}$ es cerrado}.}{$T_1$.}
+\paso{$\{x\}\cap F=\vacio$.}{$x\notin F$.}
+\pause
+%@ La normalidad, aplicada a los cerrados disjuntos x y F, da abiertos disjuntos U que contiene a x y V que contiene a F. Eso es exactamente la regularidad. Luego X es T tres.
+\paso{$\exists U\supseteq\{x\}$, $V\supseteq F$ abiertos disjuntos.}{Normalidad en $\{x\}$, $F$.}
+\paso{$X$ regular; con (1), $T_3$.}{Definición.}
+\end{deduccion}
+\pause
+%@ Respuesta: verdadero. El paso clave es el cuatro: sin T uno, el punto no es cerrado y la normalidad no se puede aplicar, que es lo que pasó en el ejercicio tres. Por computadora, en tres puntos la única topología T cuatro es la discreta, que también es T tres.
+\begin{resp}[ (5): \textbf{verdadero}]
+Clave: (4). Sin $T_1$ el punto no es cerrado (ej.~3). En $3$ puntos la única $T_4$ es la discreta, que es $T_3$ (comprobado por computadora).
+\end{resp}
+\end{frame}
+
+\begin{frame}{Ejercicio 6: $T_2\Rightarrow T_3$ es falso; ¿por qué no sirve un finito?}
+%@ Ejercicio seis. Falso, pero el contraejemplo tiene que ser infinito. En efecto, un espacio finito T dos es T uno, luego discreto, y la discreta es T tres. Tampoco puede ser métrico, porque los métricos son T cuatro. Hay que salir de las topologías usuales.
+\begin{deduccion}[0.56]
+\paso{Finito y $T_2$ $\Rightarrow$ $T_1$ $\Rightarrow$ discreto $\Rightarrow$ $T_3$.}{Herramienta (a).}
+\paso{Métrico $\Rightarrow$ $T_4$ $\Rightarrow$ $T_3$.}{Capítulo 11.}
+\end{deduccion}
+\pause
+%@ El contraejemplo: la K topología de los reales. K es el conjunto de los números uno sobre n, con n natural. La base está formada por los intervalos abiertos a b, y por los conjuntos a b menos K. Es decir, a los abiertos usuales se añaden los intervalos agujereados en los puntos de K.
+\begin{defi}[ ($\RK$)]
+$K=\{\frac1n: n\in\N\}$. Base de $\RK$: los $(a,b)$ y los $(a,b)\setminus K$.
+\end{defi}
+\begin{center}
+\begin{tikzpicture}[font=\small,x=7.5cm,y=1cm]
+  \draw[gris,thick,->] (-0.3,0) -- (1.12,0);
+  \foreach \n in {1,...,16}{\fill[naranjarelleno] ({1/\n},0) circle[radius=1.7pt];}
+  \node[naranja,above=2pt] at (1,0) {$1$}; \node[naranja,above=2pt] at (0.5,0) {$\frac12$}; \node[naranja,above=2pt] at (0.3333,0) {$\frac13$}; \node[naranja,above=2pt] at (0.25,0) {$\frac14$};
+  \node[naranja,above=2pt] at (0.06,0) {$K$};
+  \fill (0,0) circle[radius=1.7pt]; \node[below=2pt] at (0,0) {$0$};
+  \draw[azul,line width=3pt] (-0.22,-0.55) -- (0.62,-0.55);
+  \foreach \n in {2,...,16}{\fill[papel] ({1/\n},-0.55) circle[radius=2.2pt];}
+  \node[azul,right=3pt] at (0.62,-0.55) {$(a,b)\setminus K$: básico que contiene a $0$};
+\end{tikzpicture}
+\end{center}
+\pause
+%@ Hay que probar dos cosas: que R K es Hausdorff, y que no es regular. Así no es T tres.
+\begin{nota}
+Plan: (i) $\RK$ es $T_2$; (ii) $\RK$ no es regular (no separa $0$ de $K$). Luego no es $T_3$.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Ejercicio 6: $\RK$ es Hausdorff}
+%@ R K es Hausdorff. Todo intervalo a b es básico en R K, así que la topología de R K contiene a la usual: es más fina. Si x es menor que y, con r igual a la mitad de la distancia, los intervalos de radio r alrededor de x y de y son abiertos disjuntos de R K.
+\begin{deduccion}[0.56]
+\paso{$(a,b)$ es básico: $\tau_{\text{usual}}\subseteq\tau_K$.}{Definición de la base.}
+\paso{$x<y$, $r=\frac{y-x}2$: $(x-r,x+r)\cap(y-r,y+r)=\vacio$.}{$x+r=y-r$.}
+\paso{Son abiertos de $\RK$: \resaltar{$\RK$ es $T_2$}.}{(1), (2).}
+\end{deduccion}
+\pause
+%@ Observación general: una topología más fina que una Hausdorff es Hausdorff, porque los mismos abiertos disjuntos siguen sirviendo. La regularidad, en cambio, no se hereda al afinar: al haber más abiertos hay también más cerrados que separar.
+\begin{nota}
+Más fina que $T_2$ $\Rightarrow$ $T_2$. La regularidad \textbf{no} se hereda al afinar: hay más cerrados (por ejemplo, $K$) que separar.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Ejercicio 6: $\RK$ no es regular}
+%@ R K no es regular. Primero, K es cerrado: su complemento es la unión de todos los a b menos K, que son básicos. Cero no está en K. Supongamos, por reducción al absurdo, abiertos disjuntos U que contiene a cero y V que contiene a K.
+\begin{deduccion}[0.6]
+\paso{$\R\setminus K=\bigcup_{a<b}\big((a,b)\setminus K\big)$: $K$ cerrado.}{Unión de básicos.}
+\paso{$0\notin K$. Supongamos $U\ni0$, $V\supseteq K$ abiertos disjuntos.}{Hipótesis del absurdo.}
+\pause
+%@ U contiene un básico que contiene a cero: un a b, o un a b menos K, con a menor que cero menor que b. En ambos casos, a b menos K está dentro de U. Tomemos n con uno sobre n menor que b. Como uno sobre n está en V, hay un básico W con uno sobre n en W dentro de V; necesariamente W es un intervalo c d, porque los agujereados no contienen a uno sobre n.
+\paso{$a<0<b$ con $(a,b)\setminus K\subseteq U$.}{Base; ambos tipos.}
+\paso{$\frac1n<b$; $\frac1n\in(c,d)\subseteq V$.}{Arquimediana; $\frac1n\in V$.}
+\pause
+%@ El intervalo c d intersección a b es un intervalo abierto que contiene a uno sobre n, así que contiene un irracional z, que no está en K. Entonces z está en a b menos K, dentro de U, y en c d, dentro de V. U y V se cortan: contradicción. Cero y K no se pueden separar.
+\paso{$(c,d)\cap(a,b)\ni\frac1n$ contiene un irracional $z\notin K$.}{Densidad de los irracionales.}
+\paso{$z\in U\cap V$: contradicción. \resaltar{No regular}.}{(3), (4), (5).}
+\end{deduccion}
+\pause
+%@ Respuesta: falso. R K es T dos y no es regular, luego no es T tres. Hay otros contraejemplos clásicos, pero R K es el más sencillo de comprobar. Ojo: el plano de Niemytzki no sirve aquí, porque sí es regular, e incluso completamente regular.
+\begin{resp}[ (6): \textbf{falso}]
+$\RK$ es $T_2$ y no regular, luego no $T_3$. (El plano de Niemytzki \emph{no} sirve: es $T_{3\frac12}$.)
+\end{resp}
+\end{frame}
+
+\begin{frame}{Ejercicio 7: regular $\Rightarrow T_1$ es falso}
+%@ Ejercicio siete. Falso con el convenio del taller. Contraejemplo: tres puntos con la topología de partición, vacío, a, b c, y X. Sus cerrados son X, b c, a y vacío: todo abierto es cerrado.
+\begin{columns}[c]
+\begin{column}{0.3\textwidth}
+\centering
+\begin{tikzpicture}[font=\small]
+  \draw[regla,thick,rounded corners=10pt] (-0.5,-0.65) rectangle (3.0,0.65); \node[gris] at (2.8,0.9) {$X$};
+  \draw[azul,thick] (0,0) circle (0.38); \draw[naranjarelleno,thick,rounded corners=8pt] (0.85,-0.38) rectangle (2.75,0.38);
+  \fill (0,0) circle (1.6pt) node[below=1pt] {$a$}; \fill (1.3,0) circle (1.6pt) node[below=1pt] {$b$}; \fill (2.3,0) circle (1.6pt) node[below=1pt] {$c$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.68\textwidth}
+\begin{deduccion}[0.56]
+\paso{$\tau=\{\vacio,\{a\},\{b,c\},X\}$; cerrados: los mismos.}{Complementos.}
+\pause
+%@ Es regular: si x no está en un cerrado F no vacío, F es uno de los bloques y x está en el otro; los dos bloques son abiertos disjuntos que los separan. Si F es vacío, sirven X y vacío. No es T uno: todo abierto que contiene a b contiene a c.
+\paso{$x\notin F\neq\vacio$: $F$ y el otro bloque separan; $F=\vacio$: $X,\vacio$. \resaltar{Regular}.}{(1); bloques abiertos.}
+\paso{Todo abierto $\ni b$ contiene a $c$: \resaltar{no $T_1$}.}{Lista de abiertos.}
+\end{deduccion}
+\end{column}
+\end{columns}
+\pause
+%@ Un contraejemplo aún más simple: un espacio indiscreto de dos puntos. Sus únicos cerrados son vacío y X, así que la regularidad se cumple de forma vacua, y no es ni siquiera T cero.
+\begin{resp}[ (7): \textbf{falso} (convenio del taller)]
+Partición $\{\vacio,\{a\},\{b,c\},X\}$, o el indiscreto de $2$ puntos (regular vacuamente; ni siquiera $T_0$).
+\end{resp}
+\end{frame}
+
+\begin{frame}{Ejercicio 7: qué cambia con otros convenios}
+%@ Con otros convenios cambia la respuesta. Con Munkres, regular incluye que los puntos sean cerrados: la implicación es verdadera por definición. Con Steen y Seebach, regular es separación punto cerrado más T cero, y también es verdadera: regular más T cero implica T dos, que implica T uno.
+\begin{deduccion}[0.58]
+\paso{Munkres: regular incluye $T_1$: verdadero por definición.}{Definición.}
+\paso{Steen--Seebach: regular $=$ separación punto--cerrado $+\,T_0$.}{Definición.}
+\paso{Regular $+\,T_0$ $\Rightarrow$ $T_2$ $\Rightarrow$ $T_1$: verdadero.}{Capítulo 11.}
+\end{deduccion}
+\pause
+%@ Veamos por qué regular más T cero implica T dos. Sean x distinto de y. Por T cero hay un abierto W que contiene a uno de los dos y no al otro; renombrando, y está en W y x no. Entonces x está en el cerrado F, complemento de W, e y no está en F. La regularidad separa y de F con abiertos disjuntos: U que contiene a y, y V que contiene a F, y por tanto a x. Es T dos.
+\begin{deduccion}[0.58]
+\paso{$x\neq y$; $W$ abierto, $y\in W$, $x\notin W$.}{$T_0$ (renombrando).}
+\paso{$x\in F=X\setminus W$ cerrado; $y\notin F$.}{Complemento.}
+\paso{$U\ni y$, $V\supseteq F\ni x$ disjuntos: $T_2$.}{Regularidad.}
+\end{deduccion}
+\pause
+%@ Por eso el taller pregunta precisamente esto: obliga a fijarse en el convenio. Al responder, declare siempre qué definición está usando.
+\begin{nota}
+El ejercicio 7 obliga a \clave{declarar el convenio}: falso aquí; verdadero con Munkres o Steen--Seebach.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Tabla de respuestas del taller}
+%@ La tabla final. Uno, T cero implica T uno: falso, Sierpiński. Dos: verdadero con tau sub X la discreta; falso con la indiscreta. Tres, normal implica regular: falso, Sierpiński, con el convenio del taller. Cuatro: falso, dos singuletes en tres puntos.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}cll>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+ & Implicación & Respuesta & Argumento\\\midrule
+1 & $T_0\Rightarrow T_1$ & \textcolor{rojo}{falsa} & Sierpiński\\
+2 & $\tau=\tau_X\Rightarrow T_1$ & \textcolor{verde}{verdadera} (discreta) & singuletes abiertos; falsa si indiscreta\\
+3 & normal $\Rightarrow$ regular & \textcolor{rojo}{falsa} & Sierpiński (verdadera con Munkres)\\
+4 & $A\cap B=\vacio\Rightarrow\{X,\vacio,A,B\}$ top. & \textcolor{rojo}{falsa} & $\{1\},\{2\}$ en $\{1,2,3\}$\\
+\pause
+%@ Cinco, T cuatro implica T tres: verdadero, porque los puntos son cerrados y se aplica la normalidad. Seis, T dos implica T tres: falso, con la K topología; ningún finito sirve. Siete, regular implica T uno: falso, con un indiscreto o una partición, aunque verdadero con Munkres o Steen y Seebach.
+5 & $T_4\Rightarrow T_3$ & \textcolor{verde}{verdadera} & $\{x\}$ cerrado $+$ normalidad\\
+6 & $T_2\Rightarrow T_3$ & \textcolor{rojo}{falsa} & $\RK$ (ningún finito sirve)\\
+7 & regular $\Rightarrow T_1$ & \textcolor{rojo}{falsa} & indiscreto o partición (verdadera con Munkres o Steen--Seebach)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{Prácticas propuestas}
+%@ Prácticas propuestas. Uno: demuestre o refute T uno implica T cero, T dos implica T uno, T tres implica T dos, y regular implica normal. Pista: las tres primeras son verdaderas; la última es falsa, con el plano de Sorgenfrey, que es T tres y no normal.
+\begin{practica}[ 1]
+Demuestre o refute: $T_1\Rightarrow T_0$; $T_2\Rightarrow T_1$; $T_3\Rightarrow T_2$; regular $\Rightarrow$ normal. \emph{Pista:} la última es falsa (plano de Sorgenfrey).
+\end{practica}
+\pause
+%@ Dos: pruebe que un subespacio de un regular es regular, y que un subespacio de un T cero es T cero. ¿Es todo subespacio de un normal, normal? Pista: no en general; sí si el subespacio es cerrado.
+\begin{practica}[ 2]
+Subespacios: de regular, regular; de $T_0$, $T_0$. ¿De normal, normal? \emph{Pista:} no en general; sí si es cerrado.
+\end{practica}
+\pause
+%@ Tres: en a b c, encuentre todas las topologías T cero, y diga cuáles son normales. Pista: corresponden a los órdenes parciales en tres elementos, y son diecinueve; de ellas, dieciséis son normales. Compruebe su lista con el script de verificación de la guía.
+\begin{practica}[ 3]
+En $\{a,b,c\}$: las topologías $T_0$ ($19$, una por orden parcial) y cuáles son normales ($16$). Compruebe con \texttt{guia/verificar\_talleres.py}.
+\end{practica}
+\end{frame}
+
+\begin{frame}{Resumen}
+%@ Resumen. De las siete implicaciones, dos son verdaderas: tau sub X discreta implica T uno, y T cuatro implica T tres. Las otras cinco son falsas, y los contraejemplos son mínimos: Sierpiński, dos singuletes en tres puntos, un indiscreto o una partición. Solo T dos no implica T tres necesita un espacio infinito: la K topología.
+\begin{itemize}
+  \item Verdaderas: 2 (lectura discreta) y 5. Falsas: 1, 3, 4, 6, 7.
+  \item Contraejemplos mínimos: Sierpiński (1, 3), $\{1\},\{2\}$ (4), partición o indiscreto (7).
+  \item Solo el 6 exige un espacio infinito: $\RK$, $T_2$ y no regular.
+\pause
+%@ Las respuestas tres y siete dependen del convenio sobre regular y normal; con el del taller son falsas. Con este capítulo termina la serie: de Cantor y Riemann a los axiomas de separación. Gracias por acompañarnos.
+  \item 3 y 7 dependen del convenio: \clave{declárelo siempre}.
+\end{itemize}
+\vfill
+{\small\color{gris}Fin de la serie · De Cantor y Riemann a los axiomas de separación.}
+\end{frame}
+
+\end{document}

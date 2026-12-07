@@ -1,0 +1,410 @@
+\chapter{Clausura, interior, frontera y conjunto derivado}
+\label{cap:4}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Trabajar con conjuntos cerrados y con los operadores interior, clausura y frontera.
+  \item Caracterizar la clausura por entornos y, en espacios métricos, por sucesiones; conocer los axiomas de Kuratowski.
+  \item Definir con precisión las nociones de Cantor ---punto límite, conjunto derivado, aislado, denso, cerrado, denso en sí, perfecto--- y calcular derivados sucesivos $P',P'',P''',\dots$
+  \item Ver dónde la definición de Cantor («todo entorno contiene \emph{infinitos} puntos») coincide con la moderna y dónde no.
+  \item Calcular en espacios finitos, con el abierto minimal, la familia de cerrados, el derivado, la clausura, el interior, el exterior, la frontera y los densos (partes I y II del taller 2).
+\end{itemize}
+\end{objetivos}
+
+\begin{historia}
+Según \pdfA\ (sección 3.1), para estudiar la unicidad de las series trigonométricas con infinitos puntos excepcionales Cantor definió
+en 1872 el \emph{punto límite} de un conjunto $P$ (todo entorno suyo contiene infinitos puntos de $P$), el \emph{conjunto derivado} $P'$, sus
+iterados $P'',P''',\dots,P^{(n)}$, y la condición de que algún $P^{(n)}$ sea vacío. En 1879–1884 sistematizó la tabla de nociones que
+reproducimos en la sección~\ref{sec:tabla-cantor}: denso, aislado, cerrado, denso en sí, perfecto. Este capítulo da a cada una su
+definición topológica y la ilustra con cálculos completos.
+\end{historia}
+
+\section{Conjuntos cerrados}
+
+\begin{definicion}
+En un espacio $(X,\T)$, un conjunto $F$ es \emph{cerrado} si $X\setminus F$ es abierto. La familia de cerrados se denotará $\mathcal C_\T=\{X\setminus U: U\in\T\}$.
+\end{definicion}
+
+\begin{observacion}[La notación $c_0\tau$ de los talleres]
+Los talleres piden «busque $c_0\tau$» antes de calcular clausuras. Se interpreta aquí como la familia de cerrados $\mathcal C_\tau$ (a veces llamada
+\emph{cotopología}): la expresión sugiere «co-$\tau$», los complementos de los elementos de $\tau$. Si en el curso la notación significa otra cosa, los
+cálculos de los capítulos~\ref{cap:12} y~\ref{cap:13} siguen siendo útiles, pero conviene confirmarlo con la profesora.
+\end{observacion}
+
+\begin{teorema}\label{teo:cerrados}
+(C1) $\vacio$ y $X$ son cerrados; (C2) la intersección de cualquier familia de cerrados es cerrada; (C3) la unión de dos (luego de finitos)
+cerrados es cerrada.
+\end{teorema}
+\begin{proof}
+Es la traducción de (A1)–(A3) por complementos: $X\setminus\bigcap F_i=\bigcup(X\setminus F_i)$ es abierto, y $X\setminus(F_1\cup F_2)=(X\setminus F_1)\cap(X\setminus F_2)$
+es abierto (proposición~\ref{prop:demorgan}).
+\end{proof}
+
+\begin{cuidado}
+«Cerrado» no es lo contrario de «abierto». En $\R$: $[0,1)$ no es ni abierto ni cerrado; $\vacio$ y $\R$ son ambas cosas. En la recta de Sorgenfrey,
+$[0,1)$ es abierto \emph{y} cerrado. Los conjuntos abiertos y cerrados a la vez tendrán un papel central en la conexión (capítulo~\ref{cap:8}).
+\end{cuidado}
+
+\begin{ejemplo}
+(a) En un espacio métrico, la bola cerrada $\bar B(x,r)=\{y: d(x,y)\le r\}$ es cerrada: si $d(x,z)>r$, la bola $B(z,d(x,z)-r)$ no corta a $\bar B(x,r)$, por
+la desigualdad triangular. En particular los puntos son cerrados. (b) En el espacio de Sierpiński, $\{0\}$ es cerrado y $\{1\}$ no. (c) En la topología
+cofinita, los cerrados son $X$ y los subconjuntos finitos. (d) $\Z$ es cerrado en $\R$: su complemento es $\bigcup_n(n,n+1)$.
+\end{ejemplo}
+
+\section{Interior, clausura y frontera}
+
+\begin{definicion}
+Para $A\subseteq X$: el \emph{interior} $\interior A$ es la unión de todos los abiertos contenidos en $A$; la \emph{clausura} $\cl A$ es la intersección de todos
+los cerrados que contienen a $A$; la \emph{frontera} es $\fr A=\cl A\cap\cl{X\setminus A}$.
+\end{definicion}
+
+Por (A2) y (C2), $\interior A$ es el mayor abierto contenido en $A$ y $\cl A$ el menor cerrado que lo contiene. Así, $A$ es abierto si y solo si
+$A=\interior A$, y cerrado si y solo si $A=\cl A$.
+
+\begin{teorema}[Caracterización por entornos]\label{teo:clausura-entornos}
+Sea $\B$ una base de $\T$. Para $x\in X$:
+\begin{enumerate}
+  \item $x\in\interior A$ si y solo si $A$ es entorno de $x$;
+  \item $x\in\cl A$ si y solo si todo entorno de $x$ corta a $A$, si y solo si todo básico $B\ni x$ corta a $A$.
+\end{enumerate}
+\end{teorema}
+\begin{proof}
+(1) es la definición de entorno. Para (2), por contrarrecíproco:
+\begin{deduccion}
+\paso{$x\notin\cl A\iff$ existe un cerrado $F\supseteq A$ con $x\notin F$.}{Definición de $\cl A$ como intersección.}
+\paso{$\iff$ existe un abierto $U=X\setminus F$ con $x\in U$ y $U\cap A=\vacio$.}{Paso a complementos: $F\supseteq A\iff U\cap A=\vacio$.}
+\paso{$\iff$ existe un entorno de $x$ que no corta a $A$.}{Todo entorno contiene un abierto que contiene a $x$.}
+\paso{$\iff$ existe un básico $B\ni x$ con $B\cap A=\vacio$.}{Todo abierto que contiene a $x$ contiene un básico que contiene a $x$.}
+\end{deduccion}
+\end{proof}
+
+\begin{corolario}[Clausura en espacios métricos]\label{cor:clausura-metrica}
+En $(X,d)$: $x\in\cl A\iff d(x,A)=0\iff$ existe una sucesión $(a_n)$ en $A$ con $a_n\to x$.
+\end{corolario}
+\begin{proof}
+$x\in\cl A\iff$ para todo $n$, $B(x,\frac1n)\cap A\neq\vacio$ (las bolas $B(x,\frac1n)$ forman una base de entornos). Eligiendo $a_n$ en esa intersección se
+obtiene $a_n\to x$; recíprocamente, si $a_n\to x$, cada bola $B(x,\eps)$ contiene algún $a_n$. La condición $d(x,A)=0$ dice lo mismo.
+\end{proof}
+
+\begin{proposicion}[Dualidad]\label{prop:dualidad}
+$X\setminus\cl A=\interior{(X\setminus A)}$ y $X\setminus\interior A=\cl{X\setminus A}$. En consecuencia $\fr A=\cl A\setminus\interior A$, y $\fr A$ es cerrado.
+\end{proposicion}
+\begin{proof}
+$X\setminus\cl A$ es el complemento del menor cerrado que contiene a $A$, es decir, el mayor abierto disjunto de $A$: el mayor abierto contenido en
+$X\setminus A$. La segunda igualdad se obtiene aplicando la primera a $X\setminus A$. Entonces $\fr A=\cl A\cap\cl{X\setminus A}=\cl A\cap(X\setminus\interior A)$, que
+es cerrado por ser intersección de cerrados.
+\end{proof}
+
+\begin{definicion}
+El \emph{exterior} de $A$ es $\operatorname{ext}A=\interior{(X\setminus A)}$: el mayor abierto disjunto de $A$.
+\end{definicion}
+
+\begin{proposicion}[Interior, frontera y exterior forman una partición]\label{prop:particion-ife}
+Para todo $A\subseteq X$, los conjuntos $\interior A$, $\fr A$ y $\operatorname{ext}A$ son disjuntos dos a dos y su unión es $X$. Además $\cl A=\interior A\cup\fr A$ y
+$\fr A=X\setminus(\interior A\cup\operatorname{ext}A)$.
+\end{proposicion}
+\begin{proof}
+\begin{deduccion}
+\paso{$\operatorname{ext}A=\interior{(X\setminus A)}=X\setminus\cl A$.}{Proposición~\ref{prop:dualidad}.}
+\paso{$\interior A\subseteq A\subseteq\cl A$; luego $\interior A\cap\operatorname{ext}A=\vacio$.}{(1).}
+\paso{$\fr A=\cl A\setminus\interior A$ es disjunto de $\interior A$ y, por estar contenido en $\cl A$, de $\operatorname{ext}A$.}{Proposición~\ref{prop:dualidad}; (1).}
+\paso{$X=\cl A\cup(X\setminus\cl A)=(\interior A\cup\fr A)\cup\operatorname{ext}A$.}{$\interior A\subseteq\cl A$; (1).}
+\end{deduccion}
+\end{proof}
+
+\begin{observacion}[La notación $\sigma(A)$ de los talleres]
+Los talleres piden, después del interior, «encuentre $\sigma(J)$». No se ha encontrado esa notación en los textos de referencia; por su posición en la lista
+(es el único operador básico que falta) se interpreta como la \emph{frontera} $\fr A$ (también escrita $\operatorname{Fr}A$ o $b(A)$). Para cubrir la otra
+lectura razonable, en los capítulos de prácticas se da también el exterior.
+\end{observacion}
+
+\begin{teorema}[Axiomas de clausura de Kuratowski]\label{teo:kuratowski}
+Para todos $A,B\subseteq X$: (K1) $\cl\vacio=\vacio$; (K2) $A\subseteq\cl A$; (K3) $\cl{\cl A}=\cl A$; (K4) $\cl{A\cup B}=\cl A\cup\cl B$.
+\end{teorema}
+\begin{proof}
+(K1)–(K3) son inmediatos de la definición ($\cl A$ es cerrado y es el menor que contiene a $A$). Para (K4):
+\begin{deduccion}
+\paso{$A\subseteq A\cup B$ implica $\cl A\subseteq\cl{A\cup B}$; igual con $B$. Luego $\cl A\cup\cl B\subseteq\cl{A\cup B}$.}{Monotonía: el menor cerrado que contiene al mayor conjunto contiene al de cualquier subconjunto.}
+\paso{$\cl A\cup\cl B$ es cerrado y contiene a $A\cup B$.}{(C3) y (K2).}
+\paso{$\cl{A\cup B}\subseteq\cl A\cup\cl B$.}{(2): $\cl{A\cup B}$ es el \emph{menor} cerrado que contiene a $A\cup B$.}
+\end{deduccion}
+\end{proof}
+
+\begin{cuidado}
+Con intersecciones solo vale $\cl{A\cap B}\subseteq\cl A\cap\cl B$: en $\R$, $A=\Q$ y $B=\R\setminus\Q$ dan $\cl{A\cap B}=\vacio$ y $\cl A\cap\cl B=\R$.
+\end{cuidado}
+
+Kuratowski mostró (1922) que un operador que cumple (K1)–(K4) determina una única topología (cuyos cerrados son los $A$ con $\cl A=A$), de modo
+que la clausura es otra forma, equivalente a los abiertos y a los entornos, de dar una topología (práctica~\ref{ej:kuratowski-topologia}).
+
+\begin{definicion}
+$A$ es \emph{denso} en $X$ si $\cl A=X$ (todo abierto no vacío corta a $A$), y \emph{nunca denso} si $\interior{(\cl A)}=\vacio$.
+\end{definicion}
+
+\begin{ejemplo}[$\Q$ es denso en $\R$]
+Dado un intervalo $(a,b)$, sea $n\in\N$ con $\frac1n<b-a$ (propiedad arquimediana). Los múltiplos $\frac kn$ avanzan a pasos menores que la longitud del
+intervalo, así que alguno cae en $(a,b)$: con $k$ el menor entero mayor que $na$, se tiene $a<\frac kn\le a+\frac1n<b$. También $\R\setminus\Q$ es denso: $(a,b)$
+contiene un racional de $(a/\sqrt2,b/\sqrt2)$ multiplicado por $\sqrt2$. En cambio, $\Z$ es nunca denso.
+\end{ejemplo}
+
+\begin{ejemplo}[Un cálculo completo]\label{ej:calculo-completo}
+En $\R$ usual, sea $A=(0,1]\cup\{2\}\cup\big(\Q\cap(3,4)\big)$. Entonces
+\[ \interior A=(0,1),\qquad \cl A=[0,1]\cup\{2\}\cup[3,4],\qquad \fr A=\{0,1,2\}\cup[3,4]. \]
+Justificación: un intervalo alrededor de $1$ contiene puntos mayores que $1$, que no están en $A$; ninguno alrededor de $2$ o de un punto de
+$(3,4)$ está contenido en $A$ (hay irracionales); $0$, $3$ y $4$ son límites de puntos de $A$; fuera de $[0,1]\cup\{2\}\cup[3,4]$ cada punto tiene un
+intervalo disjunto de $A$.
+\end{ejemplo}
+
+\begin{ejemplo}[La misma pregunta en otras topologías]\label{ej:clausura-otras}
+(a) En $\Rl$, $\cl{(a,b)}=[a,b)$: el punto $a$ está en la clausura porque cada $[a,a+\eps)$ corta a $(a,b)$; el punto $b$ no, porque $[b,b+1)$ no lo corta.
+(b) En la cofinita de un $X$ infinito, si $A$ es infinito, $\cl A=X$ (el único cerrado que contiene a un infinito es $X$): todo infinito es denso.
+(c) En Sierpiński, $\cl{\{1\}}=X$ y $\cl{\{0\}}=\{0\}$.
+\end{ejemplo}
+
+\section{Punto de acumulación y conjunto derivado}
+
+\begin{definicion}[Cantor, en lenguaje moderno]
+$x\in X$ es un \emph{punto de acumulación} (o punto límite) de $A$ si todo entorno de $x$ contiene algún punto de $A$ \emph{distinto de $x$}. El
+\emph{conjunto derivado} $A'$ es el conjunto de los puntos de acumulación de $A$. Un punto de $A\setminus A'$ es un \emph{punto aislado} de $A$. Los
+derivados sucesivos se definen por $A^{(0)}=A$, $A^{(n+1)}=\big(A^{(n)}\big)'$.
+\end{definicion}
+
+\begin{teorema}\label{teo:clausura-derivado}
+$\cl A=A\cup A'$. En consecuencia, $A$ es cerrado si y solo si $A'\subseteq A$.
+\end{teorema}
+\begin{proof}
+\begin{deduccion}
+\paso{$A\subseteq\cl A$.}{(K2).}
+\paso{Si $x\in A'$, todo entorno de $x$ corta a $A$ (incluso en un punto distinto de $x$): $x\in\cl A$.}{Teorema~\ref{teo:clausura-entornos}.}
+\paso{$A\cup A'\subseteq\cl A$.}{(1), (2).}
+\paso{Sea $x\in\cl A$ con $x\notin A$. Todo entorno $N$ de $x$ corta a $A$, y el punto de corte es distinto de $x$ porque $x\notin A$.}{Teorema~\ref{teo:clausura-entornos}.}
+\paso{Luego $x\in A'$, y $\cl A\subseteq A\cup A'$.}{(4).}
+\paso{$A$ cerrado $\iff A=\cl A=A\cup A'\iff A'\subseteq A$.}{(3), (5).}
+\end{deduccion}
+\end{proof}
+
+\begin{proposicion}[La definición original de Cantor]\label{prop:cantor-infinitos}
+Si en $X$ los puntos son cerrados (espacios $T_1$, capítulo~\ref{cap:11}), entonces $x\in A'$ si y solo si todo entorno de $x$ contiene \emph{infinitos} puntos de $A$.
+\end{proposicion}
+\begin{proof}
+($\Leftarrow$) es evidente. ($\Rightarrow$) por absurdo:
+\begin{deduccion}
+\paso{Sea $x\in A'$ y supongamos que un entorno abierto $U$ de $x$ contiene solo finitos puntos de $A$ distintos de $x$: $a_1,\dots,a_k$.}{Hipótesis del absurdo.}
+\paso{$F=\{a_1,\dots,a_k\}$ es cerrado.}{Unión finita de puntos, que son cerrados (C3).}
+\paso{$V=U\setminus F=U\cap(X\setminus F)$ es un abierto que contiene a $x$.}{(A3); $x\neq a_i$.}
+\paso{$V$ no contiene ningún punto de $A$ distinto de $x$, contra $x\in A'$.}{Construcción de $V$.}
+\end{deduccion}
+\end{proof}
+
+\begin{cuidado}[Sin $T_1$ la equivalencia falla]
+En $X=\{a,b\}$ con la topología indiscreta y $A=\{a\}$: el único entorno de $b$ es $X$, que contiene a $a\neq b$; luego $b\in A'$, aunque $A$ tiene un solo
+punto. Además $A'=\{b\}$ no es cerrado. En espacios $T_1$, en cambio, $A'$ siempre es cerrado (práctica~\ref{ej:derivado-cerrado}).
+\end{cuidado}
+
+\begin{proposicion}[Derivado en espacios métricos]\label{prop:derivado-sucesiones}
+En $(X,d)$, $x\in A'$ si y solo si existe una sucesión de puntos de $A$, \emph{distintos dos a dos} y distintos de $x$, que converge a $x$.
+\end{proposicion}
+\begin{proof}
+Si $x\in A'$, por la proposición~\ref{prop:cantor-infinitos} (los puntos de un métrico son cerrados) cada $B(x,\frac1n)$ contiene infinitos puntos de $A$; se elige
+$a_n\in B(x,\frac1n)\cap A$ distinto de $x,a_1,\dots,a_{n-1}$. El recíproco es inmediato.
+\end{proof}
+
+\section{Cálculo en espacios finitos}\label{sec:calculo-finito}
+
+Si la topología es finita, cada punto tiene un abierto minimal $U_x$ (proposición~\ref{prop:abierto-minimal}) y $\{U_x\}$ es una base. El
+teorema~\ref{teo:clausura-entornos} con esa base convierte cada operador en una regla mecánica.
+
+\begin{teorema}[Reglas de cálculo con el abierto minimal]\label{teo:reglas-finitas}
+Sea $\T$ finita y $A\subseteq X$. Para todo $x\in X$:
+\begin{enumerate}
+  \item $x\in\interior A\iff U_x\subseteq A$;
+  \item $x\in\cl A\iff U_x\cap A\neq\vacio$;
+  \item $x\in A'\iff U_x\cap(A\setminus\{x\})\neq\vacio$;
+  \item $x\in\fr A\iff U_x\cap A\neq\vacio$ y $U_x\not\subseteq A$; \quad $x\in\operatorname{ext}A\iff U_x\cap A=\vacio$;
+  \item $A$ es denso $\iff$ $A$ corta a todo $U_x$ $\iff$ $A$ corta a todo abierto minimal que no contiene propiamente a otro.
+\end{enumerate}
+\end{teorema}
+\begin{proof}
+\begin{deduccion}
+\paso{(1) $x\in\interior A\iff$ hay un abierto $U$ con $x\in U\subseteq A\iff U_x\subseteq A$.}{($\Leftarrow$) $U=U_x$; ($\Rightarrow$) $U_x\subseteq U$ (proposición~\ref{prop:abierto-minimal}).}
+\paso{(2) $x\in\cl A\iff$ todo básico que contiene a $x$ corta a $A$.}{Teorema~\ref{teo:clausura-entornos} con la base $\{U_y\}$.}
+\paso{Los básicos que contienen a $x$ son los $U_y$ con $x\in U_y$, y todos contienen a $U_x$; luego basta que $U_x$ corte a $A$.}{Proposición~\ref{prop:abierto-minimal}(b).}
+\paso{(3) $x\in A'\iff$ todo abierto que contiene a $x$ corta a $A\setminus\{x\}$ $\iff$ $U_x$ lo corta.}{Mismo argumento que (2)–(3), con $A\setminus\{x\}$.}
+\paso{(4) $\fr A=\cl A\setminus\interior A$ y $\operatorname{ext}A=X\setminus\cl A$.}{(1), (2) y proposiciones~\ref{prop:dualidad} y~\ref{prop:particion-ife}.}
+\paso{(5) $\cl A=X\iff$ todo $U_x$ corta a $A$. Si $U_y\subseteq U_x$ y $A$ corta a $U_y$, también corta a $U_x$: basta mirar los minimales «mínimos».}{(2).}
+\end{deduccion}
+\end{proof}
+
+\begin{ejemplo}[Un cálculo completo en cuatro puntos]\label{ej:calculo-finito}
+$X=\{a,b,c,d\}$ con $\T=\{\vacio,\{a\},\{a,b\},\{c\},\{a,c\},\{a,b,c\},X\}$. Abiertos minimales: $U_a=\{a\}$, $U_b=\{a,b\}$, $U_c=\{c\}$, $U_d=X$. Cerrados:
+$\mathcal C_\T=\{X,\{b,c,d\},\{c,d\},\{a,b,d\},\{b,d\},\{d\},\vacio\}$. Para $A=\{b,c\}$:
+\begin{center}\small
+\begin{tabular}{@{}c|c|c|c|c@{}}
+$x$ & $U_x$ & $U_x\cap A$ & $U_x\cap(A\setminus\{x\})$ & $U_x\subseteq A$\\\hline
+$a$ & $\{a\}$ & $\vacio$ & $\vacio$ & no\\
+$b$ & $\{a,b\}$ & $\{b\}$ & $\vacio$ & no\\
+$c$ & $\{c\}$ & $\{c\}$ & $\vacio$ & sí\\
+$d$ & $X$ & $\{b,c\}$ & $\{b,c\}$ & no
+\end{tabular}
+\end{center}
+Leyendo columnas: $\cl A=\{b,c,d\}$, $A'=\{d\}$, $\interior A=\{c\}$, $\fr A=\{b,d\}$, $\operatorname{ext}A=\{a\}$. Comprobación: $\cl A=A\cup A'$ (teorema~\ref{teo:clausura-derivado}) y
+$\{c\}\cup\{b,d\}\cup\{a\}=X$ (proposición~\ref{prop:particion-ife}); además $\{b,c,d\}$ es, en efecto, el menor cerrado que contiene a $A$. Por la regla~(5), un conjunto es
+denso si y solo si corta a $U_a=\{a\}$ y a $U_c=\{c\}$, es decir, si contiene a $a$ y a $c$: los abiertos densos son $\{a,c\}$, $\{a,b,c\}$ y $X$.
+\end{ejemplo}
+
+\section{Ejemplos históricos resueltos: derivados sucesivos}
+
+\begin{ejemplopdf}[$P=\{\frac1n\}$: $P'=\{0\}$ y $P''=\vacio$]\label{ej:derivado-1n}
+Sea $P=\{\frac1n: n\in\N\}\subseteq\R$. Entonces $P'=\{0\}$, $P''=\vacio$. Todos los puntos de $P$ son aislados.
+\end{ejemplopdf}
+\begin{proof}
+\begin{deduccion}
+\paso{$0\in P'$: dado $\eps>0$, si $n>\frac1\eps$ entonces $\frac1n\in(-\eps,\eps)$ y $\frac1n\neq0$.}{Propiedad arquimediana.}
+\paso{Si $x<0$ o $x>1$, el intervalo $(-\infty,0)$ o $(1,\infty)$ es un entorno de $x$ disjunto de $P$: $x\notin P'$.}{Definición.}
+\paso{Si $\frac1{n+1}<x<\frac1n$, el entorno $(\frac1{n+1},\frac1n)$ no contiene puntos de $P$: $x\notin P'$.}{Definición.}
+\paso{Si $x=\frac1n$, el entorno $(\frac1{n+1},\frac1{n-1})$ (o $(\frac12,2)$ si $n=1$) solo contiene a $\frac1n$ de $P$: $x$ es aislado.}{Definición.}
+\paso{$P'=\{0\}$.}{(1)–(4) cubren todos los $x\in\R$.}
+\paso{$P''=\{0\}'=\vacio$: un conjunto de un punto no tiene puntos de acumulación en un métrico.}{Proposición~\ref{prop:cantor-infinitos}.}
+\end{deduccion}
+Como $0\notin P$, $P$ no es cerrado; su clausura es $P\cup\{0\}$ (teorema~\ref{teo:clausura-derivado}).
+\end{proof}
+
+\begin{ejemplopdf}[$P=\{\frac1m+\frac1n\}$: tres derivaciones hasta el vacío]\label{ej:derivado-doble}
+Sea $P=\{\frac1m+\frac1n: m,n\in\N\}$. Entonces $P'=\{\frac1m: m\in\N\}\cup\{0\}$, $P''=\{0\}$ y $P'''=\vacio$.
+\end{ejemplopdf}
+
+\begin{center}
+\begin{tikzpicture}[x=6.2cm,font=\scriptsize]
+  \draw[gris,->] (-0.03,0) -- (2.08,0);
+  \foreach \m in {1,...,7}{\foreach \n in {\m,...,30}{
+    \fill[azul] ({1/\m+1/\n},0) circle (0.5pt);}}
+  \foreach \m in {1,2,3,4,5}{\draw[naranjarelleno,thick] ({1/\m},-0.08) -- ({1/\m},0.08);}
+  \foreach \x/\l in {0/0,0.5/\frac12,1/1,2/2}{\node[below=4pt] at (\x,0) {$\l$};}
+  \fill[rojo] (0,0) circle (1.6pt);
+  \node[naranja,above=5pt] at (1,0) {$\frac1m$: puntos de $P'$};
+  \node[rojo,above=5pt] at (0.02,0) {$P''=\{0\}$};
+\end{tikzpicture}\\
+{\small Los puntos de $P$ se acumulan en cada $\frac1m$ (marcas naranjas); estas, a su vez, se acumulan en $0$.}
+\end{center}
+
+\begin{proof}
+Se usa la proposición~\ref{prop:derivado-sucesiones}.
+\begin{deduccion}
+\paso{$\frac1m\in P'$: los puntos $\frac1m+\frac1n$ ($n\in\N$) son distintos dos a dos, distintos de $\frac1m$ y tienden a $\frac1m$.}{Proposición~\ref{prop:derivado-sucesiones}.}
+\paso{$0\in P'$: $\frac2n=\frac1n+\frac1n\in P$ tiende a $0$.}{Ídem.}
+\paso{Sea $x\in P'$ y $x_k=\frac1{m_k}+\frac1{n_k}$ distintos dos a dos con $x_k\to x$; por simetría se puede suponer $m_k\le n_k$.}{Proposición~\ref{prop:derivado-sucesiones}.}
+\paso{Si $(m_k)$ está acotada, una subsucesión tiene $m_k=m$ constante; como los $x_k$ son distintos, los $n_k$ de esa subsucesión no se repiten y una sub-subsucesión cumple $n_k\to\infty$. Entonces $x=\frac1m$.}{Una sucesión acotada de naturales toma algún valor infinitas veces.}
+\paso{Si $(m_k)$ no está acotada, una subsucesión cumple $m_k\to\infty$, y como $n_k\ge m_k$, también $n_k\to\infty$: $x=0$.}{Subsucesiones de una sucesión convergente tienen el mismo límite.}
+\paso{$P'=\{\frac1m\}\cup\{0\}$.}{(1)–(5).}
+\paso{$P''=(\{\frac1m\}\cup\{0\})'=\{0\}$ y $P'''=\vacio$.}{Ejemplo~\ref{ej:derivado-1n} (añadir el punto $0$ no cambia el derivado).}
+\end{deduccion}
+\end{proof}
+
+\begin{ejemplopdf}[La condición de Cantor de 1872]\label{ej:condicion-cantor}
+En la notación de \pdfA, Cantor demostró que si una serie trigonométrica converge a $0$ en todos los puntos de $[0,2\pi]$ salvo, quizá, los de un
+conjunto $P$ con $P^{(n)}=\vacio$ para algún $n$, entonces todos sus coeficientes son nulos. Los ejemplos~\ref{ej:derivado-1n} y~\ref{ej:derivado-doble} son
+conjuntos admisibles con $n=2$ y $n=3$; generalizando, $P_k=\{\frac1{n_1}+\dots+\frac1{n_k}\}$ cumple $P_k^{(k)}=\{0\}$ y $P_k^{(k+1)}=\vacio$
+(práctica~\ref{ej:Pk}). Así, para cada $n$ hay conjuntos infinitos que la condición admite y que necesitan exactamente $n$ derivaciones. La
+demostración del teorema de unicidad es de análisis armónico y no se incluye aquí.
+\end{ejemplopdf}
+
+\begin{ejemplopdf}[Derivados transfinitos]
+Si $P^{(n)}\neq\vacio$ para todo $n$, Cantor definió $P^{(\omega)}=\bigcap_{n}P^{(n)}$ y siguió derivando: $P^{(\omega+1)}=(P^{(\omega)})'$, etc. Si $P$ es cerrado, la
+sucesión $P\supseteq P'\supseteq P''\supseteq\cdots$ es decreciente (teorema~\ref{teo:clausura-derivado}) y cada $P^{(n)}$ es cerrado, así que $P^{(\omega)}$ también lo es. Iterar
+este proceso «más allá de lo finito» llevó a Cantor a los números ordinales transfinitos. En el capítulo~\ref{cap:5} se verá que, para cerrados de
+$\R$, el proceso se estabiliza en un conjunto perfecto (teorema de Cantor–Bendixson).
+\end{ejemplopdf}
+
+\section{La tabla de Cantor en lenguaje topológico}\label{sec:tabla-cantor}
+
+\begin{center}\small
+\begin{tabular}{@{}>{\bfseries}l l l l@{}}
+\toprule
+\textsf{Noción (Cantor)} & \textsf{Definición moderna} & \textsf{Ejemplo en $\R$} & \textsf{No ejemplo}\\
+\midrule
+Denso (\emph{überalldicht}) & $\cl A=X$ (o $\supseteq$ un intervalo) & $\Q$, $\R\setminus\Q$ & $\Z$\\
+Aislado & $A\cap A'=\vacio$ & $\Z$, $\{\frac1n\}$ & $\{0\}\cup\{\frac1n\}$\\
+Cerrado (\emph{abgeschlossen}) & $A'\subseteq A$ & $[0,1]$, $\Z$, $\{0\}\cup\{\frac1n\}$ & $\{\frac1n\}$, $\Q$\\
+Denso en sí (\emph{in sich dicht}) & $A\subseteq A'$ & $\Q$, $(0,1)$ & $\Z$\\
+Perfecto (\emph{perfekt}) & $A=A'$ & $[0,1]$, $\R$, $\vacio$, conjunto de Cantor & $\Q$, $(0,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{solucion}[Verificaciones de la tabla]
+$\Q'=\R$ porque todo intervalo alrededor de cualquier real contiene infinitos racionales; luego $\Q\subseteq\Q'$ (denso en sí) pero $\Q'\not\subseteq\Q$
+(no cerrado). $(0,1)'=[0,1]$: denso en sí, no cerrado. $[0,1]'=[0,1]$: perfecto. $\Z'=\vacio$: cerrado y aislado. $\{0\}\cup\{\frac1n\}$: su derivado es $\{0\}$,
+contenido en él (cerrado), pero $0$ es punto de acumulación que está en el conjunto, así que no es aislado. $\vacio'=\vacio$: el vacío es perfecto
+(trivialmente). El conjunto de Cantor es perfecto: capítulo~\ref{cap:5}.
+\end{solucion}
+
+\begin{ejemplo}[Las sucesiones no siempre bastan]\label{ej:conumerable-sucesiones}
+En $\R$ con la topología conumerable: (a) $x_n\to x$ solo si $(x_n)$ es finalmente constante igual a $x$, porque $U=\R\setminus\{x_n: x_n\neq x\}$ es un abierto
+que contiene a $x$ (su complemento es numerable); (b) sin embargo $\cl{\R\setminus\{0\}}=\R$, porque el único cerrado no numerable es $\R$. Así $0$ está en la
+clausura de $\R\setminus\{0\}$ sin ser límite de ninguna sucesión de ese conjunto. El corolario~\ref{cor:clausura-metrica} no se extiende a todos los
+espacios: hace falta una base numerable de entornos (capítulo~\ref{cap:10}).
+\end{ejemplo}
+
+\begin{ejemplo}[En la cofinita, una sucesión puede tener infinitos límites]\label{ej:cofinita-limites}
+Sea $X$ infinito con $\T_{cf}$ y $(x_n)$ una sucesión de puntos distintos. Para cualquier $x\in X$ y cualquier abierto $U\ni x$, el complemento $X\setminus U$
+es finito y contiene solo finitos términos; los demás están en $U$. Luego $x_n\to x$ para \emph{todo} $x\in X$. La unicidad del límite (que en los
+métricos se probó en la proposición~\ref{prop:unicidad-limite-metrico}) es una propiedad de separación: capítulo~\ref{cap:11}.
+\end{ejemplo}
+
+\section{Prácticas propuestas}
+
+\begin{ejercicio}\nivel{1}
+Calcule interior, clausura, frontera y derivado en $\R$ de: (a) $[0,1)\cup\{2\}$; (b) $\Q\cap[0,1]$; (c) $\{(-1)^n+\frac1n: n\in\N\}$; (d) $\Z$; (e) $\bigcup_{n\in\N}\big(\frac1{2n+1},\frac1{2n}\big)$.
+\pista{(c) El derivado es $\{-1,1\}$ y ninguno de los dos está en el conjunto (compruébelo). (e) La clausura añade los extremos y el $0$; el interior es el propio conjunto.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{1}
+Pruebe que $\interior{(A\cap B)}=\interior A\cap\interior B$ y que solo $\interior{(A\cup B)}\supseteq\interior A\cup\interior B$, con un ejemplo de inclusión estricta.
+\pista{Use la dualidad con (K4) o pruébelo directamente. Ejemplo: $A=\Q$, $B=\R\setminus\Q$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{1}
+Pruebe que $\fr A=\vacio$ si y solo si $A$ es abierto y cerrado, y que $\fr A=\fr(X\setminus A)$.
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}\label{ej:derivado-cerrado}
+Pruebe que en un espacio en el que los puntos son cerrados, $A'$ es cerrado para todo $A$. Muestre con un ejemplo que $(A')'\subseteq A'$ puede ser estricta.
+\pista{Si $x\in\cl{A'}$ y $U$ es un entorno abierto de $x$, $U$ contiene algún $y\in A'$; si $y=x$ ya está; si no, $U\setminus\{x\}$ es entorno abierto de $y$ y contiene puntos de $A$ distintos de $x$ (y de $y$). Ejemplo de inclusión estricta: $A=\{\frac1n\}$, con $A'=\{0\}$ y $A''=\vacio$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}\label{ej:Pk}
+Sea $P_k=\{\frac1{n_1}+\dots+\frac1{n_k}: n_i\in\N\}$. Pruebe por inducción que $P_k^{(j)}\supseteq P_{k-j}$ para $j<k$ (con $P_0=\{0\}$), que $P_k^{(k)}=\{0\}$ y que $P_k^{(k+1)}=\vacio$.
+\pista{Imite el ejemplo~\ref{ej:derivado-doble}: en una sucesión de elementos distintos de $P_k$, ordene los sumandos y pase a subsucesiones en las que cada $n_i$ es constante o tiende a $\infty$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+En $\Rl$ calcule $\cl\Q$, $\cl{(-\infty,0)}$, $\cl{\{\frac1n\}}$ y $\cl{\{-\frac1n\}}$.
+\pista{Un básico $[x,x+\eps)$ ve solo lo que está a la derecha de $x$. Por eso $0$ está en la clausura de $\{\frac1n\}$ pero no en la de $\{-\frac1n\}$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{2}
+Pruebe que la intersección de dos abiertos densos es densa, y dé dos conjuntos densos de $\R$ con intersección vacía.
+\pista{Si $U,V$ son abiertos densos y $W\neq\vacio$ es abierto, $W\cap U$ es abierto no vacío, luego corta a $V$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{3}\label{ej:kuratowski-topologia}
+Sea $c\colon\Pa(X)\to\Pa(X)$ un operador que cumple (K1)–(K4). Pruebe que $\T=\{X\setminus A: c(A)=A\}$ es una topología y que la clausura en $\T$ es $c$.
+\pista{De (K4) se deduce la monotonía: $A\subseteq B\Rightarrow c(A)\subseteq c(B)$. Para intersecciones arbitrarias de «cerrados» $F_i=c(F_i)$: $c(\bigcap F_i)\subseteq c(F_j)=F_j$ para cada $j$.}
+\end{ejercicio}
+
+\begin{ejercicio}\nivel{3}
+(Problema de los 14 conjuntos de Kuratowski.) Pruebe que aplicando clausura y complemento a un conjunto se obtienen a lo sumo $14$ conjuntos distintos, y que $A=(0,1)\cup(1,2)\cup\{3\}\cup\big(\Q\cap(4,5)\big)\subseteq\R$ alcanza los $14$.
+\pista{Escriba $k$ = clausura, $c$ = complemento. La clave es la identidad $kckckck=kck$.}
+\end{ejercicio}
+
+\begin{resumen}
+Los cerrados cumplen los axiomas duales de los abiertos. La clausura se caracteriza por entornos ($x\in\cl A$ si todo entorno corta a $A$) y es
+$A\cup A'$, donde $A'$ es el conjunto derivado de Cantor. En espacios $T_1$, la definición de Cantor («infinitos puntos en cada entorno») coincide
+con la moderna. Los derivados sucesivos $\{\frac1n\}'=\{0\}$ y $\{\frac1m+\frac1n\}''=\{0\}$ ilustran la condición $P^{(n)}=\vacio$ de 1872, y la tabla de Cantor
+(denso, aislado, cerrado, denso en sí, perfecto) queda expresada con $A'$.
+\end{resumen}
+
+\begin{video}{4}
+\texttt{Video/Cap04\_Clausura\_interior\_y\_conjunto\_derivado.mp4}: cerrados, interior y clausura por entornos, Kuratowski, $\cl A=A\cup A'$,
+la definición de Cantor en espacios $T_1$, los cálculos de $\{\frac1n\}'$ y $\{\frac1m+\frac1n\}'''$ y la tabla de Cantor.
+\end{video}
