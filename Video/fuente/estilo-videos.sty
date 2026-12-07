@@ -50,10 +50,12 @@
 \newcommand{\capitulovideo}{}
 \newcommand{\temavideo}{}
 \newcommand{\fijarcapitulo}[2]{\renewcommand{\capitulovideo}{#1}\renewcommand{\temavideo}{#2}}
+% Prefijo del encabezado y de la portada («Capítulo», o «Repaso» en los videos de repaso)
+\newcommand{\prefijovideo}{Capítulo}
 
 \setbeamertemplate{frametitle}{%
   \vskip 0.55em
-  {\color{gris}\fontsize{7.5}{8}\selectfont\MakeUppercase{Capítulo \capitulovideo\ \textperiodcentered\ \temavideo}}\par
+  {\color{gris}\fontsize{7.5}{8}\selectfont\MakeUppercase{\prefijovideo\ \capitulovideo\ \textperiodcentered\ \temavideo}}\par
   \vskip 0.1em
   {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle}\par
   \vskip 0.15em
@@ -73,7 +75,7 @@
       \node[anchor=north west,text=regla,font=\footnotesize\bfseries,align=left] at ($(current page.north west)+(1.1,-1.45)$)
         {TOPOLOGÍA GENERAL · GUÍA EN VIDEO};
       \node[anchor=north west,text=white,font={\fontsize{28}{32}\selectfont\bfseries\hyphenpenalty=10000\exhyphenpenalty=10000},align=left,text width=13.5cm] (titulo)
-        at ($(current page.north west)+(1.1,-2.3)$) {Capítulo #1\\[0.2em]#2};
+        at ($(current page.north west)+(1.1,-2.3)$) {\prefijovideo\ #1\\[0.2em]#2};
       \node[anchor=north west,text=naranjaclaro,font=\large,align=left,text width=13cm]
         at ($(titulo.south west)+(0,-0.35)$) {#3};
       \node[anchor=south west,text=regla,font=\scriptsize,align=left]
