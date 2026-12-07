@@ -27,11 +27,11 @@ talleres de la Universidad de Panamá resueltos uno por uno, y prácticas propue
 |---|---|
 | [`guia/Guia_Topologia_General.pdf`](guia/Guia_Topologia_General.pdf) | Guía de estudio (144 páginas, 16 capítulos + apéndice). Fuente LaTeX en `guia/` (`Guia_Topologia_General.tex`, `preambulo.tex`, `capitulos/`). |
 | [`guia/Hoja_de_formulas.pdf`](guia/Hoja_de_formulas.pdf) | Hoja de fórmulas (3 páginas): definiciones, caracterizaciones, teoremas y trucos de todos los capítulos (incluidos los radios con la desigualdad triangular), contraejemplos de referencia y resultados de los talleres. Fuente: `guia/Hoja_de_formulas.tex`. |
-| [`guia/Solucionario_Taller_Axiomas_de_separacion.pdf`](guia/Solucionario_Taller_Axiomas_de_separacion.pdf) | Solucionario independiente (9 páginas) del taller de axiomas de separación: los 7 ejercicios con demostración paso a paso o contraejemplo, las lecturas de $\tau_X$ (discreta, cofinita, indiscreta, punto particular), el criterio exacto del ejercicio 4 y una tabla con las respuestas según tres convenios (taller, Munkres, Steen–Seebach). Fuente: `guia/Solucionario_Taller_Axiomas_de_separacion.tex`. |
+| [`guia/Solucionario_Taller_Axiomas_de_separacion.pdf`](guia/Solucionario_Taller_Axiomas_de_separacion.pdf) | Solucionario independiente (14 páginas) del taller de axiomas de separación: los 7 ejercicios con demostración paso a paso o contraejemplo, las lecturas de $\tau_X$ (discreta, cofinita, indiscreta, punto particular), el criterio exacto del ejercicio 4 y una tabla con las respuestas según tres convenios (taller, Munkres, Steen–Seebach). Segunda parte: la escala $T_5\Rightarrow T_4\Rightarrow T_3\Rightarrow T_2\Rightarrow T_1\Rightarrow T_0$ y un contraejemplo demostrado para cada recíproco (Sierpiński, cofinita infinita, $\mathbb R_K$, plano de Sorgenfrey, plancha de Tychonoff). Fuente: `guia/Solucionario_Taller_Axiomas_de_separacion.tex`. |
 | [`guia/verificar_talleres.py`](guia/verificar_talleres.py) | Comprueba por fuerza bruta todas las respuestas finitas de los talleres (topologías, cerrados, clausuras, continuidad, homeomorfismos, conteos: 29 topologías de 3 puntos, 163 pares comparables, 43 y 60 topologías de 4 y 5 elementos, 19 topologías $T_0$ de 3 puntos, etc.). |
 | `Video/CapNN_*.mp4` | Un video narrado por capítulo (1920×1080, H.264 + AAC, subtítulos incrustados desactivables y marcas de capítulo por diapositiva). |
 | `Video/subtitulos/*.srt`, `Video/guiones/*.md` | Subtítulos y guion completo de cada video. |
-| `Video/fuente/capNN.tex`, `Video/fuente/estilo-videos.sty` | Diapositivas beamer con la narración escrita en comentarios `%@`. |
+| `Video/fuente/capNN.tex`, `repaso1.tex`, `solucionario1.tex`, `estilo-videos.sty` | Diapositivas beamer con la narración escrita en comentarios `%@`. |
 | `Video/generar_videos.py` | Compila las diapositivas, sintetiza la voz y monta los videos. |
 
 ### Capítulos
@@ -54,6 +54,7 @@ talleres de la Universidad de Panamá resueltos uno por uno, y prácticas propue
 | 13 | Taller 2, parte III: construir, contar y comparar topologías | `Cap13_Taller2_Parte_III.mp4` | 21:34 |
 | 14 | Taller 2, parte IV: continuidad y homeomorfismos | `Cap14_Taller2_Parte_IV.mp4` | 21:35 |
 | 15 | Taller de axiomas de separación: demostrar o refutar | `Cap15_Taller_Axiomas_de_separacion.mp4` | 18:34 |
+| Solucionario | Taller de axiomas de separación resuelto y recíprocos de la escala $T_0$–$T_5$ (cofinita, $\mathbb R_K$, plano de Sorgenfrey, plancha de Tychonoff) | `Solucionario_Taller_Axiomas_de_separacion_y_reciprocos.mp4` | 28:45 |
 | Repaso | Cómo verificar: topología, continuidad, homeomorfismos y axiomas de separación (listas de comprobación con ejemplos) | `Repaso_Como_verificar_topologia_continuidad_homeomorfismos_separacion.mp4` | 23:10 |
 
 La voz es sintética (Pico TTS, español de España): es inteligible pero plana; el guion `.md`

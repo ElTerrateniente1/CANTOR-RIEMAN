@@ -165,7 +165,7 @@ SIMBOLOS_TITULO = {
     "varepsilon": "ε", "delta": "δ", "Pa": "𝒫", "N": "ℕ", "Z": "ℤ", "Q": "ℚ", "R": "ℝ", "C": "ℂ",
     "RK": "ℝ_K", "Rl": "ℝ_ℓ", "infty": "∞", "times": "×", "cap": " ∩ ", "cup": " ∪ ",
     "setminus": " ∖ ", "Rightarrow": " ⇒ ", "iff": " ⇔ ", "to": " → ", "cong": " ≅ ",
-    "colon": ": ", "subseteq": " ⊆ ", "in": " ∈ ", "neq": " ≠ ", "le": " ≤ ", "ge": " ≥ ",
+    "colon": ": ", "notin": " ∉ ", "subseteq": " ⊆ ", "in": " ∈ ", "neq": " ≠ ", "le": " ≤ ", "ge": " ≥ ",
 }
 _SUB = dict(zip("0123456789aeoxhklmnpstijruv+-", "₀₁₂₃₄₅₆₇₈₉ₐₑₒₓₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ₊₋"))
 _SUP = dict(zip("0123456789ni+-", "⁰¹²³⁴⁵⁶⁷⁸⁹ⁿⁱ⁺⁻"))
@@ -235,6 +235,15 @@ def _titulo_unicode(s: str) -> str:
             elif nombre in ("textbf", "textit", "emph", "text", "mathrm", "mathbb", "mathcal", "mathbf"):
                 a, i = _leer_argumento(s, i)
                 out.append(_titulo_unicode(a))
+            elif nombre == "not":
+                # Negación: \not\Rightarrow -> ⇏, \not\in -> ∉, \not\subseteq -> ⊈; si no, U+0338.
+                m2 = re.match(r"\\([a-zA-Z]+) *", s[i:])
+                negados = {"Rightarrow": " ⇏ ", "in": " ∉ ", "subseteq": " ⊈ ", "cong": " ≇ ", "le": " ≰ "}
+                if m2 and m2.group(1) in negados:
+                    out.append(negados[m2.group(1)])
+                    i += len(m2.group(0))
+                else:
+                    out.append("\u0338")
             else:
                 out.append(SIMBOLOS_TITULO.get(nombre, ""))
         elif c in "_^":
