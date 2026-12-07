@@ -23,7 +23,7 @@
 {\color{naranjarelleno}\rule{2.4em}{2pt}}\par\smallskip
 {\sffamily\bfseries\small\color{regla}SOLUCIONARIO · TOPOLOGÍA GENERAL}\par\smallskip
 {\sffamily\bfseries\fontsize{22}{27}\selectfont\color{white}Taller de axiomas de separación}\par\smallskip
-{\itshape\large\color{naranjaclaro}Los siete ejercicios resueltos: demostración o contraejemplo, paso a paso}
+{\itshape\large\color{naranjaclaro}Los siete ejercicios resueltos paso a paso, y un contraejemplo para cada recíproco de la escala $T_0\Leftarrow\dots\Leftarrow T_5$}
 \end{tcolorbox}
 
 \begin{enunciado}{de axiomas de separación}
@@ -55,7 +55,7 @@ Sea $\tau$ una topología definida sobre un conjunto $X\neq\vacio$. Si la implic
 \end{center}
 Las respuestas 2, 3, 5 y 7 dependen de cómo se lean $\tau_X$, «regular» y «normal»; la sección~\ref{sec:convenio} fija la lectura usada y la
 sección~\ref{sec:resumen} da las respuestas con los otros convenios. Todas las afirmaciones sobre espacios finitos se comprobaron además por computadora
-(\path{guia/verificar_talleres.py}, que recorre las $355$ topologías de un conjunto de cuatro puntos y las de menos puntos).
+(\path{guia/verificar_talleres.py}, que recorre las $355$ topologías de un conjunto de cuatro puntos y las de menos puntos). La segunda parte (sección~\ref{sec:escala}) prueba que ningún recíproco de la escala $T_5\Rightarrow T_4\Rightarrow T_3\Rightarrow T_2\Rightarrow T_1\Rightarrow T_0$ es cierto.
 
 % ------------------------------------------------------------------
 \section{Definiciones, convenio y dos resultados previos}\label{sec:convenio}
@@ -384,6 +384,206 @@ consultar el libro. La tabla da la respuesta a cada ejercicio con los tres conve
 Con el convenio del taller, dos implicaciones son verdaderas ($\tau_X$ discreta $\Rightarrow T_1$; $T_4\Rightarrow T_3$) y cinco son falsas. Los contraejemplos son mínimos:
 Sierpiński (ejercicios 1 y 3), dos singuletes en tres puntos (ejercicio 4), el indiscreto de dos puntos o una partición (ejercicio 7); solo $T_2\not\Rightarrow T_3$
 necesita un espacio infinito, la $K$-topología $\RK$. La clave común de los ejercicios 3, 5 y 7 es el lema~\ref{lem:T1}: $T_1$ es lo que convierte los puntos en cerrados.
+\end{resumen}
+
+
+% ==================================================================
+\clearpage
+\begin{tcolorbox}[enhanced,colback=tinta,colframe=tinta,arc=2pt,left=12pt,right=12pt,top=8pt,bottom=8pt]
+{\sffamily\bfseries\small\color{regla}SEGUNDA PARTE}\par\smallskip
+{\sffamily\bfseries\fontsize{20}{24}\selectfont\color{white}Los recíprocos de la escala de separación}\par\smallskip
+{\sffamily\large\color{white}$T_5\Rightarrow T_4\Rightarrow T_3\Rightarrow T_2\Rightarrow T_1\Rightarrow T_0$, y ninguna flecha se invierte}\par\smallskip
+{\itshape\color{naranjaclaro}Cada axioma implica al anterior, pero ninguno de los recíprocos es cierto: un contraejemplo para cada uno}
+\end{tcolorbox}
+
+\section{La escala hasta \texorpdfstring{$T_5$}{T5}}\label{sec:escala}
+
+\begin{definicion}[Completamente normal y $T_5$]
+Dos conjuntos $A,B\subseteq X$ están \emph{separados} si $\cl A\cap B=\vacio=A\cap\cl B$. El espacio $X$ es \emph{completamente normal} si para cada par de conjuntos separados $A,B$ existen
+abiertos disjuntos $U\supseteq A$, $V\supseteq B$. Es $T_5$ si es completamente normal y $T_1$.
+\end{definicion}
+
+\begin{cuidado}[Sobre $T_5$]
+El taller no menciona $T_5$; se usa el convenio más extendido, coherente con el de la sección~\ref{sec:convenio}. Un resultado clásico, que no se demuestra aquí, dice que completamente normal equivale a
+\emph{hereditariamente normal} (todo subespacio es normal). La observación final de la sección~\ref{sec:T4T5} demuestra la parte que se usa.
+\end{cuidado}
+
+\begin{proposicion}[La escala]\label{prop:escala}
+$T_5\Rightarrow T_4\Rightarrow T_3\Rightarrow T_2\Rightarrow T_1\Rightarrow T_0$.
+\end{proposicion}
+\begin{proof}
+\begin{deduccion}
+\paso{$T_5\Rightarrow T_4$: si $A,B$ son cerrados disjuntos, $\cl A\cap B=A\cap B=\vacio$ y $A\cap\cl B=\vacio$; están separados, y la normalidad completa los separa con abiertos. $T_1$ se conserva.}{$\cl A=A$, $\cl B=B$.}
+\paso{$T_4\Rightarrow T_3$: es el ejercicio 5.}{Sección 6.}
+\paso{$T_3\Rightarrow T_2$: si $x\neq y$, $\{y\}$ es cerrado y $x\notin\{y\}$; la regularidad da abiertos disjuntos $U\ni x$, $V\supseteq\{y\}$.}{Lema~\ref{lem:T1}; regularidad.}
+\paso{$T_2\Rightarrow T_1$: si $U\ni x$ y $V\ni y$ son disjuntos, $y\notin U$ y $x\notin V$.}{Definición de $T_1$.}
+\paso{$T_1\Rightarrow T_0$: basta uno de los dos abiertos de $T_1$.}{Definición de $T_0$.}
+\end{deduccion}
+\end{proof}
+
+Las secciones siguientes prueban que \emph{ningún recíproco es cierto}. Un hecho orienta la búsqueda de contraejemplos: \emph{a partir de $T_1$ no sirven espacios finitos}, porque un
+finito $T_1$ es discreto (lema~\ref{lem:finito}) y la discreta es $T_5$ (dos conjuntos cualesquiera son abiertos). Los contraejemplos de $T_1\not\Rightarrow T_2$ en adelante tienen que ser
+infinitos, y los dos últimos incluso necesitan un conjunto no numerable.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textsf{Recíproco} & \textsf{Contraejemplo} & \textsf{Qué falla}\\\midrule
+$T_0\not\Rightarrow T_1$ & Sierpiński $\{\vacio,\{a\},\{a,b\}\}$ & no hay abierto con $b$ y sin $a$\\
+$T_1\not\Rightarrow T_2$ & cofinita en un conjunto infinito & dos abiertos no vacíos siempre se cortan\\
+$T_2\not\Rightarrow T_3$ & $K$-topología $\RK$ & no separa $0$ del cerrado $K$\\
+$T_3\not\Rightarrow T_4$ & plano de Sorgenfrey $\Rl\times\Rl$ & no separa dos cerrados de la antidiagonal\\
+$T_4\not\Rightarrow T_5$ & plancha de Tychonoff $[0,\omega_1]\times[0,\omega]$ & no separa dos lados separados\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{\texorpdfstring{$T_0\not\Rightarrow T_1$}{T0 no implica T1}: el espacio de Sierpiński}
+
+Es el ejercicio 1: en $X=\{a,b\}$ con $\tau=\{\vacio,\{a\},X\}$, el abierto $\{a\}$ distingue $a$ de $b$ ($T_0$), pero el único abierto que contiene a $b$ es $X$, que contiene a $a$
+(no es $T_1$). Es el único de los cinco contraejemplos que puede ser finito.
+
+\section{\texorpdfstring{$T_1\not\Rightarrow T_2$}{T1 no implica T2}: la topología cofinita}
+
+\begin{respuesta}[ · contraejemplo]
+$X=\N$ (o cualquier conjunto infinito) con la topología cofinita $\tau_{cf}=\{\vacio\}\cup\{U\subseteq X: X\setminus U\text{ es finito}\}$.
+\end{respuesta}
+\begin{proof}[Comprobación]
+\begin{deduccion}
+\paso{Es $T_1$: si $x\neq y$, $X\setminus\{y\}$ es abierto (su complemento $\{y\}$ es finito), contiene a $x$ y no a $y$.}{Definición de $\tau_{cf}$.}
+\paso{Sean $U,V$ abiertos no vacíos. Entonces $X\setminus U$ y $X\setminus V$ son finitos.}{Definición de $\tau_{cf}$.}
+\paso{$X\setminus(U\cap V)=(X\setminus U)\cup(X\setminus V)$ es finito.}{De Morgan; unión de dos finitos.}
+\paso{Como $X$ es infinito, $U\cap V\neq\vacio$ (de hecho es infinito).}{(3).}
+\paso{Dos puntos distintos no tienen entornos abiertos disjuntos: no es $T_2$.}{(4).}
+\end{deduccion}
+\end{proof}
+\begin{observacion}
+Con $X$ finito la cofinita es la discreta, que es $T_2$: el contraejemplo \emph{necesita} un conjunto infinito, como se anunció. Otro contraejemplo clásico es la recta con dos orígenes.
+\end{observacion}
+
+\section{\texorpdfstring{$T_2\not\Rightarrow T_3$}{T2 no implica T3}: la \texorpdfstring{$K$}{K}-topología}
+
+Es el ejercicio 6 (sección 7): $\RK$ es $T_2$, porque su topología es más fina que la usual, y no es regular, porque no separa el punto $0$ del cerrado $K=\{\frac1n:n\in\N\}$.
+
+\section{\texorpdfstring{$T_3\not\Rightarrow T_4$}{T3 no implica T4}: el plano de Sorgenfrey}
+
+La \emph{recta de Sorgenfrey} $\Rl$ es $\R$ con la topología generada por los intervalos $[a,b)$. El \emph{plano de Sorgenfrey} es $S=\Rl\times\Rl$, cuya base son los
+rectángulos semiabiertos $R=[a,b)\times[c,d)$.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,scale=0.9]
+  \draw[gris,->] (-2.6,0) -- (2.8,0); \draw[gris,->] (0,-2.6) -- (0,2.6);
+  \draw[naranjarelleno,very thick] (-2.4,2.4) -- (2.4,-2.4) node[below right] {$L=\{(x,-x)\}$};
+  \fill[azul!25] (1,-1) rectangle (1.8,-0.2);
+  \draw[azul,thick] (1,-0.2) -- (1,-1) -- (1.8,-1); \draw[azul,thick,dashed] (1.8,-1) -- (1.8,-0.2) -- (1,-0.2);
+  \fill[naranjarelleno] (1,-1) circle (2pt); \node[left] at (1,-1.1) {$p$};
+  \node[azul,right] at (1.85,-0.35) {$R_p=[a,a+1)\times[-a,-a+1)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}[$S$ es $T_3$]
+\begin{deduccion}
+\paso{Todo abierto usual de $\R^2$ es abierto en $S$: si $p=(x,y)$ está en una bola abierta $B$, hay $\eps>0$ con $[x,x+\eps)\times[y,y+\eps)\subseteq B$.}{Definición de base.}
+\paso{Los puntos son cerrados en $S$ (lo son en $\R^2$ y $S$ es más fina): $S$ es $T_1$.}{(1); lema~\ref{lem:T1}.}
+\paso{Cada básico $R=[a,b)\times[c,d)$ es también cerrado: $S\setminus R=\big(((-\infty,a)\cup[b,\infty))\times\R\big)\cup\big(\R\times((-\infty,c)\cup[d,\infty))\big)$, y $(-\infty,a)=\bigcup_n[a-n,a)$ y $[b,\infty)=\bigcup_n[b,b+n)$ son abiertos de $\Rl$.}{Complemento; unión de básicos.}
+\paso{Sean $F$ cerrado y $p\notin F$. Hay un básico $R$ con $p\in R\subseteq S\setminus F$.}{$S\setminus F$ es abierto.}
+\paso{$U=R$ y $V=S\setminus R$ son abiertos disjuntos, $p\in U$ y $F\subseteq V$: $S$ es regular y, con (2), $T_3$.}{(3), (4).}
+\end{deduccion}
+\end{proof}
+
+\begin{proof}[$S$ no es normal]
+\begin{deduccion}
+\paso{La antidiagonal $L=\{(x,-x):x\in\R\}$ es cerrada en $S$: es cerrada en $\R^2$ (ceros de la función continua $x+y$) y $S$ es más fina.}{(1) de la prueba anterior.}
+\paso{Para $p=(a,-a)\in L$, el básico $R_p=[a,a+1)\times[-a,-a+1)$ cumple $R_p\cap L=\{p\}$: si $(x,-x)\in R_p$, entonces $a\le x$ y $-a\le -x$, luego $x=a$.}{Cálculo.}
+\paso{Todo $E\subseteq L$ es cerrado en $S$: $S\setminus E=(S\setminus L)\cup\bigcup_{p\in L\setminus E}R_p$ es unión de abiertos.}{(1), (2).}
+\paso{$D=\Q\times\Q$ es numerable y denso: todo básico $[a,b)\times[c,d)$ contiene un punto de coordenadas racionales.}{Densidad de $\Q$.}
+\paso{Supongamos $S$ normal. Para cada $E\subseteq L$, los cerrados disjuntos $E$ y $L\setminus E$ ---(3)--- tienen abiertos disjuntos $U_E\supseteq E$, $V_E\supseteq L\setminus E$. Sea $\Phi(E)=U_E\cap D$.}{Hipótesis del absurdo; normalidad.}
+\paso{$\Phi$ es inyectiva: si $E\neq E'$, sea (por ejemplo) $p\in E\setminus E'$. Entonces $p\in U_E\cap V_{E'}$, abierto no vacío, que contiene un $s\in D$; $s\in\Phi(E)$ y, como $V_{E'}\cap U_{E'}=\vacio$, $s\notin\Phi(E')$.}{(4), (5).}
+\paso{$\Phi\colon\Pa(L)\to\Pa(D)$ inyectiva da $2^{\mathfrak c}=\card{\Pa(L)}\le\card{\Pa(D)}=2^{\aleph_0}=\mathfrak c$.}{$\card L=\mathfrak c$, $\card D=\aleph_0$.}
+\paso{Contradicción con el teorema de Cantor ($2^{\mathfrak c}>\mathfrak c$): $S$ no es normal, luego no es $T_4$.}{Reducción al absurdo.}
+\end{deduccion}
+\end{proof}
+
+\begin{observacion}
+La prueba no exhibe dos cerrados concretos que no se separen: \emph{cuenta}. Hay $2^{\mathfrak c}$ pares de cerrados $(E,L\setminus E)$ y solo $2^{\aleph_0}$ huellas posibles
+sobre el denso numerable (es el lema de Jones, 1937). La recta $\Rl$ sí es normal (guía, capítulo 11), así que el ejemplo muestra además que el producto de dos espacios $T_4$ puede no ser $T_4$.
+\end{observacion}
+
+\section{\texorpdfstring{$T_4\not\Rightarrow T_5$}{T4 no implica T5}: la plancha de Tychonoff}\label{sec:T4T5}
+
+Este contraejemplo usa ordinales. Basta con lo siguiente, que se admite sin demostración (Munkres construye $[0,\omega_1)$ en el §10 con el nombre $S_\Omega$).
+
+\begin{cuidado}[Lo que se usa de los ordinales]
+$\omega=\{0,1,2,\dots\}$ y $[0,\omega]=\{0,1,2,\dots,\omega\}$; $\omega_1$ es el primer ordinal no numerable, y $[0,\omega_1]$ es un conjunto bien ordenado no numerable con máximo $\omega_1$ en el que
+cada $\alpha<\omega_1$ tiene solo una cantidad numerable de predecesores. Ambos llevan la topología del orden. Propiedades:
+\begin{enumerate}[label=(O\arabic*),leftmargin=*]
+  \item Todo subconjunto numerable de $[0,\omega_1)$ tiene supremo $<\omega_1$ (una unión numerable de conjuntos numerables es numerable).
+  \item Si $\alpha<\omega_1$, su sucesor $\alpha+1$ también es $<\omega_1$, y es un punto aislado: $\{\alpha+1\}=(\alpha,\alpha+2)$. Igual, cada $n<\omega$ es aislado en $[0,\omega]$.
+  \item Los entornos básicos de $\omega_1$ son los $(\alpha,\omega_1]$ con $\alpha<\omega_1$; los de $\omega$ son los $(m,\omega]$ con $m<\omega$.
+  \item $[0,\omega_1]$ y $[0,\omega]$ son compactos y de Hausdorff (un orden con la propiedad del supremo tiene intervalos cerrados compactos: Munkres, teorema 27.1).
+\end{enumerate}
+\end{cuidado}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+  \fill[tinte] (0,0) rectangle (7,3.2);
+  \foreach \j in {0,...,7}{\pgfmathsetmacro{\yy}{3.2*(1-1/(\j+1))}\draw[regla] (0,\yy) -- (7,\yy);}
+  \draw[gris] (0,0) rectangle (7,3.2);
+  \draw[azul,line width=2.5pt] (0,3.2) -- (6.85,3.2); \node[azul,above] at (3.4,3.25) {$B=[0,\omega_1)\times\{\omega\}$};
+  \draw[naranjarelleno,line width=2.5pt] (7,0) -- (7,3.05); \node[naranja,right,align=left] at (7.1,1.4) {$A=\{\omega_1\}\times[0,\omega)$};
+  \draw[gris,fill=white] (7,3.2) circle (3pt); \node[gris,above right] at (7,3.25) {$(\omega_1,\omega)$};
+  \node[below] at (0,0) {$0$}; \node[below] at (7,0) {$\omega_1$}; \node[left] at (0,0) {$0$}; \node[left] at (0,3.2) {$\omega$};
+  \node[gris] at (3.5,-0.45) {$[0,\omega_1]$}; \node[gris,rotate=90] at (-0.75,1.6) {$[0,\omega]$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}[{La plancha $T=[0,\omega_1]\times[0,\omega]$ es $T_4$}]
+\begin{deduccion}
+\paso{$T$ es compacto y de Hausdorff.}{(O4); producto de dos compactos (lema del tubo) y de dos Hausdorff.}
+\paso{Todo compacto de Hausdorff es normal; y es $T_1$ por ser $T_2$. $T$ es $T_4$.}{Guía, capítulo 11 (compactos de Hausdorff son $T_4$).}
+\end{deduccion}
+\end{proof}
+
+\needspace{10\baselineskip}
+\begin{proof}[$T$ no es $T_5$]
+\begin{deduccion}
+\paso{Sean $A=\{\omega_1\}\times[0,\omega)$ (lado derecho sin la esquina) y $B=[0,\omega_1)\times\{\omega\}$ (lado superior sin la esquina). $A\cap B=\vacio$.}{Definición.}
+\paso{$\{\omega_1\}\times[0,\omega]$ es cerrado y contiene a $A$, luego $\cl A\subseteq\{\omega_1\}\times[0,\omega]$, que no corta a $B$. Igual, $\cl B\subseteq[0,\omega_1]\times\{\omega\}$, que no corta a $A$. $A$ y $B$ están separados.}{Producto de cerrados; las clausuras solo pueden añadir la esquina $(\omega_1,\omega)$.}
+\paso{Supongamos abiertos disjuntos $U\supseteq A$, $V\supseteq B$.}{Hipótesis del absurdo.}
+\paso{Para cada $n<\omega$, $(\omega_1,n)\in U$; hay $\alpha_n<\omega_1$ con $(\alpha_n,\omega_1]\times\{n\}\subseteq U$.}{(O2), (O3): entornos básicos.}
+\paso{$\alpha=\sup_n\alpha_n<\omega_1$, y $\beta=\alpha+1<\omega_1$.}{(O1), (O2).}
+\paso{$(\beta,\omega)\in B\subseteq V$; como $\beta$ es aislado, hay $m<\omega$ con $\{\beta\}\times(m,\omega]\subseteq V$.}{(O2), (O3).}
+\paso{El punto $q=(\beta,m+1)$ está en $V$ por (6), y en $U$ por (4), porque $\beta>\alpha\ge\alpha_{m+1}$.}{(4), (5), (6).}
+\paso{$q\in U\cap V$: contradicción. $A$ y $B$ están separados pero no se pueden separar con abiertos: $T$ no es completamente normal, y no es $T_5$.}{Reducción al absurdo.}
+\end{deduccion}
+\end{proof}
+
+\begin{observacion}[La plancha sin la esquina]
+En la \emph{plancha de Tychonoff reducida} $T'=T\setminus\{(\omega_1,\omega)\}$, los conjuntos $A$ y $B$ son cerrados (sus clausuras en $T$ solo añaden la esquina), y la misma prueba muestra que no se separan:
+$T'$ es un subespacio no normal del espacio normal $T$. Esto ilustra la parte de «completamente normal $\iff$ hereditariamente normal» que importa aquí: si $X$ es completamente normal e
+$Y\subseteq X$, dos cerrados disjuntos $A,B$ de $Y$ cumplen $\cl A\cap B=\cl A\cap Y\cap B=A\cap B=\vacio$ (clausura en $X$; $\cl A\cap Y$ es la clausura en $Y$), y lo mismo al revés; se
+separan en $X$ y, cortando con $Y$, en $Y$. Así, un espacio con un subespacio no normal no es $T_5$.
+\end{observacion}
+
+\section{Resumen de la escala}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,node distance=1.55cm]
+  \foreach \i/\x in {5/0,4/2.3,3/4.6,2/6.9,1/9.2,0/11.5}{\node[draw=azul,fill=azulclaro,rounded corners=2pt,minimum width=1.1cm,minimum height=0.7cm] (t\i) at (\x,0) {$T_{\i}$};}
+  \foreach \a/\b in {5/4,4/3,3/2,2/1,1/0}{\draw[-{Latex},thick,verde] ([yshift=3pt]t\a.east) -- ([yshift=3pt]t\b.west);
+    \draw[-{Latex},thick,rojo] ([yshift=-3pt]t\b.west) -- node[pos=0.5,font=\bfseries]{$\times$} ([yshift=-3pt]t\a.east);}
+  \node[font=\scriptsize,text=rojo,align=center] at (1.15,-0.85) {plancha de\\Tychonoff};
+  \node[font=\scriptsize,text=rojo,align=center] at (3.45,-0.85) {plano de\\Sorgenfrey};
+  \node[font=\scriptsize,text=rojo,align=center] at (5.75,-0.85) {$\RK$};
+  \node[font=\scriptsize,text=rojo,align=center] at (8.05,-0.85) {cofinita\\infinita};
+  \node[font=\scriptsize,text=rojo,align=center] at (10.35,-0.85) {Sierpiński};
+\end{tikzpicture}
+\end{center}
+
+\begin{resumen}
+Cada axioma de la escala implica al anterior, y ninguna flecha se invierte. Solo $T_0\not\Rightarrow T_1$ admite un contraejemplo finito (Sierpiński); a partir de $T_1$ los finitos son discretos
+y cumplen todo. La cofinita infinita muestra que $T_1$ no basta para Hausdorff; $\RK$, que Hausdorff no basta para separar puntos de cerrados; el plano de Sorgenfrey, que $T_3$ no basta para
+separar cerrados (un argumento de cardinalidad, al estilo de Cantor); y la plancha de Tychonoff, que un espacio $T_4$ ---incluso compacto--- puede no separar conjuntos separados.
 \end{resumen}
 
 \end{document}

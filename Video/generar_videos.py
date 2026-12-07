@@ -522,7 +522,8 @@ def main() -> None:
     ap.add_argument("capitulos", nargs="*", help="p. ej. cap00 cap05 (por defecto, todos)")
     ap.add_argument("--solo-pdf", action="store_true", help="solo compilar y verificar la narración")
     args = ap.parse_args()
-    fuentes = sorted(FUENTE.glob("cap*.tex")) + sorted(FUENTE.glob("repaso*.tex"))
+    fuentes = (sorted(FUENTE.glob("cap*.tex")) + sorted(FUENTE.glob("repaso*.tex"))
+               + sorted(FUENTE.glob("solucionario*.tex")))
     if args.capitulos:
         fuentes = [f for f in fuentes if f.stem in args.capitulos]
     if not fuentes:
