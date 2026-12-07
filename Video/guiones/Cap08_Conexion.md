@@ -48,7 +48,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[05:27]** Paso cinco: como A es abierto en I y s está en A, hay delta positivo con el intervalo de s a s más delta dentro de A y de a b. Paso seis: entonces s más delta medios está en A intersecado con a b y es mayor que s: contradice que s sea el supremo.
 
-## 7. Los conexos de y el valor intermedio
+## 7. Los conexos de ℝ y el valor intermedio
 
 **[05:48]** Teorema: un subconjunto de R es conexo si y solo si es un intervalo, incluidos el vacío, los puntos, las semirrectas y R. Si A no es un intervalo, hay a menor que c menor que b con a y b en A y c fuera de A; entonces A antes de c y A después de c separan A.
 
@@ -106,7 +106,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[12:47]** Para el intervalo y la circunferencia: quitar un medio desconecta el intervalo, mientras que la circunferencia menos un punto es homeomorfa a R por la proyección estereográfica, y es conexa.
 
-## 14. La respuesta a Dedekind: [0,1] y [0,1]^2
+## 14. La respuesta a Dedekind: [0,1] y [0,1]²
 
 **[13:03]** Ejemplo histórico. a, el segmento no es homeomorfo al cuadrado. b, no existe ninguna biyección continua del segmento en el cuadrado; en particular, la biyección de Cantor no es continua.
 

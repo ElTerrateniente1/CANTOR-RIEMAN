@@ -74,7 +74,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[08:48]** Si X es finito, la cofinita es la discreta. Si X es infinito, dos abiertos no vacíos siempre se cortan, porque X no es unión de dos finitos. Veremos que por eso la cofinita de un conjunto infinito es te uno pero no Hausdorff, y por tanto no es metrizable. La topología conumerable es análoga, con complementos a lo sumo numerables.
 
-## 9. Topologías en R: usual, Sorgenfrey y KK
+## 9. Topologías en ℝ: usual, Sorgenfrey y K
 
 **[09:17]** Tres topologías en los reales. La usual: U es abierto si cada punto tiene un intervalo centrado dentro de U.
 
@@ -100,7 +100,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[11:52]** Finalmente, cada abierto es la unión de los básicos B sub x elegidos en cada uno de sus puntos.
 
-## 12. Comparar con bases: Rl y RK
+## 12. Comparar con bases: ℝ_ℓ y ℝ_K
 
 **[12:02]** Lema: tau está contenida en tau prima si y solo si, para cada básico B de tau y cada x en B, hay un básico de tau prima que contiene a x y está dentro de B.
 
@@ -120,7 +120,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[14:31]** Y una proposición que es el problema doce del taller: si B es base de tau y B uno contiene a B y está contenida en tau, entonces B uno también es base. Basta el lema criterio: todo abierto y todo punto suyo tienen un básico de B, que también está en B uno.
 
-## 14. Espacios finitos: el abierto minimal U_xU\_x
+## 14. Espacios finitos: el abierto minimal Uₓ
 
 **[14:52]** Llegamos a la herramienta más útil para los talleres. En un espacio con un número finito de abiertos, el abierto minimal de x es la intersección de todos los abiertos que contienen a x.
 
@@ -154,7 +154,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[18:17]** Y una proposición básica: U es abierto si y solo si es entorno de cada uno de sus puntos. Si es abierto, él mismo sirve; y si es entorno de cada punto, es la unión de los abiertos correspondientes.
 
-## 17. Propiedades de los entornos (V1)--(V4)
+## 17. Propiedades de los entornos (V1)–(V4)
 
 **[18:35]** Teorema. Para todo x: V uno, hay entornos y todos contienen a x. V dos, un superconjunto de un entorno es entorno. V tres, la intersección de dos entornos es entorno. V cuatro, todo entorno N contiene un entorno M tal que N es entorno de cada punto de M.
 

@@ -1,0 +1,426 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{estilo-videos}
+% ARCHIVO: Cap14_Taller2_Parte_IV
+% TITULO: Capítulo 14. Taller 2, parte IV
+\fijarcapitulo{14}{Taller 2, parte IV}
+
+\begin{document}
+
+%@portada
+%@ Capítulo catorce: taller dos, parte cuatro. Continuidad, funciones abiertas, funciones cerradas y homeomorfismos. En espacios finitos todo se reduce a cuentas con listas de abiertos, y eso permite decidir cada pregunta con total precisión. Resolvemos los cuatro problemas, y en el tercero encontraremos un error del enunciado que hay que detectar y explicar.
+\portada{14}{Taller 2, parte IV}{Continuidad global y puntual, funciones abiertas y cerradas, homeomorfismos entre espacios finitos.}
+
+\begin{frame}{Plan del video}
+%@ El plan. Primero, dos herramientas: el criterio de continuidad puntual con abiertos minimales, y la caracterización de los homeomorfismos entre espacios finitos. Después, el problema uno, continuidad global y en un punto, y el problema dos, la función x al cuadrado.
+\begin{enumerate}
+  \item Herramientas: $f$ continua en $x\iff f(U_x)\subseteq U_{f(x)}$; homeomorfismos finitos.
+  \item Problema 1: continuidad global y en un punto.
+  \item Problema 2: $x^2$ no es abierta (pero sí continua y cerrada).
+\pause
+%@ Luego, el problema tres: cuatro funciones entre dos espacios de cuatro puntos, donde una de las familias no es topología, y donde se pide probar algo falso. Y el problema cuatro: cuáles de tres espacios de cinco puntos son homeomorfos.
+  \item Problema 3: $f,g,h,k$; el error de $\tau_1$; $X\not\cong Y$.
+  \item Problema 4: ¿qué espacios son homeomorfos?
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Enunciado (problemas 1 y 2)}
+%@ Problema uno. En el conjunto a, b, c, d, con la topología formada por X, vacío, a, b, a b, y b c d, se da una función f mediante un diagrama de flechas. Se pregunta si f es continua, y si es continua en el punto d.
+\begin{taller}[ (2, parte IV)]
+\textbf{1.} $X=\{a,b,c,d\}$, $\tau=\{X,\vacio,\{a\},\{b\},\{a,b\},\{b,c,d\}\}$ y $f\colon X\to X$ dada por un diagrama. (a) ¿Es $f$ continua? (b) ¿Es $f$ continua en $d$?
+\end{taller}
+\pause
+%@ Problema dos. En los reales con la topología usual, la función f de x igual a x al cuadrado. ¿Es una función abierta?
+\begin{taller}
+\textbf{2.} $\R$ usual, $f(x)=x^2$. ¿Es $f$ una función abierta?
+\end{taller}
+\end{frame}
+
+\begin{frame}{Enunciado (problemas 3 y 4)}
+%@ Problema tres. X igual a uno, dos, tres, cuatro con una familia tau uno de nueve conjuntos, e Y igual a a, b, c, d con tau dos de cinco conjuntos. Cuatro funciones, f y g de X en Y, h y k de Y en X, dadas por diagramas. Se pide estudiar si son continuas, abiertas o cerradas, y probar que X es homeomorfo a Y.
+\begin{taller}
+\small
+\textbf{3.} $X=\{1,2,3,4\}$, $\tau_1=\{X,\vacio,\{2\},\{2,3\},\{2,3,4\},\{3\},\{2,4\},\{1,2,4\},\{1,2,3\}\}$; $Y=\{a,b,c,d\}$, $\tau_2=\{Y,\vacio,\{c\},\{c,d\},\{a,b,c\}\}$. (a) ¿$f,g\colon X\to Y$, $h,k\colon Y\to X$ son continuas, abiertas, cerradas? (b) Pruebe que $X\cong Y$.
+\end{taller}
+\pause
+%@ Problema cuatro. Tres espacios de cinco puntos, X, Y y Z, con topologías tau uno, tau dos y tau tres. Se pregunta cuáles son homeomorfos: X con X, X con Y, Y con Z, Z con X y Z con Z.
+\begin{taller}
+\small
+\textbf{4.} $X=\{a,\dots,e\}$, $\tau_1=\{X,\vacio,\{a\},\{c,d\},\{a,c,d\},\{b,c,d,e\}\}$; $Y=\{v,w,x,y,z\}$, $\tau_2=\{Y,\vacio,\{v\},\{w,z\},\{v,w,z\},\{w,x,y,z\}\}$; $Z=\{1,\dots,5\}$, $\tau_3=\{Z,\vacio,\{1\},\{1,2\},\{1,3,4\},\{1,2,3,4\},\{1,2,5\}\}$. ¿$X\cong X$? ¿$X\cong Y$? ¿$Y\cong Z$? ¿$Z\cong X$? ¿$Z\cong Z$?
+\end{taller}
+\end{frame}
+
+\begin{frame}{Herramienta 1: continuidad puntual en espacios finitos}
+%@ Recordemos. f es continua en x si para todo abierto V que contiene a f de x existe un abierto U que contiene a x con f de U contenido en V. Y f es continua si la preimagen de todo abierto es abierta, lo que equivale a ser continua en todos los puntos. En un espacio finito, U sub x denota el abierto minimal de x: la intersección de todos los abiertos que contienen a x, que es abierta por ser una intersección finita.
+\begin{defi}
+$f$ \clave{continua en $x$}: $\forall V$ abierto con $f(x)\in V$, $\exists U$ abierto con $x\in U$ y $f(U)\subseteq V$. \ $U_x=\bigcap\{U\in\tau: x\in U\}$ (abierto si $\tau$ es finita).
+\end{defi}
+\begin{teo}[ (espacios finitos)]
+$f$ es continua en $x$ $\iff$ $f(U_x)\subseteq U_{f(x)}$.
+\end{teo}
+\pause
+%@ Demostración. Hacia la derecha: tomamos V igual a U sub f de x, que es abierto y contiene a f de x. Existe un abierto U con x en U y f de U dentro de U sub f de x. Como U contiene a x, contiene al minimal U sub x, y entonces f de U sub x está contenido en f de U, contenido en U sub f de x.
+\begin{deduccion}[0.56]
+\paso{($\Rightarrow$) $V=U_{f(x)}$: $\exists U\ni x$ abierto, $f(U)\subseteq U_{f(x)}$.}{Definición.}
+\paso{$U_x\subseteq U$, luego $f(U_x)\subseteq f(U)\subseteq U_{f(x)}$.}{Minimalidad de $U_x$.}
+\pause
+%@ Hacia la izquierda: si V es un abierto que contiene a f de x, entonces V contiene al minimal U sub f de x. Basta tomar U igual a U sub x: f de U sub x está en U sub f de x, que está en V.
+\paso{($\Leftarrow$) $V\ni f(x)$ abierto $\Rightarrow U_{f(x)}\subseteq V$; $U=U_x$ sirve.}{Minimalidad; hipótesis.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{Herramienta 2: homeomorfismos entre espacios finitos}
+%@ Segunda herramienta. Sea phi una biyección de X en Y. Phi es homeomorfismo si y solo si la imagen de la lista de abiertos de X es exactamente la lista de abiertos de Y. En otras palabras, un homeomorfismo es un renombramiento de los puntos que lleva abiertos en abiertos.
+\begin{prop}
+$\phi\colon X\to Y$ biyectiva. $\phi$ es homeomorfismo $\iff$ $\{\phi(U):U\in\tau_X\}=\tau_Y$.
+\end{prop}
+\begin{deduccion}[0.6]
+\pause
+%@ Hacia la derecha. Phi inversa es continua, así que phi es abierta: cada phi de U es abierto. Recíprocamente, todo abierto V de Y es phi de U con U igual a la preimagen de V, que es abierta por continuidad.
+\paso{($\Rightarrow$) $\phi$ abierta: $\phi(U)\in\tau_Y$; y $V=\phi(\phi^{-1}(V))$ con $\phi^{-1}(V)\in\tau_X$.}{$\phi^{-1}$ y $\phi$ continuas; $\phi$ sobre.}
+\pause
+%@ Hacia la izquierda. Phi lleva abiertos en abiertos: es abierta. Y si V es abierto de Y, V es phi de U con U abierto, y por ser phi biyectiva la preimagen de V es exactamente U: phi es continua.
+\paso{($\Leftarrow$) $\phi$ abierta; $V=\phi(U)\Rightarrow\phi^{-1}(V)=U\in\tau_X$.}{Hipótesis; $\phi$ biyectiva.}
+\end{deduccion}
+\pause
+%@ Consecuencia práctica: invariantes. Dos espacios homeomorfos tienen el mismo número de abiertos, el mismo número de abiertos de cada tamaño, y los mismos tamaños de abiertos minimales, porque phi de U sub x es U sub phi de x. Para refutar un homeomorfismo basta que un invariante difiera.
+\begin{nota}
+Invariantes: $\card{\tau}$; número de abiertos de cada cardinal; tamaños $\card{U_x}$ (pues $\phi(U_x)=U_{\phi(x)}$).
+\end{nota}
+\end{frame}
+
+\begin{frame}{Problema 1: los datos}
+%@ Problema uno. Leemos el diagrama: la flecha de a llega a b; la de b baja a d; la de c sube a b; y la de d sube a c. Así, f de a es b, f de b es d, f de c es b, y f de d es c.
+\begin{columns}[c]
+\begin{column}{0.4\textwidth}
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+  \draw[regla,thick] (0,0) ellipse (0.8 and 1.45); \draw[regla,thick] (3.2,0) ellipse (0.8 and 1.45);
+  \foreach \p/\y in {a/0.9,b/0.3,c/-0.3,d/-0.9}{\node (L\p) at (0,\y) {$\p$}; \node (R\p) at (3.2,\y) {$\p$};}
+  \draw[->,azul,thick] (La) -- (Rb); \draw[->,azul,thick] (Lb) -- (Rd); \draw[->,azul,thick] (Lc) -- (Rb); \draw[->,azul,thick] (Ld) -- (Rc);
+  \node[above] at (1.6,1.35) {$f$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.58\textwidth}
+\small
+$f(a)=b,\ f(b)=d,\ f(c)=b,\ f(d)=c$.
+\pause
+%@ Comprobamos que tau es topología. Los únicos pares no encajados que importan son a con b c d, cuya unión es X y cuya intersección es vacío, y a b con b c d, unión X e intersección b. Todo queda en tau.
+
+\medskip
+$\tau$ es topología: $\{a\}\cup\{b,c,d\}=X$, $\{a\}\cap\{b,c,d\}=\vacio$; $\{a,b\}\cup\{b,c,d\}=X$, $\{a,b\}\cap\{b,c,d\}=\{b\}$.
+\pause
+%@ Abiertos minimales. El minimal de a es a, el de b es b. Los únicos abiertos que contienen a c son b c d y X: el minimal de c es b c d. Lo mismo para d.
+
+\medskip
+\resaltar{Abiertos minimales}: $U_a=\{a\}$, $U_b=\{b\}$, $U_c=U_d=\{b,c,d\}$.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Problema 1 (a): $f$ no es continua}
+%@ Parte a. Calculamos preimágenes de abiertos. Nadie va a parar a a, así que la preimagen de a es vacía, abierta. Pero a y c van a b: la preimagen de b es a c, que no está en tau.
+\begin{deduccion}[0.56]
+\paso{$f^{-1}(\{a\})=\vacio$: abierto.}{Nadie va a $a$.}
+\paso{$f^{-1}(\{b\})=\{a,c\}\notin\tau$.}{$f(a)=f(c)=b$.}
+\pause
+%@ Basta un abierto cuya preimagen no es abierta: f no es continua. Para completar la lista, la preimagen de a b también es a c, no abierta, y la de b c d es todo X, abierta.
+\paso{$f$ \resaltar{no es continua}.}{Definición de continuidad.}
+\paso{(Además $f^{-1}(\{a,b\})=\{a,c\}\notin\tau$; $f^{-1}(\{b,c,d\})=X\in\tau$.)}{Cálculo.}
+\end{deduccion}
+\pause
+%@ Fíjese: la preimagen que falla, a c, falla en el punto c, porque a es interior a ella pero c no. Eso anticipa que el punto problemático será c.
+\begin{nota}
+$\{a,c\}$ no es abierto «por culpa de $c$»: $U_a=\{a\}\subseteq\{a,c\}$, pero $U_c=\{b,c,d\}\not\subseteq\{a,c\}$.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Problema 1 (b): continuidad punto a punto}
+%@ Parte b. Aplicamos el criterio, f de U sub x contenido en U sub f de x, a cada punto. En a: f de a es b, y b está en el minimal de b. Sí. En b: f de b es d, que está en b c d. Sí.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$x$ & $U_x$ & $f(U_x)$ & $f(x)$ & $U_{f(x)}$ & ¿$f(U_x)\subseteq U_{f(x)}$?\\\midrule
+$a$ & $\{a\}$ & $\{b\}$ & $b$ & $\{b\}$ & \si\\
+$b$ & $\{b\}$ & $\{d\}$ & $d$ & $\{b,c,d\}$ & \si\\
+\pause
+%@ En c: f de b c d es d b c, pero f de c es b, cuyo minimal es solo b. No está contenido: f no es continua en c. En d: f de d es c, cuyo minimal es b c d, y f de b c d es b c d. Sí: f es continua en d.
+$c$ & $\{b,c,d\}$ & $\{b,c,d\}$ & $b$ & $\{b\}$ & \no\\
+$d$ & $\{b,c,d\}$ & $\{b,c,d\}$ & $c$ & $\{b,c,d\}$ & \si\\
+\bottomrule
+\end{tabular}
+\end{center}
+\pause
+%@ Respuesta. a: f no es continua, porque la preimagen de b es a c. b: f sí es continua en d. El único punto de discontinuidad es c, coherente con la parte a.
+\begin{resp}[ (IV.1)]
+(a) $f$ \textbf{no} es continua: $f^{-1}(\{b\})=\{a,c\}\notin\tau$. (b) $f$ \textbf{sí} es continua en $d$: $f(U_d)=\{b,c,d\}\subseteq U_c=U_{f(d)}$. Único punto de discontinuidad: $c$.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Problema 2: $f(x)=x^2$ no es abierta}
+%@ Problema dos. Una función es abierta si la imagen de todo abierto es abierta. Buscamos un abierto cuya imagen no lo sea. Tomemos el intervalo menos uno, uno.
+\begin{columns}[c]
+\begin{column}{0.36\textwidth}
+\centering
+\begin{tikzpicture}[font=\small,scale=1.25]
+  \draw[regla,->] (-1.5,0) -- (1.5,0); \draw[regla,->] (0,-0.3) -- (0,1.75);
+  \draw[gris,thick,domain=-1.3:1.3,samples=60] plot (\x,{\x*\x});
+  \draw[azul,very thick] (-1,0) -- (1,0); \draw[azul,fill=papel] (-1,0) circle (1.6pt); \draw[azul,fill=papel] (1,0) circle (1.6pt);
+  \draw[naranjarelleno,very thick] (0,0) -- (0,1); \fill[naranjarelleno] (0,0) circle (1.6pt); \draw[naranjarelleno,fill=papel] (0,1) circle (1.6pt);
+  \draw[dashed,regla] (-1,1) -- (1,1);
+  \node[azul,below] at (0.55,-0.02) {$(-1,1)$}; \node[naranja,left] at (0,0.6) {$[0,1)$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.62\textwidth}
+\begin{deduccion}[0.5]
+\paso{$(-1,1)$ es abierto.}{Intervalo abierto.}
+\paso{$f\big((-1,1)\big)=[0,1)$.}{$t=x^2$ con $x=\sqrt t$; $x^2\ge0$.}
+\pause
+%@ Su imagen es cero, uno cerrado en cero: los cuadrados de números entre menos uno y uno son exactamente los números de cero, incluido, a uno, excluido. Ese conjunto no es abierto: cualquier intervalo alrededor de cero contiene negativos, que no están. Luego f no es abierta.
+\paso{$[0,1)$ no es abierto: $(-\eps,\eps)\not\subseteq[0,1)$.}{Hay negativos cerca de $0$.}
+\paso{$f$ \resaltar{no es abierta}.}{Definición.}
+\end{deduccion}
+\end{column}
+\end{columns}
+\pause
+%@ Respuesta: no es abierta. Ocurre con cualquier abierto que contenga a cero: su imagen contiene a cero pero ningún negativo. En cambio, restringida a los positivos, x al cuadrado es un homeomorfismo de cero infinito en sí mismo, con inversa la raíz cuadrada.
+\begin{resp}[ (IV.2)]
+No es abierta. Todo abierto $U\ni0$ da $f(U)\ni0$ sin negativos. Restringida, $f\colon(0,\infty)\to(0,\infty)$ sí es abierta: es homeomorfismo con inversa $\sqrt{\ }$.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Complemento: $x^2$ sí es continua y cerrada}
+%@ Complemento. x al cuadrado es continua, por ser polinómica. Y además es cerrada: la imagen de todo cerrado es cerrada. Demostración con sucesiones. Sea F cerrado e y sub n igual a x sub n al cuadrado, con x sub n en F, convergiendo a y.
+\begin{deduccion}[0.6]
+\paso{$F$ cerrado, $x_n\in F$, $y_n=x_n^2\to y$.}{Caracterización secuencial de la clausura.}
+\paso{$(y_n)$ acotada $\Rightarrow$ $\card{x_n}=\sqrt{y_n}$ acotada.}{Toda sucesión convergente es acotada.}
+\pause
+%@ Como los x sub n están acotados, por Bolzano Weierstrass hay una subsucesión que converge a algún x, y x está en F porque F es cerrado. Por continuidad, y es x al cuadrado, que pertenece a f de F. Luego f de F es cerrado.
+\paso{$x_{n_k}\to x$, y $x\in F$.}{Bolzano--Weierstrass; $F$ cerrado.}
+\paso{$y=\lim x_{n_k}^2=x^2\in f(F)$: $f(F)$ es cerrado.}{Continuidad de $f$.}
+\end{deduccion}
+\pause
+%@ Moraleja: continua, abierta y cerrada son tres propiedades independientes. x al cuadrado es continua y cerrada sin ser abierta. En el problema tres veremos una función continua que no es abierta ni cerrada, y otra abierta que no es continua.
+\begin{nota}
+Continua, abierta y cerrada son \clave{independientes}: $x^2$ es continua y cerrada, no abierta.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Problema 3: los diagramas y un error del enunciado}
+%@ Problema tres. Leemos los diagramas del enunciado. f lleva uno y dos a a, tres a d y cuatro a c. g lleva uno a b, dos y tres a c, y cuatro a d. h lleva a a dos, b a tres, c a cuatro y d a uno. Y k lleva a a dos, b a cuatro, c y d a tres.
+\begin{center}\small
+\begin{tabular}{@{}l@{\qquad}l@{}}
+$f$: $1\mapsto a$, $2\mapsto a$, $3\mapsto d$, $4\mapsto c$ & $g$: $1\mapsto b$, $2\mapsto c$, $3\mapsto c$, $4\mapsto d$\\
+$h$: $a\mapsto2$, $b\mapsto3$, $c\mapsto4$, $d\mapsto1$ & $k$: $a\mapsto2$, $b\mapsto4$, $c\mapsto3$, $d\mapsto3$
+\end{tabular}
+\end{center}
+\pause
+%@ Cuidado: tau uno, tal como está escrita, no es topología. La intersección de uno dos cuatro con uno dos tres es uno dos, y uno dos no está en tau uno: falla el axioma de intersecciones. Lo comprobamos por computadora: es el único fallo. Añadiendo uno dos se obtiene tau uno estrella, una topología de diez elementos. Resolvemos con ella; las respuestas de la parte a no cambian si se usa la familia literal.
+\begin{cuidado}[ ($\tau_1$ no es topología)]
+$\{1,2,4\}\cap\{1,2,3\}=\{1,2\}\notin\tau_1$: falla (A3), y es el único fallo (verificado por computadora). $\tau_1^*=\tau_1\cup\{\{1,2\}\}$ es topología ($10$ elementos). Las respuestas de (a) son iguales con $\tau_1$ literal.
+\end{cuidado}
+\pause
+%@ Datos. Los cerrados de Y son Y, vacío, a b d, a b, y d. Los cerrados de X con tau uno estrella son los complementos de sus diez abiertos: vacío, uno, tres, cuatro, uno tres, uno cuatro, tres cuatro, uno dos cuatro, uno tres cuatro, y X.
+\begin{nota}
+$c_0\tau_2=\{Y,\vacio,\{a,b,d\},\{a,b\},\{d\}\}$. \ $c_0\tau_1^*=\{\vacio,\{1\},\{3\},\{4\},\{1,3\},\{1,4\},\{3,4\},\{1,2,4\},\{1,3,4\},X\}$.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Problema 3: la función $f\colon X\to Y$}
+%@ La función f. Continuidad: solo cuatro va a c, así que la preimagen del abierto c es cuatro, que no es abierto en X. f no es continua. También falla c d, cuya preimagen es tres cuatro.
+\begin{deduccion}[0.6]
+\paso{$f^{-1}(\{c\})=\{4\}\notin\tau_1^*$.}{Solo $4\mapsto c$.}
+\paso{$f$ \resaltar{no es continua} (también $f^{-1}(\{c,d\})=\{3,4\}\notin\tau_1^*$).}{Definición.}
+\pause
+%@ Abierta: el conjunto dos es abierto en X, y su imagen, a, no es abierto en Y. No es abierta.
+\paso{$f(\{2\})=\{a\}\notin\tau_2$: \resaltar{no es abierta}.}{Imagen de un abierto.}
+\pause
+%@ Cerrada: el conjunto uno es cerrado en X, y su imagen, a, no es cerrado en Y, porque no aparece en la lista de cerrados. No es cerrada.
+\paso{$\{1\}\in c_0\tau_1^*$, $f(\{1\})=\{a\}\notin c_0\tau_2$: \resaltar{no es cerrada}.}{Lista de cerrados.}
+\end{deduccion}
+\pause
+%@ Conclusión: f no es continua, ni abierta, ni cerrada.
+\begin{resp}[ ($f$)]
+Ni continua, ni abierta, ni cerrada.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Problema 3: la función $g\colon X\to Y$}
+%@ La función g. Preimágenes de los abiertos de Y. La de c es dos tres, abierto. La de c d es dos tres cuatro, abierto. La de a b c es uno dos tres, abierto. Y las de Y y vacío son X y vacío. g es continua.
+\begin{deduccion}[0.62]
+\paso{$g^{-1}(\{c\})=\{2,3\}$, $g^{-1}(\{c,d\})=\{2,3,4\}$, $g^{-1}(\{a,b,c\})=\{1,2,3\}$: todos en $\tau_1^*$.}{Tabla de $g$.}
+\paso{$g$ \resaltar{es continua}.}{Todas las preimágenes son abiertas.}
+\pause
+%@ Abierta: algunas imágenes son abiertas, como g de dos igual a c, o g de dos cuatro igual a c d. Pero g de uno dos cuatro es b c d, que no está en tau dos. No es abierta.
+\paso{$g(\{2\})=\{c\}$, $g(\{2,4\})=\{c,d\}$, pero $g(\{1,2,4\})=\{b,c,d\}\notin\tau_2$: \resaltar{no es abierta}.}{Imagen de un abierto.}
+\pause
+%@ Cerrada: uno es cerrado en X y su imagen, b, no es cerrado en Y. No es cerrada.
+\paso{$g(\{1\})=\{b\}\notin c_0\tau_2$: \resaltar{no es cerrada}.}{$\{1\}$ cerrado en $X$.}
+\end{deduccion}
+\pause
+%@ Conclusión: g es continua, pero no es abierta ni cerrada. Es el ejemplo de que continua no implica abierta.
+\begin{resp}[ ($g$)]
+Continua; no abierta; no cerrada.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Problema 3: la función $h\colon Y\to X$}
+%@ La función h. Solo a va a dos, así que la preimagen del abierto dos es a, que no es abierto en Y. h no es continua.
+\begin{deduccion}[0.6]
+\paso{$h^{-1}(\{2\})=\{a\}\notin\tau_2$: \resaltar{no es continua}.}{Solo $a\mapsto2$.}
+\pause
+%@ Abierta: el abierto c tiene imagen cuatro, que no es abierto en X. No es abierta.
+\paso{$h(\{c\})=\{4\}\notin\tau_1^*$: \resaltar{no es abierta}.}{Imagen de un abierto.}
+\pause
+%@ Cerrada: d es cerrado y su imagen, uno, es cerrado; eso no basta. Hay que mirar todos: a b es cerrado en Y, y su imagen, dos tres, no es cerrado en X. No es cerrada.
+\paso{$h(\{d\})=\{1\}$ sí es cerrado, pero $h(\{a,b\})=\{2,3\}\notin c_0\tau_1^*$: \resaltar{no es cerrada}.}{$\{a,b\}\in c_0\tau_2$.}
+\end{deduccion}
+\pause
+%@ Conclusión: h es biyectiva, pero no es continua, ni abierta, ni cerrada. Volveremos a ella en la parte b.
+\begin{resp}[ ($h$)]
+Biyectiva, pero ni continua, ni abierta, ni cerrada.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Problema 3: la función $k\colon Y\to X$}
+%@ La función k. Solo a va a dos: la preimagen de dos es a, no abierto. k no es continua.
+\begin{deduccion}[0.64]
+\paso{$k^{-1}(\{2\})=\{a\}\notin\tau_2$: \resaltar{no es continua}.}{Solo $a\mapsto2$.}
+\pause
+%@ Abierta: calculamos las imágenes de los cinco abiertos de Y. k de c es tres; k de c d es tres; k de a b c es dos tres cuatro; k de Y es dos tres cuatro; k de vacío es vacío. Todas están en tau uno estrella. k es abierta.
+\paso{$k(\{c\})=k(\{c,d\})=\{3\}$, $k(\{a,b,c\})=k(Y)=\{2,3,4\}$, $k(\vacio)=\vacio$: todas en $\tau_1^*$.}{Cálculo.}
+\paso{$k$ \resaltar{es abierta}.}{(2).}
+\pause
+%@ Cerrada: a b es cerrado en Y, y su imagen, dos cuatro, no es cerrado en X. No es cerrada.
+\paso{$k(\{a,b\})=\{2,4\}\notin c_0\tau_1^*$: \resaltar{no es cerrada}.}{$\{a,b\}\in c_0\tau_2$.}
+\end{deduccion}
+\pause
+%@ Conclusión: k es abierta, pero no es continua ni cerrada. Es el ejemplo de que abierta no implica continua.
+\begin{resp}[ ($k$)]
+Abierta; no continua; no cerrada.
+\end{resp}
+\end{frame}
+
+\begin{frame}{Problema 3 (a): tabla de respuestas}
+%@ Resumen de la parte a en una tabla, con el testigo de cada respuesta negativa. Solo g es continua, y solo k es abierta. Ninguna es cerrada.
+\begin{resp}[ (IV.3 a)]
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & continua & abierta & cerrada\\\midrule
+$f$ & no ($f^{-1}\{c\}=\{4\}$) & no ($f\{2\}=\{a\}$) & no ($f\{1\}=\{a\}$)\\
+$g$ & \textbf{sí} & no ($g\{1,2,4\}=\{b,c,d\}$) & no ($g\{1\}=\{b\}$)\\
+$h$ & no ($h^{-1}\{2\}=\{a\}$) & no ($h\{c\}=\{4\}$) & no ($h\{a,b\}=\{2,3\}$)\\
+$k$ & no ($k^{-1}\{2\}=\{a\}$) & \textbf{sí} & no ($k\{a,b\}=\{2,4\}$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{resp}
+\pause
+%@ Las respuestas son las mismas con la familia tau uno literal, porque ningún testigo usa el conjunto uno dos, y la condición de que la imagen o la preimagen esté en la familia se comprueba igual. Lo verificamos también por computadora.
+\begin{nota}
+Ningún testigo usa $\{1,2\}$: con $\tau_1$ literal las respuestas no cambian (verificado por computadora). $g$: continua $\not\Rightarrow$ abierta; $k$: abierta $\not\Rightarrow$ continua.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Problema 3 (b): $X$ no es homeomorfo a $Y$}
+%@ Parte b: pruebe que X es homeomorfo a Y. Esto es falso. Si phi fuera un homeomorfismo de X en Y, U flecha phi de U sería una biyección de tau uno estrella sobre tau dos, por la segunda herramienta. Pero tau uno estrella tiene diez elementos, y tau dos tiene cinco.
+\begin{deduccion}[0.6]
+\paso{$\phi$ homeomorfismo $\Rightarrow$ $U\mapsto\phi(U)$ biyección $\tau_1^*\to\tau_2$.}{Herramienta 2.}
+\paso{$\card{\tau_1^*}=10\neq5=\card{\tau_2}$.}{Conteo.}
+\pause
+%@ No hay biyección entre conjuntos de diez y de cinco elementos: no existe tal phi. Con la familia literal, de nueve elementos, el argumento es el mismo. En particular h, la única biyección de los diagramas, no es homeomorfismo; ni siquiera es continua.
+\paso{No existe $\phi$: $X\not\cong Y$.}{(1), (2).}
+\paso{Igual con $\tau_1$ literal ($9\neq5$). $h$ no es homeomorfismo.}{Conteo; $h$ no continua.}
+\end{deduccion}
+\pause
+%@ Respuesta. El enunciado pide probar algo falso. Lo correcto es que X no es homeomorfo a Y. Otro invariante lo confirma: en Y hay un solo punto cuyo abierto minimal es un singulete, c; en X hay dos, dos y tres.
+\begin{resp}[ (IV.3 b)]
+«$X\cong Y$» es \textbf{falso}; se prueba $X\not\cong Y$. Otro invariante: un solo $U_y$ unitario en $Y$ ($U_c=\{c\}$), dos en $X$ ($U_2=\{2\}$, $U_3=\{3\}$).
+\end{resp}
+\end{frame}
+
+\begin{frame}{Problema 4: son topologías; (a) y (e)}
+%@ Problema cuatro. Tau uno es la familia del problema cinco de la parte tres, que ya probamos que es topología; tau dos es tau uno con los nombres cambiados. Para tau tres revisamos los pares no encajados: uno dos con uno tres cuatro, uno tres cuatro con uno dos cinco, y uno dos tres cuatro con uno dos cinco. Uniones e intersecciones quedan en tau tres.
+\begin{nota}
+$\tau_3$: $\{1,2\}\cup\{1,3,4\}=\{1,2,3,4\}$; $\{1,3,4\}\cup\{1,2,5\}=Z$; $\{1,2,3,4\}\cup\{1,2,5\}=Z$; intersecciones $\{1\}$, $\{1\}$, $\{1,2\}$: todo en $\tau_3$.
+\end{nota}
+\pause
+%@ Partes a y e. Todo espacio es homeomorfo a sí mismo: la identidad es biyectiva, y la preimagen de cada abierto es él mismo. ¿Hay otros? Un homeomorfismo de X en sí mismo debe fijar a, porque a es el único abierto de un punto; debe preservar c d, el único abierto de dos puntos; y por tanto preserva b e. Se puede intercambiar c con d, y b con e: cuatro homeomorfismos.
+\begin{deduccion}[0.6]
+\paso{$\id$ es homeomorfismo: $X\cong X$, $Z\cong Z$.}{$\id^{-1}(U)=U$.}
+\paso{En $X$: $\{a\}$ y $\{c,d\}$ son los únicos abiertos de $1$ y $2$ puntos $\Rightarrow$ $a$ fijo, $\{c,d\}$ y $\{b,e\}$ invariantes: $2\cdot2=4$.}{Herramienta 2.}
+\pause
+%@ En Z: uno es fijo por ser uno el único abierto unitario; dos es fijo porque uno dos es el único abierto de dos puntos; cinco es fijo porque uno dos cinco es el único de tres puntos. Solo queda intercambiar tres con cuatro: dos homeomorfismos.
+\paso{En $Z$: $\{1\}$, $\{1,2\}$, $\{1,2,5\}$ únicos de su tamaño $\Rightarrow$ $1,2,5$ fijos; $3\leftrightarrow4$ libre: $2$.}{Herramienta 2.}
+\end{deduccion}
+\end{frame}
+
+\begin{frame}{Problema 4 (b): $X\cong Y$}
+%@ Parte b. Buscamos una biyección que lleve abiertos sobre abiertos. Los abiertos de un punto deben corresponderse: a con v. Los de dos puntos también: c d con w z. Y lo que queda, b e, con x y. Proponemos phi: a a v, c a w, d a z, b a x, e a y.
+\begin{deduccion}[0.62]
+\paso{$\phi(a)=v$, $\phi(c)=w$, $\phi(d)=z$, $\phi(b)=x$, $\phi(e)=y$: biyectiva.}{Imágenes distintas que agotan $Y$.}
+\pause
+%@ Calculamos las imágenes de los seis abiertos de X: a va a v; c d a w z; a c d a v w z; b c d e a x w z y; X a Y y vacío a vacío. Son exactamente los seis abiertos de Y. Por la segunda herramienta, phi es un homeomorfismo.
+\paso{$\phi\{a\}=\{v\}$, $\phi\{c,d\}=\{w,z\}$, $\phi\{a,c,d\}=\{v,w,z\}$, $\phi\{b,c,d,e\}=\{w,x,y,z\}$, $\phi(X)=Y$, $\phi(\vacio)=\vacio$.}{Cálculo.}
+\paso{$\{\phi(U):U\in\tau_1\}=\tau_2$: $\phi$ es homeomorfismo.}{Herramienta 2.}
+\end{deduccion}
+\pause
+%@ Respuesta: X es homeomorfo a Y. Hay exactamente cuatro homeomorfismos de X en Y: phi compuesto con cada uno de los cuatro de X en sí mismo.
+\begin{resp}[ (IV.4 b)]
+$X\cong Y$. Hay exactamente $4$ homeomorfismos $X\to Y$: $\phi\circ\psi$, con $\psi$ uno de los $4$ de (a).
+\end{resp}
+\end{frame}
+
+\begin{frame}{Problema 4 (c) y (d): $Z$ no es homeomorfo a $X$ ni a $Y$}
+%@ Partes c y d. Tau uno y tau dos tienen seis abiertos; tau tres tiene siete. Un homeomorfismo induce una biyección entre las topologías, y no hay biyección entre seis y siete elementos. Luego Y no es homeomorfo a Z, y Z no es homeomorfo a X.
+\begin{deduccion}[0.56]
+\paso{$\card{\tau_1}=\card{\tau_2}=6$, $\card{\tau_3}=7$.}{Conteo.}
+\paso{Homeomorfismo $\Rightarrow$ biyección entre topologías.}{Herramienta 2.}
+\paso{$Y\not\cong Z$ y $Z\not\cong X$.}{(1), (2).}
+\end{deduccion}
+\pause
+%@ Confirmación con otro invariante, los tamaños de los abiertos minimales. En X: uno, cuatro, dos, dos, cuatro; igual en Y. En Z: el minimal de uno es uno; el de dos es uno dos; el de tres y el de cuatro, uno tres cuatro; el de cinco, uno dos cinco. Tamaños uno, dos, tres, tres, tres. No coinciden.
+\begin{resp}[ (IV.4 c, d)]
+$Y\not\cong Z$, $Z\not\cong X$. Tamaños de minimales: $\{1,4,2,2,4\}$ en $X$ y en $Y$; $\{1,2,3,3,3\}$ en $Z$ ($U_1=\{1\}$, $U_2=\{1,2\}$, $U_3=U_4=\{1,3,4\}$, $U_5=\{1,2,5\}$).
+\end{resp}
+\pause
+%@ Las cinco respuestas, verificadas por búsqueda exhaustiva sobre las ciento veinte biyecciones: a, sí, con cuatro homeomorfismos; b, sí, con cuatro; c, no; d, no; e, sí, con dos.
+\begin{nota}
+Verificado por búsqueda exhaustiva ($5!=120$ biyecciones): (a) sí, 4; (b) sí, 4; (c) no; (d) no; (e) sí, 2.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Prácticas propuestas}
+%@ Prácticas propuestas. Uno: en el problema uno de esta parte, modifique un solo valor de f para que f sea continua. Pista: el problema es f de c igual a b; pruebe con f de c igual a c, o igual a d, y compruebe los demás puntos.
+\begin{practica}[ 1]
+En IV.1, cambie un solo valor de $f$ para que sea continua. \emph{Pista:} el problema es $f(c)=b$; con $f(c)=c$ queda $f(U_c)=\{c,d\}\subseteq U_c$.
+\end{practica}
+\pause
+%@ Dos: halle todas las biyecciones continuas del espacio Y del problema tres en sí mismo. ¿Cuáles son homeomorfismos? Pista: deben fijar c y d; quedan la identidad y el intercambio de a con b. Y en espacios finitos, toda biyección continua de un espacio en sí mismo es homeomorfismo: ¿por qué?
+\begin{practica}[ 2]
+Biyecciones continuas de $(Y,\tau_2)$ (IV.3) en sí mismo; ¿cuáles son homeomorfismos? Pruebe: en un espacio finito, toda biyección continua $X\to X$ es homeomorfismo.
+\end{practica}
+\pause
+%@ Tres: pruebe que una función constante es continua, y que es abierta si y solo si el punto imagen es abierto, y cerrada si y solo si el punto imagen es cerrado, suponiendo el dominio no vacío.
+\begin{practica}[ 3]
+Toda constante es continua; con dominio no vacío, es abierta $\iff$ $\{y_0\}$ es abierto, y cerrada $\iff$ $\{y_0\}$ es cerrado.
+\end{practica}
+\end{frame}
+
+\begin{frame}{Resumen}
+%@ Resumen. En espacios finitos la continuidad se comprueba con preimágenes de abiertos, y la continuidad puntual con el criterio f de U sub x contenido en U sub f de x. En el problema uno, f no es continua, pero sí lo es en d; falla solo en c. x al cuadrado es continua y cerrada, pero no abierta.
+\begin{itemize}
+  \item Continuidad en $x$: $f(U_x)\subseteq U_{f(x)}$. IV.1: falla solo en $c$.
+  \item IV.2: $x^2$ continua y cerrada, no abierta ($(-1,1)\mapsto[0,1)$).
+\pause
+%@ En el problema tres, tau uno no es topología y hay que añadir uno dos; g es solo continua, k es solo abierta; y X no es homeomorfo a Y, al revés de lo que dice el enunciado. En el problema cuatro, X es homeomorfo a Y, pero Z no lo es a ninguno de los dos. En el próximo video, el taller de axiomas de separación.
+  \item IV.3: $\tau_1$ requiere $\{1,2\}$; $g$ solo continua, $k$ solo abierta; $X\not\cong Y$ (10 vs 5 abiertos).
+  \item IV.4: $X\cong Y$ (4 homeomorfismos), $Z\not\cong X,Y$ (7 vs 6 abiertos).
+  \item Refutar: un invariante. Probar: exhibir la biyección y comparar listas.
+\end{itemize}
+\vfill
+{\small\color{gris}Siguiente: Capítulo 15 · Taller de axiomas de separación.}
+\end{frame}
+
+\end{document}

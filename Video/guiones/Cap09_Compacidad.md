@@ -30,7 +30,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[03:25]** Cuidado en espacios no Hausdorff. En el espacio de Sierpiński, el conjunto uno es compacto, por ser finito, pero no es cerrado. Veremos que en espacios de Hausdorff los compactos sí son cerrados.
 
-## 5. Teorema de Heine--Borel
+## 5. Teorema de Heine–Borel
 
 **[03:42]** Teorema de Heine Borel: todo intervalo cerrado a b es compacto. Sea U un recubrimiento por abiertos de R. Paso uno: sea C el conjunto de x en a b tales que a x se cubre con finitos elementos de U. a está en C, y C está acotado por b. Paso dos: sea s su supremo.
 
@@ -80,7 +80,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[10:14]** Y en los espacios finitos del taller, cualquier topología es compacta, de modo que la compacidad no distingue espacios finitos: para eso necesitaremos los axiomas de separación.
 
-## 11. Bolzano--Weierstrass por bisección
+## 11. Bolzano–Weierstrass por bisección
 
 **[10:29]** Ejemplo histórico, el teorema de Bolzano Weierstrass: todo subconjunto infinito y acotado de R tiene un punto de acumulación. Paso uno: A está en un intervalo I cero. Paso dos: al partir I n en dos mitades, alguna contiene infinitos puntos de A; esa es I n más uno.
 
@@ -118,7 +118,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[15:34]** Compacidad: en un recubrimiento, algún abierto contiene a infinito y es X estrella menos un compacto K; los finitos abiertos que cubren K completan el subrecubrimiento. Hausdorff: para separar x de infinito hace falta un entorno compacto K de x: su interior y X estrella menos K son disjuntos.
 
-## 16. La esfera de Riemann: \\S^2
+## 16. La esfera de Riemann: ℂ ∪ {∞} ≅ S²
 
 **[16:00]** Ejemplo histórico. Sea sigma la proyección estereográfica desde el polo norte, que manda X, Y, Z en X más i Y sobre uno menos Z. Extendida con sigma de N igual a infinito, es un homeomorfismo de la esfera en el plano complejo ampliado.
 

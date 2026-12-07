@@ -16,7 +16,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[01:30]** Una consecuencia útil: la desigualdad triangular inversa. El valor absoluto de la diferencia entre d de x z y d de y z es menor o igual que d de x y. Prueba: por la triangular, d de x z menos d de y z es menor o igual que d de x y; intercambiando x e y y usando la simetría, sale la otra desigualdad.
 
-## 4. Tres métricas en ^nR^n
+## 4. Tres métricas en ℝⁿ
 
 **[01:57]** En R n hay tres métricas clásicas: d uno, la suma de las diferencias en valor absoluto, llamada del taxista; d dos, la euclídea, raíz de la suma de cuadrados; y d infinito, el máximo de las diferencias.
 
@@ -24,7 +24,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[02:33]** Para d uno y d infinito los axiomas salen directamente de los del valor absoluto. Para la desigualdad triangular de la euclídea se necesita la desigualdad de Cauchy Schwarz, que probamos a continuación.
 
-## 5. Desigualdad de Cauchy--Schwarz
+## 5. Desigualdad de Cauchy–Schwarz
 
 **[02:50]** Lema de Cauchy Schwarz: el valor absoluto de la suma de a i por b i es menor o igual que la raíz de la suma de a i cuadrado por la raíz de la suma de b i cuadrado.
 
@@ -86,7 +86,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[09:54]** Además, toda convergente es de Cauchy, y toda sucesión de Cauchy es acotada. Un espacio es completo si toda sucesión de Cauchy converge en él.
 
-## 11. Q no es completo: el hueco de 2raíz de 2
+## 11. ℚ no es completo: el hueco de √2
 
 **[10:08]** Ejemplo histórico. Sea x uno igual a dos y x n más uno igual a x n medios más uno sobre x n: el método de Newton para x cuadrado igual a dos. Veamos que es de Cauchy en los racionales y no converge en los racionales.
 
@@ -110,7 +110,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[12:34]** La clase de la sucesión del ejemplo anterior es raíz de dos: el hueco se rellena con la propia sucesión que lo detectaba. Aquí solo esbozamos la construcción; la verificación completa es larga y rutinaria. La misma idea aplicada a cualquier espacio métrico produce su completado.
 
-## 13. Continuidad –epsilon-delta y continuidad secuencial
+## 13. Continuidad ε–δ y continuidad secuencial
 
 **[12:57]** f de X en Y, entre espacios métricos, es continua en a si para todo épsilon existe delta tal que la imagen de la bola de radio delta en a cae dentro de la bola de radio épsilon en f de a.
 

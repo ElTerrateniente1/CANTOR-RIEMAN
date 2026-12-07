@@ -40,7 +40,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[04:07]** Las cuatro familias. Tau uno: X, vacío, a, c d, a c d, b c d e. Tau dos: X, vacío, a, c d, a c d, b c d. Tau tres: X, vacío, a, c d, a c d, a b d e. Tau cuatro: X, vacío, a, b e, a b e, b c d e.
 
-## 6. Paso 0: _1 es topología
+## 6. Paso 0: τ₁ es topología
 
 **[04:32]** Todas contienen a X y al vacío. Para tau uno, los pares encajados no aportan: a dentro de a c d, c d dentro de a c d, y c d dentro de b c d e.
 
@@ -50,7 +50,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[05:10]** Un dibujo ayuda: los abiertos de tau uno como regiones. a aislado; c d en el centro; a c d a la izquierda y b c d e a la derecha, que se cortan exactamente en c d.
 
-## 7. Paso 0: _2 y _3 no; _4 sí
+## 7. Paso 0: τ₂ y τ₃ no; τ₄ sí
 
 **[05:25]** Tau dos no es topología: la unión de a con b c d es a b c d, que no está en tau dos. Falla el axioma de la unión.
 
@@ -60,7 +60,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[06:08]** Conclusión: los apartados se resuelven para tau uno y para tau cuatro. Ambos espacios son homeomorfos, pero las respuestas difieren, porque G, H y J son los mismos subconjuntos de X y no se transforman por el homeomorfismo.
 
-## 8. Parte I, _1: tabla de abiertos minimales
+## 8. Parte I, τ₁: tabla de abiertos minimales
 
 **[06:28]** Paso uno para tau uno. Los abiertos que contienen a a son a, a c d y X: su intersección es a. Los que contienen a b son b c d e y X: U sub b es b c d e.
 
@@ -70,7 +70,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[07:05]** Observe que b y e no se distinguen con abiertos, ni c y d: el espacio no es T cero. Ese fenómeno explicará los derivados raros que veremos.
 
-## 9. Parte I, _1: (a) cerrados
+## 9. Parte I, τ₁: (a) cerrados
 
 **[07:18]** Apartado a. Tomamos el complemento de cada abierto. X va al vacío, el vacío a X, a va a b c d e, c d va a a b e, a c d va a b e, y b c d e va a a.
 
@@ -78,7 +78,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[07:41]** Observe que a y b c d e son abiertos y cerrados a la vez. Por eso el espacio no es conexo: a y b c d e forman una separación.
 
-## 10. Parte I, _1: (b) derivado de G=\b,e\
+## 10. Parte I, τ₁: (b) derivado de G={b,e}
 
 **[07:53]** Apartado b. Regla: x está en el derivado de G si U sub x corta a G sin x. Para a: U sub a es a, que no corta a b e. a no está. Para b: U sub b es b c d e, y G sin b es e; se cortan en e. b sí está.
 
@@ -88,7 +88,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[08:37]** El fenómeno no T uno: b es punto de acumulación de un conjunto con solo dos puntos, porque todo abierto que contiene a b contiene también a e. En R, eso es imposible.
 
-## 11. Parte I, _1: (c) clausuras
+## 11. Parte I, τ₁: (c) clausuras
 
 **[08:52]** Apartado c. La clausura es la intersección de los cerrados que contienen al conjunto. a es cerrado, luego su clausura es a.
 
@@ -100,7 +100,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[09:33]** Respuesta: la clausura de a es a; la de b es b e; la de c d es b c d e.
 
-## 12. Parte I, _1: (d) relativa y (e) densos
+## 12. Parte I, τ₁: (d) relativa y (e) densos
 
 **[09:40]** Apartado d, H igual a a c d. Trazas: X da H; vacío da vacío; a da a; c d da c d; a c d da H; y b c d e da c d. Eliminando repeticiones, tau sub H es vacío, a, c d, H.
 
@@ -110,7 +110,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[10:26]** Respuesta: los elementos de tau uno densos en X son a c d y X.
 
-## 13. Parte I, _1: (f) vecindades y (g) interior
+## 13. Parte I, τ₁: (f) vecindades y (g) interior
 
 **[10:33]** Apartado f. N sub c son los conjuntos que contienen a U sub c, que es c d. Se añade a c d cualquier subconjunto de a b e: dos al cubo, ocho vecindades.
 
@@ -118,7 +118,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[10:57]** Apartado g, J igual a a b c. x está en el interior si U sub x está en J. U sub a es a, contenido: a está. U sub b es b c d e, no contenido, porque d no está en J. U sub c es c d, tampoco. Y d, e no están en J.
 
-## 14. Parte I, _1: (h) (J), la frontera
+## 14. Parte I, τ₁: (h) σ(J), la frontera
 
 **[11:17]** Apartado h. Primero la clausura de J: U sub x corta a J para todo x. U sub a corta en a; U sub b en b c; U sub c y U sub d en c; U sub e en b c. Así la clausura de J es X: J es denso, aunque no es abierto.
 
@@ -126,13 +126,13 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[11:49]** Respuesta: sigma de J, leída como frontera, es b c d e. Comprobación: interior, frontera y exterior forman una partición de X: a, más b c d e, más vacío, es X.
 
-## 15. Parte I, _4: tabla y (a) cerrados
+## 15. Parte I, τ₄: tabla y (a) cerrados
 
 **[12:05]** Ahora tau cuatro. Tabla: U sub a es a. Para b y e, los abiertos son b e, a b e, b c d e y X: U sub b igual a U sub e igual a b e. Para c y d, solo b c d e y X: U sub c igual a U sub d igual a b c d e.
 
 **[12:23]** Apartado a: complementos. a va a b c d e; b e va a a c d; a b e va a c d; b c d e va a a. Respuesta: X, vacío, b c d e, a c d, c d, y a.
 
-## 16. Parte I, _4: (b) derivado y (c) clausuras
+## 16. Parte I, τ₄: (b) derivado y (c) clausuras
 
 **[12:39]** Apartado b, G igual a b e. a: U sub a no corta a G. b: U sub b es b e, y G sin b es e: se cortan. c y d: U sub x es b c d e, que contiene a b e: están. e: U sub e es b e, y G sin e es b: está.
 
@@ -140,7 +140,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[13:13]** Apartado c. a es cerrado: su clausura es a. x está en la clausura de b si b está en U sub x: para b, c, d, e. Comprobación: los cerrados que contienen a b son X y b c d e. Y c d es cerrado: su clausura es c d.
 
-## 17. Parte I, _4: (d) relativa, (e) densos, (f) vecindades
+## 17. Parte I, τ₄: (d) relativa, (e) densos, (f) vecindades
 
 **[13:32]** Apartado d, H igual a a c d. Trazas: H, vacío, a, b e da vacío, a b e da a, b c d e da c d. Tau sub H es vacío, a, c d, H: la misma que con tau uno.
 
@@ -150,7 +150,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[14:13]** Apartado f. U sub c es b c d e: dos vecindades, b c d e y X. U sub e es b e, y se añade cualquier subconjunto de a c d: ocho vecindades.
 
-## 18. Parte I, _4: (g) interior y (h) frontera
+## 18. Parte I, τ₄: (g) interior y (h) frontera
 
 **[14:27]** Apartado g, J igual a a b c. U sub a es a, contenido. U sub b es b e, no contenido porque e no está en J. U sub c es b c d e, no contenido. Interior de J: a.
 
@@ -166,7 +166,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[16:11]** Paso cero para tau uno. Los ocho subconjuntos de S están, más X: nueve elementos. Uniones e intersecciones de subconjuntos de S son subconjuntos de S; y con X, la unión es X y la intersección es el otro. Es topología.
 
-## 20. Parte II: _2 es topología
+## 20. Parte II: τ₂ es topología
 
 **[16:33]** Tau dos. Pares no encajados: dos con tres; tres con dos cuatro seis; dos tres con dos cuatro seis. Los demás están encajados, por ejemplo dos dentro de dos cuatro seis.
 
@@ -174,7 +174,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[17:13]** Las dos familias de la parte dos son topologías, con la lectura de la errata. Resolvemos los siete apartados para cada una.
 
-## 21. Parte II, _1: tabla, (a) cerrados, (b) derivados
+## 21. Parte II, τ₁: tabla, (a) cerrados, (b) derivados
 
 **[17:24]** Tabla de tau uno: uno, dos y seis son abiertos, así que U sub uno es uno, U sub dos es dos, U sub seis es seis. El único abierto que contiene a tres o a cuatro es X: U sub tres igual a U sub cuatro igual a X.
 
@@ -182,7 +182,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[17:54]** Apartado b. Para x en uno, dos, seis, U sub x es x, que nunca corta a A sin x: ninguno es de acumulación de nada. Para tres y cuatro, U sub x es X, que corta a cualquier conjunto con un punto distinto de x.
 
-## 22. Parte II, _1: (c) clausuras, (d) relativa, (e) vecindades
+## 22. Parte II, τ₁: (c) clausuras, (d) relativa, (e) vecindades
 
 **[18:14]** Apartado c. La clausura de uno es uno tres cuatro, porque los cerrados que contienen a uno contienen a uno tres cuatro. La de uno tres, también uno tres cuatro. Y la de dos seis es dos seis unión su derivado tres cuatro: dos tres cuatro seis.
 
@@ -190,7 +190,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[18:55]** Apartado e. N sub uno son todos los conjuntos que contienen a uno: dos a la cuarta, dieciséis. N sub cuatro es solo X. N sub seis son los dieciséis conjuntos que contienen a seis.
 
-## 23. Parte II, _1: (f) interior y (g) frontera
+## 23. Parte II, τ₁: (f) interior y (g) frontera
 
 **[19:12]** Apartado f. x está en el interior de P si U sub x está en P: vale para uno y seis; no para tres y cuatro, cuyo U es X; y dos no está en P. Interior de P: uno seis.
 
@@ -198,7 +198,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[19:49]** Respuesta: sigma de L unión M, leída como frontera, es tres cuatro.
 
-## 24. Parte II, _2: tabla y (a) cerrados
+## 24. Parte II, τ₂: tabla y (a) cerrados
 
 **[19:57]** Tau dos. Tabla: el único abierto que contiene a uno es X. U sub dos es dos, U sub tres es tres, y U sub cuatro igual a U sub seis igual a dos cuatro seis.
 
@@ -206,7 +206,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[20:31]** Observe que uno está en todos los cerrados no vacíos, y que U sub uno es X: el espacio es conexo, como vimos en el capítulo ocho.
 
-## 25. Parte II, _2: (b) derivados
+## 25. Parte II, τ₂: (b) derivados
 
 **[20:44]** Apartado b. Para uno: U sub uno es X; corta a L sin uno en cuatro, y a M sin uno en dos seis. Uno está en ambos derivados. Para dos y tres: U sub x es x, que no corta a nada más. No están.
 
@@ -214,7 +214,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[21:25]** Respuesta: L prima es uno seis, y M prima es uno cuatro seis. Observe que cuatro está en L pero no en L prima, es un punto aislado de L; mientras que seis está en L prima sin estar en L.
 
-## 26. Parte II, _2: (c), (d), (e)
+## 26. Parte II, τ₂: (c), (d), (e)
 
 **[21:42]** Apartado c. Uno y uno tres son cerrados: sus clausuras son ellos mismos. La clausura de dos seis es dos seis unión M prima: uno dos cuatro seis, que es el único cerrado propio que lo contiene.
 
@@ -222,7 +222,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[22:14]** Apartado e. N sub uno es solo X, porque U sub uno es X. N sub cuatro igual a N sub seis: los superconjuntos de dos cuatro seis, que son cuatro: dos cuatro seis, uno dos cuatro seis, dos tres cuatro seis y X.
 
-## 27. Parte II, _2: (f) interior y (g) frontera
+## 27. Parte II, τ₂: (f) interior y (g) frontera
 
 **[22:33]** Apartado f. U sub tres es tres, contenido en P. U sub uno es X, no. U sub cuatro y U sub seis son dos cuatro seis, no contenidos porque dos no está en P. Interior de P: tres.
 

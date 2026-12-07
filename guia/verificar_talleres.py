@@ -379,6 +379,12 @@ def taller_separacion():
     print(f"Topologías de 3 puntos normales y no regulares: {cuenta}")
     cuenta = sum(1 for t in topologias(X) if regular(X, t) and not T1(X, t))
     print(f"Topologías de 3 puntos regulares y no T1: {cuenta}")
+    # Práctica 3 del capítulo 15: topologías T0 de 3 puntos y cuáles son normales.
+    t0 = [t for t in topologias(X) if T0(X, t)]
+    t0n = [t for t in t0 if normal(X, t)]
+    print(f"Topologías T0 de 3 puntos: {len(t0)}; de ellas normales: {len(t0n)}")
+    for t in t0:
+        print("  ", fmt_familia(t), "normal" if normal(X, t) else "NO normal")
 
 
 if __name__ == "__main__":

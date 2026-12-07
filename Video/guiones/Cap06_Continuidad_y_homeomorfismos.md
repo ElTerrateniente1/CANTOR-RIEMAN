@@ -52,7 +52,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[05:49]** Ejemplo: el intervalo menos uno uno es homeomorfo a R con f de x igual a x sobre uno menos valor absoluto de x, cuya inversa es y sobre uno más valor absoluto de y. Ambas son continuas. Moraleja: ser acotado y ser completo no son propiedades topológicas.
 
-## 7. Proyección estereográfica: S^1\N\S1 menos N homeomorfo a R
+## 7. Proyección estereográfica: S¹ ∖ {N} ≅ ℝ
 
 **[06:12]** La proyección estereográfica. A cada punto P de la circunferencia, salvo el polo norte N, le asociamos el punto donde la recta N P corta al eje horizontal.
 
@@ -82,7 +82,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[09:11]** b: la proyección del plano en la primera coordenada es continua y abierta, pero no cerrada: la hipérbola x y igual a uno es cerrada y su proyección, R menos cero, no lo es. c: una constante es continua y cerrada, pero no abierta. d: la identidad de la usual en la discreta es abierta y cerrada, pero no continua. Por eso el taller pregunta por separado.
 
-## 10. x^2x al cuadrado es cerrada
+## 10. x² es cerrada
 
 **[09:42]** Comprobemos que x cuadrado es cerrada. Sea F cerrado y y en la clausura de f de F: hay x n en F con x n al cuadrado tendiendo a y.
 

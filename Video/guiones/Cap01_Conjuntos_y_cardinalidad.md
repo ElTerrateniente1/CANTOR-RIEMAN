@@ -54,7 +54,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[06:17]** Proposición: todo subconjunto de un numerable es a lo sumo numerable. Si S es un subconjunto infinito de los naturales, lo enumeramos en orden creciente: s uno es el mínimo de S, s dos el mínimo de lo que queda, y así. Por el principio del buen orden esto está bien definido, y cada elemento de S aparece en alguna posición.
 
-## 8. NxN es numerable
+## 8. ℕ×ℕ es numerable
 
 **[06:45]** Proposición: el producto de los naturales por sí mismo es numerable. La idea es recorrerlo por diagonales, y la fórmula de la biyección es pi de m n igual a m más n menos uno, por m más n menos dos, sobre dos, más m.
 
@@ -74,7 +74,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[09:02]** Paso cuatro: los algebraicos son la unión de los R sub h, una unión numerable de finitos, luego a lo sumo numerables. Como contienen a los enteros, son numerables.
 
-## 10. Cantor, 1874: R no es numerable
+## 10. Cantor, 1874: ℝ no es numerable
 
 **[09:18]** Segundo resultado: ninguna sucesión contiene a todos los números del intervalo cero uno. Primera demostración, con intervalos encajados, la de 1874 en versión simplificada.
 
@@ -94,7 +94,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[10:59]** Como y no tiene ceros ni nueves, su desarrollo decimal es único, y entonces y es distinto de cada x n. Contradicción: la lista no estaba completa. Corolario: existen números trascendentes, de hecho no numerables, porque si los trascendentes fueran numerables, los reales serían unión de dos numerables.
 
-## 12. El teorema de Cantor: X<(X)|X|<|P(X)|
+## 12. El teorema de Cantor: |X|<|𝒫(X)|
 
 **[11:26]** El teorema de Cantor dice que ningún conjunto se puede aplicar sobreyectivamente sobre su conjunto de partes.
 
@@ -106,7 +106,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[11:59]** Luego D no está en la imagen de g, y g no es sobreyectiva. Y la inyección x va al singulete x da la otra desigualdad.
 
-## 13. Cantor--Schröder--Bernstein
+## 13. Cantor–Schröder–Bernstein
 
 **[12:10]** Teorema de Cantor Schröder Bernstein: si hay inyecciones de A en B y de B en A, hay una biyección. Es la herramienta que convierte dos inyecciones, fáciles de construir, en una biyección.
 

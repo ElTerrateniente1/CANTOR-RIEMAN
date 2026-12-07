@@ -22,7 +22,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[02:07]** Cuidado: cerrado no es lo contrario de abierto. En los reales, cero uno semiabierto no es ni abierto ni cerrado, y el vacío y R son ambas cosas. En la recta de Sorgenfrey, cero uno semiabierto es abierto y cerrado a la vez.
 
-## 4. Ejemplo: c_0c0tau de una topología finita
+## 4. Ejemplo: c₀τ de una topología finita
 
 **[02:27]** Calculemos la familia de cerrados de la topología del taller dos, parte uno: complementamos cada abierto.
 
@@ -50,7 +50,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[05:00]** Corolario en espacios métricos: x está en la clausura de A si y solo si la distancia de x a A es cero, si y solo si hay una sucesión de A que converge a x.
 
-## 7. Dualidad y la partición interior--frontera--exterior
+## 7. Dualidad y la partición interior–frontera–exterior
 
 **[05:12]** Proposición de dualidad: el complemento de la clausura de A es el interior del complemento, y el complemento del interior es la clausura del complemento. En consecuencia, la frontera es la clausura menos el interior, y es cerrada.
 
@@ -70,7 +70,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[07:07]** A es denso si su clausura es X, es decir, si corta a todo abierto no vacío; y nunca denso si el interior de su clausura es vacío. Los racionales son densos en los reales; los enteros son nunca densos.
 
-## 9. Un cálculo en R y en otras topologías
+## 9. Un cálculo en ℝ y en otras topologías
 
 **[07:25]** Un ejemplo en los reales: A igual a cero uno semiabierto, unión el dos, unión los racionales entre tres y cuatro. Su interior es cero uno abierto; su clausura es cero uno cerrado, unión dos, unión tres cuatro cerrado; su frontera es cero, uno, dos, unión tres cuatro.
 
@@ -88,7 +88,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[09:27]** Y A es cerrado si y solo si A es su clausura, si y solo si A prima está contenido en A.
 
-## 11. La definición original de Cantor y el papel de T_1T1
+## 11. La definición original de Cantor y el papel de T₁
 
 **[09:35]** Cantor definía el punto de acumulación como aquel cuyos entornos contienen infinitos puntos del conjunto. Proposición: si los puntos son cerrados, las dos definiciones coinciden.
 
@@ -124,7 +124,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[13:01]** Leyendo las columnas: la clausura es b c d; el derivado es d; el interior es c; la frontera es b d; y el exterior es a. Comprobaciones: la clausura es A unión A prima, y c, b d y a forman una partición de X. Además, un conjunto es denso si y solo si contiene a a y a c, así que los abiertos densos son a c, a b c y X.
 
-## 14. Derivados sucesivos: P=\1n\P = \1/n\
+## 14. Derivados sucesivos: P={1/n}
 
 **[13:29]** Ejemplos históricos de Cantor. Sea P el conjunto de los uno sobre n. Su derivado es el cero, y el segundo derivado es vacío.
 
@@ -136,7 +136,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[14:20]** Conclusión: P prima es cero. Y el derivado de un punto en un métrico es vacío. Como cero no está en P, P no es cerrado: su clausura es P unión cero.
 
-## 15. Tres derivaciones: P=\1m+1n\P = \1/m+1/n\
+## 15. Tres derivaciones: P={1/m+1/n}
 
 **[14:35]** Segundo ejemplo: P es el conjunto de los uno sobre m más uno sobre n. Su derivado son los uno sobre m y el cero; su segundo derivado es el cero; y el tercero es vacío.
 

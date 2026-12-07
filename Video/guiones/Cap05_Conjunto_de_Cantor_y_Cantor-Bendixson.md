@@ -24,7 +24,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[01:57]** Formalmente: C n más uno es un tercio de C n, unión dos tercios más un tercio de C n. Es decir, dos copias reducidas de C n, una a la izquierda y otra a la derecha. Y el conjunto de Cantor es la intersección de todos los C n.
 
-## 4. Estructura de C_nC\_n y longitud quitada
+## 4. Estructura de Cₙ y longitud quitada
 
 **[02:17]** Proposición: C n es unión de dos elevado a n intervalos cerrados disjuntos de longitud tres a la menos n. Su longitud total es dos tercios elevado a n. Y los extremos de esos intervalos pertenecen al conjunto de Cantor.
 
@@ -112,7 +112,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[11:59]** Moraleja: pequeño en sentido topológico, nunca denso, y pequeño en sentido métrico, longitud cero, son nociones independientes. Históricamente, Smith en 1875 y Volterra en 1881 habían dado construcciones parecidas; el aporte de Cantor fue darle un papel teórico central.
 
-## 12. Puntos de condensación y Cantor--Bendixson
+## 12. Puntos de condensación y Cantor–Bendixson
 
 **[12:27]** Un punto x es de condensación de A si todo entorno de x contiene una cantidad no numerable de puntos de A.
 

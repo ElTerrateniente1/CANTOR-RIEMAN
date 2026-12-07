@@ -58,7 +58,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[07:23]** Y el orden de los cuantificadores importa. Para todo x existe y mayor que x es verdadera en los reales: dado x, basta y igual a x más uno. Pero existe y tal que para todo x, y es mayor que x, es falsa: diría que hay un real mayor que todos los reales, incluido él mismo.
 
-## 8. Ejemplo: negar la continuidad –epsilon-delta
+## 8. Ejemplo: negar la continuidad ε–δ
 
 **[07:48]** Apliquemos la regla a la definición de continuidad. Una función f de los reales en los reales es continua en a si para todo épsilon positivo existe delta positivo tal que, para todo x, si la distancia de x a a es menor que delta, entonces la distancia de f de x a f de a es menor que épsilon. Vamos a negarla paso a paso, en formato deductivo: a la izquierda la afirmación, a la derecha la regla que la justifica.
 
@@ -72,7 +72,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[08:52]** Paso cinco: la negación de una implicación es la hipótesis y la negación de la conclusión. Resultado: existe un épsilon positivo tal que para todo delta positivo hay un x a distancia menor que delta de a cuya imagen está a distancia mayor o igual que épsilon de f de a. En palabras: hay una tolerancia que ningún delta consigue garantizar.
 
-## 9. Aplicación: la función signo no es continua en 00
+## 9. Aplicación: la función signo no es continua en 0
 
 **[09:18]** Usemos esa negación. La función signo vale menos uno para negativos, cero en cero y uno para positivos. Vamos a probar que no es continua en cero, exhibiendo el épsilon que ningún delta consigue garantizar.
 
@@ -122,7 +122,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[14:42]** Paso cuatro: dos divide a m y a n, contra que el máximo común divisor es uno. La suposición es falsa. Este hecho reaparece en el capítulo dos: la sucesión uno, uno coma cuatro, uno coma cuarenta y uno, etcétera, es de Cauchy pero no converge en los racionales.
 
-## 13. Inducción: (X)=2^n|P(X)|=2^n
+## 13. Inducción: |𝒫(X)|=2ⁿ
 
 **[15:05]** Cuarto método: la inducción. Proposición: si X tiene n elementos, su conjunto de partes tiene dos elevado a n elementos.
 

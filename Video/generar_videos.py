@@ -160,11 +160,106 @@ def metadatos(tex: str) -> tuple[str, str]:
     return archivo.group(1).strip(), titulo.group(1).strip()
 
 
+SIMBOLOS_TITULO = {
+    "vacio": "∅", "varnothing": "∅", "emptyset": "∅", "tau": "τ", "sigma": "σ", "eps": "ε",
+    "varepsilon": "ε", "delta": "δ", "Pa": "𝒫", "N": "ℕ", "Z": "ℤ", "Q": "ℚ", "R": "ℝ", "C": "ℂ",
+    "RK": "ℝ_K", "Rl": "ℝ_ℓ", "infty": "∞", "times": "×", "cap": " ∩ ", "cup": " ∪ ",
+    "setminus": " ∖ ", "Rightarrow": " ⇒ ", "iff": " ⇔ ", "to": " → ", "cong": " ≅ ",
+    "colon": ": ", "subseteq": " ⊆ ", "in": " ∈ ", "neq": " ≠ ", "le": " ≤ ", "ge": " ≥ ",
+}
+_SUB = dict(zip("0123456789aeoxhklmnpstijruv+-", "₀₁₂₃₄₅₆₇₈₉ₐₑₒₓₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ₊₋"))
+_SUP = dict(zip("0123456789ni+-", "⁰¹²³⁴⁵⁶⁷⁸⁹ⁿⁱ⁺⁻"))
+
+
+def _leer_argumento(s: str, i: int) -> tuple[str, int]:
+    """Lee un argumento TeX desde s[i]: un grupo {...}, una macro o un carácter."""
+    while i < len(s) and s[i] == " ":
+        i += 1
+    if i >= len(s):
+        return "", i
+    if s[i] == "{":
+        profundidad = 0
+        for j in range(i, len(s)):
+            if s[j] == "{" and s[j - 1] != "\\":
+                profundidad += 1
+            elif s[j] == "}" and s[j - 1] != "\\":
+                profundidad -= 1
+                if profundidad == 0:
+                    return s[i + 1:j], j + 1
+        return s[i + 1:], len(s)
+    m = re.match(r"\\[a-zA-Z]+|\\.", s[i:])
+    if m:
+        return m.group(0), i + len(m.group(0))
+    return s[i], i + 1
+
+
+def _titulo_unicode(s: str) -> str:
+    out: list[str] = []
+    i = 0
+    while i < len(s):
+        c = s[i]
+        if c == "\\":
+            siguiente = s[i + 1:i + 2]
+            if siguiente in ("{", "}"):
+                out.append(siguiente)
+                i += 2
+                continue
+            if siguiente in (",", ";", " ", "!"):
+                out.append(" ")
+                i += 2
+                continue
+            if siguiente == "_":
+                out.append("_")
+                i += 2
+                continue
+            m = re.match(r"\\([a-zA-Z]+) *", s[i:])
+            if not m:
+                i += 1
+                continue
+            nombre = m.group(1)
+            i += len(m.group(0))
+            if nombre == "texorpdfstring":
+                a, i = _leer_argumento(s, i)
+                _, i = _leer_argumento(s, i)
+                out.append(_titulo_unicode(a))
+            elif nombre == "card":
+                a, i = _leer_argumento(s, i)
+                out.append("|" + _titulo_unicode(a) + "|")
+            elif nombre == "frac":
+                a, i = _leer_argumento(s, i)
+                b, i = _leer_argumento(s, i)
+                out.append(_titulo_unicode(a) + "/" + _titulo_unicode(b))
+            elif nombre == "sqrt":
+                a, i = _leer_argumento(s, i)
+                out.append("√" + _titulo_unicode(a))
+            elif nombre in ("textbf", "textit", "emph", "text", "mathrm", "mathbb", "mathcal", "mathbf"):
+                a, i = _leer_argumento(s, i)
+                out.append(_titulo_unicode(a))
+            else:
+                out.append(SIMBOLOS_TITULO.get(nombre, ""))
+        elif c in "_^":
+            a, i = _leer_argumento(s, i + 1)
+            a = _titulo_unicode(a)
+            tabla = _SUB if c == "_" else _SUP
+            if a and all(ch in tabla for ch in a):
+                out.append("".join(tabla[ch] for ch in a))
+            else:
+                out.append(c + (a if len(a) == 1 else "(" + a + ")"))
+        elif c in "{}$":
+            i += 1
+        elif c == "~":
+            out.append(" ")
+            i += 1
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
+
+
 def limpiar_titulo(t: str) -> str:
-    t = re.sub(r"\$([^$]*)\$", lambda m: m.group(1), t)
-    t = re.sub(r"\\(textit|textbf|emph|mathbb|mathcal|mathrm|text)\{([^}]*)\}", r"\2", t)
-    t = re.sub(r"\\[a-zA-Z]+\s*", "", t)
-    return re.sub(r"[{}]", "", t).strip()
+    """Título de marco en texto plano con símbolos Unicode (guion y capítulos del MP4)."""
+    t = _titulo_unicode(t).replace("---", "—").replace("--", "–")
+    return re.sub(r"\s+", " ", t).strip()
 
 
 def analizar_marcos(tex: str) -> list[Marco]:
@@ -342,6 +437,10 @@ def escribir_guion(paginas: list[Pagina], titulo: str, ruta: Path) -> None:
     ruta.write_text("\n".join(out), encoding="utf-8")
 
 
+def escapar_ffmetadata(texto: str) -> str:
+    return re.sub(r"([=;#\\\n])", r"\\\1", texto)
+
+
 def escribir_capitulos_mp4(paginas: list[Pagina], titulo: str, ruta: Path) -> None:
     out = [";FFMETADATA1", f"title={titulo}", "artist=Guía de topología general", "language=spa", ""]
     t, actual, inicio = 0.0, None, 0.0
@@ -355,7 +454,7 @@ def escribir_capitulos_mp4(paginas: list[Pagina], titulo: str, ruta: Path) -> No
     marcas.append((inicio, t, actual.titulo))
     for a, b, tit in marcas:
         out += ["[CHAPTER]", "TIMEBASE=1/1000", f"START={int(a * 1000)}", f"END={int(b * 1000)}",
-                f"title={tit.replace('=', '-')}", ""]
+                f"title={escapar_ffmetadata(tit)}", ""]
     ruta.write_text("\n".join(out), encoding="utf-8")
 
 

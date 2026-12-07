@@ -36,7 +36,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[04:23]** Moraleja: al consultar otra fuente, compruebe su convenio antes de comparar enunciados. En este video y en el taller usamos el primero.
 
-## 6. T_0 y T_1
+## 6. T₀ y T₁
 
 **[04:35]** Proposición: son equivalentes: a, X es T uno; b, todo unipuntual es cerrado; c, todo finito es cerrado; d, la topología es más fina que la cofinita.
 
@@ -58,7 +58,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[07:06]** c: en un subespacio se intersecan U y V; en un producto, si x e y difieren en la coordenada i, se usan las preimágenes de abiertos que separan esas coordenadas. d: el conjunto donde f y g coinciden es la preimagen de la diagonal por el par f, g; y un cerrado que contiene a un denso es todo.
 
-## 8. T_1 que no es T_2
+## 8. T₁ que no es T₂
 
 **[07:32]** Ejemplo a: un conjunto infinito con la cofinita es T uno, y dos abiertos no vacíos siempre se cortan: no es T dos. En ella, una sucesión de puntos distintos converge a todos los puntos.
 
@@ -74,7 +74,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[09:05]** Proposición: los subespacios y los productos de dos regulares son regulares. En un subespacio, si x no está en F igual a la clausura de F intersecada con Y, x no está en la clausura de F; se separa en X y se interseca. En el producto, se usan las clausuras de los rectángulos.
 
-## 10. Regular sin T_1: qué se pierde (I)
+## 10. Regular sin T₁: qué se pierde (I)
 
 **[09:29]** Proposición. a, un indiscreto es regular y normal, y con dos o más puntos no es T cero. b, todo regular y T cero es T dos, y por tanto T tres.
 
@@ -84,7 +84,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[10:34]** Moraleja: en presencia de T cero, regular ya fuerza T dos. Por eso un regular que no es T uno tiene que fallar incluso T cero, como el indiscreto o una partición.
 
-## 11. Regular sin T_1: qué se pierde (II)
+## 11. Regular sin T₁: qué se pierde (II)
 
 **[10:49]** c, todo normal y T uno es regular; es decir, T cuatro implica T tres. Si X es T uno, x es un cerrado; dados x fuera de F, se separan los cerrados disjuntos x y F por normalidad.
 
@@ -104,7 +104,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[13:14]** Hacia la izquierda: si los minimales son bloques de una partición, todo abierto, unión de bloques, es cerrado. Dados x fuera de un cerrado F, F es unión de bloques que no contienen a x: U sub x y F separan.
 
-## 13. Ejemplo: las 29 topologías de \a,b,c\
+## 13. Ejemplo: las 29 topologías de {a,b,c}
 
 **[13:34]** En X igual a a, b, c hay veintinueve topologías. Las regulares son exactamente las cinco de partición: la discreta, la indiscreta, y las tres de la forma vacío, x, y z, X. Solo la discreta es T uno; las otras cuatro son regulares y no T uno.
 
@@ -116,7 +116,7 @@ Guion de narración generado a partir de la fuente beamer. Cada bloque correspon
 
 **[15:02]** Todo esto se comprobó exhaustivamente con el programa verificar talleres de la guía: de las veintinueve, veintiuna son normales y no regulares.
 
-## 14. : Hausdorff y no regular
+## 14. ℝ_K: Hausdorff y no regular
 
 **[15:14]** La topología K en R tiene por base los intervalos abiertos y los intervalos abiertos menos K, donde K es el conjunto de los uno sobre n. Es de Hausdorff, porque es más fina que la usual. Pero no es regular.
 
