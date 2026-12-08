@@ -609,7 +609,7 @@ def e_hilbert(fig, b, u):
     texto(fig, 0.66, 0.60, "pico de Gibbs: no uniforme", size=26, color=TEXTO2)
     if b >= 3:
         caja(fig, 0.64, 0.12, 0.33, 0.38,
-             ["Parseval:", r"$\|f\|_2^2=2=\frac{16}{\pi^2}\,\sum_{k\ \mathrm{impar}}\frac{1}{k^2}$",
+             ["Parseval:", r"$\frac{1}{\pi}\int_{-\pi}^{\pi}|f|^2=2=\frac{16}{\pi^2}\,\sum_{k\ \mathrm{impar}}\frac{1}{k^2}$",
               r"$\Rightarrow\ \sum_{k\ \mathrm{impar}}\frac{1}{k^2}=\frac{\pi^2}{8}$"],
              size=26, alpha=suave(u))
 
