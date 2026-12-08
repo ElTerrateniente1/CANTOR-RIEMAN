@@ -1,0 +1,116 @@
+% Estilo común: solucionario, apuntes desarrollados y guía.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{apuntes}[2026/12/08 Estilo de apuntes de Analisis II]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{lmodern}
+\RequirePackage[spanish,es-nodecimaldot,es-noshorthands,es-tabla]{babel}
+\RequirePackage[a4paper,margin=2.3cm,headheight=14pt]{geometry}
+\RequirePackage{microtype}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{graphicx}
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,shapes.geometric}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{enumitem}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{caption}
+\RequirePackage[hidelinks]{hyperref}
+
+% ---------- colores (tinta azul de los apuntes + paleta de las figuras)
+\definecolor{tinta}{HTML}{1F3B8C}
+\definecolor{inferior}{HTML}{257DE0}
+\definecolor{superior}{HTML}{F47230}
+\definecolor{aqua}{HTML}{00B894}
+\definecolor{gris}{HTML}{666666}
+\definecolor{fondo}{HTML}{F4F8FE}
+\definecolor{fondoN}{HTML}{FFF4EC}
+
+\hypersetup{colorlinks=true,linkcolor=tinta,urlcolor=tinta,citecolor=tinta}
+
+% ---------- títulos
+\titleformat{\section}{\Large\bfseries\color{tinta}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{tinta}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{tinta}}{}{0em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .5ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .4ex}{0.9ex}
+
+\captionsetup{font=small,labelfont={bf,color=tinta},labelsep=period}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+
+% ---------- teoremas
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+\newtheorem*{teorema*}{Teorema}
+\newtheorem{lema}{Lema}
+\newtheorem*{lema*}{Lema}
+\newtheorem{corolario}{Corolario}
+\newtheorem*{corolario*}{Corolario}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\newtheorem*{definicion*}{Definición}
+\newtheorem{ejemplo}{Ejemplo}
+\newtheorem{ejercicio}{Ejercicio}
+\theoremstyle{remark}
+\newtheorem*{observacion}{Observación}
+\newtheorem*{nota}{Nota}
+
+% "Demostración:" en tinta azul, como en los apuntes a mano
+\renewenvironment{proof}[1][Demostración]{%
+  \par\pushQED{\qed}\normalfont\topsep2pt\relax
+  \trivlist\item[\hskip\labelsep\color{tinta}\bfseries #1:]\ignorespaces}{%
+  \popQED\endtrivlist\@endpefalse}
+\renewcommand{\qedsymbol}{\color{tinta}$\blacksquare$}
+\newenvironment{desarrollo}{\begin{proof}[Desarrollo]}{\end{proof}}
+
+% ---------- cajas
+\newtcolorbox{enunciado}[1]{enhanced,breakable,colback=fondo,colframe=tinta,
+  boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries,coltitle=white,title={#1}}
+\newtcolorbox{resultado}{enhanced,colback=white,colframe=aqua!80!black,boxrule=0.8pt,
+  arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,
+  fontupper=\small,
+  title={\small\bfseries Respuesta},coltitle=white,colbacktitle=aqua!80!black}
+\newtcolorbox{duda}{enhanced,breakable,colback=fondoN,colframe=superior,boxrule=0.6pt,
+  arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,fontupper=\small,
+  title={\small\bfseries Matiz / supuesto que hago},coltitle=white,colbacktitle=superior}
+\newtcolorbox{idea}{enhanced,breakable,colback=white,colframe=inferior,boxrule=0.6pt,
+  arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,fontupper=\small,
+  title={\small\bfseries Idea},coltitle=white,colbacktitle=inferior}
+
+% ---------- notación
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\sinf}{s}
+\newcommand{\ssup}{S}
+\newcommand{\infint}{\underline{\int_I}}
+\newcommand{\supint}{\overline{\int_I}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\figura}[3][0.95]{\begin{figure}[htbp]\centering
+  \includegraphics[width=#1\linewidth]{figuras/#2.pdf}\caption{#3}\end{figure}}
+\newcommand{\figuraaqui}[3][0.95]{\begin{center}
+  \includegraphics[width=#1\linewidth]{figuras/#2.pdf}\par\vspace{2pt}
+  {\small\color{gris}#3}\end{center}}
+
+% ---------- encabezados
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{tinta}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[C]{\small\color{gris}\thepage}
+
+\endinput

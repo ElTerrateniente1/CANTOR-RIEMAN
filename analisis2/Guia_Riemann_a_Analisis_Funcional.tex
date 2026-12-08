@@ -1,0 +1,655 @@
+\documentclass[11pt]{article}
+\usepackage{apuntes}
+\fancyhead[L]{\small\color{tinta}Guía: de la integral de Riemann al análisis funcional}
+\fancyhead[R]{\small\color{tinta}Análisis II $\to$ Análisis funcional}
+\numberwithin{equation}{section}
+
+\begin{document}
+
+% ======================================================================== PORTADA
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\color{tinta}\rule{\linewidth}{1pt}\par\vspace{0.4cm}
+{\Huge\bfseries De la integral de Riemann\\[4pt] al análisis funcional\par}\vspace{0.3cm}
+{\Large Guía de estudio con todo lo necesario, demostraciones y figuras\par}
+\vspace{0.4cm}\rule{\linewidth}{1pt}\par}
+\vspace{1cm}
+\begin{tikzpicture}[scale=1,
+  caja/.style={draw=tinta,rounded corners=3pt,fill=fondo,font=\small,align=center,minimum height=0.9cm,minimum width=2.7cm},
+  f/.style={-{Stealth[length=2.2mm]},tinta,thick}]
+\node[caja] (R) at (0,0) {Integral de Riemann\\ $s(f,P)\le\int f\le S(f,P)$};
+\node[caja] (F) at (4.6,0) {La integral es un\\ funcional lineal acotado};
+\node[caja] (B) at (9.2,0) {Espacios de Banach\\ y de Hilbert};
+\node[caja] (L) at (4.6,-2) {Falta completitud\\ $\Rightarrow$ Lebesgue, $L^p$};
+\node[caja] (O) at (9.2,-2) {Operadores, dual,\\ grandes teoremas};
+\node[caja] (E) at (0,-2) {Volterra, Fourier,\\ ecuaciones integrales};
+\draw[f] (R)--(F); \draw[f] (F)--(B); \draw[f] (F)--(L); \draw[f] (L)--(B);
+\draw[f] (B)--(O); \draw[f] (O.south) to[bend left=12] (E.south); \draw[f] (R)--(E);
+\end{tikzpicture}
+\vfill
+{\large Análisis II \quad·\quad Licenciatura en Matemática\par}
+\vspace{0.4cm}
+{\small\color{gris} Acompaña al solucionario de los 20 problemas, a los apuntes desarrollados y al
+video \emph{De Riemann al análisis funcional}.\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ======================================================================== 0
+\section*{Cómo usar esta guía}
+\addcontentsline{toc}{section}{Cómo usar esta guía}
+La idea es simple: todo lo que hicimos con sumas de Darboux ya es análisis funcional disfrazado.
+La linealidad de la integral (Problema 13) dice que $\int$ es un \emph{funcional lineal}; la cota
+$\abs{\int f}\le\vol(I)\sup\abs f$ (Problema 12) dice que es \emph{continuo}; la integral superior
+es \emph{sublineal} (eso es Hahn--Banach); el Teorema 8 ($F=\int_a^xf$ continua) es el
+\emph{operador de Volterra}; y la función de Dirichlet (Problema 9) es la razón por la que
+necesitamos espacios \emph{completos} y la integral de Lebesgue.
+
+\begin{itemize}
+\item \textbf{Parte I} (sección 1): repaso operativo de Riemann, lo mínimo para el resto.
+\item \textbf{Parte II} (secciones 2--3): el puente. Aquí cada resultado de Riemann se vuelve
+un enunciado sobre espacios y funcionales.
+\item \textbf{Parte III} (secciones 4--10): el análisis funcional ``necesario'': normas, Banach,
+Hilbert, operadores, dual, los cuatro grandes teoremas, compactos y espectro.
+\item \textbf{Parte IV} (secciones 11--13): tablas de traducción, ejercicios con respuesta y
+bibliografía.
+\end{itemize}
+
+\begin{duda}
+``Todo lo necesario'' depende del curso. Esta guía cubre lo que aparece en un primer curso de
+análisis funcional (Kreyszig, caps. 1--4 y 8; Brezis, caps. 1--6) a nivel de enunciados con
+demostraciones de lo central. Algunos teoremas profundos (Baire, aplicación abierta, Riesz--Markov,
+Arzelà--Ascoli) los enuncio con idea de prueba y referencia, no con prueba completa; lo marco
+cada vez.
+\end{duda}
+
+% ======================================================================== PARTE I
+\part*{Parte I. Lo esencial de la integral de Riemann}
+\addcontentsline{toc}{part}{Parte I. Lo esencial de la integral de Riemann}
+
+\section{Repaso operativo}
+
+\subsection{Definición y criterio}
+Para $f$ acotada en un rectángulo $I\subset\R^n$ y una partición $P$:
+$s(f,P)=\sum_R m_R\vol(R)$, $S(f,P)=\sum_R M_R\vol(R)$. Refinar sube $s$ y baja $S$; para
+cualquier par de particiones $s(f,P)\le S(f,Q)$ (usando la partición común coordenada a coordenada).
+$f$ es integrable si $\sup_Ps=\inf_PS$, y eso equivale a:
+\begin{equation}\label{eq:crit}
+\forall\eps>0\ \exists P:\quad S(f,P)-s(f,P)<\eps .
+\end{equation}
+
+\subsection{¿Qué funciones son integrables?}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.36\linewidth}p{0.56\linewidth}@{}}
+\toprule
+Clase & Por qué\\\midrule
+Continuas en $I$ & Heine--Cantor: oscilación $<\eta$ en bloques pequeños (Problema 10).\\
+Monótonas en $[a,b]$ & $S-s=\frac{(b-a)\abs{f(b)-f(a)}}n$ (Problema 11).\\
+Acotadas con discontinuidades de medida cero & Criterio de Lebesgue (Problemas 16, 18).\\
+Combinaciones lineales, productos, $\abs f$, $\max(f,g)$ & Problemas 13, 14; $\abs{\,\abs{f(x)}-\abs{f(y)}\,}\le\abs{f(x)-f(y)}$.\\
+\textbf{No}: Dirichlet $\ind_{\Q}$ & $s=0$, $S=1$ siempre (Problema 9).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{teorema}[Criterio de Lebesgue]\label{teo:leb}
+$f$ acotada en $I$ es Riemann-integrable si y sólo si su conjunto de discontinuidades tiene medida
+cero.
+\end{teorema}
+
+\subsection{Cómo se calcula}
+\begin{itemize}
+\item \textbf{Fubini:} si $f$ es integrable en $A\times B$,
+$\int_{A\times B}f=\int_A\underline{\int_B}f(x,y)\,dy\,dx=\int_A\overline{\int_B}f(x,y)\,dy\,dx$;
+si las secciones son integrables, se itera sin más (Problemas 17--20).
+\item \textbf{Teorema fundamental:} si $f$ es continua, $F(x)=\int_a^xf$ es derivable con $F'=f$;
+si $G'=f$ en $[a,b]$ con $f$ integrable, $\int_a^bf=G(b)-G(a)$.
+\item \textbf{Cambio de variables:} si $g:U\to V$ es un difeomorfismo $C^1$ entre abiertos y $f$ es
+integrable en $V$ (con las hipótesis de acotación y soporte del curso),
+$\int_Vf=\int_U(f\circ g)\,\abs{\det Dg}$.
+\item \textbf{Simetría:} si $T$ preserva $I$ y el volumen y $g\circ T=-g$, entonces $\int_Ig=0$
+(Problema 19, con sumas de Darboux).
+\end{itemize}
+
+\subsection{Errores frecuentes}
+\begin{enumerate}
+\item Probar integrabilidad ``porque tiene primitiva''. La primitiva calcula, no justifica (y hay
+derivadas acotadas no integrables Riemann: el ejemplo de Volterra).
+\item Usar ``$P\cup Q$'' en $\R^n$ como si fuera una partición: hay que unir coordenada a coordenada
+(Problema 3).
+\item Suponer que las particiones que aproximan $\sup s$ y $\inf S$ son la misma (Problema 5).
+\item Iterar una integral doble sin revisar las secciones (Problema 20).
+\end{enumerate}
+
+% ======================================================================== PARTE II
+\part*{Parte II. El puente}
+\addcontentsline{toc}{part}{Parte II. El puente}
+
+\section{El espacio de las funciones integrables}
+
+\subsection{Estructura algebraica}
+Sea $\mathcal R(I)$ el conjunto de funciones Riemann-integrables en $I$. Por los Problemas 13 y 14:
+\begin{itemize}
+\item $\mathcal R(I)$ es un \textbf{espacio vectorial} (sumas y múltiplos de integrables son
+integrables) y un \textbf{álgebra} (productos también).
+\item Es un \textbf{retículo}: si $f\in\mathcal R(I)$ entonces $\abs f\in\mathcal R(I)$, porque
+$\abs{\,\abs{f(x)}-\abs{f(y)}\,}\le\abs{f(x)-f(y)}$ da $M_R(\abs f)-m_R(\abs f)\le M_R(f)-m_R(f)$.
+Así $\max(f,g)=\frac{f+g+\abs{f-g}}2$ también.
+\end{itemize}
+
+\subsection{Dos maneras de medir el tamaño de una función}
+\begin{definicion}
+Una \emph{norma} en un espacio vectorial real $X$ es $\norm\cdot:X\to[0,\infty)$ con
+(N1) $\norm x=0\iff x=0$; (N2) $\norm{\lambda x}=\abs\lambda\norm x$;
+(N3) $\norm{x+y}\le\norm x+\norm y$. Si sólo valen (N2), (N3) y $\norm0=0$, es una
+\emph{seminorma}.
+\end{definicion}
+En $\mathcal R(I)$ hay dos candidatos naturales:
+\[
+\norm f_\infty=\sup_{x\in I}\abs{f(x)},\qquad \norm f_1=\int_I\abs f .
+\]
+$\norm\cdot_\infty$ es una norma. $\norm\cdot_1$ es sólo una \textbf{seminorma}: la indicadora de la
+diagonal del Problema 6 cumple $\norm f_1=0$ pero $f\neq0$; lo mismo la función que vale $1$ en un
+punto (Problema 8). La salida es identificar funciones que difieren en un conjunto ``despreciable''
+(se cociente por $\{f:\norm f_1=0\}$). Así nacen las \emph{clases de equivalencia} de $L^1$.
+
+\section{La integral como funcional}
+
+\begin{teorema}\label{teo:funcional}
+La aplicación $\Lambda:\mathcal R(I)\to\R$, $\Lambda(f)=\int_If$, es
+\begin{enumerate}
+\item \textbf{lineal}: $\Lambda(\alpha f+\beta g)=\alpha\Lambda f+\beta\Lambda g$ (Problema 13);
+\item \textbf{positiva}: $f\ge0\Rightarrow\Lambda f\ge0$ (Problema 12 con $m=0$);
+\item \textbf{acotada} respecto de $\norm\cdot_\infty$:
+$\abs{\Lambda f}\le\vol(I)\,\norm f_\infty$, con igualdad para $f\equiv1$. Su norma es
+$\norm\Lambda=\vol(I)$;
+\item \textbf{acotada} respecto de $\norm\cdot_1$: $\abs{\Lambda f}\le\int_I\abs f=\norm f_1$
+(porque $-\abs f\le f\le\abs f$ y la positividad), con norma $1$.
+\end{enumerate}
+\end{teorema}
+
+\begin{teorema}[Continuidad bajo convergencia uniforme]\label{teo:unif}
+Si $f_n\in\mathcal R(I)$ y $f_n\to f$ uniformemente ($\norm{f_n-f}_\infty\to0$), entonces
+$f\in\mathcal R(I)$ y $\int_If_n\to\int_If$.
+\end{teorema}
+\begin{proof}
+Sea $\eps_n=\norm{f-f_n}_\infty$. Para todo bloque $R$: $M_R(f)\le M_R(f_n)+\eps_n$ y
+$m_R(f)\ge m_R(f_n)-\eps_n$, así que para toda $P$
+\[
+S(f,P)-s(f,P)\le S(f_n,P)-s(f_n,P)+2\eps_n\vol(I).
+\]
+Dado $\eps>0$, elijo $n$ con $2\eps_n\vol(I)<\frac\eps2$ y luego $P$ con
+$S(f_n,P)-s(f_n,P)<\frac\eps2$: el criterio se cumple para $f$. Además, por el
+Teorema~\ref{teo:funcional},
+$\abs{\int f-\int f_n}=\abs{\int(f-f_n)}\le\vol(I)\,\eps_n\to0$.
+\end{proof}
+
+\subsection{Donde Riemann se queda corto}
+\textbf{(a) Límites puntuales.} Sea $r_1,r_2,\dots$ una enumeración de $\Q\cap[0,1]$ y
+$f_n=\ind_{\{r_1,\dots,r_n\}}$. Cada $f_n$ es nula salvo en $n$ puntos: integrable con integral $0$
+(Problema 8). Pero $f_n\uparrow\ind_{\Q\cap[0,1]}$, la función de Dirichlet, \emph{que no es
+integrable}. Una sucesión creciente y acotada de integrables puede no tener límite integrable.
+\figuraaqui{g04_racionales}{Las $f_n$ tienen integral $0$, pero su límite es la función de
+Dirichlet (Problema 9).}
+
+\textbf{(b) Falta de completitud.} Con $\norm\cdot_1$, la sucesión $f_n(x)=\min(n,x^{-1/2})$ en
+$[0,1]$ (definiendo $f_n(0)=n$) es de Cauchy:
+$\norm{f_n-f_m}_1\le\int_0^{1/\min(n,m)^2}x^{-1/2}dx=\frac2{\min(n,m)}$. Pero no converge a ninguna
+$g\in\mathcal R[0,1]$: si $\abs g\le K$, en $(0,\frac1{4K^2})$ es $x^{-1/2}>2K$ y, para $n>2K$,
+$\norm{f_n-g}_1\ge\int_0^{1/(4K^2)}(\min(n,x^{-1/2})-K)\,dx\ge c>0$ con $c$ independiente de $n$.
+Incluso dentro de las continuas:
+\figuraaqui[0.7]{g03_no_completo}{En $(C[0,1],\norm\cdot_1)$ las rampas $f_n$ son de Cauchy
+($\norm{f_n-f_m}_1\le\frac1{\min(n,m)}$), pero su ``límite'' es un escalón: no hay límite continuo.}
+
+\begin{idea}
+La integral de Lebesgue arregla ambas cosas: el espacio $L^1$ (clases de funciones integrables
+Lebesgue) es \emph{completo} con $\norm\cdot_1$, y valen los teoremas de convergencia monótona y
+dominada. Toda función Riemann-integrable es Lebesgue-integrable con la misma integral, así que no
+se pierde nada: $L^1$ es la \emph{completación} de $(C[a,b],\norm\cdot_1)$.
+\end{idea}
+
+\subsection{La integral superior es sublineal: un primer Hahn--Banach}
+Para $f$ acotada (no necesariamente integrable) sean $\overline{J}(f)=\inf_PS(f,P)$ y
+$\underline J(f)=\sup_Ps(f,P)$. Del Problema 13 (la desigualdad $S(f+g,P)\le S(f,P)+S(g,P)$
+y la partición común) sale:
+\[
+\overline J(f+g)\le\overline J(f)+\overline J(g),\qquad \overline J(cf)=c\,\overline J(f)\ (c\ge0),
+\qquad\underline J(f)=-\overline J(-f).
+\]
+Es decir, $\overline J$ es un \emph{funcional sublineal} en el espacio $B(I)$ de funciones acotadas,
+y en $\mathcal R(I)$ la integral coincide con él. El teorema de Hahn--Banach (sección~8) dice entonces
+que existe $\Phi:B(I)\to\R$ \textbf{lineal} que extiende a $\int$ y cumple $\Phi\le\overline J$.
+Consecuencias: $\underline J(f)=-\overline J(-f)\le-\Phi(-f)=\Phi(f)\le\overline J(f)$, así que
+$\Phi$ es positiva y vale $\int f$ donde existe. Es decir: \emph{se puede asignar ``integral'' a
+toda función acotada, de forma lineal y positiva}, aunque sin las buenas propiedades de límite
+(no es la de Lebesgue).
+
+% ======================================================================== PARTE III
+\part*{Parte III. Análisis funcional esencial}
+\addcontentsline{toc}{part}{Parte III. Análisis funcional esencial}
+
+\section{Espacios normados}
+
+\subsection{Ejemplos que hay que conocer}
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Espacio & Norma & ¿Completo?\\\midrule
+$\R^n$ & $\norm x_p=(\sum\abs{x_k}^p)^{1/p}$, $\norm x_\infty=\max\abs{x_k}$ & sí\\
+$\ell^p$, $1\le p<\infty$ & $(\sum_{k\ge1}\abs{x_k}^p)^{1/p}$ & sí\\
+$\ell^\infty$, $c_0$ & $\sup_k\abs{x_k}$ & sí\\
+$C[a,b]$ & $\norm f_\infty=\max\abs f$ & sí (Teorema~\ref{teo:cab})\\
+$C[a,b]$ & $\norm f_1=\int_a^b\abs f$ & \textbf{no} (figura anterior)\\
+$L^p[a,b]$, $1\le p<\infty$ & $(\int\abs f^p)^{1/p}$ (Lebesgue) & sí (Riesz--Fischer)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\figuraaqui[0.48]{g01_bolas}{Bolas unidad de $\norm\cdot_1$, $\norm\cdot_2$, $\norm\cdot_\infty$
+(y, en gris, $p=1.4$ y $p=4$). Todas son convexas: eso es la desigualdad triangular.}
+
+\subsection{Hölder y Minkowski}
+\begin{lema*}[Young]
+Si $a,b\ge0$ y $\frac1p+\frac1q=1$ con $p>1$, entonces $ab\le\frac{a^p}p+\frac{b^q}q$.
+\end{lema*}
+\begin{proof}
+Si $ab=0$ es obvio. Si no, por la concavidad de $\log$:
+$\log\big(\frac{a^p}p+\frac{b^q}q\big)\ge\frac1p\log a^p+\frac1q\log b^q=\log(ab)$.
+\end{proof}
+\begin{teorema}[Hölder]
+$\sum_k\abs{x_ky_k}\le\norm x_p\norm y_q$ (y lo mismo con integrales:
+$\int\abs{fg}\le\norm f_p\norm g_q$).
+\end{teorema}
+\begin{proof}
+Si $\norm x_p=0$ o $\norm y_q=0$ es trivial. Si no, aplico Young a
+$a=\abs{x_k}/\norm x_p$, $b=\abs{y_k}/\norm y_q$ y sumo:
+$\sum\frac{\abs{x_ky_k}}{\norm x_p\norm y_q}\le\frac1p\sum\frac{\abs{x_k}^p}{\norm x_p^p}+\frac1q\sum\frac{\abs{y_k}^q}{\norm y_q^q}=\frac1p+\frac1q=1$.
+\end{proof}
+\textbf{Minkowski} ($\norm{x+y}_p\le\norm x_p+\norm y_p$): escribo
+$\abs{x_k+y_k}^p\le\abs{x_k}\abs{x_k+y_k}^{p-1}+\abs{y_k}\abs{x_k+y_k}^{p-1}$, aplico Hölder a cada
+sumando con $q=\frac p{p-1}$ y divido por $\norm{x+y}_p^{p-1}$.
+
+\subsection{Dimensión finita vs. infinita}
+\begin{teorema}
+En un espacio de dimensión finita todas las normas son equivalentes: existen $c,C>0$ con
+$c\norm x_a\le\norm x_b\le C\norm x_a$. En consecuencia, todo normado de dimensión finita es completo
+y su bola unidad cerrada es compacta.
+\end{teorema}
+\textit{Idea:} basta comparar con $\norm\cdot_1$ en una base; la función $x\mapsto\norm x_b$ es
+continua y positiva en la esfera unidad de $\norm\cdot_1$, que es compacta, así que alcanza un
+mínimo $c>0$ y un máximo $C$.
+
+En dimensión infinita esto \textbf{falla}:
+\figuraaqui[0.7]{g02_xn_normas}{$f_n=x^n$: $\norm{f_n}_\infty=1$ pero $\norm{f_n}_1=\frac1{n+1}\to0$.
+No existe $c>0$ con $c\norm f_\infty\le\norm f_1$.}
+\begin{teorema}[Lema de Riesz, consecuencia]
+La bola unidad cerrada de un espacio normado es compacta si y sólo si el espacio tiene dimensión
+finita.
+\end{teorema}
+Por ejemplo, en $\ell^2$ la sucesión $e_n=(0,\dots,0,1,0,\dots)$ está en la bola unidad pero
+$\norm{e_n-e_m}_2=\sqrt2$ para $n\neq m$: no tiene subsucesiones convergentes. Por eso en análisis
+funcional la compacidad deja de ser gratis y aparecen los operadores compactos (sección 10).
+
+\section{Completitud: espacios de Banach}
+\begin{definicion}
+Un espacio normado es \emph{de Banach} si toda sucesión de Cauchy converge.
+\end{definicion}
+
+\begin{teorema}\label{teo:cab}
+$(C[a,b],\norm\cdot_\infty)$ es un espacio de Banach.
+\end{teorema}
+\begin{proof}
+Sea $(f_n)$ de Cauchy: dado $\eps>0$ hay $N$ con $\abs{f_n(x)-f_m(x)}<\eps$ para todo $x$ si
+$n,m\ge N$. Para cada $x$, $(f_n(x))$ es de Cauchy en $\R$, que es completo: existe
+$f(x)=\lim f_n(x)$. Haciendo $m\to\infty$ en la desigualdad: $\abs{f_n(x)-f(x)}\le\eps$ para todo $x$ y
+$n\ge N$, es decir, $f_n\to f$ \emph{uniformemente}. Falta ver que $f$ es continua: dado $x_0$, fijo
+$n\ge N$ y $\delta$ tal que $\abs{f_n(x)-f_n(x_0)}<\eps$ si $\abs{x-x_0}<\delta$. Entonces
+$\abs{f(x)-f(x_0)}\le\abs{f(x)-f_n(x)}+\abs{f_n(x)-f_n(x_0)}+\abs{f_n(x_0)-f(x_0)}<3\eps$.
+\end{proof}
+
+\begin{teorema}[Series]\label{teo:series}
+Un normado $X$ es de Banach si y sólo si toda serie con $\sum\norm{x_k}<\infty$ converge en $X$.
+\end{teorema}
+\begin{proof}[Demostración de ($\Rightarrow$)]
+Las sumas parciales $s_n=\sum_{k\le n}x_k$ cumplen
+$\norm{s_m-s_n}\le\sum_{k=n+1}^m\norm{x_k}$, que es la cola de una serie convergente: $(s_n)$ es
+de Cauchy y converge. (El recíproco se prueba tomando una subsucesión con
+$\norm{x_{n_{k+1}}-x_{n_k}}<2^{-k}$.)
+\end{proof}
+Es el ``criterio M de Weierstrass'' en versión abstracta, y lo usaremos con la serie de Neumann.
+
+\begin{observacion}[Completación]
+Todo normado $X$ se puede ver como subespacio denso de un Banach $\widehat X$, único salvo
+isometría. $\widehat{(C[a,b],\norm\cdot_1)}=L^1[a,b]$ y $\widehat{(C[a,b],\norm\cdot_2)}=L^2[a,b]$.
+\end{observacion}
+
+\section{Espacios de Hilbert}
+\subsection{Producto interno}
+Un producto interno real $\ip xy$ es bilineal, simétrico y $\ip xx>0$ si $x\ne0$; induce la norma
+$\norm x=\sqrt{\ip xx}$. Ejemplos: $\R^n$, $\ell^2$ con $\ip xy=\sum x_ky_k$, y $L^2[a,b]$ (o
+$C[a,b]$, no completo) con $\ip fg=\int_a^bfg$.
+
+\begin{teorema}[Cauchy--Schwarz]
+$\abs{\ip xy}\le\norm x\norm y$.
+\end{teorema}
+\begin{proof}
+Para todo $t\in\R$, $0\le\norm{x-ty}^2=\norm x^2-2t\ip xy+t^2\norm y^2$. Un polinomio de grado 2 en
+$t$ que nunca es negativo tiene discriminante $\le0$: $4\ip xy^2-4\norm x^2\norm y^2\le0$. (Si $y=0$
+es trivial.)
+\end{proof}
+Para integrales de Riemann: $\big(\int fg\big)^2\le\int f^2\int g^2$. Además vale la \textbf{ley del
+paralelogramo} $\norm{x+y}^2+\norm{x-y}^2=2\norm x^2+2\norm y^2$, que caracteriza a las normas que
+vienen de un producto interno (Jordan--von Neumann).
+
+\begin{definicion}
+Un \emph{espacio de Hilbert} es un espacio con producto interno que es completo con su norma.
+\end{definicion}
+
+\subsection{Proyección ortogonal}
+\begin{teorema}[Proyección]\label{teo:proy}
+Sea $H$ Hilbert y $M\subset H$ un subespacio cerrado. Para cada $x\in H$ existe un único $P_Mx\in M$
+con $\norm{x-P_Mx}=\min_{m\in M}\norm{x-m}$, y $x-P_Mx\perp M$. Así $H=M\oplus M^\perp$.
+\end{teorema}
+\textit{Idea de la prueba:} si $d=\inf_{m\in M}\norm{x-m}$ y $\norm{x-m_n}\to d$, la ley del
+paralelogramo aplicada a $x-m_n$ y $x-m_k$ da
+$\norm{m_n-m_k}^2=2\norm{x-m_n}^2+2\norm{x-m_k}^2-4\norm{x-\tfrac{m_n+m_k}2}^2\le2\norm{x-m_n}^2+2\norm{x-m_k}^2-4d^2\to0$;
+la sucesión es de Cauchy y, por completitud y por ser $M$ cerrado, converge en $M$.
+\figuraaqui[0.48]{g10_proyeccion}{El punto de $M$ más cercano a $x$ es el pie de la perpendicular.}
+
+\subsection{Bases ortonormales y Fourier}
+Si $(e_k)$ es ortonormal, para todo $x$ vale la \textbf{desigualdad de Bessel}
+$\sum_k\ip x{e_k}^2\le\norm x^2$ (desarrollando
+$0\le\norm{x-\sum_{k\le n}\ip x{e_k}e_k}^2=\norm x^2-\sum_{k\le n}\ip x{e_k}^2$). Si además el
+sistema es \emph{completo} (su generado es denso), $x=\sum_k\ip x{e_k}e_k$ y vale
+\textbf{Parseval}: $\norm x^2=\sum_k\ip x{e_k}^2$.
+
+\begin{ejemplo}[Onda cuadrada]
+En $L^2(-\pi,\pi)$ el sistema $\frac1{\sqrt{2\pi}},\frac{\cos kx}{\sqrt\pi},\frac{\sin kx}{\sqrt\pi}$
+es ortonormal y completo. Para $f=\operatorname{sign}(x)$ (impar), los coeficientes de senos son
+$b_k=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin kx\,dx=\frac2\pi\cdot\frac{1-\cos k\pi}{k}$, es decir,
+$b_k=\frac4{\pi k}$ si $k$ es impar y $0$ si es par. Parseval:
+$\frac1\pi\int_{-\pi}^{\pi}f^2=2=\sum_{k\text{ impar}}\frac{16}{\pi^2k^2}$, de donde
+\[
+\sum_{k\ \text{impar}}\frac1{k^2}=\frac{\pi^2}8 .
+\]
+\end{ejemplo}
+\figuraaqui[0.8]{g05_fourier}{Sumas parciales $S_N=\sum_{k\le N,\ k\text{ impar}}\frac{4}{\pi k}\sin kx$:
+convergen en $L^2$ (energía), pero no uniformemente (pico de Gibbs cerca del salto).}
+
+\subsection{Representación de Riesz}
+\begin{teorema}[Riesz--Fréchet]\label{teo:riesz}
+Si $H$ es Hilbert y $\varphi:H\to\R$ es lineal y continua, existe un único $y\in H$ con
+$\varphi(x)=\ip xy$ para todo $x$, y $\norm\varphi=\norm y$.
+\end{teorema}
+\begin{proof}
+Si $\varphi=0$, $y=0$. Si no, $N=\ker\varphi$ es un subespacio cerrado propio, y por el
+Teorema~\ref{teo:proy} hay $z\perp N$ con $\norm z=1$. Para todo $x$, el vector
+$\varphi(x)z-\varphi(z)x$ está en $N$ (su imagen por $\varphi$ es $0$), luego es ortogonal a $z$:
+$0=\varphi(x)\ip zz-\varphi(z)\ip xz$, es decir, $\varphi(x)=\ip x{\varphi(z)z}$. Tomo
+$y=\varphi(z)z$. Unicidad: si $\ip x{y-y'}=0$ para todo $x$, con $x=y-y'$ sale $y=y'$. Por
+Cauchy--Schwarz $\norm\varphi\le\norm y$, y $\varphi(y)=\norm y^2$ da la igualdad.
+\end{proof}
+\textbf{Lectura con Riemann:} en $L^2[a,b]$ \emph{todo} funcional continuo es de la forma
+$f\mapsto\int_a^bf\,g$. La integral misma es el caso $g\equiv1$.
+
+\section{Operadores lineales acotados}
+\begin{teorema}\label{teo:acot}
+Para $T:X\to Y$ lineal entre normados son equivalentes: (i) $T$ es continuo; (ii) $T$ es continuo en
+$0$; (iii) $T$ es \emph{acotado}: existe $C$ con $\norm{Tx}\le C\norm x$ para todo $x$.
+\end{teorema}
+\begin{proof}
+(i)$\Rightarrow$(ii) es obvio. (ii)$\Rightarrow$(iii): con $\eps=1$ hay $\delta>0$ tal que
+$\norm x\le\delta\Rightarrow\norm{Tx}\le1$; para $x\ne0$ aplico esto a $\frac{\delta x}{\norm x}$ y
+obtengo $\norm{Tx}\le\frac1\delta\norm x$. (iii)$\Rightarrow$(i):
+$\norm{Tx-Ty}=\norm{T(x-y)}\le C\norm{x-y}$ (Lipschitz).
+\end{proof}
+La \textbf{norma de operador} es $\norm T=\sup_{\norm x\le1}\norm{Tx}$; con ella el espacio
+$B(X,Y)$ de operadores acotados es normado, y es de Banach si $Y$ lo es.
+
+\subsection{Ejemplos (todos salen de lo que ya sabemos)}
+\begin{enumerate}
+\item \textbf{La integral:} $\Lambda f=\int_a^bf$ en $(C[a,b],\norm\cdot_\infty)$, $\norm\Lambda=b-a$.
+\item \textbf{Volterra} (Teorema 8 de los apuntes): $(Vf)(x)=\int_a^xf$. Por el Teorema 7,
+$\abs{Vf(x)}\le(x-a)\norm f_\infty$, así que $\norm V\le b-a$ (igualdad con $f\equiv1$). Además
+$Vf$ es continua aunque $f$ no lo sea: $V$ ``suaviza''.
+\item \textbf{Operadores integrales:} $(Kf)(x)=\int_a^bk(x,y)f(y)\,dy$ con $k$ continuo en
+$[a,b]^2$: $\norm K\le(b-a)\max\abs k$. Volterra es el caso $k(x,y)=\ind_{\{y\le x\}}$.
+\item \textbf{Derivada:} $D:C^1[0,2\pi]\to C[0,2\pi]$ con la norma $\norm\cdot_\infty$ en ambos
+lados \emph{no} es acotado: $\norm{\sin nx}_\infty=1$ pero $\norm{D\sin nx}_\infty=n$.
+\end{enumerate}
+\figuraaqui[0.68]{g06_volterra}{$V$ convierte una $f$ discontinua en una $Vf$ continua, y $V^2f$
+ya es $C^1$.}
+\figuraaqui[0.85]{g07_derivada}{La derivada amplifica sin cota: es el ejemplo típico de operador no
+acotado (cerrado, pero no continuo).}
+
+\subsection{Serie de Neumann y una ecuación integral}
+\begin{teorema}[Neumann]
+Si $X$ es Banach, $T\in B(X)$ y $\sum_n\norm{T^n}<\infty$ (por ejemplo si $\norm T<1$), entonces
+$I-T$ es invertible y $(I-T)^{-1}=\sum_{n\ge0}T^n$.
+\end{teorema}
+\begin{proof}
+Por el Teorema~\ref{teo:series} aplicado en el Banach $B(X)$, $S=\sum_{n\ge0}T^n$ converge. Y
+$(I-T)\sum_{n\le N}T^n=I-T^{N+1}\to I$ porque $\norm{T^{N+1}}\to0$; igual por la derecha.
+\end{proof}
+\textbf{Aplicación (todo con Riemann).} Por inducción, $\abs{V^nf(x)}\le\norm f_\infty\frac{(x-a)^n}{n!}$:
+si vale para $n$, $\abs{V^{n+1}f(x)}\le\int_a^x\norm f_\infty\frac{(t-a)^n}{n!}dt=\norm f_\infty\frac{(x-a)^{n+1}}{(n+1)!}$.
+Así $\norm{V^n}\le\frac{(b-a)^n}{n!}$ y $\sum_n\abs\lambda^n\norm{V^n}\le e^{\abs\lambda(b-a)}<\infty$
+para \emph{todo} $\lambda$. Conclusión: la ecuación integral
+\[
+u(x)=g(x)+\lambda\int_a^xu(t)\,dt
+\]
+tiene, para cada $g\in C[a,b]$, una única solución continua $u=\sum_n\lambda^nV^ng$. Con $g\equiv1$:
+$V^n1=\frac{(x-a)^n}{n!}$ y $u=e^{\lambda(x-a)}$ (la solución de $u'=\lambda u$, $u(a)=1$).
+
+\section{El dual y el teorema de Hahn--Banach}
+El \emph{dual} de $X$ es $X^*=B(X,\R)$, el espacio de funcionales lineales continuos.
+
+\begin{teorema}[Hahn--Banach, forma analítica]\label{teo:hb}
+Sea $p:X\to\R$ sublineal ($p(x+y)\le p(x)+p(y)$, $p(tx)=tp(x)$ para $t\ge0$), $M\subset X$ un
+subespacio y $\ell:M\to\R$ lineal con $\ell\le p$ en $M$. Entonces existe $L:X\to\R$ lineal con
+$L|_M=\ell$ y $L\le p$ en $X$.
+\end{teorema}
+\textit{Prueba (idea):} se extiende una dimensión cada vez (eligiendo bien el valor en un vector
+nuevo, lo que es posible por la sublinealidad) y se concluye con el lema de Zorn. Ver Brezis,
+Teorema 1.1, o Kreyszig, §4.2.
+
+\begin{corolario}
+Si $X$ es normado y $x_0\ne0$, existe $f\in X^*$ con $\norm f=1$ y $f(x_0)=\norm{x_0}$. En
+particular, $X^*$ separa puntos y $\norm x=\max_{\norm f\le1}\abs{f(x)}$.
+\end{corolario}
+(Se aplica el teorema con $p=\norm\cdot$ y $\ell(tx_0)=t\norm{x_0}$.) La extensión de la integral a
+todas las funciones acotadas de la sección~3 es el mismo teorema con $p=\overline J$.
+
+\subsection{Duales concretos}
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+$X$ & $X^*$ & cómo actúa\\\midrule
+$\ell^p$, $1\le p<\infty$ & $\ell^q$, $\frac1p+\frac1q=1$ & $x\mapsto\sum x_ky_k$\\
+$c_0$ & $\ell^1$ & $x\mapsto\sum x_ky_k$\\
+$L^p[a,b]$, $1\le p<\infty$ & $L^q[a,b]$ & $f\mapsto\int fg$\\
+$H$ Hilbert & $H$ & $x\mapsto\ip xy$ (Teorema~\ref{teo:riesz})\\
+$C[a,b]$ & funciones de variación acotada & $f\mapsto\int_a^bf\,dg$ (Riemann--Stieltjes)\\
+\bottomrule
+\end{tabular}
+\end{center}
+La última fila es el \textbf{teorema de representación de F. Riesz (1909)}: todo funcional continuo
+en $C[a,b]$ es una \emph{integral de Riemann--Stieltjes} $\int_a^bf\,dg$, con $\norm\varphi$ igual a
+la variación total de $g$. Es la conexión más directa entre ``sumas de Riemann'' y ``dual''.
+
+\subsection{Convergencia débil}
+$x_n\rightharpoonup x$ (débilmente) si $\varphi(x_n)\to\varphi(x)$ para todo $\varphi\in X^*$. En un
+Hilbert, toda sucesión ortonormal converge débilmente a $0$ (Bessel). La versión con integrales de
+Riemann es:
+\begin{teorema}[Riemann--Lebesgue]
+Si $g\in\mathcal R[0,1]$, entonces $\int_0^1g(x)\sin(2\pi nx)\,dx\to0$.
+\end{teorema}
+\begin{proof}
+\emph{Para escalones:} si $g=\ind_{[c,d]}$,
+$\abs{\int_c^d\sin(2\pi nx)dx}=\frac{\abs{\cos2\pi nc-\cos2\pi nd}}{2\pi n}\le\frac1{\pi n}\to0$; por
+linealidad vale para combinaciones finitas. \emph{En general:} dado $\eps>0$ hay $P$ con
+$S(g,P)-s(g,P)<\eps$; el escalón $\varphi=\sum m_i\ind_{[t_{i-1},t_i)}$ cumple $\varphi\le g$ y
+$\int\abs{g-\varphi}=\int g-s(g,P)<\eps$. Entonces
+$\abs{\int g\sin}\le\abs{\int\varphi\sin}+\int\abs{g-\varphi}<\abs{\int\varphi\sin}+\eps$, y el primer
+término tiende a $0$.
+\end{proof}
+\figuraaqui[0.85]{g08_riemann_lebesgue}{Con oscilación rápida, las áreas positivas y negativas se
+cancelan: $\sin(2\pi nx)\rightharpoonup0$ aunque $\norm{\sin(2\pi n\,\cdot)}_2=\frac1{\sqrt2}$ para todo $n$.}
+
+\section{Los grandes teoremas (consecuencias de Baire)}
+\begin{teorema}[Baire]
+Un espacio métrico completo no es unión numerable de cerrados con interior vacío.
+\end{teorema}
+De Baire salen tres teoremas que \emph{necesitan completitud} (otra razón para trabajar en Banach):
+
+\begin{teorema}[Banach--Steinhaus o acotación uniforme]
+Sea $X$ Banach, $Y$ normado y $\{T_\alpha\}\subset B(X,Y)$ tal que $\sup_\alpha\norm{T_\alpha x}<\infty$
+para cada $x$. Entonces $\sup_\alpha\norm{T_\alpha}<\infty$.
+\end{teorema}
+\textbf{Aplicación: hay funciones continuas cuya serie de Fourier diverge en un punto.} Los
+funcionales $\varphi_N(f)=S_Nf(0)=\frac1{2\pi}\int_{-\pi}^{\pi}f(t)D_N(t)\,dt$, con
+$D_N(t)=\frac{\sin((N+\frac12)t)}{\sin(t/2)}$, en el Banach de funciones continuas $2\pi$-periódicas,
+tienen norma $\norm{\varphi_N}=\frac1{2\pi}\int_{-\pi}^{\pi}\abs{D_N}=L_N\to\infty$ (constantes de
+Lebesgue, $L_N\sim\frac4{\pi^2}\log N$). Si $\sup_N\abs{S_Nf(0)}$ fuera finito para toda $f$
+continua, Banach--Steinhaus daría $\sup_N L_N<\infty$. Contradicción.
+\figuraaqui[0.68]{g09_lebesgue}{Las constantes de Lebesgue crecen como $\frac4{\pi^2}\log N$: la
+familia $\{\varphi_N\}$ no está uniformemente acotada.}
+
+\begin{teorema}[Aplicación abierta e inversa acotada]
+Si $X,Y$ son Banach y $T\in B(X,Y)$ es sobreyectivo, $T$ es abierto. Si además es inyectivo,
+$T^{-1}$ es acotado.
+\end{teorema}
+\textbf{Aplicación:} si un espacio es Banach con dos normas y $\norm x_a\le C\norm x_b$, entonces las
+normas son equivalentes (aplicar la inversa acotada a la identidad
+$(X,\norm\cdot_b)\to(X,\norm\cdot_a)$). Ejemplo: en $C[0,1]$ vale $\norm f_1\le\norm f_\infty$ y
+$\norm\cdot_\infty$ es completa; si $\norm\cdot_1$ también fuera completa, las dos normas serían
+equivalentes, lo que contradice el ejemplo de $x^n$. Es otra prueba de que $(C[0,1],\norm\cdot_1)$
+no es de Banach.
+
+\begin{teorema}[Gráfico cerrado]
+Si $X,Y$ son Banach y $T:X\to Y$ es lineal con gráfico cerrado (si $x_n\to x$ y $Tx_n\to y$
+entonces $y=Tx$), entonces $T$ es acotado.
+\end{teorema}
+\textbf{Aplicación:} la derivada $D:C^1[0,1]\to C[0,1]$ tiene gráfico cerrado (si $f_n\to f$ y
+$f_n'\to g$ uniformemente, entonces $f'=g$: es el teorema de derivación de límites uniformes, que se
+prueba con $f_n(x)=f_n(0)+\int_0^xf_n'$ y el Teorema~\ref{teo:unif}). No es acotada porque
+$(C^1[0,1],\norm\cdot_\infty)$ \emph{no} es Banach: la hipótesis de completitud es esencial.
+
+\section{Operadores compactos y espectro}
+\begin{definicion}
+$T\in B(X,Y)$ es \emph{compacto} si la imagen de la bola unidad es relativamente compacta (toda
+sucesión acotada $(x_n)$ tiene una subsucesión con $(Tx_{n_k})$ convergente).
+\end{definicion}
+
+\begin{teorema}[Arzelà--Ascoli]
+Un conjunto $\mathcal F\subset C[a,b]$ es relativamente compacto (con $\norm\cdot_\infty$) si y sólo
+si es acotado y equicontinuo.
+\end{teorema}
+
+\begin{corolario}
+Si $k$ es continuo en $[a,b]^2$, el operador $(Kf)(x)=\int_a^bk(x,y)f(y)\,dy$ es compacto en
+$C[a,b]$. En particular, el operador de Volterra es compacto.
+\end{corolario}
+\begin{proof}
+Si $\norm f_\infty\le1$: $\abs{Kf(x)}\le(b-a)\max\abs k$ (acotado) y
+$\abs{Kf(x)-Kf(x')}\le(b-a)\sup_y\abs{k(x,y)-k(x',y)}$, que es pequeño si $\abs{x-x'}$ es pequeño, por
+la continuidad uniforme de $k$ (Heine--Cantor): equicontinuo. Para Volterra el núcleo no es continuo,
+pero directamente $\abs{Vf(x)-Vf(x')}\le\abs{x-x'}$ si $\norm f_\infty\le1$ (Teorema 8 con $K=1$).
+\end{proof}
+
+\subsection{Espectro}
+El \emph{espectro} de $T\in B(X)$ es $\sigma(T)=\{\lambda\in\mathbb C: \lambda I-T$ no es
+invertible$\}$; los autovalores están en él, pero en dimensión infinita puede haber más.
+\begin{itemize}
+\item \textbf{Volterra:} por la serie de Neumann, $\lambda I-V=\lambda(I-\lambda^{-1}V)$ es
+invertible para todo $\lambda\ne0$; y $V$ no es sobreyectivo ($Vf(a)=0$ siempre). Así
+$\sigma(V)=\{0\}$, y $0$ \emph{no} es autovalor ($Vf=0\Rightarrow f=0$ si $f$ es continua, por el
+teorema fundamental).
+\item \textbf{Alternativa de Fredholm:} si $K$ es compacto y $\lambda\ne0$, o bien $(\lambda I-K)u=f$
+tiene solución única para cada $f$, o bien $\lambda$ es autovalor (con espacio propio de dimensión
+finita).
+\end{itemize}
+
+\begin{teorema}[Espectral para compactos autoadjuntos]
+Si $H$ es Hilbert y $K\in B(H)$ es compacto y autoadjunto ($\ip{Kx}y=\ip x{Ky}$), existe una sucesión
+ortonormal $(e_k)$ de autovectores con autovalores reales $\lambda_k\to0$ tal que
+$Kx=\sum_k\lambda_k\ip x{e_k}e_k$.
+\end{teorema}
+\begin{ejemplo}
+En $L^2[0,1]$, $(Kf)(x)=\int_0^1\min(x,y)f(y)\,dy$. Si $u=Kf$, derivando dos veces
+$u''=-f$, $u(0)=0$, $u'(1)=0$. Los autovalores salen de $\lambda u''=-u$ con esas condiciones:
+$e_k(x)=\sqrt2\sin\big((k-\tfrac12)\pi x\big)$, $\lambda_k=\frac1{(k-\frac12)^2\pi^2}$. Control
+(``traza''): $\sum_k\lambda_k=\frac4{\pi^2}\sum_{k\ge1}\frac1{(2k-1)^2}=\frac4{\pi^2}\cdot\frac{\pi^2}8=\frac12=\int_0^1\min(x,x)\,dx$,
+usando la suma que salió de Parseval en la sección~6.
+\end{ejemplo}
+
+% ======================================================================== PARTE IV
+\clearpage
+\part*{Parte IV. Para repasar}
+\addcontentsline{toc}{part}{Parte IV. Para repasar}
+
+\section{Diccionario Riemann \texorpdfstring{$\leftrightarrow$}{<->} análisis funcional}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.42\linewidth}p{0.52\linewidth}@{}}
+\toprule
+Lo que vimos con Riemann & Lo que significa en análisis funcional\\\midrule
+$s(f,P)\le\int f\le S(f,P)$ & aproximación por funcionales; $\overline J$ sublineal\\
+Linealidad (Problema 13, Teoremas 5--6) & $\int$ es un funcional lineal en el espacio $\mathcal R(I)$\\
+$m\vol(I)\le\int f\le M\vol(I)$ (Problema 12, Teorema 7) & $\int$ es positivo y acotado: $\norm{\textstyle\int}=\vol(I)$\\
+Producto integrable (Problema 14) & $\mathcal R(I)$ es un álgebra; Hölder/Cauchy--Schwarz\\
+Continuas $\Rightarrow$ integrables (Problema 10, Teorema 3) & $C(I)\subset\mathcal R(I)$; compacidad y Heine--Cantor\\
+$F=\int_a^xf$ continua (Teorema 8) & operador de Volterra: acotado, compacto, $\sigma(V)=\{0\}$\\
+Fubini (Problemas 17--20) & operadores con núcleo $k(x,y)$; ``casi todo $x$''\\
+$\norm{\ind_{\{x=y\}}}_1=0$ (Problema 6) & seminorma, clases de equivalencia, $L^1$\\
+Dirichlet no integrable (Problema 9) & $\mathcal R$ no es cerrado bajo límites: falta completitud\\
+Convergencia uniforme conserva $\int$ & continuidad del funcional en $(\,\cdot\,,\norm\cdot_\infty)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Ejercicios (con respuesta breve)}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item Pruebe que $\norm f_1=\int_a^b\abs f$ es una norma en $C[a,b]$.
+\emph{Resp.:} (N2), (N3) por linealidad y monotonía; si $f$ continua, $f(x_0)\ne0$ implica
+$\abs f>\frac{\abs{f(x_0)}}2$ en un intervalo, y $\int\abs f>0$.
+\item Calcule la norma del funcional $\varphi(f)=\int_0^1xf(x)\,dx$ en $(C[0,1],\norm\cdot_\infty)$.
+\emph{Resp.:} $\le\int_0^1x=\frac12$ y se alcanza con $f\equiv1$: $\norm\varphi=\frac12$.
+\item Muestre que $\delta_0(f)=f(0)$ es continuo en $(C[0,1],\norm\cdot_\infty)$ pero no en
+$(C[0,1],\norm\cdot_1)$. \emph{Resp.:} $\abs{f(0)}\le\norm f_\infty$; con $f_n=\max(0,1-nx)$,
+$f_n(0)=1$ y $\norm{f_n}_1=\frac1{2n}\to0$.
+\item Pruebe que $\norm{V}=1$ para Volterra en $C[0,1]$. \emph{Resp.:} $\abs{Vf(x)}\le x\norm f\le\norm f$,
+igualdad con $f\equiv1$ en $x=1$.
+\item Resuelva $u(x)=1+2\int_0^xu$. \emph{Resp.:} $u=e^{2x}$ (serie de Neumann).
+\item ¿Es $\ell^1\subset\ell^2$? ¿Es cerrado? \emph{Resp.:} sí, $\norm x_2\le\norm x_1$; no es cerrado en
+$\ell^2$: la sucesión $x^{(n)}=(1,\frac12,\dots,\frac1n,0,\dots)$ converge en $\ell^2$ a
+$(\frac1k)_k$, que está en $\ell^2$ pero no en $\ell^1$.
+\item Use Parseval con $f(x)=x$ en $(-\pi,\pi)$ para probar $\sum\frac1{k^2}=\frac{\pi^2}6$.
+\emph{Resp.:} $b_k=\frac{2(-1)^{k+1}}k$ y $\frac1\pi\int x^2=\frac{2\pi^2}3=\sum\frac4{k^2}$.
+\item Verifique la ley del paralelogramo con $\norm\cdot_\infty$ en $\R^2$ para $x=(1,0)$, $y=(0,1)$.
+\emph{Resp.:} $1+1\ne2+2$: falla, $\norm\cdot_\infty$ no viene de un producto interno.
+\item Demuestre que si $T$ es acotado, $\ker T$ es cerrado. \emph{Resp.:} es la preimagen continua de
+$\{0\}$.
+\item Pruebe que un operador de rango finito acotado es compacto. \emph{Resp.:} la imagen de la bola
+es acotada en un espacio de dimensión finita, donde acotado $\Rightarrow$ relativamente compacto.
+\end{enumerate}
+
+\section{Bibliografía recomendada}
+\begin{itemize}
+\item M. Spivak, \emph{Calculus}, cap. 13; y \emph{Calculus on Manifolds}, cap. 3.
+\item J. R. Munkres, \emph{Analysis on Manifolds}, cap. 3.
+\item E. Kreyszig, \emph{Introductory Functional Analysis with Applications}, Wiley (caps. 1--4: normados,
+Hilbert, Hahn--Banach, grandes teoremas; cap. 8: compactos). El más amable para empezar.
+\item H. Brezis, \emph{Functional Analysis, Sobolev Spaces and Partial Differential Equations},
+Springer (caps. 1--6).
+\item W. Rudin, \emph{Real and Complex Analysis} (caps. 1--5) para Lebesgue, $L^p$ y Hilbert.
+\item J. B. Conway, \emph{A Course in Functional Analysis}, Springer, para profundizar.
+\end{itemize}
+
+\IfFileExists{capitulos_video.tex}{\input{capitulos_video.tex}}{}
+
+\end{document}

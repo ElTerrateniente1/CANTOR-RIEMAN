@@ -1,0 +1,1060 @@
+\documentclass[11pt]{article}
+\usepackage{apuntes}
+\fancyhead[L]{\small\color{tinta}Análisis II · La integral de Riemann}
+\fancyhead[R]{\small\color{tinta}Solucionario de los problemas propuestos}
+\setcounter{secnumdepth}{0}
+\newtheorem*{teouno}{Teorema 1}
+\newtheorem{herr}{Teorema}
+\renewcommand{\theherr}{\Alph{herr}}
+
+\begin{document}
+
+% ======================================================================== PORTADA
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+{\large\color{gris} Universidad de Panamá\\ Facultad de Ciencias Naturales, Exactas y Tecnología\\ Licenciatura en Matemática\par}
+\vspace{1.8cm}
+{\color{tinta}\rule{\linewidth}{1pt}\par\vspace{0.4cm}
+{\Huge\bfseries La integral de Riemann\par}\vspace{0.25cm}
+{\LARGE Problemas propuestos: solucionario desarrollado\par}
+\vspace{0.4cm}\rule{\linewidth}{1pt}\par}
+\vspace{1.2cm}
+\includegraphics[width=0.8\linewidth]{figuras/p07_triangulo.pdf}\par
+\vspace{1.0cm}
+{\large Análisis II \quad·\quad 20 problemas resueltos con demostración, gráficas e ilustraciones\par}
+\vspace{1.4cm}
+{\large Estudiante: \rule{7cm}{0.4pt}\par}
+\vfill
+{\small\color{gris} Notación: $s(f,P)$ y $S(f,P)$ son las sumas inferior y superior (en los apuntes a mano: $L(f,P)$ y $U(f,P)$).\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ======================================================================== 0. HERRAMIENTAS
+\section{Lo que voy a usar (y de dónde sale)}
+
+Antes de resolver dejo escrito todo lo que uso, para que ninguna solución se apoye en algo
+que no esté demostrado aquí o en el curso. Cuando cito un resultado ``del curso'' lo enuncio
+completo.
+
+\subsection{Particiones rectangulares y sumas de Darboux}
+
+\begin{definicion}
+Sea $I=\prod_{k=1}^{n}[a_k,b_k]\subset\R^n$ un rectángulo no degenerado ($a_k<b_k$). Una
+\emph{partición rectangular} de $I$ es $P=P_1\times\cdots\times P_n$, donde cada $P_k$ es una
+partición de $[a_k,b_k]$, es decir, un conjunto finito $a_k=t_0<t_1<\dots<t_{N}=b_k$.
+Los \emph{bloques} (subrectángulos) de $P$ son los productos $R=J_1\times\cdots\times J_n$
+con $J_k$ un subintervalo de $P_k$. Para $f:I\to\R$ acotada y cada bloque $R$:
+\[
+m_R(f)=\inf_{x\in R}f(x),\qquad M_R(f)=\sup_{x\in R}f(x),
+\]
+\[
+s(f,P)=\sum_{R\in P}m_R(f)\vol(R),\qquad S(f,P)=\sum_{R\in P}M_R(f)\vol(R).
+\]
+$Q$ \emph{refina} a $P$ si $Q_k\supseteq P_k$ para cada $k$. La \emph{integral inferior} y la
+\emph{superior} son
+\[
+\underline{\int_I}f=\sup_P s(f,P),\qquad \overline{\int_I}f=\inf_P S(f,P),
+\]
+y $f$ es \emph{integrable} (Riemann) si ambas coinciden; ese valor común es $\int_I f$.
+\end{definicion}
+
+\begin{lema}[Volumen aditivo]\label{lem:vol}
+Si $Q$ refina a $P$ y $R$ es un bloque de $P$, los bloques de $Q$ contenidos en $R$ cubren $R$,
+no se solapan (sólo comparten caras) y $\vol(R)=\sum_{R'\in Q,\ R'\subset R}\vol(R')$.
+En particular $\sum_{R\in P}\vol(R)=\vol(I)$.
+\end{lema}
+\begin{proof}
+Sea $R=\prod_k[\alpha_k,\beta_k]$. Como $Q_k\supseteq P_k$, los puntos de $Q_k$ que caen en
+$[\alpha_k,\beta_k]$ forman una partición $\alpha_k=u_{k,0}<\dots<u_{k,r_k}=\beta_k$, y los
+bloques de $Q$ dentro de $R$ son exactamente los productos
+$\prod_k[u_{k,j_k-1},u_{k,j_k}]$. Llamando $\Delta_{k,j}=u_{k,j}-u_{k,j-1}$ y desarrollando el
+producto de sumas,
+\[
+\vol(R)=\prod_{k=1}^{n}(\beta_k-\alpha_k)=\prod_{k=1}^{n}\Big(\sum_{j=1}^{r_k}\Delta_{k,j}\Big)
+=\sum_{j_1,\dots,j_n}\Delta_{1,j_1}\cdots\Delta_{n,j_n}=\sum_{R'\subset R}\vol(R').
+\]
+Tomando $P=\{I\}$ (la partición trivial) se obtiene $\sum_{R\in Q}\vol(R)=\vol(I)$ para toda $Q$.
+\end{proof}
+
+\begin{teouno}[del curso: refinamiento]
+Si $Q$ refina a $P$, entonces $s(f,P)\le s(f,Q)\le S(f,Q)\le S(f,P)$.
+\end{teouno}
+La demostración es el Problema~2. Su consecuencia (Problema~3) es que
+$s(f,P)\le S(f,Q)$ para \emph{cualquier} par de particiones y, por tanto,
+$\underline{\int_I}f\le\overline{\int_I}f$.
+
+\begin{duda}
+El enunciado del Problema~1 dice ``verifique las desigualdades del Teorema~1'' sin escribirlo.
+Supongo que el Teorema~1 de nuestro curso es el de refinamiento de arriba (es lo único que tiene
+sentido verificar con $P$ y su refinamiento $Q$). Si en clase el Teorema~1 era sólo
+$s(f,P)\le S(f,P)$, la verificación de abajo lo contiene igual.
+\end{duda}
+
+\begin{herr}[Criterio $\eps$--$P$ de Riemann/Darboux]\label{teo:crit}
+$f:I\to\R$ acotada es integrable si y sólo si para cada $\eps>0$ existe una partición $P$ con
+$S(f,P)-s(f,P)<\eps$.
+\end{herr}
+Es exactamente el Problema~5, donde lo demuestro.
+
+\begin{herr}[Criterio de Lebesgue]\label{teo:lebesgue}
+Sea $f:I\to\R$ acotada y $D_f$ el conjunto de sus puntos de discontinuidad. Entonces $f$ es
+integrable si y sólo si $D_f$ tiene medida cero, es decir, para cada $\eps>0$ se puede cubrir
+$D_f$ con una cantidad numerable de rectángulos de volumen total $<\eps$.
+\end{herr}
+Este teorema lo uso como \emph{herramienta del curso} (su prueba completa está en Spivak,
+\emph{Calculus on Manifolds}, Teorema 3-8, y en Munkres, \emph{Analysis on Manifolds}, §11).
+Aun así, en los Problemas~16 y~18 doy además una prueba directa con $\eps$--$P$ para no depender
+de él.
+
+\begin{herr}[Fubini, versión de Riemann]\label{teo:fubini}
+Sean $A\subset\R^n$, $B\subset\R^m$ rectángulos y $f:A\times B\to\R$ integrable. Para
+$x\in A$ sea $g_x(y)=f(x,y)$ y sean $\mathcal L(x)=\underline{\int_B}g_x$,
+$\mathcal U(x)=\overline{\int_B}g_x$. Entonces $\mathcal L$ y $\mathcal U$ son integrables en $A$
+y
+\[
+\int_{A\times B}f=\int_A\mathcal L(x)\,dx=\int_A\mathcal U(x)\,dx .
+\]
+Si además cada $g_x$ es integrable, $\displaystyle\int_{A\times B}f=\int_A\Big(\int_B f(x,y)\,dy\Big)dx$.
+\end{herr}
+(Spivak, \emph{Calculus on Manifolds}, Teorema 3-10.) El Problema~20 explica por qué hacen falta
+$\mathcal L$ y $\mathcal U$.
+
+\begin{lema}[Heine--Cantor]\label{lem:hc}
+Si $K\subset\R^n$ es compacto y $f:K\to\R$ es continua, entonces $f$ es uniformemente continua.
+\end{lema}
+\begin{proof}
+Supongamos que no. Entonces existe $\eps_0>0$ tal que para cada $j\in\N$ hay
+$x_j,y_j\in K$ con $\norm{x_j-y_j}<1/j$ pero $\abs{f(x_j)-f(y_j)}\ge\eps_0$. Como $K$ es compacto
+(cerrado y acotado), por Bolzano--Weierstrass $(x_j)$ tiene una subsucesión $x_{j_l}\to p\in K$;
+entonces también $y_{j_l}\to p$ porque $\norm{y_{j_l}-p}\le\norm{y_{j_l}-x_{j_l}}+\norm{x_{j_l}-p}\to0$.
+Por continuidad en $p$, $f(x_{j_l})-f(y_{j_l})\to f(p)-f(p)=0$, lo que contradice
+$\abs{f(x_{j_l})-f(y_{j_l})}\ge\eps_0$.
+\end{proof}
+
+\begin{lema}[Oscilación]\label{lem:osc}
+Para $h$ acotada en $R$: $M_R(h)-m_R(h)=\sup\{\,h(x)-h(y): x,y\in R\,\}$.
+\end{lema}
+\begin{proof}
+Para $x,y\in R$, $h(x)-h(y)\le M_R-m_R$, así que el supremo es $\le M_R-m_R$. Recíprocamente,
+dado $\eta>0$ hay $x$ con $h(x)>M_R-\eta/2$ e $y$ con $h(y)<m_R+\eta/2$, de modo que
+$h(x)-h(y)>M_R-m_R-\eta$. Como $\eta$ es arbitrario, el supremo es $\ge M_R-m_R$.
+\end{proof}
+
+También uso las fórmulas
+$\sum_{i=1}^{n}i=\frac{n(n+1)}{2}$ y $\sum_{i=1}^{n}i^2=\frac{n(n+1)(2n+1)}{6}$, que demuestro por
+inducción en los apuntes desarrollados (Ejemplo 2).
+
+% ======================================================================== PROBLEMA 1
+\newpage
+\section{Problema 1. Refinamiento de particiones}
+\begin{enunciado}{Enunciado}
+Sea $I=[0,2]\times[0,1]$, $f(x,y)=x+2y$, $P_x=\{0,1,2\}$, $P_y=\{0,1\}$. Construya
+$P=P_x\times P_y$, calcule $s(f,P)$ y $S(f,P)$ y repita para $Q_x=\{0,\frac12,1,\frac32,2\}$,
+$Q_y=\{0,\frac12,1\}$. Verifique las desigualdades del Teorema~1.
+\end{enunciado}
+
+\begin{desarrollo}
+\textbf{Observación clave.} $f$ es creciente en cada variable (sus derivadas parciales son
+$1>0$ y $2>0$). Entonces en un bloque $[\alpha,\beta]\times[\gamma,\delta]$, para todo punto
+$(x,y)$ del bloque,
+\[
+f(\alpha,\gamma)=\alpha+2\gamma\le x+2y\le \beta+2\delta=f(\beta,\delta),
+\]
+y ambos valores se alcanzan (en la esquina inferior izquierda y en la superior derecha). Así
+$m_R=\alpha+2\gamma$ y $M_R=\beta+2\delta$.
+
+\textbf{Partición $P$.} Los bloques son $R_1=[0,1]\times[0,1]$ y $R_2=[1,2]\times[0,1]$, ambos de
+área $1$.
+\[
+\begin{array}{c|c|c|c}
+\text{bloque} & \vol & m_R & M_R\\\hline
+[0,1]\times[0,1] & 1 & 0 & 1+2=3\\
+{[1,2]}\times[0,1] & 1 & 1 & 2+2=4
+\end{array}
+\qquad\Longrightarrow\qquad s(f,P)=0+1=1,\quad S(f,P)=3+4=7.
+\]
+
+\textbf{Partición $Q=Q_x\times Q_y$.} Hay $4\times2=8$ bloques, cada uno de área
+$\frac12\cdot\frac12=\frac14$. Si la esquina inferior izquierda es $(\alpha,\gamma)$ con
+$\alpha\in\{0,\frac12,1,\frac32\}$ y $\gamma\in\{0,\frac12\}$, entonces
+$m_R=\alpha+2\gamma$ y $M_R=(\alpha+\frac12)+2(\gamma+\frac12)=\alpha+2\gamma+\frac32$.
+\[
+\sum_{R}m_R=\sum_{\gamma}\sum_{\alpha}(\alpha+2\gamma)
+=2\Big(0+\tfrac12+1+\tfrac32\Big)+4\big(2\cdot0+2\cdot\tfrac12\big)=6+4=10,
+\]
+\[
+s(f,Q)=\tfrac14\cdot10=\tfrac52,\qquad
+S(f,Q)=\tfrac14\Big(10+8\cdot\tfrac32\Big)=\tfrac14\cdot22=\tfrac{11}{2}.
+\]
+
+\textbf{Verificación del Teorema 1.} $Q$ refina a $P$ porque $Q_x\supseteq P_x$ y
+$Q_y\supseteq P_y$. Y en efecto
+\[
+s(f,P)=1\ \le\ s(f,Q)=\tfrac52\ \le\ S(f,Q)=\tfrac{11}{2}\ \le\ S(f,P)=7 .
+\]
+Como control, por Fubini (o con el Problema~10 y una partición fina)
+$\int_I f=\int_0^2\!\int_0^1(x+2y)\,dy\,dx=\int_0^2(x+1)\,dx=4$, y $4$ queda entre
+$s(f,Q)$ y $S(f,Q)$, como debe ser.
+
+\textbf{Algo más que se ve.} La diferencia pasó de $S-s=6$ a $S-s=3$. En general, en un bloque
+de lados $h_x,h_y$ se tiene $M_R-m_R=h_x+2h_y$, luego para una partición uniforme
+$S-s=(h_x+2h_y)\vol(I)=2(h_x+2h_y)$: al partir a la mitad, la diferencia se parte a la mitad.
+\end{desarrollo}
+\figura{p01_particiones}{Problema 1. Cada bloque con su ínfimo (esquina azul) y su supremo
+(esquina naranja); abajo, la cadena de desigualdades sobre la recta real.}
+
+\begin{resultado}
+$s(f,P)=1$, $S(f,P)=7$; $s(f,Q)=\frac52$, $S(f,Q)=\frac{11}{2}$; y
+$1\le\frac52\le\frac{11}{2}\le7$ (con $\int_I f=4$ en medio).
+\end{resultado}
+
+% ======================================================================== PROBLEMA 2
+\section{Problema 2. Refinamiento y monotonía de las sumas}
+\begin{enunciado}{Enunciado}
+Sean $f:I\to\R$ acotada y $Q$ un refinamiento de una partición rectangular $P$ de $I\subset\R^n$.
+Demuestre, a partir de los ínfimos y supremos en los bloques, que
+$s(f,P)\le s(f,Q)\le S(f,Q)\le S(f,P)$.
+\end{enunciado}
+
+\begin{proof}
+Fijo un bloque $R$ de $P$. Por el Lema~\ref{lem:vol}, $R$ es la unión de los bloques $R'$ de $Q$
+con $R'\subset R$ y $\vol(R)=\sum_{R'\subset R}\vol(R')$. Además cada bloque de $Q$ está
+contenido en exactamente un bloque de $P$ (sus lados están entre dos puntos consecutivos de cada
+$P_k$).
+
+\emph{Paso 1 (comparar ínfimos y supremos).} Si $R'\subset R$, el conjunto de valores
+$f(R')$ está contenido en $f(R)$. El ínfimo de un conjunto más grande es menor o igual y el
+supremo es mayor o igual:
+\[
+m_R(f)\le m_{R'}(f)\le M_{R'}(f)\le M_R(f).
+\]
+(La desigualdad del medio es simplemente $\inf\le\sup$ en un conjunto no vacío.)
+
+\emph{Paso 2 (sumar).} Usando el Paso 1 y el volumen aditivo,
+\begin{align*}
+s(f,P)&=\sum_{R\in P}m_R\vol(R)=\sum_{R\in P}\ \sum_{R'\subset R}m_R\vol(R')\\
+&\le\sum_{R\in P}\ \sum_{R'\subset R}m_{R'}\vol(R')=\sum_{R'\in Q}m_{R'}\vol(R')=s(f,Q),
+\end{align*}
+donde en la penúltima igualdad uso que los $R'$ se reparten sin repetirse entre los $R$.
+Idénticamente,
+\[
+S(f,Q)=\sum_{R\in P}\ \sum_{R'\subset R}M_{R'}\vol(R')\le\sum_{R\in P}\ \sum_{R'\subset R}M_R\vol(R')=S(f,P).
+\]
+Finalmente $s(f,Q)=\sum m_{R'}\vol(R')\le\sum M_{R'}\vol(R')=S(f,Q)$ porque $\vol(R')>0$.
+\end{proof}
+\figura{p02_refinamiento}{Problema 2. Izquierda: un bloque $R$ de $P$ partido por $Q$.
+Derecha: en un corte, el ínfimo sobre cada pedazo (líneas discontinuas) es mayor o igual que el
+ínfimo sobre todo $R$; la franja azul clara es lo que gana la suma inferior.}
+
+\begin{resultado}
+Refinar nunca baja la suma inferior ni sube la superior:
+$s(f,P)\le s(f,Q)\le S(f,Q)\le S(f,P)$.
+\end{resultado}
+
+% ======================================================================== PROBLEMA 3
+\section{Problema 3. Comparación de particiones arbitrarias}
+\begin{enunciado}{Enunciado}
+Para dos particiones rectangulares arbitrarias $P,Q$ de $I\subset\R^n$, pruebe que
+$s(f,P)\le S(f,Q)$ para toda $f:I\to\R$ acotada. Explique por qué $P\cup Q$ no es, en general,
+la partición común adecuada.
+\end{enunciado}
+
+\begin{proof}
+Sean $P=P_1\times\dots\times P_n$ y $Q=Q_1\times\dots\times Q_n$. Defino la \emph{partición común}
+\[
+T=P\vee Q:=(P_1\cup Q_1)\times\cdots\times(P_n\cup Q_n).
+\]
+Cada $P_k\cup Q_k$ es un conjunto finito de $[a_k,b_k]$ que contiene a $a_k$ y $b_k$; ordenado, es
+una partición de $[a_k,b_k]$. Así $T$ es una partición rectangular y, como
+$P_k\cup Q_k\supseteq P_k$ y $\supseteq Q_k$, $T$ refina a la vez a $P$ y a $Q$. Por el
+Problema~2 aplicado dos veces:
+\[
+s(f,P)\ \overset{(T\text{ refina }P)}{\le}\ s(f,T)\ \le\ S(f,T)\ \overset{(T\text{ refina }Q)}{\le}\ S(f,Q).
+\]
+\end{proof}
+
+\textbf{¿Por qué no sirve ``$P\cup Q$''?} Depende de cómo se mire la partición, pero en ningún caso
+da una partición rectangular:
+\begin{itemize}
+\item Si $P$ y $Q$ se ven como \emph{colecciones de bloques}, $P\cup Q$ es la colección de todos
+los bloques de las dos. Esos bloques se \emph{solapan} (cada punto de $I$ queda cubierto dos veces)
+y $\sum_{R\in P\cup Q}\vol(R)=2\vol(I)$; las ``sumas'' sobre $P\cup Q$ valen aproximadamente el
+doble de la integral. No es una partición.
+\item Si se ven como \emph{conjuntos de vértices}, la unión de las dos mallas no es un producto
+cartesiano: por ejemplo, con $P=\{0,0.4,1\}\times\{0,0.6,1\}$ y $Q=\{0,0.7,1\}\times\{0,0.3,1\}$
+el punto $(0.4,0.3)$ es vértice de la partición común pero no está ni en $P$ ni en $Q$
+(círculos rojos de la figura). Faltan vértices y no se forman rectángulos.
+\end{itemize}
+Lo correcto es unir \emph{coordenada a coordenada}, $P_k\cup Q_k$. En dimensión $1$ ambas cosas
+coinciden ($P\cup Q$ como conjunto de puntos sí es la partición común), y por eso en
+Cálculo~I se escribe $P\cup Q$ sin problema; en $\R^n$, $n\ge2$, ya no.
+
+\figura{p03_particion_comun}{Problema 3. $P$, $Q$, la superposición de sus bloques (cada punto
+cubierto dos veces) y la partición común $T=P\vee Q$, con los vértices que \emph{no} están en
+$P\cup Q$ marcados con círculos rojos.}
+
+\begin{resultado}
+$s(f,P)\le s(f,P\vee Q)\le S(f,P\vee Q)\le S(f,Q)$, con
+$P\vee Q=\prod_k(P_k\cup Q_k)$. En consecuencia $\underline{\int_I}f\le\overline{\int_I}f$
+(tomando $\sup$ en $P$ y luego $\inf$ en $Q$).
+\end{resultado}
+
+% ======================================================================== PROBLEMA 4
+\section{Problema 4. Criterio de Darboux en dos variables}
+\begin{enunciado}{Enunciado}
+Para $f(x,y)=x^2+y^2$ en $I=[0,1]^2$, considere $P_n$ uniforme de $n$ subintervalos en cada eje.
+Halle exactamente $S(f,P_n)-s(f,P_n)$ y pruebe la integrabilidad mediante el criterio $\eps$--$P$.
+\end{enunciado}
+
+\begin{desarrollo}
+Los bloques son $R_{ij}=\big[\frac{i-1}{n},\frac in\big]\times\big[\frac{j-1}{n},\frac jn\big]$,
+$1\le i,j\le n$, de área $\frac1{n^2}$. Como $x,y\ge0$ en $I$, $t\mapsto t^2$ es creciente y
+\[
+m_{ij}=\frac{(i-1)^2+(j-1)^2}{n^2},\qquad M_{ij}=\frac{i^2+j^2}{n^2}
+\]
+(se alcanzan en las esquinas inferior izquierda y superior derecha). Entonces
+\[
+S(f,P_n)-s(f,P_n)=\frac1{n^2}\sum_{i,j=1}^{n}\frac{\big(i^2-(i-1)^2\big)+\big(j^2-(j-1)^2\big)}{n^2}
+=\frac{1}{n^4}\sum_{i,j=1}^{n}\big[(2i-1)+(2j-1)\big].
+\]
+Como $\sum_{i=1}^{n}(2i-1)=2\cdot\frac{n(n+1)}2-n=n^2$, la suma doble de $(2i-1)$ vale
+$n\cdot n^2=n^3$ (el índice $j$ sólo repite $n$ veces), y lo mismo para $(2j-1)$. Así
+\[
+\boxed{\,S(f,P_n)-s(f,P_n)=\frac{2n^3}{n^4}=\frac2n\,}.
+\]
+Para tener los valores exactos de cada suma:
+\begin{align*}
+S(f,P_n)&=\frac{1}{n^4}\sum_{i,j}(i^2+j^2)=\frac{2n}{n^4}\sum_{i=1}^{n}i^2=\frac{(n+1)(2n+1)}{3n^2},\\
+s(f,P_n)&=\frac{2n}{n^4}\sum_{k=0}^{n-1}k^2=\frac{(n-1)(2n-1)}{3n^2},
+\end{align*}
+y efectivamente $\frac{(2n^2+3n+1)-(2n^2-3n+1)}{3n^2}=\frac{6n}{3n^2}=\frac2n$.
+
+\textbf{Integrabilidad ($\eps$--$P$).} Sea $\eps>0$. Por la propiedad arquimediana existe
+$n\in\N$ con $n>2/\eps$. Para esa partición, $S(f,P_n)-s(f,P_n)=2/n<\eps$. Por el
+Teorema~\ref{teo:crit} (Problema~5), $f$ es integrable.
+
+\textbf{Valor.} Para todo $n$, $s(f,P_n)\le\int_I f\le S(f,P_n)$ y ambos extremos tienden a
+$\frac{2\cdot1}{3}=\frac23$; luego $\int_I f=\frac23$.
+\end{desarrollo}
+\figura{p04_darboux_2d}{Problema 4. Izquierda: prismas inferiores (azul) y el exceso de los
+superiores (naranja) para $n=4$. Derecha: $s(f,P_n)$ y $S(f,P_n)$ encierran a $\frac23$ y su
+distancia es exactamente $2/n$.}
+
+\begin{resultado}
+$S(f,P_n)-s(f,P_n)=\dfrac2n$; $f$ es integrable (basta $n>2/\eps$) y $\int_{[0,1]^2}(x^2+y^2)=\dfrac23$.
+\end{resultado}
+
+% ======================================================================== PROBLEMA 5
+\section{Problema 5. Equivalencia de los criterios de integrabilidad}
+\begin{enunciado}{Enunciado}
+Demuestre que $f:I\to\R$ acotada es integrable de Riemann si y sólo si para cada $\eps>0$ existe
+una partición $P$ con $S(f,P)-s(f,P)<\eps$. No suponga que las particiones que aproximan las
+integrales superior e inferior son iguales.
+\end{enunciado}
+
+\begin{proof}
+Escribo $\underline{A}=\underline{\int_I}f$ y $\overline{A}=\overline{\int_I}f$. Por el
+Problema~3, $\underline A\le\overline A$.
+
+\textbf{($\Leftarrow$)} Supongamos que para cada $\eps>0$ hay $P$ con $S(f,P)-s(f,P)<\eps$. Como
+$\underline A$ es un supremo, $s(f,P)\le\underline A$; como $\overline A$ es un ínfimo,
+$\overline A\le S(f,P)$. Entonces
+\[
+0\le\overline A-\underline A\le S(f,P)-s(f,P)<\eps .
+\]
+Un número $\ge0$ que es menor que todo $\eps>0$ es $0$; así $\underline A=\overline A$ y $f$ es
+integrable.
+
+\textbf{($\Rightarrow$)} Supongamos $\underline A=\overline A=:A$ y sea $\eps>0$.
+\begin{itemize}
+\item Como $A=\sup_P s(f,P)$, el número $A-\eps/2$ no es cota superior: existe $P_1$ con
+$s(f,P_1)>A-\eps/2$.
+\item Como $A=\inf_P S(f,P)$, existe $P_2$ con $S(f,P_2)<A+\eps/2$.
+\end{itemize}
+Aquí está el cuidado que pide el enunciado: \emph{$P_1$ y $P_2$ no tienen por qué ser la misma
+partición}. Tomo la partición común $P=P_1\vee P_2$ del Problema~3, que refina a ambas. Por el
+Problema~2,
+\[
+s(f,P)\ge s(f,P_1)>A-\tfrac\eps2,\qquad S(f,P)\le S(f,P_2)<A+\tfrac\eps2 .
+\]
+Restando, $S(f,P)-s(f,P)<\big(A+\frac\eps2\big)-\big(A-\frac\eps2\big)=\eps$.
+\end{proof}
+
+\begin{resultado}
+$f$ integrable $\iff$ $\forall\eps>0\ \exists P:\ S(f,P)-s(f,P)<\eps$. La clave del ($\Rightarrow$)
+es la partición común $P_1\vee P_2$.
+\end{resultado}
+
+% ======================================================================== PROBLEMA 6
+\section{Problema 6. Función indicadora de una recta}
+\begin{enunciado}{Enunciado}
+En $I=[0,1]^2$ defina $f(x,y)=1$ si $x=y$ y $f(x,y)=0$ en otro caso. Sin utilizar integrales
+iteradas, pruebe que $f$ es integrable y determine su integral.
+\end{enunciado}
+
+\begin{desarrollo}
+\textbf{Sumas inferiores.} Todo bloque $R=[\alpha,\beta]\times[\gamma,\delta]$ (con $\alpha<\beta$)
+contiene un punto fuera de la diagonal: si $\alpha\ne\delta$ el punto $(\alpha,\delta)$ sirve, y
+si $\alpha=\delta$ entonces $\beta\neq\delta$ y sirve $(\beta,\delta)$. Allí $f=0$, y como
+$f\ge0$, $m_R=0$. Luego $s(f,P)=0$ para toda $P$ y $\underline{\int_I}f=0$.
+
+\textbf{Sumas superiores con $P_n$.} El bloque
+$R_{ij}=\big[\frac{i-1}n,\frac in\big]\times\big[\frac{j-1}n,\frac jn\big]$ toca la diagonal si y
+sólo si existe $t$ en los dos intervalos a la vez, o sea si
+$\big[\frac{i-1}n,\frac in\big]\cap\big[\frac{j-1}n,\frac jn\big]\neq\varnothing$, que equivale a
+$\abs{i-j}\le1$. En esos bloques $M_{ij}=1$ y en los demás $M_{ij}=0$. Hay $n$ bloques con
+$i=j$ y $n-1$ con $j=i+1$, otros $n-1$ con $j=i-1$:
+\[
+S(f,P_n)=\frac{n+2(n-1)}{n^2}=\frac{3n-2}{n^2}<\frac3n .
+\]
+
+\textbf{Criterio $\eps$--$P$.} Dado $\eps>0$ tomo $n>3/\eps$:
+$S(f,P_n)-s(f,P_n)=\frac{3n-2}{n^2}<\frac3n<\eps$. Luego $f$ es integrable y
+\[
+0=s(f,P_n)\le\int_I f\le S(f,P_n)<\frac3n\quad\forall n\ \Longrightarrow\ \int_I f=0 .
+\]
+\end{desarrollo}
+\figura[0.82]{p06_diagonal}{Problema 6. Los $3n-2$ bloques que tocan la diagonal tienen área
+total $\frac{3n-2}{n^2}\to0$.}
+
+\begin{resultado}
+$f=\ind_{\{x=y\}}$ es integrable en $[0,1]^2$ y $\int_I f=0$ (porque
+$0\le S(f,P_n)-s(f,P_n)=\frac{3n-2}{n^2}\to0$).
+\end{resultado}
+
+% ======================================================================== PROBLEMA 7
+\section{Problema 7. Indicadora de un triángulo}
+\begin{enunciado}{Enunciado}
+Sea $f=\ind_D$ en $I=[0,1]^2$, $D=\{(x,y):x+y\le1\}$. Pruebe su integrabilidad construyendo
+particiones uniformes y estime la diferencia de Darboux. Calcule la integral.
+\end{enunciado}
+
+\begin{desarrollo}
+En el bloque $R_{ij}$ la función $x+y$ va desde $\frac{i+j-2}{n}$ (esquina inferior izquierda)
+hasta $\frac{i+j}{n}$ (esquina superior derecha). Por lo tanto:
+\begin{itemize}
+\item $R_{ij}\subset D$ (y entonces $m_{ij}=1$) $\iff$ $\frac{i+j}{n}\le1$ $\iff$ $i+j\le n$.
+\item $R_{ij}\cap D\neq\varnothing$ (y entonces $M_{ij}=1$) $\iff$ $\frac{i+j-2}{n}\le1$
+$\iff$ $i+j\le n+2$.
+\end{itemize}
+En los demás casos $m_{ij}=0$ o $M_{ij}=0$. Cuento:
+\[
+\#\{i+j\le n\}=\sum_{i=1}^{n-1}(n-i)=\frac{n(n-1)}2,\qquad
+\#\{i+j=n+1\}=n,\qquad \#\{i+j=n+2\}=n-1 .
+\]
+Entonces
+\[
+s(f,P_n)=\frac{n(n-1)}{2n^2}=\frac{n-1}{2n},\qquad
+S(f,P_n)=\frac{\frac{n(n-1)}2+n+(n-1)}{n^2}=\frac{n^2+3n-2}{2n^2},
+\]
+\[
+\boxed{\,S(f,P_n)-s(f,P_n)=\frac{2n-1}{n^2}<\frac2n\,}.
+\]
+(Comprobación con $n=2$: un bloque dentro, cuatro que tocan $D$; $s=\frac14$, $S=1$, diferencia
+$\frac34=\frac{2\cdot2-1}{4}$. \checkmark)
+
+\textbf{Integrabilidad.} Dado $\eps>0$ basta $n>2/\eps$. \textbf{Integral.}
+$s(f,P_n)=\frac12-\frac1{2n}\to\frac12$ y $S(f,P_n)=\frac12+\frac{3}{2n}-\frac1{n^2}\to\frac12$, así
+que $\int_I\ind_D=\frac12$, el área del triángulo.
+\end{desarrollo}
+\figura[0.82]{p07_triangulo}{Problema 7. Azul: bloques dentro de $D$ (cuentan en $s$).
+Naranja: bloques que cortan la frontera $x+y=1$ (sólo cuentan en $S$); son $2n-1$ y su área
+total, $\frac{2n-1}{n^2}$, es la diferencia de Darboux.}
+
+\begin{resultado}
+$S(f,P_n)-s(f,P_n)=\frac{2n-1}{n^2}<\frac2n$; $\ind_D$ es integrable y $\int_I\ind_D=\frac12$.
+\end{resultado}
+
+% ======================================================================== PROBLEMA 8
+\section{Problema 8. Una discontinuidad puntual}
+\begin{enunciado}{Enunciado}
+Sea $f:[0,1]\to\R$, $f(x)=x^2$ para $x\ne\frac12$ y $f(\frac12)=7$. Demuestre mediante el criterio
+de Darboux que la alteración puntual no impide la integrabilidad y determine la integral.
+\end{enunciado}
+
+\begin{desarrollo}
+Sea $g(x)=x^2$ y $P_n$ la partición uniforme, $x_k=\frac kn$. Como $g$ es creciente en $[0,1]$,
+$m_k(g)=x_{k-1}^2$, $M_k(g)=x_k^2$ y, telescópicamente,
+\[
+S(g,P_n)-s(g,P_n)=\frac1n\sum_{k=1}^{n}(x_k^2-x_{k-1}^2)=\frac1n(1-0)=\frac1n .
+\]
+\textbf{Comparo $f$ con $g$ en cada subintervalo $I_k=[x_{k-1},x_k]$.}
+\begin{itemize}
+\item Si $\frac12\notin I_k$: $f=g$ en $I_k$, así que $m_k(f)=m_k(g)$ y $M_k(f)=M_k(g)$.
+\item Si $\frac12\in I_k$ (hay uno o dos de estos intervalos: dos si $\frac12$ es punto de la
+partición):
+  \begin{itemize}
+  \item $M_k(f)=7$, porque $f(\frac12)=7$ y en el resto $f(x)=x^2\le1<7$.
+  \item $m_k(f)=m_k(g)=x_{k-1}^2$: el valor $7$ no baja el ínfimo, y quitar un punto no cambia el
+  ínfimo de $x^2$ porque si el mínimo se alcanzaba en $\frac12=x_{k-1}$, los valores
+  $g(x)$ con $x\downarrow x_{k-1}$ se acercan a $x_{k-1}^2$ (continuidad de $g$).
+  \end{itemize}
+\end{itemize}
+Por lo tanto $s(f,P_n)=s(g,P_n)$ y
+\[
+S(f,P_n)=S(g,P_n)+\sum_{k:\,\frac12\in I_k}\big(7-M_k(g)\big)\frac1n\le S(g,P_n)+\frac{2\cdot7}{n}.
+\]
+Restando,
+\[
+\boxed{\,0\le S(f,P_n)-s(f,P_n)\le\frac1n+\frac{14}n=\frac{15}{n}\,}.
+\]
+\textbf{Criterio.} Dado $\eps>0$, con $n>15/\eps$ se cumple $S(f,P_n)-s(f,P_n)<\eps$; así $f$ es
+integrable.
+
+\textbf{Integral.} $s(f,P_n)=s(g,P_n)=\frac1{n^3}\sum_{k=0}^{n-1}k^2=\frac{(n-1)(2n-1)}{6n^2}\to\frac13$, y
+como $s(f,P_n)\le\int_0^1f\le S(f,P_n)\le s(f,P_n)+\frac{15}n$, se obtiene $\int_0^1f=\frac13$,
+la misma integral que $x^2$.
+\end{desarrollo}
+\figura{p08_salto_puntual}{Problema 8. El valor $f(\frac12)=7$ sólo afecta a la suma superior
+en una o dos columnas de ancho $\frac1n$: un ``pico'' de área $\le 14/n$ que desaparece al refinar.}
+
+\begin{resultado}
+$S(f,P_n)-s(f,P_n)\le\frac{15}n\to0$; $f$ es integrable y $\int_0^1f=\frac13$. Cambiar el valor de
+una función en un punto no cambia ni la integrabilidad ni la integral.
+\end{resultado}
+
+% ======================================================================== PROBLEMA 9
+\section{Problema 9. La función de Dirichlet en dimensión dos}
+\begin{enunciado}{Enunciado}
+Sea $f(x,y)=1$ si $x,y\in\Q$ y $0$ en caso contrario, sobre $[0,1]^2$. Decida rigurosamente si es
+integrable en el sentido de Riemann.
+\end{enunciado}
+
+\begin{proof}
+Uso dos hechos de densidad (consecuencias de la propiedad arquimediana): entre dos reales
+$u<v$ hay un racional, y también un irracional (si $q\in\Q\cap(u,v)$, tomando $m\in\N$ con
+$\frac{\sqrt2}{m}<v-q$, el número $q+\frac{\sqrt2}{m}$ es irracional y está en $(u,v)$).
+
+Sea $P$ cualquier partición y $R=[\alpha,\beta]\times[\gamma,\delta]$ un bloque, con
+$\alpha<\beta$, $\gamma<\delta$.
+\begin{itemize}
+\item Hay $p\in\Q\cap(\alpha,\beta)$ y $q\in\Q\cap(\gamma,\delta)$; en $(p,q)\in R$ vale $f=1$.
+Como $f\le1$, $M_R=1$.
+\item Hay $r\in(\alpha,\beta)$ irracional; en $(r,\gamma)\in R$ vale $f=0$. Como $f\ge0$, $m_R=0$.
+\end{itemize}
+Así, para \emph{toda} partición,
+\[
+s(f,P)=\sum_R0\cdot\vol(R)=0,\qquad S(f,P)=\sum_R1\cdot\vol(R)=\vol(I)=1 .
+\]
+Entonces $\underline{\int_I}f=0\ne1=\overline{\int_I}f$, y $f$ \textbf{no} es integrable. Dicho con
+el criterio: para $\eps=1$ no existe ninguna $P$ con $S-s<1$.
+\end{proof}
+\figura[0.85]{p09_dirichlet}{Problema 9. Izquierda: algunos puntos con ambas coordenadas
+racionales. Derecha: al ampliar \emph{cualquier} bloque siguen apareciendo puntos con $f=1$
+(naranja) y puntos con $f=0$ (azul).}
+
+\begin{observacion}
+Es coherente con el criterio de Lebesgue: $f$ es discontinua en todo punto de $[0,1]^2$ (cerca de
+cada punto hay valores $0$ y $1$), y $[0,1]^2$ no tiene medida cero.
+\end{observacion}
+
+\begin{resultado}
+No es integrable: $s(f,P)=0$ y $S(f,P)=1$ para toda partición.
+\end{resultado}
+
+% ======================================================================== PROBLEMA 10
+\section{Problema 10. Continuidad uniforme e integrabilidad}
+\begin{enunciado}{Enunciado}
+Sea $f:I\to\R$ continua, $I=\prod_{k=1}^n[a_k,b_k]$ no degenerado. Demuestre su integrabilidad
+usando continuidad uniforme y el criterio $\eps$--$P$.
+\end{enunciado}
+
+\begin{proof}
+$I$ es cerrado y acotado, luego compacto. Por el Teorema de Weierstrass $f$ es acotada (así que
+las sumas tienen sentido) y por el Lema~\ref{lem:hc} (Heine--Cantor) es uniformemente continua.
+
+Sea $\eps>0$ y $\eta=\dfrac{\eps}{2\vol(I)}$. Existe $\delta>0$ tal que
+\[
+x,y\in I,\ \norm{x-y}<\delta\ \Longrightarrow\ \abs{f(x)-f(y)}<\eta .
+\]
+Tomo $P_N$ uniforme con $N$ subintervalos en cada eje. Un bloque tiene lados
+$\frac{b_k-a_k}{N}$, y su diámetro es
+$\diam(R)=\frac1N\sqrt{\sum_k(b_k-a_k)^2}=\frac{\diam(I)}{N}$. Elijo $N>\diam(I)/\delta$, de
+modo que $\diam(R)<\delta$ para todo bloque. Si $x,y\in R$, entonces $\norm{x-y}<\delta$ y
+$f(x)-f(y)<\eta$; por el Lema~\ref{lem:osc}, $M_R-m_R\le\eta$. Sumando y usando
+$\sum_R\vol(R)=\vol(I)$:
+\[
+S(f,P_N)-s(f,P_N)=\sum_R(M_R-m_R)\vol(R)\le\eta\sum_R\vol(R)=\frac{\eps}{2\vol(I)}\vol(I)=\frac\eps2<\eps .
+\]
+Por el criterio $\eps$--$P$, $f$ es integrable.
+\end{proof}
+\figura[0.85]{p10_continuidad_uniforme}{Problema 10. Oscilación $M_R-m_R$ de una función continua
+en cada bloque: con $n=4$ y $n=16$. Al refinar, la oscilación máxima baja de manera
+\emph{uniforme} en todo $I$; eso es justamente la continuidad uniforme.}
+
+\begin{resultado}
+Toda $f$ continua en un rectángulo cerrado es integrable: si $\diam(R)<\delta$ para todo bloque,
+$S-s\le\eta\vol(I)$.
+\end{resultado}
+
+% ======================================================================== PROBLEMA 11
+\section{Problema 11. Función monótona: demostración adicional}
+\begin{enunciado}{Enunciado}
+Demuestre que toda función monótona $f:[a,b]\to\R$ es integrable de Riemann. Use particiones
+uniformes y obtenga una cota explícita para $S(f,P_n)-s(f,P_n)$.
+\end{enunciado}
+
+\begin{proof}
+\emph{Caso 1: $f$ creciente.} Entonces $f(a)\le f(x)\le f(b)$, así que $f$ es acotada. Sea
+$P_n$ uniforme, $x_k=a+k\Delta$ con $\Delta=\frac{b-a}{n}$. En $[x_{k-1},x_k]$, por ser
+creciente, $f(x_{k-1})\le f(x)\le f(x_k)$ y los extremos se alcanzan:
+$m_k=f(x_{k-1})$, $M_k=f(x_k)$. La suma es telescópica:
+\[
+S(f,P_n)-s(f,P_n)=\sum_{k=1}^{n}\big(f(x_k)-f(x_{k-1})\big)\Delta=\Delta\big(f(b)-f(a)\big)=\frac{(b-a)(f(b)-f(a))}{n}.
+\]
+\emph{Caso 2: $f$ decreciente.} Ahora $m_k=f(x_k)$, $M_k=f(x_{k-1})$ y la misma cuenta da
+$\frac{(b-a)(f(a)-f(b))}{n}$.
+
+En ambos casos
+\[
+\boxed{\,S(f,P_n)-s(f,P_n)=\frac{(b-a)\,\abs{f(b)-f(a)}}{n}\,}.
+\]
+Si $f(a)=f(b)$, $f$ es constante y la diferencia es $0$. Si no, dado $\eps>0$ elijo
+$n>\frac{(b-a)\abs{f(b)-f(a)}}{\eps}$ y se cumple el criterio $\eps$--$P$.
+\end{proof}
+\figura{p11_monotona}{Problema 11. Los rectángulos naranjas (la diferencia $S-s$) se pueden
+deslizar horizontalmente y apilar en una sola columna de ancho $\Delta$ y alto $f(b)-f(a)$.}
+
+\begin{observacion}
+No se pidió continuidad: una función monótona puede tener infinitos saltos (de hecho, a lo sumo
+numerables) y sigue siendo integrable. Este argumento lo vuelvo a usar en el Problema~15.
+\end{observacion}
+
+\begin{resultado}
+$S(f,P_n)-s(f,P_n)=\frac{(b-a)\abs{f(b)-f(a)}}{n}\to0$; toda monótona es integrable.
+\end{resultado}
+
+% ======================================================================== PROBLEMA 12
+\section{Problema 12. Cota de la integral}
+\begin{enunciado}{Enunciado}
+Si $f:I\to\R$ es integrable y $m\le f(x)\le M$ en un rectángulo $I\subset\R^n$, demuestre que
+$m\vol(I)\le\int_I f\le M\vol(I)$.
+\end{enunciado}
+
+\begin{proof}
+Sea $P$ cualquier partición. Para cada bloque $R$, $m$ es cota inferior de $f$ en $R$, así que
+$m\le m_R$ (el ínfimo es la \emph{mayor} cota inferior); análogamente $M_R\le M$. Usando
+$\sum_R\vol(R)=\vol(I)$:
+\[
+m\vol(I)=\sum_R m\vol(R)\le s(f,P)\le\int_I f\le S(f,P)\le\sum_R M\vol(R)=M\vol(I).
+\]
+Las desigualdades del medio son la definición: $\int_I f=\sup_P s(f,P)\ge s(f,P)$ e
+$\int_I f=\inf_P S(f,P)\le S(f,P)$. (Basta incluso la partición trivial $P=\{I\}$.)
+\end{proof}
+\figura[0.62]{p12_cotas}{Problema 12. El área bajo $f$ queda entre el rectángulo de altura $m$ y
+el de altura $M$.}
+
+\begin{observacion}[puente con análisis funcional]
+Con $m=-\sup\abs f$ y $M=\sup\abs f$ sale $\abs{\int_I f}\le\vol(I)\,\norm f_\infty$. Junto con
+el Problema~13, dice que $f\mapsto\int_I f$ es un \emph{funcional lineal acotado} en el espacio de
+funciones integrables con la norma del supremo, de norma exactamente $\vol(I)$ (se alcanza con
+$f\equiv1$). Esto lo desarrollo en la guía.
+\end{observacion}
+
+\begin{resultado}
+$m\vol(I)\le s(f,P)\le\int_I f\le S(f,P)\le M\vol(I)$ para toda $P$.
+\end{resultado}
+
+% ======================================================================== PROBLEMA 13
+\section{Problema 13. Linealidad de la integral}
+\begin{enunciado}{Enunciado}
+Sean $f,g:I\to\R$ integrables y $\alpha,\beta\in\R$. Demuestre que $\alpha f+\beta g$ es
+integrable y que $\int_I(\alpha f+\beta g)=\alpha\int_I f+\beta\int_I g$.
+\end{enunciado}
+
+Lo divido en dos partes: la suma y el producto por escalar; juntas dan el enunciado
+(aplico la parte (b) a $\alpha f$ y $\beta g$, y la parte (a) a su suma).
+
+\begin{proof}[Parte (a): $f+g$]
+En cada bloque $R$ y para todo $x\in R$: $f(x)+g(x)\ge m_R(f)+m_R(g)$, así que
+$m_R(f+g)\ge m_R(f)+m_R(g)$; análogamente $M_R(f+g)\le M_R(f)+M_R(g)$. La desigualdad puede ser
+estricta porque los ínfimos de $f$ y $g$ se pueden alcanzar en puntos distintos (figura). Sumando:
+\begin{equation}\label{eq:suma}
+s(f,P)+s(g,P)\le s(f+g,P)\le S(f+g,P)\le S(f,P)+S(g,P).
+\end{equation}
+Sea $\eps>0$. Como $f$ y $g$ son integrables hay $P_1$ y $P_2$ con
+$S(f,P_1)-s(f,P_1)<\frac\eps2$ y $S(g,P_2)-s(g,P_2)<\frac\eps2$. Con $P=P_1\vee P_2$ (Problemas 2
+y 3) ambas desigualdades se mantienen, y por \eqref{eq:suma}
+\[
+S(f+g,P)-s(f+g,P)\le\big[S(f,P)-s(f,P)\big]+\big[S(g,P)-s(g,P)\big]<\eps .
+\]
+Así $f+g$ es integrable. Además, tanto $\int(f+g)$ como $\int f+\int g$ están en el intervalo
+$\big[s(f,P)+s(g,P),\,S(f,P)+S(g,P)\big]$, de longitud $<\eps$; luego
+$\abs{\int(f+g)-\int f-\int g}<\eps$ para todo $\eps>0$, es decir, son iguales.
+\end{proof}
+
+\begin{proof}[Parte (b): $cf$]
+\emph{Caso 1: $c\ge0$.} $\inf_R(cf)=c\inf_R f$ y $\sup_R(cf)=c\sup_R f$, así que
+$s(cf,P)=c\,s(f,P)$ y $S(cf,P)=c\,S(f,P)$; tomando $\sup$ e $\inf$:
+$\underline\int cf=c\underline\int f=c\int f=c\overline\int f=\overline\int cf$.
+
+\emph{Caso 2: $c<0$.} Multiplicar por un negativo invierte el orden:
+$\inf_R(cf)=c\sup_R f$ y $\sup_R(cf)=c\inf_R f$. Entonces $s(cf,P)=c\,S(f,P)$ y
+$S(cf,P)=c\,s(f,P)$, y
+\[
+\underline{\int}cf=\sup_P c\,S(f,P)=c\inf_P S(f,P)=c\int f,\qquad
+\overline{\int}cf=\inf_P c\,s(f,P)=c\sup_P s(f,P)=c\int f .
+\]
+(Uso que $\sup(cA)=c\inf A$ si $c<0$.) Las dos coinciden: $cf$ es integrable con $\int cf=c\int f$.
+\end{proof}
+\figura[0.62]{p13_linealidad}{Problema 13. $\inf(f+g)\ge\inf f+\inf g$: aquí los mínimos de $f$
+y de $g$ están en lugares distintos y la desigualdad es estricta.}
+
+\begin{resultado}
+$\alpha f+\beta g$ es integrable y $\int_I(\alpha f+\beta g)=\alpha\int_I f+\beta\int_I g$. Es
+decir, el conjunto $\mathcal R(I)$ de funciones integrables es un espacio vectorial y la integral
+es lineal sobre él.
+\end{resultado}
+
+% ======================================================================== PROBLEMA 14
+\section{Problema 14. Producto de funciones integrables}
+\begin{enunciado}{Enunciado}
+Demuestre que si $f,g:I\to\R$ son acotadas e integrables, entonces $fg$ también es integrable.
+Indique cómo interviene la acotación.
+\end{enunciado}
+
+\begin{proof}
+Sea $K>0$ tal que $\abs{f(x)}\le K$ y $\abs{g(x)}\le K$ para todo $x\in I$ (aquí entra la
+acotación). Para $x,y$ en un mismo bloque $R$:
+\[
+f(x)g(x)-f(y)g(y)=f(x)\big(g(x)-g(y)\big)+g(y)\big(f(x)-f(y)\big),
+\]
+\begin{align*}
+\abs{f(x)g(x)-f(y)g(y)}&\le K\abs{g(x)-g(y)}+K\abs{f(x)-f(y)}\\
+&\le K\big(M_R(g)-m_R(g)\big)+K\big(M_R(f)-m_R(f)\big).
+\end{align*}
+Por el Lema~\ref{lem:osc} (tomando supremo en $x,y\in R$),
+\[
+M_R(fg)-m_R(fg)\le K\big[(M_R(f)-m_R(f))+(M_R(g)-m_R(g))\big],
+\]
+y multiplicando por $\vol(R)$ y sumando,
+\[
+S(fg,P)-s(fg,P)\le K\big[(S(f,P)-s(f,P))+(S(g,P)-s(g,P))\big].
+\]
+Dado $\eps>0$, elijo (partición común, como en el Problema~13) una $P$ con
+$S(f,P)-s(f,P)<\frac{\eps}{2K}$ y $S(g,P)-s(g,P)<\frac{\eps}{2K}$. Entonces
+$S(fg,P)-s(fg,P)<\eps$ y $fg$ es integrable.
+\end{proof}
+
+\textbf{¿Cómo interviene la acotación?} En dos lugares: (1) la constante $K$ es la que convierte
+``$f$ y $g$ oscilan poco'' en ``$fg$ oscila poco''; sin una cota uniforme, una oscilación pequeña de
+$g$ multiplicada por valores enormes de $f$ podría ser grande. (2) Las sumas $s$ y $S$ de $fg$ sólo
+existen si $fg$ es acotada, y eso sale de $\abs{fg}\le K^2$. En la teoría de Riemann toda
+integrable es acotada por definición, pero el ejemplo impropio muestra que la hipótesis no es
+decorativa: $f=g=x^{-1/2}$ en $(0,1]$ tienen integral impropia finita ($=2$), y sin embargo
+$fg=x^{-1}$ tiene integral impropia infinita.
+\figura[0.8]{p14_producto}{Problema 14. Sin acotación el producto puede fallar:
+$\int_0^1x^{-1/2}=2$, pero $\int_0^1x^{-1}=+\infty$.}
+
+\begin{resultado}
+$S(fg,P)-s(fg,P)\le K\big[(S(f,P)-s(f,P))+(S(g,P)-s(g,P))\big]$, de donde $fg$ es integrable.
+La cota $K$ de $\abs f,\abs g$ es la que controla la oscilación del producto.
+\end{resultado}
+
+% ======================================================================== PROBLEMA 15
+\section{Problema 15. Integrabilidad de una función con salto}
+\begin{enunciado}{Enunciado}
+Sea $f:[-1,2]\to\R$ dada por $f(x)=x$ si $-1\le x<0$ y $f(x)=x+2$ si $0\le x\le2$. Justifique su
+integrabilidad mediante particiones y calcule la integral.
+\end{enunciado}
+
+\begin{desarrollo}
+\textbf{$f$ es creciente.} En $[-1,0)$ crece de $-1$ hacia $0$ (sin alcanzarlo); en $0$ salta a
+$f(0)=2$; y en $[0,2]$ crece hasta $4$. Si $x<0\le y$, entonces $f(x)=x<0<2\le f(y)$. Así $f$ es
+creciente (no continua), acotada entre $-1$ y $4$, y ya el Problema~11 da la integrabilidad. Lo
+hago con particiones explícitas, como pide el enunciado.
+
+\textbf{Partición $Q_n$:} $n$ subintervalos iguales en $[-1,0]$ (puntos $-1+\frac kn$) y $n$
+iguales en $[0,2]$ (puntos $\frac{2k}{n}$). Por ser $f$ creciente, en cada $[u,v]$ es
+$m=f(u)$ y $M=f(v)$. Ojo con la última celda de $[-1,0]$: allí $M=f(0)=2$, no $0$.
+\[
+s(f,Q_n)=\frac1n\sum_{k=1}^{n}\Big(-1+\frac{k-1}n\Big)+\frac2n\sum_{k=1}^{n}\Big(\frac{2(k-1)}n+2\Big)
+=\Big(-1+\frac{n-1}{2n}\Big)+\Big(4+\frac{2(n-1)}n\Big)=\frac{11n-5}{2n},
+\]
+\[
+S(f,Q_n)=\frac1n\sum_{k=1}^{n-1}\Big(-1+\frac kn\Big)+\frac{2}{n}+\frac2n\sum_{k=1}^{n}\Big(\frac{2k}n+2\Big)
+=-\frac{n-1}{2n}+\frac2n+\frac{2(3n+1)}{n}=\frac{11n+9}{2n}.
+\]
+\[
+\boxed{\,S(f,Q_n)-s(f,Q_n)=\frac{14}{2n}=\frac7n\,}
+\]
+(De esos $\frac7n$: $\frac1n\cdot1$ viene de la recta en $[-1,0]$, $\frac2n\cdot2$ de la recta en
+$[0,2]$, y $\frac1n\cdot2$ del salto en $0$.) Dado $\eps>0$, con $n>7/\eps$ se cumple el criterio:
+$f$ es integrable.
+
+\textbf{Integral.} $s(f,Q_n)\to\frac{11}2$ y $S(f,Q_n)\to\frac{11}2$, luego
+$\int_{-1}^{2}f=\frac{11}2$. Control: $\int_{-1}^0x\,dx+\int_0^2(x+2)\,dx=-\frac12+(2+4)=\frac{11}2$
+(cambiar $f$ en el único punto $0$ no importa, Problema~8).
+\end{desarrollo}
+\figura[0.8]{p15_salto}{Problema 15. Sumas inferiores (azul) y exceso de las superiores (naranja)
+con $n=6$; la celda $[-\frac16,0]$ tiene $M=f(0)=2$ por el salto.}
+
+\begin{resultado}
+$S(f,Q_n)-s(f,Q_n)=\frac7n$; $f$ es integrable y $\int_{-1}^{2}f=\frac{11}{2}$.
+\end{resultado}
+
+% ======================================================================== PROBLEMA 16
+\section{Problema 16. Criterio de discontinuidades}
+\begin{enunciado}{Enunciado}
+Sea $f:[0,1]^2\to\R$ acotada y suponga que todos sus puntos de discontinuidad están en la unión de
+las rectas $x=\frac13$ e $y=\frac23$. Explique, justificando el criterio utilizado, por qué $f$ es
+integrable.
+\end{enunciado}
+
+\textbf{Vía 1: criterio de Lebesgue.} Sea $D_f\subset L_1\cup L_2$ con
+$L_1=\{\frac13\}\times[0,1]$ y $L_2=[0,1]\times\{\frac23\}$. Cada segmento tiene medida (incluso
+contenido) cero: dado $\eps>0$, $L_1\subset[\frac13-\frac\eps8,\frac13+\frac\eps8]\times[0,1]$, de
+área $\frac\eps4<\frac\eps2$, e igual con $L_2$. Así $L_1\cup L_2$ se cubre con dos rectángulos de
+área total $<\eps$, y $D_f$, al estar contenido, también. Como $f$ es acotada, el
+Teorema~\ref{teo:lebesgue} dice que $f$ es integrable.
+
+\textbf{Vía 2: directa con $\eps$--$P$ (sin Lebesgue).}
+\begin{proof}
+Sea $K=\sup\abs f$ (finito por hipótesis) y $\eps>0$. Elijo $0<\delta<\frac16$ con
+$8K\delta<\frac\eps2$ y llamo $F_1=[\frac13-\delta,\frac13+\delta]\times[0,1]$,
+$F_2=[0,1]\times[\frac23-\delta,\frac23+\delta]$ (las franjas), de área $2\delta$ cada una. Lo que
+sobra de $[0,1]^2$ son cuatro rectángulos cerrados $C_1,\dots,C_4$ (productos de
+$[0,\frac13-\delta]$ o $[\frac13+\delta,1]$ con $[0,\frac23-\delta]$ o $[\frac23+\delta,1]$), que
+no tocan las rectas. En cada $C_i$, $f$ es continua y $C_i$ es compacto, así que (Heine--Cantor)
+hay $\rho>0$ tal que $\abs{f(u)-f(v)}<\frac\eps2$ si $u,v$ están en el mismo $C_i$ y
+$\norm{u-v}<\rho$.
+
+Construyo $P$ con los puntos $0,\frac13\pm\delta,1$ en el eje $x$ y $0,\frac23\pm\delta,1$ en el
+eje $y$, y la refino (agregando puntos en ambos ejes) hasta que todo bloque tenga diámetro
+$<\rho$. Cada bloque queda dentro de $F_1\cup F_2$ o dentro de algún $C_i$. Entonces
+\[
+S-s=\sum_{R\subset F_1\cup F_2}(M_R-m_R)\vol(R)+\sum_{R\subset\cup C_i}(M_R-m_R)\vol(R)
+\le 2K\cdot4\delta+\frac\eps2\cdot1<\frac\eps2+\frac\eps2=\eps .
+\]
+(En las franjas uso $M_R-m_R\le2K$ y que el área total de los bloques dentro de las franjas es
+$\le\vol(F_1)+\vol(F_2)=4\delta$.)
+\end{proof}
+\figura[0.45]{p16_rectas}{Problema 16. Las rectas de discontinuidad (rojo) dentro de franjas de
+ancho $2\delta$ (naranja, costo $\le 8K\delta$) y los cuatro compactos donde $f$ es uniformemente
+continua (azul, costo $\le\eps/2$).}
+
+\begin{resultado}
+$f$ es integrable porque su conjunto de discontinuidades está contenido en dos segmentos, que
+tienen medida (y contenido) cero: criterio de Lebesgue, o directamente con la partición de franjas.
+\end{resultado}
+
+% ======================================================================== PROBLEMA 17
+\section{Problema 17. Integral de una función separable}
+\begin{enunciado}{Enunciado}
+Sea $f(x,y)=x^2y$ en $I=[0,2]\times[1,3]$. Justifique la integrabilidad y calcule $\iint_If\,dA$
+mediante integración iterada.
+\end{enunciado}
+
+\begin{desarrollo}
+\textbf{Integrabilidad.} $f$ es un polinomio, luego continua en el rectángulo cerrado $I$; por el
+Problema~10 es integrable.
+
+\textbf{Fubini.} Para cada $x\in[0,2]$ la sección $y\mapsto x^2y$ es continua en $[1,3]$, así que
+es integrable, y el Teorema~\ref{teo:fubini} permite iterar:
+\[
+\iint_I x^2y\,dA=\int_0^2\Big(\int_1^3x^2y\,dy\Big)dx=\int_0^2x^2\Big[\frac{y^2}{2}\Big]_1^3dx
+=\int_0^2x^2\cdot\frac{9-1}{2}\,dx=4\int_0^2x^2dx=4\cdot\frac83=\frac{32}{3}.
+\]
+Como $f(x,y)=x^2\cdot y$ es \emph{separable}, también
+$\iint_I f=\big(\int_0^2x^2dx\big)\big(\int_1^3y\,dy\big)=\frac83\cdot4=\frac{32}3$, y por Fubini
+en el otro orden se obtiene lo mismo.
+\end{desarrollo}
+\figura[0.85]{p17_separable}{Problema 17. Cada sección $x=$ constante tiene área
+$A(x)=4x^2$; integrar $A(x)$ en $[0,2]$ da el volumen.}
+
+\begin{resultado}
+$\iint_{[0,2]\times[1,3]}x^2y\,dA=\dfrac{32}{3}$.
+\end{resultado}
+
+% ======================================================================== PROBLEMA 18
+\section{Problema 18. Región limitada por curvas}
+\begin{enunciado}{Enunciado}
+Considere $D=\{(x,y):0\le x\le1,\ x^2\le y\le x\}$ y $f(x,y)=x+y$. Justifique que la extensión
+por cero a $[0,1]^2$ es integrable y calcule $\iint_Df\,dA$.
+\end{enunciado}
+
+\begin{desarrollo}
+Sea $F=f\cdot\ind_D$ en $I=[0,1]^2$. Es acotada: $0\le F\le2$.
+
+\textbf{¿Dónde puede ser discontinua?} Clasifico los puntos de $I$:
+\begin{itemize}
+\item Si $x^2<y<x$ (interior de $D$): hay una bola alrededor donde se mantienen las desigualdades
+estrictas (las funciones $y-x^2$ y $x-y$ son continuas), y allí $F=x+y$ es continua.
+\item Si $y<x^2$ o $y>x$: igualmente hay un entorno (en $I$) donde $F\equiv0$; continua.
+\item Quedan los puntos con $y=x^2$ o $y=x$, es decir, $\Gamma_1\cup\Gamma_2$, las gráficas de
+$x^2$ y de $x$ sobre $[0,1]$.
+\end{itemize}
+Así $D_F\subset\Gamma_1\cup\Gamma_2$.
+
+\textbf{La gráfica de una continua tiene contenido cero.} Sea $\varphi:[0,1]\to\R$ continua y
+$\eps>0$. Por continuidad uniforme hay $N$ tal que en cada $[\frac{k-1}N,\frac kN]$ la oscilación de
+$\varphi$ es $<\eps$. La gráfica sobre ese intervalo cabe en el rectángulo
+$[\frac{k-1}N,\frac kN]\times[m_k,m_k+\eps]$; los $N$ rectángulos tienen área total
+$N\cdot\frac1N\cdot\eps=\eps$. Luego $\Gamma_1$ y $\Gamma_2$ tienen contenido (y medida) cero, y por
+el criterio de Lebesgue $F$ es integrable. (También funciona la prueba directa del Problema~16,
+cambiando las franjas por esos rectángulos.)
+
+\textbf{Cálculo por Fubini.} Para cada $x$, la sección $y\mapsto F(x,y)=(x+y)\ind_{[x^2,x]}(y)$ es
+continua salvo en a lo sumo dos puntos, luego integrable, y
+\[
+\iint_Df\,dA=\int_0^1\int_{x^2}^{x}(x+y)\,dy\,dx=\int_0^1\Big[xy+\frac{y^2}2\Big]_{y=x^2}^{y=x}dx
+=\int_0^1\Big(\frac32x^2-x^3-\frac12x^4\Big)dx=\frac12-\frac14-\frac1{10}=\frac{3}{20}.
+\]
+\textbf{Comprobación en el otro orden} ($0\le y\le1$, $y\le x\le\sqrt y$):
+\[
+\int_0^1\int_y^{\sqrt y}(x+y)\,dx\,dy=\int_0^1\Big(\frac y2+y^{3/2}-\frac{3y^2}{2}\Big)dy
+=\frac14+\frac25-\frac12=\frac3{20}.\ \checkmark
+\]
+\end{desarrollo}
+\figura[0.55]{p18_region}{Problema 18. La región $D$ entre $y=x^2$ y $y=x$, coloreada según
+$f=x+y$, y una sección vertical $[x^2,x]$.}
+
+\begin{resultado}
+$F=f\ind_D$ es integrable (discontinuidades en dos gráficas continuas, de contenido cero) y
+$\iint_D(x+y)\,dA=\dfrac3{20}$.
+\end{resultado}
+
+% ======================================================================== PROBLEMA 19
+\section{Problema 19. Integral triple y simetría}
+\begin{enunciado}{Enunciado}
+En el cubo $I=[-1,1]^3$ considere $f(x,y,z)=x^2+y^2+z^2+xyz$. Pruebe la integrabilidad y evalúe
+la integral triple, justificando la anulación de cualquier término por simetría.
+\end{enunciado}
+
+\begin{desarrollo}
+\textbf{Integrabilidad.} Es un polinomio, continua en el compacto $I$: integrable (Problema~10).
+Cada sumando también, y por linealidad (Problema~13)
+$\int_If=\int_Ix^2+\int_Iy^2+\int_Iz^2+\int_Ixyz$.
+
+\textbf{Términos cuadráticos.} Por Fubini (secciones continuas),
+$\int_Ix^2\,dV=\int_{-1}^1\!\int_{-1}^1\!\int_{-1}^1x^2\,dx\,dy\,dz=\frac23\cdot2\cdot2=\frac83$, y por
+la simetría de intercambiar variables (o con la misma cuenta) $\int_Iy^2=\int_Iz^2=\frac83$.
+Total: $3\cdot\frac83=8$.
+
+\textbf{El término $g=xyz$ se anula. Justificación con sumas de Darboux.} Sea
+$T(x,y,z)=(-x,y,z)$. Entonces $T(I)=I$ y $g\circ T=-g$. Tomo $P_n$ uniforme ($n$ subintervalos
+por eje); sus puntos en $x$, $-1+\frac{2k}n$, se transforman en $-1+\frac{2(n-k)}n$, que también
+son puntos de $P_n$. Por eso $T$ manda bloques de $P_n$ en bloques de $P_n$, de forma biyectiva y
+conservando el volumen. Para cada bloque:
+\[
+\inf_{T(R)}g=\inf_{p\in R}g(Tp)=\inf_R(-g)=-\sup_Rg .
+\]
+Reindexando la suma con la biyección $R\mapsto T(R)$:
+\[
+s(g,P_n)=\sum_{R}\inf_{T(R)}g\,\vol(T(R))=-\sum_R\sup_Rg\,\vol(R)=-S(g,P_n).
+\]
+Como $g$ es integrable, $-S(g,P_n)=s(g,P_n)\le\int_Ig\le S(g,P_n)$, es decir,
+$\abs{\int_Ig}\le S(g,P_n)=\frac{S(g,P_n)-s(g,P_n)}{2}$. Y por la prueba del Problema~10
+($g$ continua) $S(g,P_n)-s(g,P_n)\to0$. Luego $\int_Ixyz\,dV=0$.
+
+(Con Fubini es inmediato también: $\int_I xyz=\big(\int_{-1}^1x\,dx\big)^3=0^3=0$; el argumento
+anterior muestra que la anulación es pura simetría y no depende de iterar.)
+\end{desarrollo}
+\figura[0.55]{p19_simetria}{Problema 19. En el corte $z=0.7$: el bloque $R$ y su reflejado $T(R)$
+tienen valores opuestos de $xyz$, así que sus contribuciones se cancelan.}
+
+\begin{resultado}
+$\displaystyle\iiint_{[-1,1]^3}(x^2+y^2+z^2+xyz)\,dV=8+0=8$.
+\end{resultado}
+
+% ======================================================================== PROBLEMA 20
+\section{Problema 20. Existencia de integral iterada y cautela}
+\begin{enunciado}{Enunciado}
+Sea $f:[0,1]^2\to\R$ la indicadora de $\{(x,y):x=y\}$. Verifique que $f$ es integrable en el
+rectángulo y que, para cada $x$, existe $\int_0^1f(x,y)\,dy$. Aplique el teorema de integrales
+iteradas y explique por qué la existencia de la integral doble por sí sola no autoriza
+automáticamente todas las integrales de sección.
+\end{enunciado}
+
+\begin{desarrollo}
+\textbf{Integral doble.} Es el Problema~6: $f$ es integrable y $\iint_If=0$.
+
+\textbf{Secciones.} Fijo $x_0\in[0,1]$. La sección $g_{x_0}(y)=f(x_0,y)$ vale $1$ en $y=x_0$ y $0$
+en el resto: es la función nula modificada en un punto. Por el argumento del Problema~8 (cambiar un
+valor sólo agrega $\le2\cdot1\cdot\frac1n$ a $S-s$) es integrable y $\int_0^1g_{x_0}=0$.
+
+\textbf{Fubini.} Como todas las secciones son integrables, el Teorema~\ref{teo:fubini} da
+\[
+\iint_{[0,1]^2}f\,dA=\int_0^1\Big(\int_0^1f(x,y)\,dy\Big)dx=\int_0^10\,dx=0,
+\]
+coherente con el Problema~6.
+
+\textbf{Cautela: la integral doble no garantiza las secciones.} El teorema de Fubini sólo afirma
+que $\mathcal L(x)=\underline\int g_x$ y $\mathcal U(x)=\overline\int g_x$ son integrables con la
+misma integral; \emph{no} que $\mathcal L(x)=\mathcal U(x)$ para todo $x$. Un ejemplo:
+\[
+h(x,y)=\begin{cases}1,& x=\frac12\ \text{e}\ y\in\Q,\\ 0,&\text{en otro caso,}\end{cases}\qquad\text{en }[0,1]^2 .
+\]
+\begin{itemize}
+\item $h$ es integrable con $\iint h=0$: es $\ge0$, $s(h,P)=0$ siempre, y con $P_n$ ($n$ impar
+para que $\frac12$ quede dentro de una columna) sólo la columna que contiene $x=\frac12$ tiene
+$M_R=1$: $S(h,P_n)=n\cdot\frac1{n^2}=\frac1n\to0$.
+\item Pero la sección $y\mapsto h(\frac12,y)$ es la función de Dirichlet en $[0,1]$, que
+\emph{no} es integrable (Problema~9 en una dimensión): $\mathcal L(\frac12)=0\neq1=\mathcal U(\frac12)$.
+\end{itemize}
+Así que $\int_0^1h(x,y)\,dy$ no existe para $x=\frac12$, aunque la doble sí. Fubini se salva porque
+cambiar el integrando en un solo $x$ no afecta $\int_0^1\mathcal L$ ni $\int_0^1\mathcal U$.
+Incluso puede fallar en un conjunto denso de $x$: con $h(x,y)=\frac1q$ si $x=\frac pq$ (irreducible)
+e $y\in\Q$, y $0$ en otro caso, la doble existe y vale $0$ (sus discontinuidades,
+$(\Q\cap[0,1])\times[0,1]$, son una unión numerable de segmentos: medida cero), pero la sección
+falla para todo $x$ racional.
+
+\textbf{Lo que sí es cierto.} $\mathcal U-\mathcal L\ge0$ es integrable con integral $0$; una
+función así vale $0$ en todos sus puntos de continuidad (si fuera $>c>0$ en un punto de
+continuidad, lo sería en un intervalo y la integral sería $>0$). Por Lebesgue, entonces, las
+secciones existen para \emph{casi todo} $x$, no necesariamente para todo.
+\end{desarrollo}
+\figura[0.85]{p20_secciones}{Problema 20. Izquierda: cada sección vertical de
+$\ind_{\{x=y\}}$ vale $1$ en un solo punto (integral $0$). Derecha: en el contraejemplo, la única
+sección mala es $x=\frac12$, cubierta por una franja de área arbitrariamente pequeña.}
+
+\begin{resultado}
+$\iint\ind_{\{x=y\}}=0=\int_0^1\!\big(\int_0^1f\,dy\big)dx$. La existencia de la integral doble
+sólo garantiza las integrales de sección \emph{casi en todas partes}; para iterar sin riesgo se usan
+$\mathcal L$ y $\mathcal U$ (o se verifica que cada sección sea integrable).
+\end{resultado}
+
+% ======================================================================== TABLA FINAL
+\section{Resumen de resultados}
+\begin{center}
+\small
+\begin{tabular}{@{}clp{0.55\linewidth}@{}}
+\toprule
+Problema & Resultado & Herramienta clave\\\midrule
+1 & $1\le\frac52\le\frac{11}2\le7$ & esquinas de bloques; refinamiento\\
+2 & $s(P)\le s(Q)\le S(Q)\le S(P)$ & $R'\subset R\Rightarrow m_R\le m_{R'}$, volumen aditivo\\
+3 & $s(f,P)\le S(f,Q)$ & partición común $\prod(P_k\cup Q_k)$\\
+4 & $S-s=\frac2n$, $\int=\frac23$ & sumas telescópicas $\sum(2i-1)=n^2$\\
+5 & criterio $\eps$--$P$ & $\sup$/$\inf$ + partición común\\
+6 & $\int=0$ & $3n-2$ bloques tocan la diagonal\\
+7 & $S-s=\frac{2n-1}{n^2}$, $\int=\frac12$ & conteo de bloques frontera\\
+8 & $S-s\le\frac{15}n$, $\int=\frac13$ & el pico sólo afecta 2 columnas\\
+9 & no integrable & densidad de $\Q$ y de $\R\setminus\Q$\\
+10 & continua $\Rightarrow$ integrable & Heine--Cantor\\
+11 & $S-s=\frac{(b-a)\abs{f(b)-f(a)}}n$ & telescópica\\
+12 & $m\vol(I)\le\int f\le M\vol(I)$ & $m\le m_R$, $M_R\le M$\\
+13 & linealidad & $\inf(f+g)\ge\inf f+\inf g$; $c<0$ invierte\\
+14 & $fg$ integrable & oscilación $\le K(\mathrm{osc}f+\mathrm{osc}g)$\\
+15 & $S-s=\frac7n$, $\int=\frac{11}2$ & monotonía; salto en $0$\\
+16 & integrable & Lebesgue / franjas + Heine--Cantor\\
+17 & $\frac{32}3$ & Fubini (separable)\\
+18 & $\frac3{20}$ & gráficas de contenido cero + Fubini\\
+19 & $8$ & simetría $g\circ T=-g$\\
+20 & $0$; cautela & Fubini con $\mathcal L,\mathcal U$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Bibliografía consultada}
+\begin{itemize}
+\item M. Spivak, \emph{Calculus}, cap. 13 (Integrales). La numeración Lema/Teoremas 1--8 de mis
+apuntes coincide con la de este capítulo.
+\item M. Spivak, \emph{Calculus on Manifolds}, cap. 3 (Integración): criterio de Lebesgue
+(Teorema 3-8) y Fubini (Teorema 3-10).
+\item J. R. Munkres, \emph{Analysis on Manifolds}, cap. 3 (§10--§13).
+\item T. M. Apostol, \emph{Mathematical Analysis}, cap. 14 (integrales múltiples de Riemann).
+\end{itemize}
+
+\end{document}

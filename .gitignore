@@ -1,3 +1,10 @@
 documento/.fuentes/
 __pycache__/
 presentacion/node_modules/
+Video/build/
+analisis2/*.aux
+analisis2/*.log
+analisis2/*.fls
+analisis2/*.fdb_latexmk
+analisis2/*.out
+analisis2/*.toc
