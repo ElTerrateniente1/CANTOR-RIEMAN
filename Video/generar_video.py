@@ -259,10 +259,10 @@ def main():
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", concat,
            "-i", wav, "-i", srt, "-i", meta,
            "-map", "0:v", "-map", "1:a", "-map", "2:s", "-map_metadata", "3", "-map_chapters", "3",
-           "-vf", f"fps={FPS},format=yuv420p", "-c:v", "libx264", "-preset", "medium",
+           "-vf", f"fps={FPS},format=yuv420p,tpad=stop_mode=clone:stop_duration=3", "-c:v", "libx264", "-preset", "medium",
            "-crf", "24", "-tune", "stillimage", "-c:a", "aac", "-b:a", "128k",
            "-c:s", "mov_text", "-metadata:s:s:0", "language=spa",
-           "-metadata:s:a:0", "language=spa", "-movflags", "+faststart", "-shortest", salida]
+           "-metadata:s:a:0", "language=spa", "-movflags", "+faststart", "-t", f"{total:.3f}", salida]
     subprocess.run(cmd, check=True)
     print("listo:", salida, f"{os.path.getsize(salida)/1e6:.1f} MB")
     json.dump({"duracion_s": total, "capitulos": capitulos}, open(os.path.join(BUILD, "info.json"), "w"),
