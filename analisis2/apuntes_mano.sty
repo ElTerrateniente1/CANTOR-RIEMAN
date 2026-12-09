@@ -1,0 +1,117 @@
+% Estilo del solucionario unificado con la letra manuscrita (LuaLaTeX).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{apuntes_mano}[2026/12/09 Solucionario con letra manuscrita]
+
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{euler}          % símbolos y griegas Euler (antes de fontspec)
+\RequirePackage{fontspec}
+\RequirePackage[spanish,es-minimal,es-tabla]{babel}
+\setmainfont{LetraKevin}[
+  Path=../fuente/, Extension=.ttf,
+  UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic,
+  Ligatures=TeX]
+% letras y dígitos de las fórmulas con la misma letra manuscrita
+\RequirePackage[defaultmathsizes]{mathastext}
+
+\RequirePackage[a4paper,margin=2.2cm,headheight=16pt]{geometry}
+\RequirePackage{graphicx}
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{enumitem}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{needspace}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{bookmark}
+
+% ---------- colores: tinta azul, grafito y la paleta de las figuras
+\definecolor{tinta}{HTML}{1F3B8C}
+\definecolor{grafito}{HTML}{1E1E1E}
+\definecolor{inferior}{HTML}{257DE0}
+\definecolor{superior}{HTML}{F47230}
+\definecolor{aqua}{HTML}{00B894}
+\definecolor{gris}{HTML}{666666}
+\definecolor{fondo}{HTML}{F4F8FE}
+\definecolor{fondoN}{HTML}{FFF4EC}
+\hypersetup{colorlinks=true,linkcolor=tinta,urlcolor=tinta,citecolor=tinta}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt}
+\linespread{1.08}
+\setlist{itemsep=2pt,topsep=4pt}
+\AtBeginDocument{\color{grafito}}
+
+% ---------- estructura: Planteamiento / Desarrollo del problema k
+\setcounter{secnumdepth}{0}
+\newcounter{problema}
+\titleformat{\section}{\LARGE\bfseries\color{tinta}}{}{0em}{}
+\titleformat{\subsection}{\Large\bfseries\color{superior!85!black}}{}{0em}{}
+\titlespacing*{\section}{0pt}{3.2ex plus 1ex}{0.6ex}
+\titlespacing*{\subsection}{0pt}{2.2ex plus .5ex}{0.8ex}
+
+% \planteamiento{etiqueta}{de dónde viene}  (el texto del planteamiento va en \begin{enunciado})
+\newcommand{\planteamiento}[2]{%
+  \Needspace{12\baselineskip}%
+  \refstepcounter{problema}\label{#1}%
+  \section{Planteamiento del problema \theproblema}%
+  {\large\color{gris}#2\par}\vspace{2pt}}
+\newcommand{\desarrolloproblema}{\subsection{Desarrollo del problema \theproblema}}
+\newcommand{\parte}[1]{\clearpage
+  \begin{center}{\color{tinta}\rule{\linewidth}{1.2pt}\par\vspace{4pt}
+  {\Huge\bfseries #1\par}\vspace{4pt}\rule{\linewidth}{1.2pt}}\end{center}
+  \pdfbookmark[0]{#1}{parte.#1}}
+
+% ---------- teoremas y demostraciones
+\theoremstyle{plain}
+\newtheorem*{lema*}{Lema}
+\theoremstyle{remark}
+\newtheorem*{observacion}{Observación}
+\newtheorem*{nota}{Nota}
+\renewenvironment{proof}[1][Demostración]{%
+  \par\pushQED{\qed}\normalfont\topsep2pt\relax
+  \trivlist\item[\hskip\labelsep\color{tinta}\bfseries #1:]\ignorespaces}{%
+  \popQED\endtrivlist\@endpefalse}
+\renewcommand{\qedsymbol}{\color{tinta}$\blacksquare$}
+% el título ya dice «Desarrollo»: aquí sólo se cierra con el cuadrito
+\newenvironment{desarrollo}{\par\pushQED{\qed}}{\popQED\par}
+
+% ---------- cajas
+\newtcolorbox{enunciado}{enhanced,breakable,colback=fondo,colframe=tinta,
+  boxrule=0.7pt,arc=3pt,left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newtcolorbox{resultado}{enhanced,colback=white,colframe=aqua!80!black,boxrule=0.8pt,
+  arc=3pt,left=7pt,right=7pt,top=4pt,bottom=4pt,
+  title={\bfseries Respuesta},coltitle=white,colbacktitle=aqua!80!black}
+\newtcolorbox{duda}{enhanced,breakable,colback=fondoN,colframe=superior,boxrule=0.7pt,
+  arc=3pt,left=7pt,right=7pt,top=4pt,bottom=4pt,
+  title={\bfseries Matiz / supuesto que hago},coltitle=white,colbacktitle=superior}
+
+% ---------- notación
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\figura}[3][0.92]{\begin{center}
+  \includegraphics[width=#1\linewidth]{figuras_mano/#2.pdf}\par\vspace{2pt}
+  {\small\color{gris}#3}\end{center}}
+\let\figuraaqui\figura
+
+% ---------- encabezados
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{tinta}Solución de problemas propuestos}
+\fancyhead[R]{\color{tinta}Análisis 2}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{tinta}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[C]{\color{gris}\thepage}
+
+\endinput

@@ -13,7 +13,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 
 
 def guardar(fig, nombre):
-    fig.savefig(os.path.join(AQUI, nombre + ".pdf"))
+    fig.savefig(os.path.join(os.environ.get("FIG_DIR", AQUI), nombre + ".pdf"))
     plt.close(fig)
 
 
@@ -65,7 +65,7 @@ def p01():
     ax.set_xlim(0.3, 7.7)
     ax.set_ylim(-1, 1)
     ax.axis("off")
-    ax.set_title(r"Teorema 1: $s(f,P)\leq s(f,Q)\leq S(f,Q)\leq S(f,P)$ cuando $Q$ refina a $P$",
+    ax.set_title(r"Refinamiento: $s(f,P)\leq s(f,Q)\leq S(f,Q)\leq S(f,P)$ cuando $Q$ refina a $P$",
                  fontsize=10)
     guardar(fig, "p01_particiones")
 

@@ -11,7 +11,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 
 
 def guardar(fig, nombre):
-    fig.savefig(os.path.join(AQUI, nombre + ".pdf"))
+    fig.savefig(os.path.join(os.environ.get("FIG_DIR", AQUI), nombre + ".pdf"))
     plt.close(fig)
 
 

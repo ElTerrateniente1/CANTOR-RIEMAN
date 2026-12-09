@@ -6,3 +6,7 @@ matplotlib>=3.8
 numpy>=1.26
 kokoro-onnx>=0.4
 soundfile>=0.12
+opencv-python-headless>=4.8
+scikit-image>=0.21
+scipy>=1.11
+potracer>=0.0.4

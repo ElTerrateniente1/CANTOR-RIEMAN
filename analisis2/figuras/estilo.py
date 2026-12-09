@@ -3,7 +3,9 @@
 Paleta: slots 1-3 de la paleta categórica de referencia (validados en pares):
 azul = sumas inferiores, naranja = sumas superiores, aqua = tercer objeto.
 """
+import glob
 import logging
+import os
 import warnings
 
 import matplotlib
@@ -32,10 +34,25 @@ DIVERGENTE = LinearSegmentedColormap.from_list(
     "divergente", ["#1757ac", "#6aabf1", "#efefef", "#f39a9a", "#c42f30"])
 
 
+# LETRA_MANO=<carpeta con LetraKevin-*.ttf> hace las figuras con la letra manuscrita
+LETRA_MANO = os.environ.get("LETRA_MANO")
+
+
+def _fuentes():
+    if not LETRA_MANO:
+        return {"font.family": "CMU Serif", "mathtext.fontset": "cm"}
+    from matplotlib import font_manager
+    for f in glob.glob(os.path.join(LETRA_MANO, "LetraKevin-*.ttf")):
+        font_manager.fontManager.addfont(f)
+    return {"font.family": "Letra Kevin", "mathtext.fontset": "custom",
+            "mathtext.rm": "Letra Kevin", "mathtext.it": "Letra Kevin",
+            "mathtext.bf": "Letra Kevin:bold", "mathtext.sf": "Letra Kevin",
+            "mathtext.fallback": "cm"}
+
+
 def aplicar_estilo(base=10):
     plt.rcParams.update({
-        "font.family": "CMU Serif",
-        "mathtext.fontset": "cm",
+        **_fuentes(),
         "font.size": base,
         "axes.titlesize": base + 1,
         "axes.labelsize": base,
