@@ -43,6 +43,7 @@ guía y un video que hacen el puente hacia el análisis funcional.
 | `Video/Riemann_a_Analisis_Funcional.mp4` | Video narrado (≈ 12:45, 1920×1080) con subtítulos incrustados (pista `mov_text`) y capítulos. |
 | [`Video/Riemann_a_Analisis_Funcional.srt`](Video/Riemann_a_Analisis_Funcional.srt), [`Video/guion.md`](Video/guion.md) | Subtítulos y guion con tiempos. |
 | `analisis2/*.tex`, `analisis2/apuntes.sty` | Fuentes LaTeX y estilo común. |
+| [`analisis2/Elementos_tipograficos_externos.pdf`](analisis2/Elementos_tipograficos_externos.pdf) | Inventario (10 págs.) de todo lo que en el documento manuscrito **no** sale de la muestra: los símbolos matemáticos tomados de Euler, Computer Modern, AMS y STIX (glifo, comando, usos y páginas), lo dibujado sintéticamente para la fuente y una plantilla para escribir esos símbolos a mano. Lo genera `analisis2/elementos_externos.py` leyendo el PDF compilado. |
 | `analisis2/apuntes_mano.sty`, `analisis2/unir_solucion.py`, `analisis2/figuras_mano/` | Estilo LuaLaTeX con la letra manuscrita, script que arma el documento único a partir de los apuntes y el solucionario, y las figuras rotuladas con la misma letra. |
 | `fuente/` | La tipografía *Letra Kevin* (Regular, Bold, Italic, BoldItalic, TTF) construida a partir de la muestra manuscrita `muestra_letra.jpg`: `construir_fuente.py` (vectorización) y `cajas.py` (recorte de cada letra). `prueba.png` es la hoja de muestra. |
 | `analisis2/figuras/*.py` | Figuras (matplotlib): `figuras_problemas.py`, `figuras_apuntes.py`, `figuras_guia.py`; estilo en `estilo.py`. |
@@ -79,6 +80,8 @@ LETRA_MANO=../../fuente FIG_DIR=../figuras_mano python3 figuras_problemas.py
 LETRA_MANO=../../fuente FIG_DIR=../figuras_mano python3 figuras_apuntes.py
 cd .. && python3 unir_solucion.py
 lualatex Solucion_problemas_propuestos_Analisis_2.tex && lualatex Solucion_problemas_propuestos_Analisis_2.tex
+python3 elementos_externos.py             # inventario de glifos externos (necesita pdfminer.six)
+lualatex Elementos_tipograficos_externos.tex && lualatex Elementos_tipograficos_externos.tex
 ```
 
 Sobre la letra: los trazos se re-dibujan con una pluma de grosor constante, así que la letra

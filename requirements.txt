@@ -10,3 +10,4 @@ opencv-python-headless>=4.8
 scikit-image>=0.21
 scipy>=1.11
 potracer>=0.0.4
+pdfminer.six>=20231228
