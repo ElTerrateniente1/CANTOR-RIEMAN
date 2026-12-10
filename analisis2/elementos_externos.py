@@ -2,8 +2,11 @@
 que NO salen de la muestra manuscrita (fuente LetraKevin), y documento LaTeX que los muestra.
 
 1. Lee el PDF compilado y cuenta cada glifo que no es LetraKevin (fuente + código, páginas).
-2. Vuelve a dibujar las figuras registrando qué símbolos toma matplotlib de su fuente de respaldo.
-3. Escribe Elementos_tipograficos_externos.tex (compilar con lualatex, dos veces).
+2. Vuelve a dibujar las figuras (figuras_kevin.py) registrando qué símbolos toma matplotlib
+   de su fuente de respaldo.
+3. Clasifica los caracteres de LetraKevin según su origen (hoja 1, hoja 2, piezas, pluma)
+   y cuenta cuántas veces aparece en el documento cada signo trazado con la pluma.
+4. Escribe Elementos_tipograficos_externos.tex (compilar con lualatex, dos veces).
 
 Requiere pdfminer.six y el PDF ya compilado.
 """
@@ -73,9 +76,8 @@ def registro_figuras():
             reg[(os.path.basename(r.font.fname), int(r.num))].add((sym, actual[0]))
         return r
     mt.TruetypeFonts._get_info = info
-    import figuras_problemas as fp
-    import figuras_apuntes as fa
-    for f in fp.TODAS + fa.TODAS:
+    import figuras_kevin as fk
+    for f in fk.TODAS:
         mtx.MathTextParser._parse_cached.cache_clear()
         actual[0] = f.__name__
         f()
@@ -90,7 +92,7 @@ def figura_a_problema():
         if lin.startswith(r'\planteamiento'):
             n += 1
         for f in re.findall(r'\\figura[a-z]*(?:\[[0-9.]+\])?\{(\w+)\}', lin):
-            m[f.split('_')[0]].add(n)
+            m[f].add(n)
     return m
 
 
@@ -228,239 +230,231 @@ def paginas(ps):
     return ', '.join(out)
 
 
+# ---------------------------------------------------------------- 4. de dónde sale cada carácter
+FIGURAS = {   # nombre -> (origen, retoques)
+    'a01_lema1': ('foto de tu hoja 1', ''),
+    'a02_x2_n8': ('foto de tu hoja 1 (dos dibujos, lado a lado)', ''),
+    'a03_limite_sn': ('foto de tu hoja 2', ''),
+    'a04_exp_n4': ('foto de tu hoja 2', r'«0,6064» cambiado a «0,6664» con tu propio «6»'),
+    'a05_continua': ('foto de tu hoja 2', ''),
+    'a07_teorema6': ('foto de tu hoja 3', ''),
+    'p12_cotas': ('foto de tu hoja 3', ''),
+    'a06_teorema8': ('foto de tu hoja 4 (dos dibujos, lado a lado)', r'«equina» cambiado a «esquina» con tu propia «s»'),
+}
+QUITADAS = ['p01_particiones', 'p02_refinamiento', 'p03_particion_comun', 'p04_darboux_2d',
+            'p06_diagonal', 'p07_triangulo', 'p09_dirichlet', 'p10_continuidad_uniforme',
+            'p16_rectas', 'p18_region', 'p19_simetria', 'p20_secciones']
+
+
+def origen_de_los_caracteres():
+    """Clasifica los caracteres de LetraKevin según de dónde salen (lee el código de la fuente)."""
+    sys.path.insert(0, os.path.join(AQUI, '..', 'fuente'))
+    import construir_fuente as cf
+    import muestra2 as m2
+    indice = m2._indice()
+    hoja1 = sorted(cf.CAJAS, key=lambda c: (not c.isupper(), not c.islower(), c))
+    hoja2 = [k for k in list(m2.CLASES) + list(m2.RELLENO)
+             if k in indice and k not in m2.UNICODE and k not in m2.DESCARTADOS and k[-1] not in '2s']
+    hoja2 = [k for k in hoja2 if k not in '()[]{}'] + ['∑', '∏']
+    de_piezas = {
+        '. , : ; · … ⋯': 'el punto y la cola de tu «;»',
+        '- – —': 'tu «−», estirado a tres largos',
+        '≠': 'tu «=» con tu «/» encima',
+        '¿ ¡': 'el «?» y el «!» (trazados por mí) girados',
+        '\\$': 'tu «S» con una raya',
+        'á é í ó ú ü ñ Á É Í Ó Ú Ü Ñ': 'tu letra con una tilde trazada por mí',
+    }
+    sustituidos = set(m2.CLASES) | set('.,:;·…-–—$')
+    pluma = [c for c in cf.trazos_sinteticos() if c not in sustituidos] + list(m2.trazos_extra())
+    return hoja1, hoja2, de_piezas, pluma, sorted(m2.LETRAS_DESCARTADAS)
+
+
+def usos_letrakevin():
+    """carácter -> (veces, páginas) para todo lo que está escrito con LetraKevin."""
+    from pdfminer.layout import LTChar, LTContainer
+    from pdfminer.high_level import extract_pages
+    res = collections.defaultdict(lambda: [0, set()])
+
+    def walk(o, pag):
+        if isinstance(o, LTChar):
+            if 'LetraKevin' in o.fontname:
+                res[o.get_text()][0] += 1
+                res[o.get_text()][1].add(pag)
+        elif isinstance(o, LTContainer):
+            for c in o:
+                walk(c, pag)
+    for i, page in enumerate(extract_pages(PDF, laparams=None), 1):
+        for o in page:
+            walk(o, i)
+    return {k: (v[0], sorted(v[1])) for k, v in res.items()}
+
+
+def esc(c):
+    return {'\\': r'\textbackslash{}', '_': r'\_', '^': r'\textasciicircum{}', '~': r'\textasciitilde{}',
+            '&': r'\&', '$': r'\$', '"': r'\char34{}', "'": r'\char39{}', '`': r'\char96{}',
+            '<': r'\char60{}', '>': r'\char62{}', '|': r'\char124{}', '{': r'\{', '}': r'\}',
+            '%': r'\%', '#': r'\#'}.get(c, c)
+
+
 def main():
     inv = inventario_pdf()
-    reg, ttfdir = registro_figuras()
+    reg, _ = registro_figuras()
     fig2prob = figura_a_problema()
+    usos = usos_letrakevin()
+    hoja1, hoja2, de_piezas, pluma, descartadas = origen_de_los_caracteres()
+    paginas_doc = max(p for _, ps in usos.values() for p in ps)
     w = []
     a = w.append
-
-    txt = {k: v for k, v in inv.items() if not k[2]}
-    fig = {k: v for k, v in inv.items() if k[2]}
-    faltan = [k for k in txt if (k[0], k[1]) not in T]
-    if faltan:
-        raise SystemExit(f'glifos sin descripción: {faltan}')
-    usos_txt = sum(v[0] for v in txt.values())
-    usos_fig = sum(v[0] for v in fig.values())
+    externos_txt = {k: v for k, v in inv.items() if not k[2]}
+    externos_fig = {k: v for k, v in inv.items() if k[2]}
 
     a(r'''\documentclass[11pt]{article}
 \usepackage{apuntes_mano}
 \usepackage{longtable}
-\fancyhead[L]{\color{tinta}Elementos tipográficos externos}
-\fancyhead[R]{\color{tinta}Análisis 2}
 \setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}
-% glifo de una fuente TFM de TeX (fuente, código) o de un TrueType (ruta, código)
-\newcommand{\gT}[3][20pt]{\gcentro{\font\gx=#2 at #1\gx\char#3\relax}}
-\newcommand{\gF}[3][20pt]{\gcentro{\font\gx=[''' + ttfdir + r'''/#2] at #1\gx\char#3\relax}}
-\newcommand{\gcentro}[1]{\raisebox{\dimexpr 0.32em-(\height-\depth)/2\relax}{#1}}
-\newcommand{\cmd}[1]{{\color{tinta!85!black}\textbackslash #1}}
 \newcommand{\fila}{\rule{0pt}{2.6ex}}
 \begin{document}
-\thispagestyle{empty}
 \begin{center}
-{\color{tinta}\rule{\linewidth}{1.2pt}\par\vspace{0.3cm}
-{\fontsize{26}{32}\selectfont\bfseries Elementos tipográficos externos\par}\vspace{0.15cm}
-{\large Lo que en «Solución de problemas propuestos — Análisis 2» no sale de tu muestra manuscrita\par}
-\vspace{0.3cm}\rule{\linewidth}{1.2pt}\par}
+{\fontsize{24}{30}\selectfont\bfseries Elementos tipográficos externos\par}\vspace{0.2cm}
+{\large Lo que en «Solución de problemas propuestos -- Análisis 2» no sale de tu mano\par}
 \end{center}
-''')
-    n_txt = len(txt)
-    n_fig = len(fig)
-    a(r'''\begin{enunciado}
-\textbf{\color{tinta}Qué es esto.} Tu muestra trae el alfabeto, los dígitos y
-\# @ * \% ( ) [ ] \{ \}. Todo el texto del documento, los dígitos, las letras dentro de las
-fórmulas y los rótulos de las figuras salen de esa muestra. Lo que sigue es lo que \emph{no} sale de
-ella porque no estaba en la muestra: los símbolos matemáticos. No los dibujé: el documento los toma
-tal cual de tipografías ya existentes que vienen con \TeX{} y con matplotlib.
+\vspace{0.3cm}
 
-\textbf{\color{tinta}Cómo lo conté.} No es una lista hecha a ojo. Un script
-(\textit{elementos\_externos.py}) lee el PDF compilado, recorre cada carácter de las 39 páginas
-(figuras incluidas) y anota los que no son de la fuente \textit{Letra Kevin}: fuente, código del
-glifo, cuántas veces aparece y en qué páginas. Para las figuras además vuelve a dibujarlas y registra
-qué símbolo pidió cada una a la fuente de respaldo de matplotlib.
-\end{enunciado}
+\textbf{Qué es esto.} Un script (\textit{elementos\_externos.py}) lee el PDF compilado, recorre
+cada carácter de sus ''' + str(paginas_doc) + r''' páginas (figuras incluidas) y anota los que no son de la fuente
+\textit{Letra Kevin}. Para las figuras hechas con matplotlib además las vuelve a dibujar y registra
+cada símbolo que matplotlib tuvo que pedir a su fuente de respaldo.
 
 \section*{Resumen}
-''' + f'''En el texto aparecen \\textbf{{{n_txt} glifos externos distintos}}, usados \\textbf{{{usos_txt} veces}};
-en las figuras, \\textbf{{{n_fig} glifos distintos}} usados \\textbf{{{usos_fig} veces}}. Todos son
-símbolos matemáticos o delimitadores; ninguna letra latina ni ningún dígito sale de fuera.
-''' + r'''
+''')
+    if not inv and not reg:
+        a(r'''\textbf{Ningún glifo del documento sale de una tipografía externa}: ni en el texto, ni en las
+fórmulas, ni en las figuras. La versión anterior tenía 80 glifos externos distintos (Euler, Computer
+Modern, AMS, y en las figuras BaKoMa y STIX); ahora todos esos símbolos salen de tu segunda hoja.
 
-\begin{duda}
+Eso no quiere decir que todo sea de tu mano. Hay tres cosas que no lo son y las detallo abajo:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item unos pocos signos que no estaban en ninguna de tus dos hojas y que tracé yo con la misma
+«pluma» con la que re-trazo tus letras (sección 2);
+\item las rayas que \LaTeX{} traza solo: la de las fracciones, la de encima de la raíz, las de las
+tablas y las flechas del mapa de dependencias (sección 3);
+\item las seis gráficas que no dibujaste tú y que rehíce con tu letra y tu forma de graficar (sección 4).
+\end{enumerate}
+''')
+    else:
+        a(rf'''\textbf{{Atención:}} quedan {len(externos_txt)} glifos externos en el texto y {len(externos_fig)}
+en las figuras (tabla de la sección 5), y {len(reg)} símbolos que matplotlib tomó de su respaldo.
+''')
+
+    # ------------------------------------------------ 1. hojas
+    a(r'''\section*{1. Lo que sale de tus hojas}
+\textbf{Hoja 1} (alfabeto): ''' + str(len(hoja1)) + r''' caracteres.
+\begin{center}\Large
+''' + r'\ '.join(esc(c) for c in hoja1) + r'''
+\end{center}
+\textbf{Hoja 2} (símbolos): ''' + str(len(hoja2)) + r''' símbolos. Las integrales, la sumatoria y el
+productorio se agrandan en las fórmulas centradas; los paréntesis, corchetes y llaves de esta hoja
+se usan como segunda versión de los de la hoja 1.
+\begin{center}\Large
+''' + r'\ '.join(esc(c) for c in hoja2) + r'''
+\end{center}
+La hoja 2 también trae un alfabeto. Esas letras se usan como segunda versión de las de la hoja 1,
+salvo ''' + ', '.join(descartadas[:-1]) + ' y ' + descartadas[-1] + r''', que al recortarlas quedaron
+confundibles con otra letra (la n parecía r, la u parecía a) y no las usé.
+
+\textbf{Armados con piezas tuyas:}
+\begin{center}
+\begin{tabular}{@{}l l@{}}
+''' + '\n'.join(rf'{k} & {v}\\' for k, v in de_piezas.items()) + r'''
+\end{tabular}
+\end{center}
+\textbf{Para que no se repita la misma letra:} cada carácter tiene, además del original, dos o tres
+versiones levemente deformadas (giro de $\pm2$°, escala de $\pm3\,\%$ y una ondulación muy suave) y, si
+está en la hoja 2, la versión de esa hoja. Al compilar, \textit{mano.lua} elige una al azar para cada
+letra, sube un poco cada letra respecto de la anterior dentro de cada palabra (la línea se curva hacia
+arriba, como escribes tú), mueve cada palabra unas décimas de punto y le da a cada renglón una
+inclinación distinta. Son desplazamientos de menos de medio milímetro; la semilla es fija, así que
+el PDF sale igual cada vez que se compila.
+''')
+
+    # ------------------------------------------------ 2. pluma
+    filas = []
+    for c in pluma:
+        n, ps = usos.get(c, (0, []))
+        filas.append((c, n, ps))
+    usados = [f for f in filas if f[1]]
+    sin_usar = [f for f in filas if not f[1]]
+    a(r'''\section*{2. Lo que tracé yo con la pluma}
+No está en ninguna de tus hojas. Lo dibujé con trazos a mano alzada y lo pasé por el mismo
+proceso que tus letras (esqueleto, pluma de grosor constante), así que tiene el mismo grosor de
+trazo, pero la forma es mía. Los que \emph{sí} aparecen en el documento:
+\begin{longtable}{@{}c r l@{}}
+\textbf{Signo} & \textbf{Veces} & \textbf{Páginas}\\ \endhead
+''' + '\n'.join(rf'{{\Large {esc(c)}}} & {n} & {paginas(ps)}\\' for c, n, ps in usados) + r'''
+\end{longtable}
+Están en la fuente pero este documento no los usa:
+''' + r'\ \ '.join('{\\large ' + esc(c) + '}' for c, _, _ in sin_usar) + r'''.
+
+Si escribes los de la primera lista en una hoja (con el mismo lapicero, derechos y sobre una línea)
+y me mandas la foto, los cambio por los tuyos como hice con la hoja 2.
+''')
+
+    # ------------------------------------------------ 3. rayas
+    a(r'''\section*{3. Lo que no es un glifo}
+Estas cosas no son letras de ninguna tipografía (ni tuya ni externa): son rayas que dibuja el
+programa, y por eso no aparecen en el conteo.
 \begin{itemize}[leftmargin=1.2em,itemsep=2pt]
-\item Las fuentes \emph{Euler} (Hermann Zapf, para la AMS) dan las letras griegas, $\sum$, $\int$ y las flechas
-porque el estilo carga el paquete \textit{euler}; los demás símbolos ($\leq$, $\in$, $\subset$, …) vienen de
-\emph{Computer Modern} (Knuth), que es la fuente matemática por omisión de \LaTeX.
-\item En las figuras, matplotlib busca primero el símbolo en tu fuente y, si no está, usa su
-respaldo: Computer Modern en versión TrueType (BaKoMa) y, para la integral doble, la flecha «se manda a» y
-la Q de los racionales, la fuente STIX. Por eso la épsilon de las figuras
-(\gF[11pt]{cmmi10.ttf}{34}, Computer Modern) no es idéntica a la del texto ($\eps$, Euler).
-\item La $\Delta$ y la $\nabla$ \emph{sí} están en tu muestra, pero no las pasé a la fuente: la $\Delta$ del documento sale
-de Euler (texto) y de Computer Modern (figura del problema 26). Es lo más fácil de corregir.
-\item Las rayas (de fracción, de la raíz, de las tablas), los marcos de los recuadros, el mapa de
-dependencias y los dibujos de las figuras no son glifos de ninguna tipografía: son líneas trazadas por
-\LaTeX, TikZ o matplotlib, y no aparecen en este inventario.
+\item \textbf{Raya de fracción} y \textbf{raya de encima de la raíz} (el signo de la raíz es tuyo; la
+raya que lo prolonga, no). Son rectas perfectas, y es lo que más se nota a máquina.
+\item \textbf{Rayas de las tablas} (la de la suma de Darboux del problema 4, etc.).
+\item \textbf{Barras de $\overline{\int}$ y $\underline{\int}$} (integral superior e inferior) y de $\overline{A}$, $\underline{A}$.
+\item \textbf{Flechas del mapa de dependencias}: las dibuja TikZ con un trazo que tiembla un poco, pero
+el temblor es generado.
 \end{itemize}
-\end{duda}
-
-\begin{center}\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.2cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{4.3cm} r r@{}}
-\toprule
-\textbf{Fuente} & \textbf{Diseño} & \textbf{Qué aporta} & \textbf{Glifos} & \textbf{Usos}\\
-\midrule
-\multicolumn{5}{@{}l}{\textit{En el texto (\LaTeX)}}\\
-''')
-    corto = {'Hermann Zapf para la AMS': 'Zapf (AMS)', 'Donald Knuth': 'Knuth',
-             'American Mathematical Society': 'AMS'}
-    for f in ORDEN:
-        ks = [k for k in txt if k[0] == f]
-        nom, dis, que = FAMILIA[f]
-        a(rf'{nom} \textit{{({f.lower()})}} & {corto[dis.split(" (")[0]]} & {que} & {len(ks)} & {sum(txt[k][0] for k in ks)}\\')
-    a(r'\midrule \multicolumn{5}{@{}l}{\textit{En las figuras (respaldo de matplotlib)}}\\')
-    for pdfname, archivo in TTF.items():
-        ks = [k for k in fig if k[0] == pdfname]
-        nom, dis = TTF_FAM[archivo]
-        dis = 'Knuth, Malyshev' if archivo.startswith('cm') else 'STI Pub'
-        a(rf'{nom.split(" (")[0]} \textit{{({archivo})}} & {dis} & & {len(ks)} & {sum(fig[k][0] for k in ks)}\\')
-    a(r'''\bottomrule
-\end{tabular}
-\end{center}
-
+Lo que pediste quitar ya no está: no hay recuadros, ni colores, ni rayas de título.
 ''')
 
-    # ------------------------------------------------ tablas por fuente (texto)
-    a(r'\section*{1. Símbolos del texto, por tipografía}')
-    a(r'''En cada fila: el glifo tal como está en la fuente original, qué es, el comando de \LaTeX\ que lo
-produce, cuántas veces aparece y en qué páginas del documento.''')
-    for f in ORDEN:
-        ks = sorted([k for k in txt if k[0] == f], key=lambda k: k[1])
-        nom, dis, que = FAMILIA[f]
-        a(r'\needspace{6\baselineskip}')
-        a(rf'\subsection*{{{nom} \textmd{{\textit{{({f.lower()}, {dis})}}}}}}')
-        a(r'''\begin{longtable}{@{}>{\centering\arraybackslash}m{1.6cm} >{\raggedright\arraybackslash}m{5.8cm} >{\raggedright\arraybackslash}m{3.0cm} >{\raggedleft\arraybackslash}m{0.9cm} >{\raggedright\arraybackslash}m{3.2cm}@{}}
-\toprule \textbf{Glifo} & \textbf{Qué es} & \textbf{Comando} & \textbf{Usos} & \textbf{Páginas}\\ \midrule \endhead
-\bottomrule \endfoot \bottomrule \endlastfoot''')
-        for k in ks:
-            n, ps = txt[k]
-            que, cm = T[(k[0], k[1])]
-            com = cm if cm == "'" else r'\cmd{' + cm + '}'
-            a(rf'\gT{{{f.lower()}}}{{{k[1]}}} & \fila {que} & {com} & {n} & {paginas(ps)}\\')
+    # ------------------------------------------------ 4. figuras
+    figs = sorted(fig2prob, key=lambda f: (min(fig2prob[f]), f))
+    a(r'''\section*{4. Las figuras}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{4.6cm}@{}}
+\textbf{Figura} & \textbf{Problema} & \textbf{De dónde sale} & \textbf{Retoques}\\ \endhead
+''')
+    for f in figs:
+        org, ret = FIGURAS.get(f, ('rehecha con matplotlib en tu estilo', ''))
+        a(rf'\textit{{{f.replace("_", chr(92) + "_")}}} & {", ".join(map(str, sorted(fig2prob[f])))} & {org} & {ret}\\')
+    a(r'''\end{longtable}}
+\textbf{Fotos de tus dibujos.} Solo limpié el fondo (papel blanco), las pasé a escala de grises
+conservando el gris del lápiz y quité los bordes de la hoja. Los dos retoques usan trazos tuyos
+recortados de la misma hoja. No toqué otras cosas que dejaste así en el dibujo: el «(con un salto» sin
+cerrar, la $\int_a f$ sin el límite superior y los valores aproximados del eje de la figura del
+límite de $s_n$.
+
+\textbf{Gráficas rehechas.} Las de los problemas que no tenían dibujo tuyo: la letra es tu fuente; el
+trazo es una línea con un temblor generado (no es tu pulso), con ejes que se cruzan y marcas que
+atraviesan el eje como en tus dibujos, rayado a mano en lugar de relleno y decimales con coma.
+
+\textbf{Quitadas} (''' + str(len(QUITADAS)) + r'''): las gráficas en 3D, los mapas de calor y las cuadrículas que
+no se parecían a nada de lo que dibujas: ''' + ', '.join(r'\textit{' + q.replace('_', r'\_') + '}' for q in QUITADAS) + r'''.
+El texto de esos problemas se ajustó para no mencionarlas.
+''')
+
+    # ------------------------------------------------ 5. externos (solo si quedara alguno)
+    if inv:
+        a(r'''\section*{5. Glifos externos que quedan}
+\begin{longtable}{@{}l r l l l@{}}
+\textbf{Fuente} & \textbf{Código} & \textbf{Qué es} & \textbf{Veces} & \textbf{Páginas}\\ \endhead
+''')
+        for k in sorted(inv):
+            n, ps = inv[k]
+            que = T.get((k[0], k[1]), ('?', ''))[0]
+            a(rf'{k[0]} & {k[1]} & {que} & {n} & {paginas(ps)}\\')
         a(r'\end{longtable}')
-
-    a(r'''\subsection*{Símbolos compuestos}
-Algunos símbolos del documento no son un glifo sino varios pegados; en la tabla de arriba aparecen
-por piezas:
-\begin{center}
-\begin{tabular}{@{}c l@{}}
-\toprule
-\textbf{Se ve} & \textbf{Piezas}\\ \midrule
-$\implies$ & cuerpo «=» de Euler Fraktur + punta $\Rightarrow$ de Euler Extension\\
-$\neq$ & barra de negación de Computer Modern + el «=» de tu letra (*)\\
-$\mapsto$ & pie de Computer Modern + flecha de Euler Extension\\
-$\sqrt{x}$ & signo de raíz de Computer Modern + una raya horizontal\\
-$\dots$ & tres puntos de Euler Roman (en el texto normal «…» es de tu letra)\\
-$\Big(\ \Big)$, $\big[\ \big]$ & tamaños fijos de Computer Modern Extension\\
-\bottomrule
-\end{tabular}
-\end{center}
-(*) La barra está pensada para el «=» de Computer Modern, que es más ancho que el tuyo, y por eso
-queda corrida hacia la izquierda: se nota en las 7 apariciones de «distinto de» del documento
-(páginas 21--23, 25 y 38). Se arregla dibujando el «distinto de» con tu propia barra «/».
-''')
-
-    # ------------------------------------------------ figuras
-    a(r'''\section*{2. Símbolos de las figuras}
-Las figuras se dibujaron con matplotlib usando tu fuente; estos símbolos no estaban en ella y matplotlib
-los tomó de su fuente de respaldo. La columna «Problema» dice en la figura de qué problema aparece.
-\begin{longtable}{@{}>{\centering\arraybackslash}m{1.5cm} >{\raggedright\arraybackslash}m{3.6cm} >{\raggedright\arraybackslash}m{3.5cm} >{\raggedleft\arraybackslash}m{0.95cm} >{\raggedright\arraybackslash}m{2.4cm} >{\raggedright\arraybackslash}m{2.0cm}@{}}
-\toprule \textbf{Glifo} & \textbf{Qué es} & \textbf{Fuente} & \textbf{Usos} & \textbf{Páginas} & \textbf{Problema}\\ \midrule \endhead
-\bottomrule \endfoot \bottomrule \endlastfoot''')
-    for k in sorted(fig, key=lambda k: (TTF[k[0]], k[1])):
-        n, ps = fig[k]
-        archivo = TTF[k[0]]
-        info = reg.get((archivo, k[1]), set())
-        syms = sorted({s for s, _ in info})
-        figs = sorted({p for _, fn in info for p in fig2prob.get(fn, ())})
-        que = ', '.join(F.get(s, s) for s in syms) or '?'
-        a(rf'\gF{{{archivo}}}{{{k[1]}}} & \fila {que} & \textit{{{archivo}}} & {n} & {paginas(ps)} & '
-          + ', '.join(str(p) for p in figs) + r'\\')
-    a(r'\end{longtable}')
-
-    # ------------------------------------------------ apéndice: sintéticos de LetraKevin
-    sint = ['.', ',', ';', ':', '!', '?', '¿', '¡', '-', '–', '—', '−', '+', '=', '<', '>', '/', '\\',
-            '|', '_', "'", '"', '‘', '’', '“', '”', '~', '^', '`', '°', '·', '•', '×', '…', '&', '«',
-            '»', '$', 'ı']
-    acent = list('áéíóúüñàèâêÁÉÍÓÚÜÑ')
-    a(r'''\section*{Apéndice A. Lo que está en tu fuente pero no en tu muestra}
-Esto \emph{no} viene de una tipografía externa, pero tampoco de tu mano: lo dibujé yo con la misma
-«pluma» de grosor constante que uso para re-trazar tus letras, porque la muestra no lo traía. Lo
-incluyo para que tengas el panorama completo de lo que no es tuyo.
-
-\textbf{Signos dibujados con la pluma} (¿ y ¡ son ? y ! girados; \$ es tu S con una barra):
-\begin{center}
-''' + r'\ '.join(rf'\fbox{{\fontsize{{20}}{{24}}\selectfont\strut\char{ord(c)}\relax}}' for c in sint) + r'''
-\end{center}
-\textbf{Letras con tilde}: la letra es tuya, la tilde o la diéresis la dibujé yo:
-\begin{center}
-''' + r'\ '.join(rf'\fbox{{\fontsize{{20}}{{24}}\selectfont\strut {c}}}' for c in acent) + r'''
-\end{center}
-\textbf{Negrita y cursiva}: no son muestras aparte. La negrita es tu trazo con una pluma más gruesa
-y la cursiva es tu letra inclinada 11°; por ejemplo:
-\textbf{negrita}, \textit{cursiva}, \textbf{\textit{las dos}}.
-''')
-
-    # ------------------------------------------------ apéndice: plantilla
-    grupos = [
-        ('Letras griegas', [('eurm10', 11), ('eurm10', 12), ('eurm10', 13), ('eurm10', 14),
-                            ('eurm10', 34), ('eurm10', 17), ('eurm10', 26), ('eurm10', 39),
-                            ('eurm10', 0), ('eurm10', 1)]),
-        ('Relaciones', [('cmsy10', 20), ('cmsy10', 21), ('cmsy10', 25), ('cmsy10', 17),
-                        ('cmsy10', 50), ('cmsy10', 26), ('cmsy10', 19), ('neq', 0)]),
-        ('Operadores', [('euex10', 88), ('euex10', 89), ('euex10', 90), ('stix', 0x222C),
-                        ('cmsy10', 91), ('cmsy10', 92), ('eusm10', 95), ('cmsy10', 2), ('cmsy10', 1),
-                        ('cmsy10', 3), ('cmsy10', 6), ('cmsy10', 14), ('cmsy10', 112)]),
-        ('Flechas y lógica', [('euex10', 33), ('euex10', 35), ('euex10', 41), ('euex10', 40),
-                              ('implies', 0), ('mapsto', 0), ('cmsy10', 56), ('cmsy10', 57)]),
-        ('Conjuntos y otros', [('msbm10', 78), ('msbm10', 81), ('msbm10', 82), ('msbm10', 63),
-                               ('euex10', 49), ('cmsy8', 48), ('eurm10', 96), ('cmsy10', 107),
-                               ('cmsy10', 100), ('cmsy10', 101), ('msam10', 4), ('msam10', 88),
-                               ('cmsy10', 76), ('cmsy10', 82), ('cmsy10', 85)]),
-    ]
-
-    def ref(f, c):
-        if f == 'neq':
-            return r'$\neq$'
-        if f == 'implies':
-            return r'$\implies$'
-        if f == 'mapsto':
-            return r'$\mapsto$'
-        if f == 'stix':
-            return rf'{{\font\gx=[{ttfdir}/STIXGeneral.ttf] at 14pt\gx\char{c}\relax}}'
-        return rf'{{\font\gx={f} at 14pt\gx\char{c}\relax}}'
-    total = sum(len(g) for _, g in grupos)
-    a(r'''\clearpage
-\section*{Apéndice B. Plantilla para escribirlos a mano}
-Son los ''' + str(total) + r''' símbolos distintos de las tablas anteriores (sin repetir tamaños). Si
-escribes cada uno dentro de su caja (con lapicero o lápiz oscuro, apoyado en la línea de base) y me
-mandas una foto derecha y bien iluminada, los paso a tu fuente igual que hice con el alfabeto, y el
-documento deja de depender de Euler y Computer Modern. Los delimitadores grandes no hacen falta: tus
-paréntesis, corchetes y llaves ya están en la muestra, aunque estirarlos cambia el grosor del trazo.
-''')
-    for titulo, g in grupos:
-        a(r'\needspace{9\baselineskip}\subsection*{' + titulo + '}')
-        a(r'\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]')
-        for i, (f, c) in enumerate(g):
-            col, fil = i % 7, i // 7
-            x, y = col * 2.35, -fil * 2.75
-            a(rf'\draw[gris!70,line width=0.5pt] ({x},{y}) rectangle ++(2.1,-2.1);')
-            a(rf'\draw[gris!40,dashed,line width=0.3pt] ({x},{y - 1.45}) -- ++(2.1,0);')
-            a(rf'\node[anchor=north west,inner sep=2pt,text=gris] at ({x},{y}) {{\small {ref(f, c)}}};')
-            if (f, c) == ('eurm10', 1):
-                a(rf'\node[text=gris,font=\scriptsize,align=center] at ({x + 1.05},{y - 1.8}) {{ya está en\\tu muestra}};')
-        a(r'\end{tikzpicture}\end{center}')
     a(r'\end{document}')
     open(SALIDA, 'w').write('\n'.join(w) + '\n')
-    print('escrito', SALIDA, '| texto:', n_txt, 'glifos,', usos_txt, 'usos | figuras:', n_fig, 'glifos,', usos_fig, 'usos')
+    print('escrito', SALIDA, '| externos:', len(inv), '| respaldo matplotlib:', len(reg),
+          '| trazados con pluma usados:', len(usados))
 
 
 if __name__ == '__main__':

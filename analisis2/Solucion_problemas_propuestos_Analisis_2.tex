@@ -4,10 +4,10 @@
 \begin{document}
 \thispagestyle{empty}
 \begin{center}
-{\color{tinta}\rule{\linewidth}{1.2pt}\par\vspace{0.35cm}
+{\vspace{0.35cm}
 {\fontsize{30}{36}\selectfont\bfseries Solución de problemas propuestos\par}\vspace{0.2cm}
 {\fontsize{26}{32}\selectfont\bfseries Análisis 2\par}
-\vspace{0.35cm}\rule{\linewidth}{1.2pt}\par}
+\vspace{0.35cm}\par}
 \vspace{0.2cm}
 {\large\color{gris}La integral de Riemann: primero los teoremas de los apuntes (problemas 1 a 15),
 luego los 20 problemas propuestos (problemas 16 a 35).\par}
@@ -74,8 +74,9 @@ L(f,P)=L(f,Q_0)\le L(f,Q_1)\le\dots\le L(f,Q_r)=L(f,Q),
 \]
 y lo mismo (con $\ge$) para $U$.
 \end{proof}
-\figuraaqui{a01_lema1}{Lema 1. Al añadir $z$, el rectángulo inferior de la derecha sube de $m_k$ a
-$m''$: la suma inferior gana el área aqua.}
+\figuraaqui{a01_lema1}{Lema 1. Izquierda: el rectángulo inferior $m_k(x_k-x_{k-1})$. Derecha: al añadir $z$, el
+rectángulo de la derecha sube hasta el mínimo de $f$ en $[z,x_k]$; lo que gana la suma
+inferior es la ``ganancia''.}
 
 \planteamiento{pr:teo1}{Teorema 1}
 \begin{enunciado}
@@ -125,11 +126,11 @@ $64\,M_i=i^2$ & 1&4&9&16&25&36&49&64 & 204
 \end{tabular}
 \end{center}
 \[
-L(f,P_8)=\frac18\cdot\frac{140}{64}=\frac{140}{512}=\frac{35}{128}\approx0.2734,\qquad
-U(f,P_8)=\frac18\cdot\frac{204}{64}=\frac{204}{512}=\frac{51}{128}\approx0.3984 .
+L(f,P_8)=\frac18\cdot\frac{140}{64}=\frac{140}{512}=\frac{35}{128}\approx0{,}2734,\qquad
+U(f,P_8)=\frac18\cdot\frac{204}{64}=\frac{204}{512}=\frac{51}{128}\approx0{,}3984 .
 \]
 $U-L=\frac{64}{512}=\frac18$ (telescópica: $\frac18(f(1)-f(0))$), y el valor exacto
-$\frac13\approx0.3333$ queda en medio.
+$\frac13\approx0{,}3333$ queda en medio.
 
 \figuraaqui{a02_x2_n8}{Ejemplo 1. Rectángulos inferiores (extremo izquierdo) y superiores
 (extremo derecho); los números son las alturas multiplicadas por 64.}
@@ -172,7 +173,7 @@ Como
 $L(f,P_n)\le\int_0^1x^2\le U(f,P_n)$ y ambos tienden a $\frac13$, se concluye
 $\int_0^1x^2\,dx=\frac13$ sin usar primitivas.
 \end{observacion}
-\figuraaqui[0.75]{a03_limite_sn}{Ejemplo 2. Para $\eps=0.05$, desde $N=14$ todos los $s_n$ están en
+\figuraaqui[0.75]{a03_limite_sn}{Ejemplo 2. Para $\eps=0{,}05$, desde $N=14$ todos los $s_n$ están en
 la franja $\frac13\pm\eps$.}
 
 \planteamiento{pr:ej3}{Ejemplo 3 de los apuntes}
@@ -187,10 +188,10 @@ el ínfimo está en el extremo \emph{derecho} y el supremo en el \emph{izquierdo
 L(f,P_4)=\frac12\big(e^{-1/2}+e^{-1}+e^{-3/2}+e^{-2}\big),\qquad
 U(f,P_4)=\frac12\big(1+e^{-1/2}+e^{-1}+e^{-3/2}\big).
 \]
-Numéricamente ($e^{-1/2}\approx0.60653$, $e^{-1}\approx0.36788$, $e^{-3/2}\approx0.22313$,
-$e^{-2}\approx0.13534$):
+Numéricamente ($e^{-1/2}\approx0{,}60653$, $e^{-1}\approx0{,}36788$, $e^{-3/2}\approx0{,}22313$,
+$e^{-2}\approx0{,}13534$):
 \[
-L(f,P_4)\approx\tfrac12(1.33288)\approx0.66644,\qquad U(f,P_4)\approx\tfrac12(2.19754)\approx1.09877.
+L(f,P_4)\approx\tfrac12(1{,}33288)\approx0{,}66644,\qquad U(f,P_4)\approx\tfrac12(2{,}19754)\approx1{,}09877.
 \]
 \textbf{Forma cerrada (serie geométrica).} Con $r=e^{-1/2}$,
 $U(f,P_4)=\frac12(1+r+r^2+r^3)=\frac12\cdot\frac{1-r^4}{1-r}=\frac{1-e^{-2}}{2(1-e^{-1/2})}$ y
@@ -200,7 +201,7 @@ U(f,P_n)=h\,\frac{1-e^{-2}}{1-e^{-h}},\qquad L(f,P_n)=e^{-h}U(f,P_n),\qquad
 U-L=h\,(1-e^{-2}),
 \]
 y como $\frac{h}{1-e^{-h}}\to1$ cuando $h\to0$ (es el recíproco de la derivada de $1-e^{-h}$ en
-$0$), ambos tienden a $1-e^{-2}\approx0.86466=\int_0^2e^{-x}dx$. \checkmark
+$0$), ambos tienden a $1-e^{-2}\approx0{,}86466=\int_0^2e^{-x}dx$. \checkmark
 
 \figuraaqui{a04_exp_n4}{Ejemplo 3. Como $e^{-x}$ decrece, $L$ usa el extremo derecho y $U$ el
 izquierdo.}
@@ -358,8 +359,8 @@ el \emph{operador de Volterra}, uno de los ejemplos centrales de la guía de an�
 \textbf{\color{tinta}Cómo encajan los Teoremas 1 a 8.}
 \begin{center}
 \begin{tikzpicture}[node distance=0.9cm and 1.3cm,
-  caja/.style={draw=tinta,rounded corners=2pt,fill=fondo,font=\small,minimum width=2.2cm,minimum height=0.65cm,align=center},
-  flecha/.style={-{Stealth[length=2mm]},tinta}]
+  caja/.style={font=\small,align=center,inner sep=2pt},
+  flecha/.style={-{Straight Barb[length=1.8mm]},line width=.6pt,decorate,decoration={random steps,segment length=6pt,amplitude=.5pt}}]
 \node[caja] (L1) {Lema 1};
 \node[caja,right=of L1] (T1) {Teorema 1\\$L(P_1)\le U(P_2)$};
 \node[caja,right=of T1] (T2) {Teorema 2\\criterio $\eps$--$P$};
@@ -489,9 +490,6 @@ el Teorema~1 es $L(f,P_1)\le U(f,P_2)$ y el refinamiento es el Lema~1; en Spivak
 \emph{Calculus on Manifolds}, son el Lema~3-1 y el Corolario~3-2. Supongo que se pide la cadena
 completa $s(f,P)\le s(f,Q)\le S(f,Q)\le S(f,P)$, que contiene a los dos, y por eso verifico ambos.
 \end{duda}
-\figura{p01_particiones}{Problema 16. Cada bloque con su ínfimo (esquina azul) y su supremo
-(esquina naranja); abajo, la cadena de desigualdades sobre la recta real.}
-
 \begin{resultado}
 $s(f,P)=1$, $S(f,P)=7$; $s(f,Q)=\frac52$, $S(f,Q)=\frac{11}{2}$; y
 $1\le\frac52\le\frac{11}{2}\le7$ (con $\int_I f=4$ en medio).
@@ -530,10 +528,6 @@ S(f,Q)=\sum_{R\in P}\ \sum_{R'\subset R}M_{R'}\vol(R')\le\sum_{R\in P}\ \sum_{R'
 \]
 Finalmente $s(f,Q)=\sum m_{R'}\vol(R')\le\sum M_{R'}\vol(R')=S(f,Q)$ porque $\vol(R')>0$.
 \end{proof}
-\figura{p02_refinamiento}{Problema 17. Izquierda: un bloque $R$ de $P$ partido por $Q$.
-Derecha: en un corte, el ínfimo sobre cada pedazo (líneas discontinuas) es mayor o igual que el
-ínfimo sobre todo $R$; la franja azul clara es lo que gana la suma inferior.}
-
 \begin{resultado}
 Refinar nunca baja la suma inferior ni sube la superior:
 $s(f,P)\le s(f,Q)\le S(f,Q)\le S(f,P)$.
@@ -568,17 +562,13 @@ los bloques de las dos. Esos bloques se \emph{solapan} (cada punto de $I$ queda 
 y $\sum_{R\in P\cup Q}\vol(R)=2\vol(I)$; las ``sumas'' sobre $P\cup Q$ valen aproximadamente el
 doble de la integral. No es una partición.
 \item Si se ven como \emph{conjuntos de vértices}, la unión de las dos mallas no es un producto
-cartesiano: por ejemplo, con $P=\{0,0.4,1\}\times\{0,0.6,1\}$ y $Q=\{0,0.7,1\}\times\{0,0.3,1\}$
-el punto $(0.4,0.3)$ es vértice de la partición común pero no está ni en $P$ ni en $Q$
-(círculos rojos de la figura). Faltan vértices y no se forman rectángulos.
+cartesiano: por ejemplo, con $P=\{0;\,0{,}4;\,1\}\times\{0;\,0{,}6;\,1\}$ y $Q=\{0;\,0{,}7;\,1\}\times\{0;\,0{,}3;\,1\}$
+el punto $(0{,}4;\,0{,}3)$ es vértice de la partición común pero no está ni en $P$ ni en $Q$.
+Faltan vértices y no se forman rectángulos.
 \end{itemize}
 Lo correcto es unir \emph{coordenada a coordenada}, $P_k\cup Q_k$. En dimensión $1$ ambas cosas
 coinciden ($P\cup Q$ como conjunto de puntos sí es la partición común), y por eso en
 Cálculo~I se escribe $P\cup Q$ sin problema; en $\R^n$, $n\ge2$, ya no.
-
-\figura{p03_particion_comun}{Problema 18. $P$, $Q$, la superposición de sus bloques (cada punto
-cubierto dos veces) y la partición común $T=P\vee Q$, con los vértices que \emph{no} están en
-$P\cup Q$ marcados con círculos rojos.}
 
 \begin{resultado}
 $s(f,P)\le s(f,P\vee Q)\le S(f,P\vee Q)\le S(f,Q)$, con
@@ -622,10 +612,6 @@ criterio $\eps$--$P$ (problema~20), $f$ es integrable.
 \textbf{Valor.} Para todo $n$, $s(f,P_n)\le\int_I f\le S(f,P_n)$ y ambos extremos tienden a
 $\frac{2\cdot1}{3}=\frac23$; luego $\int_I f=\frac23$.
 \end{desarrollo}
-\figura{p04_darboux_2d}{Problema 19. Izquierda: prismas inferiores (azul) y el exceso de los
-superiores (naranja) para $n=4$. Derecha: $s(f,P_n)$ y $S(f,P_n)$ encierran a $\frac23$ y su
-distancia es exactamente $2/n$.}
-
 \begin{resultado}
 $S(f,P_n)-s(f,P_n)=\dfrac2n$; $f$ es integrable (basta $n>2/\eps$) y $\int_{[0,1]^2}(x^2+y^2)=\dfrac23$.
 \end{resultado}
@@ -698,9 +684,6 @@ $S(f,P_n)-s(f,P_n)=\frac{3n-2}{n^2}<\frac3n<\eps$. Luego $f$ es integrable y
 0=s(f,P_n)\le\int_I f\le S(f,P_n)<\frac3n\quad\forall n\ \Longrightarrow\ \int_I f=0 .
 \]
 \end{desarrollo}
-\figura[0.82]{p06_diagonal}{Problema 21. Los $3n-2$ bloques que tocan la diagonal tienen área
-total $\frac{3n-2}{n^2}\to0$.}
-
 \begin{resultado}
 $f=\ind_{\{x=y\}}$ es integrable en $[0,1]^2$ y $\int_I f=0$ (porque
 $0\le S(f,P_n)-s(f,P_n)=\frac{3n-2}{n^2}\to0$).
@@ -740,10 +723,6 @@ $\frac34=\frac{2\cdot2-1}{4}$. \checkmark)
 $s(f,P_n)=\frac12-\frac1{2n}\to\frac12$ y $S(f,P_n)=\frac12+\frac{3}{2n}-\frac1{n^2}\to\frac12$, así
 que $\int_I\ind_D=\frac12$, el área del triángulo.
 \end{desarrollo}
-\figura[0.82]{p07_triangulo}{Problema 22. Azul: bloques dentro de $D$ (cuentan en $s$).
-Naranja: bloques que cortan la frontera $x+y=1$ (sólo cuentan en $S$); son $2n-1$ y su área
-total, $\frac{2n-1}{n^2}$, es la diferencia de Darboux.}
-
 \begin{resultado}
 $S(f,P_n)-s(f,P_n)=\frac{2n-1}{n^2}<\frac2n$; $\ind_D$ es integrable y $\int_I\ind_D=\frac12$.
 \end{resultado}
@@ -820,10 +799,6 @@ s(f,P)=\sum_R0\cdot\vol(R)=0,\qquad S(f,P)=\sum_R1\cdot\vol(R)=\vol(I)=1 .
 Entonces $\underline{\int_I}f=0\ne1=\overline{\int_I}f$, y $f$ \textbf{no} es integrable. Dicho con
 el criterio: para $\eps=1$ no existe ninguna $P$ con $S-s<1$.
 \end{proof}
-\figura[0.85]{p09_dirichlet}{Problema 24. Izquierda: algunos puntos con ambas coordenadas
-racionales. Derecha: al ampliar \emph{cualquier} bloque siguen apareciendo puntos con $f=1$
-(naranja) y puntos con $f=0$ (azul).}
-
 \begin{observacion}
 Es coherente con el criterio de Lebesgue: $f$ es discontinua en todo punto de $[0,1]^2$ (cerca de
 cada punto hay valores $0$ y $1$), y $[0,1]^2$ no tiene medida cero.
@@ -858,10 +833,6 @@ S(f,P_N)-s(f,P_N)=\sum_R(M_R-m_R)\vol(R)\le\eta\sum_R\vol(R)=\frac{\eps}{2\vol(I
 \]
 Por el criterio $\eps$--$P$, $f$ es integrable.
 \end{proof}
-\figura[0.85]{p10_continuidad_uniforme}{Problema 25. Oscilación $M_R-m_R$ de una función continua
-en cada bloque: con $n=4$ y $n=16$. Al refinar, la oscilación máxima baja de manera
-\emph{uniforme} en todo $I$; eso es justamente la continuidad uniforme.}
-
 \begin{resultado}
 Toda $f$ continua en un rectángulo cerrado es integrable: si $\diam(R)<\delta$ para todo bloque,
 $S-s\le\eta\vol(I)$.
@@ -891,7 +862,7 @@ En ambos casos
 Si $f(a)=f(b)$, $f$ es constante y la diferencia es $0$. Si no, dado $\eps>0$ elijo
 $n>\frac{(b-a)\abs{f(b)-f(a)}}{\eps}$ y se cumple el criterio $\eps$--$P$.
 \end{proof}
-\figura{p11_monotona}{Problema 26. Los rectángulos naranjas (la diferencia $S-s$) se pueden
+\figura{p11_monotona}{Problema 26. Los rectángulos rayados (la diferencia $S-s$) se pueden
 deslizar horizontalmente y apilar en una sola columna de ancho $\Delta$ y alto $f(b)-f(a)$.}
 
 \begin{observacion}
@@ -976,7 +947,7 @@ $S(cf,P)=c\,s(f,P)$, y
 \]
 (Uso que $\sup(cA)=c\inf A$ si $c<0$.) Las dos coinciden: $cf$ es integrable con $\int cf=c\int f$.
 \end{proof}
-\figura[0.62]{p13_linealidad}{Problema 28. $\inf(f+g)\ge\inf f+\inf g$: aquí los mínimos de $f$
+\figura[0.86]{p13_linealidad}{Problema 28. $\inf(f+g)\ge\inf f+\inf g$: aquí los mínimos de $f$
 y de $g$ están en lugares distintos y la desigualdad es estricta.}
 
 \begin{resultado}
@@ -1063,8 +1034,8 @@ $f$ es integrable.
 $\int_{-1}^{2}f=\frac{11}2$. Control: $\int_{-1}^0x\,dx+\int_0^2(x+2)\,dx=-\frac12+(2+4)=\frac{11}2$
 (cambiar $f$ en el único punto $0$ no importa, problema~23).
 \end{desarrollo}
-\figura[0.8]{p15_salto}{Problema 30. Sumas inferiores (azul) y exceso de las superiores (naranja)
-con $n=6$; la celda $[-\frac16,0]$ tiene $M=f(0)=2$ por el salto.}
+\figura[0.8]{p15_salto}{Problema 30. Rectángulos de las sumas inferiores y, rayado, el exceso de las
+superiores, con $n=6$; la celda $[-\frac16,0]$ tiene $M=f(0)=2$ por el salto.}
 
 \begin{resultado}
 $S(f,Q_n)-s(f,Q_n)=\frac7n$; $f$ es integrable y $\int_{-1}^{2}f=\frac{11}{2}$.
@@ -1105,10 +1076,6 @@ S-s=\sum_{R\subset F_1\cup F_2}(M_R-m_R)\vol(R)+\sum_{R\subset\cup C_i}(M_R-m_R)
 (En las franjas uso $M_R-m_R\le2K$ y que el área total de los bloques dentro de las franjas es
 $\le\vol(F_1)+\vol(F_2)=4\delta$.)
 \end{proof}
-\figura[0.45]{p16_rectas}{Problema 31. Las rectas de discontinuidad (rojo) dentro de franjas de
-ancho $2\delta$ (naranja, costo $\le 8K\delta$) y los cuatro compactos donde $f$ es uniformemente
-continua (azul, costo $\le\eps/2$).}
-
 \begin{resultado}
 $f$ es integrable porque su conjunto de discontinuidades está contenido en dos segmentos, que
 tienen medida (y contenido) cero: criterio de Lebesgue, o directamente con la partición de franjas.
@@ -1134,7 +1101,7 @@ Como $f(x,y)=x^2\cdot y$ es \emph{separable}, también
 $\iint_I f=\big(\int_0^2x^2dx\big)\big(\int_1^3y\,dy\big)=\frac83\cdot4=\frac{32}3$, y por Fubini
 en el otro orden se obtiene lo mismo.
 \end{desarrollo}
-\figura[0.85]{p17_separable}{Problema 32. Cada sección $x=$ constante tiene área
+\figura[0.5]{p17_separable}{Problema 32. La sección $x=$ constante de la región bajo $x^2y$ tiene área
 $A(x)=4x^2$; integrar $A(x)$ en $[0,2]$ da el volumen.}
 
 \begin{resultado}
@@ -1180,9 +1147,6 @@ continua salvo en a lo sumo dos puntos, luego integrable, y
 =\frac14+\frac25-\frac12=\frac3{20}.\ \checkmark
 \]
 \end{desarrollo}
-\figura[0.55]{p18_region}{Problema 33. La región $D$ entre $y=x^2$ y $y=x$, coloreada según
-$f=x+y$, y una sección vertical $[x^2,x]$.}
-
 \begin{resultado}
 $F=f\ind_D$ es integrable (discontinuidades en dos gráficas continuas, de contenido cero) y
 $\iint_D(x+y)\,dA=\dfrac3{20}$.
@@ -1223,9 +1187,6 @@ $\abs{\int_Ig}\le S(g,P_n)=\frac{S(g,P_n)-s(g,P_n)}{2}$. Y por la prueba del pro
 (Con Fubini es inmediato también: $\int_I xyz=\big(\int_{-1}^1x\,dx\big)^3=0^3=0$; el argumento
 anterior muestra que la anulación es pura simetría y no depende de iterar.)
 \end{desarrollo}
-\figura[0.55]{p19_simetria}{Problema 34. En el corte $z=0.7$: el bloque $R$ y su reflejado $T(R)$
-tienen valores opuestos de $xyz$, así que sus contribuciones se cancelan.}
-
 \begin{resultado}
 $\displaystyle\iiint_{[-1,1]^3}(x^2+y^2+z^2+xyz)\,dV=8+0=8$.
 \end{resultado}
@@ -1276,10 +1237,6 @@ función así vale $0$ en todos sus puntos de continuidad (si fuera $>c>0$ en un
 continuidad, lo sería en un intervalo y la integral sería $>0$). Por Lebesgue, entonces, las
 secciones existen para \emph{casi todo} $x$, no necesariamente para todo.
 \end{desarrollo}
-\figura[0.85]{p20_secciones}{Problema 35. Izquierda: cada sección vertical de
-$\ind_{\{x=y\}}$ vale $1$ en un solo punto (integral $0$). Derecha: en el contraejemplo, la única
-sección mala es $x=\frac12$, cubierta por una franja de área arbitrariamente pequeña.}
-
 \begin{resultado}
 $\iint\ind_{\{x=y\}}=0=\int_0^1\!\big(\int_0^1f\,dy\big)dx$. La existencia de la integral doble
 sólo garantiza las integrales de sección \emph{casi en todas partes}; para iterar sin riesgo se usan
@@ -1287,8 +1244,7 @@ $\mathcal L$ y $\mathcal U$ (o se verifica que cada sección sea integrable).
 \end{resultado}
 
 \vspace{1cm}
-{\color{tinta}\rule{\linewidth}{0.6pt}}
-\textbf{\color{tinta}Referencias.}
+\textbf{Referencias.}
 \begin{itemize}
 \item M. Spivak, \emph{Calculus}, cap. 13 (Integrales): Lema 1 y Teoremas 1 a 8.
 \item M. Spivak, \emph{Calculus on Manifolds}, cap. 3: criterio de Lebesgue (Teorema 3-8) y Fubini (Teorema 3-10).

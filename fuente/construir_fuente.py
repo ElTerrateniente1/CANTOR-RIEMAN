@@ -455,34 +455,90 @@ def construir(oscuro, pluma, inclinacion=0.0):
     glifos["$"] = colocar(s + barra, abajo=-70)
     # i sin punto y j sin punto para los acentos
     glifos["ı"] = base_sin_punto["i"]
+    # segunda hoja: símbolos matemáticos, puntuación y letras alternativas
+    import muestra2
+    variantes = muestra2.construir2(pluma, glifos)
+    for ch, tr in muestra2.trazos_extra().items():
+        g = glifo_trazos(tr, pluma)
+        glifos[ch] = colocar(g, abajo=g.caja()[1])
     # letras acentuadas
     acentuadas = {"á": ("a", "agudo"), "é": ("e", "agudo"), "í": ("ı", "agudo"), "ó": ("o", "agudo"),
                   "ú": ("u", "agudo"), "ü": ("u", "dier"), "ñ": ("n", "tilde"), "à": ("a", "grave"),
                   "è": ("e", "grave"), "Á": ("A", "agudo"), "É": ("E", "agudo"), "Í": ("I", "agudo"),
                   "Ó": ("O", "agudo"), "Ú": ("U", "agudo"), "Ü": ("U", "dier"), "Ñ": ("N", "tilde"),
                   "ç": ("c", None), "â": ("a", "circ"), "ê": ("e", "circ")}
-    for ch, (base, ac) in acentuadas.items():
-        g = glifos[base]
-        if ac is None:
-            continue
+    def acentuar(g, base, ac):
         x0, y0, x1, y1 = g.caja()
         a = glifo_acento(ac, pluma)
         ax0, ay0, ax1, ay1 = a.caja()
         cx = (x0 + x1) / 2 + (25 if ac in ("agudo", "grave") else 0)
         y = (XH + 95) if base.islower() or base == "ı" else (y1 + 70)
-        glifos[ch] = g + a.mover(cx - (ax0 + ax1) / 2, y - ay0)
+        return g + a.mover(cx - (ax0 + ax1) / 2, y - ay0)
+
+    for ch, (base, ac) in acentuadas.items():
+        if ac is None:
+            continue
+        glifos[ch] = acentuar(glifos[base], base, ac)
+        if base in variantes:          # la letra de la segunda hoja, acentuada
+            variantes[ch] = [acentuar(variantes[base][-1], base, ac)]
+    # variantes deformadas: el mismo carácter nunca sale dos veces idéntico
+    import random
+    for ch, g in glifos.items():
+        if ch in " ":
+            continue
+        rng = random.Random(ord(ch) * 7919 + 17)
+        extra = [muestra2.deformar(g, rng) for _ in range(2)]
+        if ch in variantes and ch.isalpha():
+            extra.append(muestra2.deformar(variantes[ch][0], rng))
+        variantes[ch] = variantes.get(ch, []) + extra
     if inclinacion:
         glifos = {k: v.inclinar(inclinacion) for k, v in glifos.items()}
-    return glifos
+        variantes = {k: [v.inclinar(inclinacion) for v in vs] for k, vs in variantes.items()}
+    return glifos, variantes
 
 
-def guardar(glifos, ruta, familia, estilo, pluma):
+def nombre_glifo(cp):
+    return f"uni{cp:04X}" if cp <= 0xFFFF else f"u{cp:05X}"
+
+
+PUA = 0xE000
+
+
+def tabla_variantes(variantes):
+    """{código: [códigos de uso privado de sus variantes]}, igual en los cuatro estilos."""
+    tabla, sig = {}, PUA
+    for ch in sorted(variantes, key=ord):
+        tabla[ord(ch)] = list(range(sig, sig + len(variantes[ch])))
+        sig += len(variantes[ch])
+    return tabla
+
+
+def escribir_lua(tabla, ruta):
+    with open(ruta, "w") as f:
+        f.write("-- Variantes de cada carácter de Letra Kevin (códigos de uso privado).\n"
+                "-- Las genera construir_fuente.py; mismo ancho de avance que el original.\n"
+                "return {\n")
+        for cp, alts in tabla.items():
+            f.write(f"  [{cp}] = {{{', '.join(map(str, alts))}}},\n")
+        f.write("}\n")
+
+
+def guardar(glifos, ruta, familia, estilo, pluma, variantes=None):
+    variantes = variantes or {}
+    tabla = tabla_variantes(variantes)
     orden = [".notdef", "space"]
     cmap = {32: "space", 160: "space"}
     for ch in glifos:
-        n = f"uni{ord(ch):04X}"
+        n = nombre_glifo(ord(ch))
         orden.append(n)
         cmap[ord(ch)] = n
+    # «uni0061.alt1»: con el nombre base, el PDF sabe que la variante es una «a» (texto copiable)
+    nombre_var = {a: f"{nombre_glifo(cp)}.alt{i + 1}"
+                  for cp, alts in tabla.items() for i, a in enumerate(alts)}
+    for cp, alts in tabla.items():
+        for a in alts:
+            orden.append(nombre_var[a])
+            cmap[a] = nombre_var[a]
     fb = FontBuilder(UPM, isTTF=True)
     fb.setupGlyphOrder(orden)
     fb.setupCharacterMap(cmap)
@@ -496,19 +552,34 @@ def guardar(glifos, ruta, familia, estilo, pluma):
     hm[".notdef"] = (500, 50)
     tt["space"] = TTGlyphPen(None).glyph()
     hm["space"] = (290, 0)
-    for ch, g in glifos.items():
-        n = f"uni{ord(ch):04X}"
+    def pluma_tt(g):
         if g.area_firmada() > 0:      # TrueType: contornos exteriores en sentido horario
             g = g.invertir_sentido()
-        x0, y0, x1, y1 = g.caja()
-        ancho = int(round(x1 - x0 + 2 * LSB))
-        if ch in ".,;:":
-            ancho = int(round(x1 - x0 + 1.4 * LSB))
-        g = g.mover(LSB - x0, 0)
         tp = TTGlyphPen(None)
         g.dibujar(Cu2QuPen(tp, max_err=1.0, reverse_direction=False))
-        tt[n] = tp.glyph()
-        hm[n] = (ancho, LSB)
+        return tp.glyph()
+
+    for ch, g in glifos.items():
+        n = nombre_glifo(ord(ch))
+        x0, y0, x1, y1 = g.caja()
+        w = x1 - x0
+        ancho = int(round(w + 2 * LSB))
+        if ch in ".,;:":
+            ancho = int(round(w + 1.4 * LSB))
+        izq = (ancho - w) / 2
+        tt[n] = pluma_tt(g.mover(izq - x0, 0))
+        hm[n] = (ancho, int(round(izq)))
+        # variantes: mismo avance, tinta centrada donde estaba la del original
+        for gv, cp in zip(variantes.get(ch, []), tabla.get(ord(ch), [])):
+            vx0, vy0, vx1, vy1 = gv.caja()
+            wv = vx1 - vx0
+            if wv > w + 50:
+                gv = gv.transformar(lambda p, k=(w + 50) / wv, c=vx0: (c + (p[0] - c) * k, p[1]))
+                wv = w + 50
+            iz = izq + (w - wv) / 2
+            nv = nombre_var[cp]
+            tt[nv] = pluma_tt(gv.mover(iz - vx0, 0))
+            hm[nv] = (ancho, int(round(iz)))
     fb.setupGlyf(tt)
     fb.setupHorizontalMetrics(hm)
     fb.setupHorizontalHeader(ascent=950, descent=-300, lineGap=0)
@@ -545,7 +616,9 @@ abcdefghijklmnopqrstuvwxyz 0123456789
 áéíóú ñ Ñ ü ¿Qué pasa? ¡Bien! (a+b)=c; [x] {y} 5% #3 @ * & $
 Planteamiento del problema 1: si Q contiene a P, entonces
 L(f,P) <= L(f,Q) y U(f,P) >= U(f,Q). Demostración: sea m_k = inf f.
-La función de Dirichlet no es integrable — «sumas» de Darboux…"""
+La función de Dirichlet no es integrable — «sumas» de Darboux…
+≤ ≥ ≠ ≈ ≡ ∈ ⊂ ⊆ ⊃ ⊇ ∩ ∪ ± × · ∘ → ⇒ ⇐ ⇔ ↦ ∀ ∃ ∅ ∞ ■ √ ∫ ∑ ∏ ⌈x⌉ ✓ f′
+α β γ δ ε η π ρ φ ℓ Γ Δ Σ Π ℝ ℚ ℕ ℤ ℂ ℒ 𝒰 ℛ ‖x‖ |x| ⟨u,v⟩"""
 
 
 if __name__ == "__main__":
@@ -556,9 +629,11 @@ if __name__ == "__main__":
     if "--prueba" in sys.argv:
         variantes = variantes[:1]
     for estilo, pluma, inc in variantes:
-        glifos = construir(oscuro, pluma, inc)
+        glifos, alternos = construir(oscuro, pluma, inc)
         ruta = os.path.join(salida, f"LetraKevin-{estilo.replace(' ', '')}.ttf")
-        guardar(glifos, ruta, "Letra Kevin", estilo, pluma)
-        print("escrita", ruta, len(glifos), "glifos")
+        guardar(glifos, ruta, "Letra Kevin", estilo, pluma, alternos)
+        if estilo == "Regular":
+            escribir_lua(tabla_variantes(alternos), os.path.join(salida, "variantes_kevin.lua"))
+        print("escrita", ruta, len(glifos), "glifos +", sum(map(len, alternos.values())), "variantes")
     hoja_de_prueba(os.path.join(salida, "LetraKevin-Regular.ttf"),
                    os.path.join(salida, "prueba.png"), PRUEBA)

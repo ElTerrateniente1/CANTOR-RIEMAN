@@ -1,9 +1,11 @@
-% Estilo del solucionario unificado con la letra manuscrita (LuaLaTeX).
+% Estilo del solucionario manuscrito (LuaLaTeX): blanco y negro, sin recuadros, con la
+% letra y los símbolos escritos a mano (fuente LetraKevin) y la línea levemente
+% irregular que hace mano.lua al enviar cada página.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{apuntes_mano}[2026/12/09 Solucionario con letra manuscrita]
+\ProvidesPackage{apuntes_mano}[2026/12/10 Solucionario manuscrito]
 
 \RequirePackage{amsmath,amssymb,amsthm,mathtools}
-\RequirePackage{euler}          % símbolos y griegas Euler (antes de fontspec)
+\RequirePackage{euler}          % sólo para los parámetros de las fórmulas (antes de fontspec)
 \RequirePackage{fontspec}
 \RequirePackage[spanish,es-minimal,es-tabla]{babel}
 \setmainfont{LetraKevin}[
@@ -11,59 +13,55 @@
   UprightFont=*-Regular, BoldFont=*-Bold,
   ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic,
   Ligatures=TeX]
-% letras y dígitos de las fórmulas con la misma letra manuscrita
+% letras, dígitos, + - = ( ) [ ] / < > y puntuación de las fórmulas con la misma letra
 \RequirePackage[defaultmathsizes]{mathastext}
 
-\RequirePackage[a4paper,margin=2.2cm,headheight=16pt]{geometry}
+\RequirePackage[a4paper,margin=2.2cm]{geometry}
 \RequirePackage{graphicx}
-\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage{xcolor}
 \RequirePackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,calc}
-\RequirePackage[most]{tcolorbox}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathmorphing}
 \RequirePackage{enumitem}
-\RequirePackage{booktabs}
 \RequirePackage{array}
-\RequirePackage{fancyhdr}
 \RequirePackage{titlesec}
 \RequirePackage{needspace}
+\RequirePackage{ragged2e}
 \RequirePackage[hidelinks]{hyperref}
 \RequirePackage{bookmark}
 
-% ---------- colores: tinta azul, grafito y la paleta de las figuras
-\definecolor{tinta}{HTML}{1F3B8C}
-\definecolor{grafito}{HTML}{1E1E1E}
-\definecolor{inferior}{HTML}{257DE0}
-\definecolor{superior}{HTML}{F47230}
-\definecolor{aqua}{HTML}{00B894}
-\definecolor{gris}{HTML}{666666}
-\definecolor{fondo}{HTML}{F4F8FE}
-\definecolor{fondoN}{HTML}{FFF4EC}
-\hypersetup{colorlinks=true,linkcolor=tinta,urlcolor=tinta,citecolor=tinta}
+% ---------- todo en negro (los nombres de colores quedan por compatibilidad)
+\definecolor{tinta}{gray}{0}
+\definecolor{grafito}{gray}{0}
+\definecolor{gris}{gray}{0}
+\definecolor{superior}{gray}{0}
+\definecolor{inferior}{gray}{0}
+\definecolor{aqua}{gray}{0}
+\definecolor{fondo}{gray}{1}
+\definecolor{fondoN}{gray}{1}
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt plus 1pt}
 \linespread{1.08}
 \setlist{itemsep=2pt,topsep=4pt}
-\AtBeginDocument{\color{grafito}}
+% a mano no se justifica: margen derecho irregular (con guiones si hace falta)
+\AtBeginDocument{\RaggedRight}
 
 % ---------- estructura: Planteamiento / Desarrollo del problema k
 \setcounter{secnumdepth}{0}
 \newcounter{problema}
-\titleformat{\section}{\LARGE\bfseries\color{tinta}}{}{0em}{}
-\titleformat{\subsection}{\Large\bfseries\color{superior!85!black}}{}{0em}{}
+\titleformat{\section}{\Large\bfseries}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries}{}{0em}{}
 \titlespacing*{\section}{0pt}{3.2ex plus 1ex}{0.6ex}
 \titlespacing*{\subsection}{0pt}{2.2ex plus .5ex}{0.8ex}
 
-% \planteamiento{etiqueta}{de dónde viene}  (el texto del planteamiento va en \begin{enunciado})
 \newcommand{\planteamiento}[2]{%
   \Needspace{12\baselineskip}%
   \refstepcounter{problema}\label{#1}%
   \section{Planteamiento del problema \theproblema}%
-  {\large\color{gris}#2\par}\vspace{2pt}}
+  {\itshape #2\par}\vspace{2pt}}
 \newcommand{\desarrolloproblema}{\subsection{Desarrollo del problema \theproblema}}
 \newcommand{\parte}[1]{\clearpage
-  \begin{center}{\color{tinta}\rule{\linewidth}{1.2pt}\par\vspace{4pt}
-  {\Huge\bfseries #1\par}\vspace{4pt}\rule{\linewidth}{1.2pt}}\end{center}
+  \begin{center}{\Huge\bfseries #1\par}\end{center}\vspace{6pt}
   \pdfbookmark[0]{#1}{parte.#1}}
 
 % ---------- teoremas y demostraciones
@@ -74,44 +72,181 @@
 \newtheorem*{nota}{Nota}
 \renewenvironment{proof}[1][Demostración]{%
   \par\pushQED{\qed}\normalfont\topsep2pt\relax
-  \trivlist\item[\hskip\labelsep\color{tinta}\bfseries #1:]\ignorespaces}{%
+  \trivlist\item[\hskip\labelsep\bfseries #1:]\ignorespaces}{%
   \popQED\endtrivlist\@endpefalse}
-\renewcommand{\qedsymbol}{\color{tinta}$\blacksquare$}
-% el título ya dice «Desarrollo»: aquí sólo se cierra con el cuadrito
+\renewcommand{\qedsymbol}{\kev@g{"25A0}}
 \newenvironment{desarrollo}{\par\pushQED{\qed}}{\popQED\par}
 
-% ---------- cajas
-\newtcolorbox{enunciado}{enhanced,breakable,colback=fondo,colframe=tinta,
-  boxrule=0.7pt,arc=3pt,left=7pt,right=7pt,top=5pt,bottom=5pt}
-\newtcolorbox{resultado}{enhanced,colback=white,colframe=aqua!80!black,boxrule=0.8pt,
-  arc=3pt,left=7pt,right=7pt,top=4pt,bottom=4pt,
-  title={\bfseries Respuesta},coltitle=white,colbacktitle=aqua!80!black}
-\newtcolorbox{duda}{enhanced,breakable,colback=fondoN,colframe=superior,boxrule=0.7pt,
-  arc=3pt,left=7pt,right=7pt,top=4pt,bottom=4pt,
-  title={\bfseries Matiz / supuesto que hago},coltitle=white,colbacktitle=superior}
+% ---------- lo que antes iba en recuadros: ahora texto corrido con su rótulo
+\newenvironment{enunciado}{\par}{\par}
+\newenvironment{resultado}{\par\textbf{Respuesta:}\ }{\par}
+\newenvironment{duda}{\par\textbf{Matiz / supuesto que hago:}\ }{\par}
+\renewcommand{\boxed}[1]{#1}
 
 % ---------- notación
-\newcommand{\R}{\mathbb{R}}
-\newcommand{\Q}{\mathbb{Q}}
-\newcommand{\N}{\mathbb{N}}
 \newcommand{\vol}{\operatorname{vol}}
 \newcommand{\diam}{\operatorname{diam}}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\ind}{\mathbf{1}}
-\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
-\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
 \newcommand{\figura}[3][0.92]{\begin{center}
-  \includegraphics[width=#1\linewidth]{figuras_mano/#2.pdf}\par\vspace{2pt}
-  {\small\color{gris}#3}\end{center}}
+  \includegraphics[width=#1\linewidth]{#2}\par\vspace{2pt}
+  {\small #3}\end{center}}
 \let\figuraaqui\figura
+\graphicspath{{figuras_kevin/}}
 
-% ---------- encabezados
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\color{tinta}Solución de problemas propuestos}
-\fancyhead[R]{\color{tinta}Análisis 2}
-\renewcommand{\headrulewidth}{0.5pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{tinta}\leaders\hrule height \headrulewidth\hfill}}
-\fancyfoot[C]{\color{gris}\thepage}
+% ---------- página: sólo el número abajo
+\pagestyle{plain}
+
+% =====================================================================
+% Símbolos matemáticos con los glifos manuscritos de LetraKevin
+% =====================================================================
+\begingroup\edef\x{\endgroup
+  \noexpand\DeclareSymbolFont{kevin}{TU}{\rmdefault}{m}{n}%
+  \noexpand\SetSymbolFont{kevin}{bold}{TU}{\rmdefault}{b}{n}}\x
+% un carácter de la fuente en modo texto, con la familia manuscrita recta
+\newcommand\kev@g[1]{{\usefont{TU}{\rmdefault}{m}{n}\char#1\relax}}
+
+\def\kev@sym#1#2#3{\Umathchardef#1=#2 \symkevin #3\relax}
+\def\kev@simbolos{%
+  % relaciones
+  \kev@sym\leq3{"2264}\kev@sym\le3{"2264}\kev@sym\geq3{"2265}\kev@sym\ge3{"2265}%
+  \kev@sym\neq3{"2260}\kev@sym\ne3{"2260}\kev@sym\approx3{"2248}\kev@sym\equiv3{"2261}%
+  \kev@sym\cong3{"2245}\kev@sym\in3{"2208}\kev@sym\subset3{"2282}\kev@sym\supset3{"2283}%
+  \kev@sym\subseteq3{"2286}\kev@sym\supseteq3{"2287}%
+  \kev@sym\to3{"2192}\kev@sym\rightarrow3{"2192}\kev@sym\longrightarrow3{"2192}%
+  \kev@sym\Rightarrow3{"21D2}\kev@sym\Longrightarrow3{"21D2}%
+  \kev@sym\Leftarrow3{"21D0}\kev@sym\Longleftarrow3{"21D0}%
+  \kev@sym\Leftrightarrow3{"21D4}\kev@sym\Longleftrightarrow3{"21D4}%
+  \kev@sym\leftrightarrow3{"2194}\kev@sym\mapsto3{"21A6}\kev@sym\longmapsto3{"21A6}%
+  \kev@sym\downarrow3{"2193}\kev@sym\mid3{"2223}%
+  % operaciones
+  \kev@sym\pm2{"B1}\kev@sym\mp2{"2213}\kev@sym\times2{"D7}\kev@sym\cdot2{"B7}%
+  \kev@sym\circ2{"2218}\kev@sym\ast2{"2217}\kev@sym\cap2{"2229}\kev@sym\cup2{"222A}%
+  \kev@sym\vee2{"2228}\kev@sym\lor2{"2228}\kev@sym\wedge2{"2227}\kev@sym\land2{"2227}%
+  \kev@sym\setminus2{"2216}%
+  % símbolos sueltos y griegas
+  \kev@sym\infty0{"221E}\kev@sym\emptyset0{"2205}\kev@sym\varnothing0{"2205}%
+  \kev@sym\forall0{"2200}\kev@sym\exists0{"2203}\kev@sym\neg0{"AC}\kev@sym\lnot0{"AC}%
+  \kev@sym\partial0{"2202}\kev@sym\ell0{"2113}\kev@sym\prime0{"2032}%
+  \kev@sym\alpha0{"3B1}\kev@sym\beta0{"3B2}\kev@sym\gamma0{"3B3}\kev@sym\delta0{"3B4}%
+  \kev@sym\varepsilon0{"3B5}\kev@sym\epsilon0{"3B5}\kev@sym\eta0{"3B7}\kev@sym\pi0{"3C0}%
+  \kev@sym\rho0{"3C1}\kev@sym\varphi0{"3C6}\kev@sym\phi0{"3C6}%
+  \kev@sym\Gamma0{"393}\kev@sym\Delta0{"394}\kev@sym\Sigma0{"3A3}\kev@sym\Pi0{"3A0}%
+  \kev@sym\blacksquare0{"25A0}%
+  % barras y delimitadores de tamaño normal
+  \kev@sym\vert0{"7C}\kev@sym\lvert4{"7C}\kev@sym\rvert5{"7C}%
+  \kev@sym\|0{"2016}\kev@sym\Vert0{"2016}\kev@sym\lVert4{"2016}\kev@sym\rVert5{"2016}%
+  \kev@sym\lceil4{"2308}\kev@sym\rceil5{"2309}\kev@sym\lfloor4{"230A}\kev@sym\rfloor5{"230B}%
+  \kev@sym\langle4{"27E8}\kev@sym\rangle5{"27E9}%
+  \kev@sym\ldotp6{"2E}\kev@sym\cdotp6{"B7}%
+  \Umathcode`|=0 \symkevin "7C\relax
+  \Umathcode`*=2 \symkevin "2217\relax
+}
+\AtBeginDocument{\kev@simbolos}
+
+\DeclareRobustCommand\notin{\mathrel{\mathpalette\kev@not\in}}
+\def\kev@not#1#2{\ooalign{$\m@th#1#2$\cr\hidewidth$\m@th#1\mkern1mu/$\hidewidth\cr}}
+\DeclareRobustCommand\checkmark{\ifmmode\Umathchar0\symkevin"2713\relax\else\kev@g{"2713}\fi}
+
+% conjuntos y letras caligráficas manuscritas
+\newcommand\kev@m[1]{\Umathchar0\symkevin #1\relax}
+\newcommand{\R}{\ensuremath{\kev@m{"211D}}}
+\newcommand{\Q}{\ensuremath{\kev@m{"211A}}}
+\newcommand{\N}{\ensuremath{\kev@m{"2115}}}
+\newcommand{\Z}{\ensuremath{\kev@m{"2124}}}
+\newcommand{\C}{\ensuremath{\kev@m{"2102}}}
+\AtBeginDocument{%
+  \let\kev@cal@orig\mathcal
+  \DeclareRobustCommand\mathcal[1]{\kev@cal#1\kev@fin}}
+\def\kev@cal#1#2\kev@fin{%
+  \ifx#1L\kev@m{"2112}\else\ifx#1U\kev@m{"1D4B0}\else\ifx#1R\kev@m{"211B}\else
+  \kev@cal@orig{#1}\fi\fi\fi #2}
+
+% ---------- operadores grandes: el glifo manuscrito, más grande en display
+\def\kev@opbox#1#2#3{\vcenter{\hbox{\usefont{TU}{\rmdefault}{m}{n}%
+  \fontsize{\fpeval{#2*#3}}{0}\selectfont\char#1\relax}}}
+\def\kev@op#1#2{\mathop{\mathchoice
+  {\kev@opbox{#1}{#2}{\f@size}}{\kev@opbox{#1}{1.08}{\f@size}}%
+  {\kev@opbox{#1}{1.08}{\sf@size}}{\kev@opbox{#1}{1.08}{\ssf@size}}}}
+\AtBeginDocument{%
+  \renewcommand\sum{\DOTSB\kev@op{"2211}{1.5}\slimits@}%
+  \renewcommand\prod{\DOTSB\kev@op{"220F}{1.5}\slimits@}%
+  \DeclareRobustCommand\intop{\kev@op{"222B}{1.75}}%
+  \renewcommand\iint{\DOTSI\kev@op{"222C}{1.75}\ilimits@}%
+  \renewcommand\iiint{\DOTSI\kev@op{"222D}{1.75}\ilimits@}}
+
+% ---------- delimitadores grandes: el paréntesis / barra manuscrito estirado
+\newbox\kev@caja
+\def\kev@codigo#1{%
+  \let\kev@cod\@empty \def\kev@ancho{1}%
+  \ifx#1(\def\kev@cod{"28}\fi \ifx#1)\def\kev@cod{"29}\fi
+  \ifx#1[\def\kev@cod{"5B}\fi \ifx#1]\def\kev@cod{"5D}\fi
+  \ifx#1\{\def\kev@cod{"7B}\fi \ifx#1\}\def\kev@cod{"7D}\fi
+  \ifx#1\lbrace\def\kev@cod{"7B}\fi \ifx#1\rbrace\def\kev@cod{"7D}\fi
+  \ifx#1\langle\def\kev@cod{"27E8}\fi \ifx#1\rangle\def\kev@cod{"27E9}\fi
+  \ifx#1\lceil\def\kev@cod{"2308}\fi \ifx#1\rceil\def\kev@cod{"2309}\fi
+  \ifx#1|\def\kev@cod{"7C}\def\kev@ancho{0}\fi
+  \ifx#1\vert\def\kev@cod{"7C}\def\kev@ancho{0}\fi
+  \ifx#1\lvert\def\kev@cod{"7C}\def\kev@ancho{0}\fi
+  \ifx#1\rvert\def\kev@cod{"7C}\def\kev@ancho{0}\fi
+  \ifx#1\|\def\kev@cod{"2016}\def\kev@ancho{0}\fi
+  \ifx#1\Vert\def\kev@cod{"2016}\def\kev@ancho{0}\fi
+  \ifx#1\lVert\def\kev@cod{"2016}\def\kev@ancho{0}\fi
+  \ifx#1\rVert\def\kev@cod{"2016}\def\kev@ancho{0}\fi}
+% \kev@delim{delimitador}{alto total}{tamaño de letra en pt}: caja centrada en el eje
+\def\kev@delim#1#2#3{%
+  \kev@codigo{#1}%
+  \ifx\kev@cod\@empty\else
+    \setbox\kev@caja\hbox{\usefont{TU}{\rmdefault}{m}{n}\fontsize{#3}{0}\selectfont
+      \char\kev@cod\relax}%
+    \edef\kev@f{\fpeval{max(1,(#2)/(\the\ht\kev@caja+\the\dp\kev@caja))}}%
+    \edef\kev@fx{\fpeval{\kev@ancho=0 ? 1 : min(1.35,sqrt(\kev@f))}}%
+    \vcenter{\hbox{\scalebox{\kev@fx}[\kev@f]{\box\kev@caja}}}%
+  \fi}
+\def\bBigg@#1#2{\leavevmode@ifvmode
+  {\hbox{$\m@th\kev@delim{#2}{\the\dimexpr#1\big@size\relax}{\f@size}$}}}
+
+% |x| y ||x|| a la altura del contenido (lo que antes hacía \left ... \right)
+\def\kev@tam#1{\ifx#1\scriptstyle\sf@size\else\ifx#1\scriptscriptstyle\ssf@size\else\f@size\fi\fi}
+\def\kev@eje#1{\fontdimen22\ifx#1\scriptstyle\scriptfont\else
+  \ifx#1\scriptscriptstyle\scriptscriptfont\else\textfont\fi\fi\tw@}
+\def\kev@par#1#2#3#4{% #1 izq, #2 der, #3 estilo, #4 contenido
+  \setbox\z@\hbox{$\m@th#3#4$}%
+  \dimen@\dimexpr\ht\z@-\kev@eje#3\relax
+  \dimen@ii\dimexpr\dp\z@+\kev@eje#3\relax
+  \ifdim\dimen@ii>\dimen@ \dimen@\dimen@ii\fi
+  \edef\kev@alto{\the\dimexpr2\dimen@+.12em\relax}%
+  \mathopen{\kev@delim{#1}{\kev@alto}{\kev@tam#3}}%
+  \mathinner{\box\z@}%
+  \mathclose{\kev@delim{#2}{\kev@alto}{\kev@tam#3}}}
+\newcommand\abs[1]{\mathpalette{\kev@par||}{#1}}
+\newcommand\norm[1]{\mathpalette{\kev@par\|\|}{#1}}
+
+% ---------- cases: la llave manuscrita estirada a la altura de los casos
+\renewenvironment{cases}{\collect@body\kev@casos}{}
+\def\kev@casos#1{%
+  \setbox\z@\hbox{$\m@th\let\@ifnextchar\new@ifnextchar\def\arraystretch{1.2}%
+    \array{@{}l@{\quad}l@{}}#1\endarray$}%
+  \mathopen{\kev@delim\{{\the\dimexpr\ht\z@+\dp\z@+.15em\relax}{\f@size}}\mathinner{\box\z@}}
+
+% ---------- raíz: el signo manuscrito estirado y una raya encima
+\def\kev@raiz#1#2{%
+  \setbox\z@\hbox{$\m@th#1#2$}%
+  \dimen@\dimexpr\ht\z@+.16em\relax
+  \dimen@ii\dimexpr\dp\z@+.1em\relax
+  \setbox\kev@caja\hbox{\usefont{TU}{\rmdefault}{m}{n}\fontsize{\kev@tam#1}{0}\selectfont
+    \char"221A\relax}%
+  \edef\kev@f{\fpeval{(\the\dimen@+\the\dimen@ii)/(\the\ht\kev@caja+\the\dp\kev@caja)}}%
+  \setbox\kev@caja\hbox{\scalebox{\fpeval{min(1.25,max(.8,sqrt(\kev@f)))}}[\kev@f]{\box\kev@caja}}%
+  \hbox{\raise\dimexpr\dimen@-\ht\kev@caja\relax\box\kev@caja\kern-.07em
+    \vbox{\hrule height .055em\kern\dimexpr\dimen@-\ht\z@-.055em\relax\box\z@}}}
+\def\sqrtsign#1{\mathpalette\kev@raiz{#1}}
+
+% ---------- mano.lua: variantes de cada letra y renglón que sube
+\directlua{
+  mano = dofile(kpse.find_file("mano.lua") or "mano.lua")
+  mano.cargar("../fuente/variantes_kevin.lua")
+}
+\AddToHook{shipout/before}{\directlua{mano.pagina(\the\ShipoutBox)}}
 
 \endinput

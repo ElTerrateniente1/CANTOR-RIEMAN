@@ -1,493 +1,139 @@
 \documentclass[11pt]{article}
 \usepackage{apuntes_mano}
 \usepackage{longtable}
-\fancyhead[L]{\color{tinta}Elementos tipográficos externos}
-\fancyhead[R]{\color{tinta}Análisis 2}
 \setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}
-% glifo de una fuente TFM de TeX (fuente, código) o de un TrueType (ruta, código)
-\newcommand{\gT}[3][20pt]{\gcentro{\font\gx=#2 at #1\gx\char#3\relax}}
-\newcommand{\gF}[3][20pt]{\gcentro{\font\gx=[/usr/local/lib/python3.13/site-packages/matplotlib/mpl-data/fonts/ttf/#2] at #1\gx\char#3\relax}}
-\newcommand{\gcentro}[1]{\raisebox{\dimexpr 0.32em-(\height-\depth)/2\relax}{#1}}
-\newcommand{\cmd}[1]{{\color{tinta!85!black}\textbackslash #1}}
 \newcommand{\fila}{\rule{0pt}{2.6ex}}
 \begin{document}
-\thispagestyle{empty}
 \begin{center}
-{\color{tinta}\rule{\linewidth}{1.2pt}\par\vspace{0.3cm}
-{\fontsize{26}{32}\selectfont\bfseries Elementos tipográficos externos\par}\vspace{0.15cm}
-{\large Lo que en «Solución de problemas propuestos — Análisis 2» no sale de tu muestra manuscrita\par}
-\vspace{0.3cm}\rule{\linewidth}{1.2pt}\par}
+{\fontsize{24}{30}\selectfont\bfseries Elementos tipográficos externos\par}\vspace{0.2cm}
+{\large Lo que en «Solución de problemas propuestos -- Análisis 2» no sale de tu mano\par}
 \end{center}
+\vspace{0.3cm}
 
-\begin{enunciado}
-\textbf{\color{tinta}Qué es esto.} Tu muestra trae el alfabeto, los dígitos y
-\# @ * \% ( ) [ ] \{ \}. Todo el texto del documento, los dígitos, las letras dentro de las
-fórmulas y los rótulos de las figuras salen de esa muestra. Lo que sigue es lo que \emph{no} sale de
-ella porque no estaba en la muestra: los símbolos matemáticos. No los dibujé: el documento los toma
-tal cual de tipografías ya existentes que vienen con \TeX{} y con matplotlib.
-
-\textbf{\color{tinta}Cómo lo conté.} No es una lista hecha a ojo. Un script
-(\textit{elementos\_externos.py}) lee el PDF compilado, recorre cada carácter de las 39 páginas
-(figuras incluidas) y anota los que no son de la fuente \textit{Letra Kevin}: fuente, código del
-glifo, cuántas veces aparece y en qué páginas. Para las figuras además vuelve a dibujarlas y registra
-qué símbolo pidió cada una a la fuente de respaldo de matplotlib.
-\end{enunciado}
+\textbf{Qué es esto.} Un script (\textit{elementos\_externos.py}) lee el PDF compilado, recorre
+cada carácter de sus 31 páginas (figuras incluidas) y anota los que no son de la fuente
+\textit{Letra Kevin}. Para las figuras hechas con matplotlib además las vuelve a dibujar y registra
+cada símbolo que matplotlib tuvo que pedir a su fuente de respaldo.
 
 \section*{Resumen}
-En el texto aparecen \textbf{80 glifos externos distintos}, usados \textbf{1504 veces};
-en las figuras, \textbf{25 glifos distintos} usados \textbf{74 veces}. Todos son
-símbolos matemáticos o delimitadores; ninguna letra latina ni ningún dígito sale de fuera.
 
+\textbf{Ningún glifo del documento sale de una tipografía externa}: ni en el texto, ni en las
+fórmulas, ni en las figuras. La versión anterior tenía 80 glifos externos distintos (Euler, Computer
+Modern, AMS, y en las figuras BaKoMa y STIX); ahora todos esos símbolos salen de tu segunda hoja.
 
-\begin{duda}
+Eso no quiere decir que todo sea de tu mano. Hay tres cosas que no lo son y las detallo abajo:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item unos pocos signos que no estaban en ninguna de tus dos hojas y que tracé yo con la misma
+«pluma» con la que re-trazo tus letras (sección 2);
+\item las rayas que \LaTeX{} traza solo: la de las fracciones, la de encima de la raíz, las de las
+tablas y las flechas del mapa de dependencias (sección 3);
+\item las seis gráficas que no dibujaste tú y que rehíce con tu letra y tu forma de graficar (sección 4).
+\end{enumerate}
+
+\section*{1. Lo que sale de tus hojas}
+\textbf{Hoja 1} (alfabeto): 72 caracteres.
+\begin{center}\Large
+A\ B\ C\ D\ E\ F\ G\ H\ I\ J\ K\ L\ M\ N\ O\ P\ Q\ R\ S\ T\ U\ V\ W\ X\ Y\ Z\ a\ b\ c\ d\ e\ f\ g\ h\ i\ j\ k\ l\ m\ n\ o\ p\ q\ r\ s\ t\ u\ v\ w\ x\ y\ z\ \#\ \%\ (\ )\ *\ 0\ 1\ 2\ 3\ 4\ 5\ 6\ 7\ 8\ 9\ @\ [\ ]\ \{\ \}
+\end{center}
+\textbf{Hoja 2} (símbolos): 63 símbolos. Las integrales, la sumatoria y el
+productorio se agrandan en las fórmulas centradas; los paréntesis, corchetes y llaves de esta hoja
+se usan como segunda versión de los de la hoja 1.
+\begin{center}\Large
+≤\ ≥\ ∈\ ⊂\ ⊃\ ⊆\ ⊇\ ≈\ ≡\ ≅\ =\ +\ −\ ±\ ∓\ ×\ ∗\ ∘\ ∩\ ∪\ ∨\ ∧\ ⊻\ →\ ↦\ ⇒\ ⇐\ ⇔\ ↔\ ↓\ ∞\ /\ √\ Σ\ Π\ Γ\ Δ\ α\ π\ β\ φ\ γ\ η\ ρ\ ℓ\ ∫\ ∬\ ∭\ ℚ\ ℝ\ ℤ\ ℕ\ 𝕀\ ℂ\ ℛ\ ℒ\ 𝒰\ ∀\ ∃\ ∅\ ■\ ∑\ ∏
+\end{center}
+La hoja 2 también trae un alfabeto. Esas letras se usan como segunda versión de las de la hoja 1,
+salvo Q, g, i, m, n y u, que al recortarlas quedaron
+confundibles con otra letra (la n parecía r, la u parecía a) y no las usé.
+
+\textbf{Armados con piezas tuyas:}
+\begin{center}
+\begin{tabular}{@{}l l@{}}
+. , : ; · … ⋯ & el punto y la cola de tu «;»\\
+- – — & tu «−», estirado a tres largos\\
+≠ & tu «=» con tu «/» encima\\
+¿ ¡ & el «?» y el «!» (trazados por mí) girados\\
+\$ & tu «S» con una raya\\
+á é í ó ú ü ñ Á É Í Ó Ú Ü Ñ & tu letra con una tilde trazada por mí\\
+\end{tabular}
+\end{center}
+\textbf{Para que no se repita la misma letra:} cada carácter tiene, además del original, dos o tres
+versiones levemente deformadas (giro de $\pm2$°, escala de $\pm3\,\%$ y una ondulación muy suave) y, si
+está en la hoja 2, la versión de esa hoja. Al compilar, \textit{mano.lua} elige una al azar para cada
+letra, sube un poco cada letra respecto de la anterior dentro de cada palabra (la línea se curva hacia
+arriba, como escribes tú), mueve cada palabra unas décimas de punto y le da a cada renglón una
+inclinación distinta. Son desplazamientos de menos de medio milímetro; la semilla es fija, así que
+el PDF sale igual cada vez que se compila.
+
+\section*{2. Lo que tracé yo con la pluma}
+No está en ninguna de tus hojas. Lo dibujé con trazos a mano alzada y lo pasé por el mismo
+proceso que tus letras (esqueleto, pluma de grosor constante), así que tiene el mismo grosor de
+trazo, pero la forma es mía. Los que \emph{sí} aparecen en el documento:
+\begin{longtable}{@{}c r l@{}}
+\textbf{Signo} & \textbf{Veces} & \textbf{Páginas}\\ \endhead
+{\Large ?} & 3 & 15, 25, 29\\
+{\Large \char60{}} & 100 & 1–12, 16–21, 23–27, 29\\
+{\Large \char62{}} & 60 & 3–10, 12–14, 16–19, 21–27, 29, 31\\
+{\Large \char124{}} & 74 & 4–6, 8, 10, 12, 17, 21–27, 30\\
+{\Large “} & 10 & 2, 8, 11, 13–15, 20, 25\\
+{\Large ”} & 10 & 2, 8, 11, 13–15, 20, 25\\
+{\Large •} & 23 & 1, 13, 15, 17–20, 29, 31\\
+{\Large ⌈} & 1 & 5\\
+{\Large ⌉} & 1 & 5\\
+{\Large ✓} & 3 & 5, 18, 29\\
+{\Large ′} & 90 & 2–3, 5, 7, 11, 14\\
+{\Large ‖} & 20 & 11–12, 21, 23, 27\\
+\end{longtable}
+Están en la fuente pero este documento no los usa:
+{\large !}\ \ {\large \textbackslash{}}\ \ {\large \_}\ \ {\large \char39{}}\ \ {\large \char34{}}\ \ {\large ‘}\ \ {\large ’}\ \ {\large \textasciitilde{}}\ \ {\large \textasciicircum{}}\ \ {\large \char96{}}\ \ {\large °}\ \ {\large \&}\ \ {\large «}\ \ {\large »}\ \ {\large ⌊}\ \ {\large ⌋}\ \ {\large ″}\ \ {\large ⟨}\ \ {\large ⟩}\ \ {\large ∖}\ \ {\large ¬}\ \ {\large ∂}.
+
+Si escribes los de la primera lista en una hoja (con el mismo lapicero, derechos y sobre una línea)
+y me mandas la foto, los cambio por los tuyos como hice con la hoja 2.
+
+\section*{3. Lo que no es un glifo}
+Estas cosas no son letras de ninguna tipografía (ni tuya ni externa): son rayas que dibuja el
+programa, y por eso no aparecen en el conteo.
 \begin{itemize}[leftmargin=1.2em,itemsep=2pt]
-\item Las fuentes \emph{Euler} (Hermann Zapf, para la AMS) dan las letras griegas, $\sum$, $\int$ y las flechas
-porque el estilo carga el paquete \textit{euler}; los demás símbolos ($\leq$, $\in$, $\subset$, …) vienen de
-\emph{Computer Modern} (Knuth), que es la fuente matemática por omisión de \LaTeX.
-\item En las figuras, matplotlib busca primero el símbolo en tu fuente y, si no está, usa su
-respaldo: Computer Modern en versión TrueType (BaKoMa) y, para la integral doble, la flecha «se manda a» y
-la Q de los racionales, la fuente STIX. Por eso la épsilon de las figuras
-(\gF[11pt]{cmmi10.ttf}{34}, Computer Modern) no es idéntica a la del texto ($\eps$, Euler).
-\item La $\Delta$ y la $\nabla$ \emph{sí} están en tu muestra, pero no las pasé a la fuente: la $\Delta$ del documento sale
-de Euler (texto) y de Computer Modern (figura del problema 26). Es lo más fácil de corregir.
-\item Las rayas (de fracción, de la raíz, de las tablas), los marcos de los recuadros, el mapa de
-dependencias y los dibujos de las figuras no son glifos de ninguna tipografía: son líneas trazadas por
-\LaTeX, TikZ o matplotlib, y no aparecen en este inventario.
+\item \textbf{Raya de fracción} y \textbf{raya de encima de la raíz} (el signo de la raíz es tuyo; la
+raya que lo prolonga, no). Son rectas perfectas, y es lo que más se nota a máquina.
+\item \textbf{Rayas de las tablas} (la de la suma de Darboux del problema 4, etc.).
+\item \textbf{Barras de $\overline{\int}$ y $\underline{\int}$} (integral superior e inferior) y de $\overline{A}$, $\underline{A}$.
+\item \textbf{Flechas del mapa de dependencias}: las dibuja TikZ con un trazo que tiembla un poco, pero
+el temblor es generado.
 \end{itemize}
-\end{duda}
+Lo que pediste quitar ya no está: no hay recuadros, ni colores, ni rayas de título.
 
-\begin{center}\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.2cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{4.3cm} r r@{}}
-\toprule
-\textbf{Fuente} & \textbf{Diseño} & \textbf{Qué aporta} & \textbf{Glifos} & \textbf{Usos}\\
-\midrule
-\multicolumn{5}{@{}l}{\textit{En el texto (\LaTeX)}}\\
+\section*{4. Las figuras}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{4.6cm}@{}}
+\textbf{Figura} & \textbf{Problema} & \textbf{De dónde sale} & \textbf{Retoques}\\ \endhead
 
-Euler Roman \textit{(eurm10)} & Zapf (AMS) & letras griegas, $\ell$, punto de $\dots$ & 12 & 290\\
-Euler Extension \textit{(euex10)} & Zapf (AMS) & $\sum$ $\prod$ $\int$, flechas, $\infty$ & 11 & 304\\
-Euler Extension 8 pt \textit{(euex8)} & Zapf (AMS) & $\to$ e $\infty$ en subíndices & 2 & 7\\
-Euler Script \textit{(eusm10)} & Zapf (AMS) & $\vee$ & 1 & 8\\
-Euler Fraktur \textit{(eufm10)} & Zapf (AMS) & cuerpo de $\implies$ & 1 & 4\\
-Computer Modern Symbols \textit{(cmsy10)} & Knuth & relaciones y operadores & 26 & 523\\
-Computer Modern Symbols 8 pt \textit{(cmsy8)} & Knuth & lo mismo en subíndices & 8 & 115\\
-Computer Modern Symbols 6 pt \textit{(cmsy6)} & Knuth & prima en segundo nivel & 1 & 16\\
-Computer Modern Extension \textit{(cmex10)} & Knuth & delimitadores grandes & 12 & 162\\
-AMS Symbols A \textit{(msam10)} & AMS & $\blacksquare$ $\checkmark$ & 2 & 38\\
-AMS Symbols B \textit{(msbm10)} & AMS & $\N$ $\Q$ $\R$ $\varnothing$ & 4 & 37\\
-\midrule \multicolumn{5}{@{}l}{\textit{En las figuras (respaldo de matplotlib)}}\\
-Computer Modern Symbols \textit{(cmsy10.ttf)} & Knuth, Malyshev & & 17 & 53\\
-Computer Modern Extension \textit{(cmex10.ttf)} & Knuth, Malyshev & & 2 & 8\\
-Computer Modern Math Italic \textit{(cmmi10.ttf)} & Knuth, Malyshev & & 2 & 7\\
-Computer Modern Roman \textit{(cmr10.ttf)} & Knuth, Malyshev & & 1 & 2\\
-STIX General \textit{(STIXGeneral.ttf)} & STI Pub & & 2 & 2\\
-STIX General Italic \textit{(STIXGeneralItalic.ttf)} & STI Pub & & 1 & 2\\
-\bottomrule
-\end{tabular}
-\end{center}
+\textit{a01\_lema1} & 1 & foto de tu hoja 1 & \\
+\textit{a02\_x2\_n8} & 4 & foto de tu hoja 1 (dos dibujos, lado a lado) & \\
+\textit{a03\_limite\_sn} & 5 & foto de tu hoja 2 & \\
+\textit{a04\_exp\_n4} & 6 & foto de tu hoja 2 & «0,6064» cambiado a «0,6664» con tu propio «6»\\
+\textit{a05\_continua} & 7 & foto de tu hoja 2 & \\
+\textit{a07\_teorema6} & 10 & foto de tu hoja 3 & \\
+\textit{p12\_cotas} & 11, 27 & foto de tu hoja 3 & \\
+\textit{a06\_teorema8} & 12 & foto de tu hoja 4 (dos dibujos, lado a lado) & «equina» cambiado a «esquina» con tu propia «s»\\
+\textit{p08\_salto\_puntual} & 23 & rehecha con matplotlib en tu estilo & \\
+\textit{p11\_monotona} & 26 & rehecha con matplotlib en tu estilo & \\
+\textit{p13\_linealidad} & 28 & rehecha con matplotlib en tu estilo & \\
+\textit{p14\_producto} & 29 & rehecha con matplotlib en tu estilo & \\
+\textit{p15\_salto} & 30 & rehecha con matplotlib en tu estilo & \\
+\textit{p17\_separable} & 32 & rehecha con matplotlib en tu estilo & \\
+\end{longtable}}
+\textbf{Fotos de tus dibujos.} Solo limpié el fondo (papel blanco), las pasé a escala de grises
+conservando el gris del lápiz y quité los bordes de la hoja. Los dos retoques usan trazos tuyos
+recortados de la misma hoja. No toqué otras cosas que dejaste así en el dibujo: el «(con un salto» sin
+cerrar, la $\int_a f$ sin el límite superior y los valores aproximados del eje de la figura del
+límite de $s_n$.
 
+\textbf{Gráficas rehechas.} Las de los problemas que no tenían dibujo tuyo: la letra es tu fuente; el
+trazo es una línea con un temblor generado (no es tu pulso), con ejes que se cruzan y marcas que
+atraviesan el eje como en tus dibujos, rayado a mano en lugar de relleno y decimales con coma.
 
-\section*{1. Símbolos del texto, por tipografía}
-En cada fila: el glifo tal como está en la fuente original, qué es, el comando de \LaTeX\ que lo
-produce, cuántas veces aparece y en qué páginas del documento.
-\needspace{6\baselineskip}
-\subsection*{Euler Roman \textmd{\textit{(eurm10, Hermann Zapf para la AMS (Euler))}}}
-\begin{longtable}{@{}>{\centering\arraybackslash}m{1.6cm} >{\raggedright\arraybackslash}m{5.8cm} >{\raggedright\arraybackslash}m{3.0cm} >{\raggedleft\arraybackslash}m{0.9cm} >{\raggedright\arraybackslash}m{3.2cm}@{}}
-\toprule \textbf{Glifo} & \textbf{Qué es} & \textbf{Comando} & \textbf{Usos} & \textbf{Páginas}\\ \midrule \endhead
-\bottomrule \endfoot \bottomrule \endlastfoot
-\gT{eurm10}{0} & \fila gamma mayúscula & \cmd{Gamma} & 6 & 35\\
-\gT{eurm10}{1} & \fila delta mayúscula (incrementos) & \cmd{Delta} & 10 & 5, 13, 26–27\\
-\gT{eurm10}{11} & \fila alfa & \cmd{alpha} & 32 & 13–14, 21, 24, 28–29\\
-\gT{eurm10}{12} & \fila beta & \cmd{beta} & 24 & 13–14, 21, 24, 28–29\\
-\gT{eurm10}{13} & \fila gamma & \cmd{gamma} & 16 & 14, 21, 24\\
-\gT{eurm10}{14} & \fila delta & \cmd{delta} & 44 & 7, 11, 14, 21, 24–26, 32–33\\
-\gT{eurm10}{17} & \fila eta & \cmd{eta} & 11 & 13, 25–26\\
-\gT{eurm10}{26} & \fila ro & \cmd{rho} & 3 & 33\\
-\gT{eurm10}{34} & \fila épsilon & \cmd{varepsilon} & 129 & 3–13, 18–23, 25–27, 29–33, 35\\
-\gT{eurm10}{39} & \fila fi & \cmd{varphi} & 2 & 35\\
-\gT{eurm10}{58} & \fila punto de los puntos suspensivos en fórmulas (3 por cada «…») & \cmd{dots} & 12 & 2, 7, 13, 32\\
-\gT{eurm10}{96} & \fila ele caligráfica (longitud de un intervalo) & \cmd{ell} & 1 & 4\\
-\end{longtable}
-\needspace{6\baselineskip}
-\subsection*{Euler Extension \textmd{\textit{(euex10, Hermann Zapf para la AMS (Euler))}}}
-\begin{longtable}{@{}>{\centering\arraybackslash}m{1.6cm} >{\raggedright\arraybackslash}m{5.8cm} >{\raggedright\arraybackslash}m{3.0cm} >{\raggedleft\arraybackslash}m{0.9cm} >{\raggedright\arraybackslash}m{3.2cm}@{}}
-\toprule \textbf{Glifo} & \textbf{Qué es} & \textbf{Comando} & \textbf{Usos} & \textbf{Páginas}\\ \midrule \endhead
-\bottomrule \endfoot \bottomrule \endlastfoot
-\gT{euex10}{33} & \fila flecha (tiende a, va a) & \cmd{to} & 41 & 5–7, 13, 16–18, 20–28, 30–32, 34–35, 37–38\\
-\gT{euex10}{35} & \fila flecha hacia abajo (decrece a) & \cmd{downarrow} & 1 & 23\\
-\gT{euex10}{40} & \fila implicación hacia la izquierda & \cmd{Leftarrow} & 7 & 3, 20, 22\\
-\gT{euex10}{41} & \fila implicación & \cmd{Rightarrow} & 13 & 4, 7, 14, 20–22, 25\\
-\gT{euex10}{49} & \fila infinito & \cmd{infty} & 1 & 30\\
-\gT{euex10}{80} & \fila sumatoria, tamaño de texto & \cmd{sum} & 17 & 1, 5, 12–13, 16–18, 23, 25–26, 28\\
-\gT{euex10}{81} & \fila productoria, tamaño de texto & \cmd{prod} & 5 & 1, 13, 18, 25\\
-\gT{euex10}{82} & \fila integral, tamaño de texto & \cmd{int} & 131 & 1, 4–6, 8–11, 15, 18–25, 27–32, 34–39\\
-\gT{euex10}{88} & \fila sumatoria, tamaño destacado & \cmd{sum} & 50 & 1, 5, 7, 10, 13–14, 16, 18–19, 22–24, 26, 28, 31, 33, 37\\
-\gT{euex10}{89} & \fila productoria, tamaño destacado & \cmd{prod} & 2 & 13\\
-\gT{euex10}{90} & \fila integral, tamaño destacado & \cmd{int} & 36 & 11, 21, 28–29, 34–35, 37–38\\
-\end{longtable}
-\needspace{6\baselineskip}
-\subsection*{Euler Extension 8 pt \textmd{\textit{(euex8, Hermann Zapf para la AMS (Euler))}}}
-\begin{longtable}{@{}>{\centering\arraybackslash}m{1.6cm} >{\raggedright\arraybackslash}m{5.8cm} >{\raggedright\arraybackslash}m{3.0cm} >{\raggedleft\arraybackslash}m{0.9cm} >{\raggedright\arraybackslash}m{3.2cm}@{}}
-\toprule \textbf{Glifo} & \textbf{Qué es} & \textbf{Comando} & \textbf{Usos} & \textbf{Páginas}\\ \midrule \endhead
-\bottomrule \endfoot \bottomrule \endlastfoot
-\gT{euex8}{33} & \fila flecha en subíndice ($n\to\infty$ bajo el lim) & \cmd{to} & 2 & 5\\
-\gT{euex8}{49} & \fila infinito en subíndice o exponente & \cmd{infty} & 5 & 5, 12, 28\\
-\end{longtable}
-\needspace{6\baselineskip}
-\subsection*{Euler Script \textmd{\textit{(eusm10, Hermann Zapf para la AMS (Euler))}}}
-\begin{longtable}{@{}>{\centering\arraybackslash}m{1.6cm} >{\raggedright\arraybackslash}m{5.8cm} >{\raggedright\arraybackslash}m{3.0cm} >{\raggedleft\arraybackslash}m{0.9cm} >{\raggedright\arraybackslash}m{3.2cm}@{}}
-\toprule \textbf{Glifo} & \textbf{Qué es} & \textbf{Comando} & \textbf{Usos} & \textbf{Páginas}\\ \midrule \endhead
-\bottomrule \endfoot \bottomrule \endlastfoot
-\gT{eusm10}{95} & \fila «o» lógico: partición común de dos particiones & \cmd{vee} & 8 & 17–18, 20, 29\\
-\end{longtable}
-\needspace{6\baselineskip}
-\subsection*{Euler Fraktur \textmd{\textit{(eufm10, Hermann Zapf para la AMS (Euler))}}}
-\begin{longtable}{@{}>{\centering\arraybackslash}m{1.6cm} >{\raggedright\arraybackslash}m{5.8cm} >{\raggedright\arraybackslash}m{3.0cm} >{\raggedleft\arraybackslash}m{0.9cm} >{\raggedright\arraybackslash}m{3.2cm}@{}}
-\toprule \textbf{Glifo} & \textbf{Qué es} & \textbf{Comando} & \textbf{Usos} & \textbf{Páginas}\\ \midrule \endhead
-\bottomrule \endfoot \bottomrule \endlastfoot
-\gT{eufm10}{61} & \fila cuerpo de la flecha larga de implicación (no es un «=» suelto) & \cmd{implies} & 4 & 7, 14, 21, 25\\
-\end{longtable}
-\needspace{6\baselineskip}
-\subsection*{Computer Modern Symbols \textmd{\textit{(cmsy10, Donald Knuth (Computer Modern))}}}
-\begin{longtable}{@{}>{\centering\arraybackslash}m{1.6cm} >{\raggedright\arraybackslash}m{5.8cm} >{\raggedright\arraybackslash}m{3.0cm} >{\raggedleft\arraybackslash}m{0.9cm} >{\raggedright\arraybackslash}m{3.2cm}@{}}
-\toprule \textbf{Glifo} & \textbf{Qué es} & \textbf{Comando} & \textbf{Usos} & \textbf{Páginas}\\ \midrule \endhead
-\bottomrule \endfoot \bottomrule \endlastfoot
-\gT{cmsy10}{1} & \fila punto centrado (producto) & \cmd{cdot} & 63 & 1–2, 4, 6, 9–10, 13–14, 17–18, 23–24, 31, 33–36, 38\\
-\gT{cmsy10}{2} & \fila por (producto cartesiano, producto) & \cmd{times} & 33 & 1, 8, 14, 17–18, 21, 24, 32, 34–35, 38\\
-\gT{cmsy10}{3} & \fila asterisco matemático, en la etiqueta ($\ast$) & \cmd{ast} & 1 & 10\\
-\gT{cmsy10}{6} & \fila más o menos & \cmd{pm} & 4 & 6, 12, 33\\
-\gT{cmsy10}{14} & \fila composición & \cmd{circ} & 1 & 36\\
-\gT{cmsy10}{17} & \fila idénticamente igual & \cmd{equiv} & 3 & 10, 28, 35\\
-\gT{cmsy10}{19} & \fila contiene o es igual (refinamiento) & \cmd{supseteq} & 6 & 1, 13–14, 17\\
-\gT{cmsy10}{20} & \fila menor o igual & \cmd{leq} & 193 & 2–5, 8–24, 26–31, 33, 35, 37–38\\
-\gT{cmsy10}{21} & \fila mayor o igual & \cmd{geq} & 24 & 2, 7, 9, 13, 17–18, 20–21, 24, 28–29, 38\\
-\gT{cmsy10}{25} & \fila aproximadamente igual & \cmd{approx} & 12 & 4, 6\\
-\gT{cmsy10}{26} & \fila subconjunto & \cmd{subset} & 14 & 2, 13, 16–17, 22, 27, 32, 35\\
-\gT{cmsy10}{50} & \fila pertenece & \cmd{in} & 36 & 5, 7–11, 13–14, 19, 23–26, 28–30, 34, 38\\
-\gT{cmsy10}{54} & \fila barra de negación: con tu «=» forma el «distinto de» & \cmd{neq} & 7 & 21–23, 25, 38\\
-\gT{cmsy10}{55} & \fila pie de la flecha «se manda a» & \cmd{mapsto} & 6 & 18, 28, 34–35, 37–38\\
-\gT{cmsy10}{56} & \fila para todo & \cmd{forall} & 2 & 20–21\\
-\gT{cmsy10}{57} & \fila existe & \cmd{exists} & 1 & 20\\
-\gT{cmsy10}{76} & \fila ele caligráfica (integral inferior en Fubini) & \cmd{mathcal\{L\}} & 8 & 1, 38–39\\
-\gT{cmsy10}{82} & \fila erre caligráfica (funciones integrables) & \cmd{mathcal\{R\}} & 1 & 29\\
-\gT{cmsy10}{85} & \fila u caligráfica (integral superior en Fubini) & \cmd{mathcal\{U\}} & 8 & 1, 38–39\\
-\gT{cmsy10}{91} & \fila unión & \cmd{cup} & 23 & 2–4, 8–9, 17–18, 32–33, 35\\
-\gT{cmsy10}{92} & \fila intersección & \cmd{cap} & 8 & 8, 21–22, 24, 38\\
-\gT{cmsy10}{100} & \fila techo, izquierda & \cmd{lceil} & 1 & 5\\
-\gT{cmsy10}{101} & \fila techo, derecha & \cmd{rceil} & 1 & 5\\
-\gT{cmsy10}{106} & \fila barra de valor absoluto & \cmd{lvert} & 54 & 7, 10–11, 21, 25, 27–28, 30–33\\
-\gT{cmsy10}{107} & \fila doble barra de norma & \cmd{lVert} & 12 & 12, 25–26, 28, 33\\
-\gT{cmsy10}{112} & \fila raíz cuadrada (el trazo es una raya) & \cmd{sqrt} & 1 & 35\\
-\end{longtable}
-\needspace{6\baselineskip}
-\subsection*{Computer Modern Symbols 8 pt \textmd{\textit{(cmsy8, Donald Knuth (Computer Modern))}}}
-\begin{longtable}{@{}>{\centering\arraybackslash}m{1.6cm} >{\raggedright\arraybackslash}m{5.8cm} >{\raggedright\arraybackslash}m{3.0cm} >{\raggedleft\arraybackslash}m{0.9cm} >{\raggedright\arraybackslash}m{3.2cm}@{}}
-\toprule \textbf{Glifo} & \textbf{Qué es} & \textbf{Comando} & \textbf{Usos} & \textbf{Páginas}\\ \midrule \endhead
-\bottomrule \endfoot \bottomrule \endlastfoot
-\gT{cmsy8}{1} & \fila punto centrado, en subíndice & \cmd{cdot} & 4 & 5, 19, 22\\
-\gT{cmsy8}{2} & \fila por, en subíndice & \cmd{times} & 2 & 1, 34\\
-\gT{cmsy8}{26} & \fila subconjunto, en subíndice & \cmd{subset} & 9 & 12–13, 16, 33\\
-\gT{cmsy8}{48} & \fila prima (derivada, partición nueva) & ' & 76 & 2–4, 6, 8, 12–13, 16\\
-\gT{cmsy8}{50} & \fila pertenece, en subíndice & \cmd{in} & 12 & 12–13, 16–17, 23, 36\\
-\gT{cmsy8}{91} & \fila unión, en subíndice & \cmd{cup} & 3 & 17, 33\\
-\gT{cmsy8}{106} & \fila barra, en subíndice & \cmd{lvert} & 6 & 10, 27\\
-\gT{cmsy8}{112} & \fila raíz, en exponente o subíndice & \cmd{sqrt} & 3 & 24, 35\\
-\end{longtable}
-\needspace{6\baselineskip}
-\subsection*{Computer Modern Symbols 6 pt \textmd{\textit{(cmsy6, Donald Knuth (Computer Modern))}}}
-\begin{longtable}{@{}>{\centering\arraybackslash}m{1.6cm} >{\raggedright\arraybackslash}m{5.8cm} >{\raggedright\arraybackslash}m{3.0cm} >{\raggedleft\arraybackslash}m{0.9cm} >{\raggedright\arraybackslash}m{3.2cm}@{}}
-\toprule \textbf{Glifo} & \textbf{Qué es} & \textbf{Comando} & \textbf{Usos} & \textbf{Páginas}\\ \midrule \endhead
-\bottomrule \endfoot \bottomrule \endlastfoot
-\gT{cmsy6}{48} & \fila prima en segundo nivel de subíndice & ' & 16 & 12–13, 16\\
-\end{longtable}
-\needspace{6\baselineskip}
-\subsection*{Computer Modern Extension \textmd{\textit{(cmex10, Donald Knuth (Computer Modern))}}}
-\begin{longtable}{@{}>{\centering\arraybackslash}m{1.6cm} >{\raggedright\arraybackslash}m{5.8cm} >{\raggedright\arraybackslash}m{3.0cm} >{\raggedleft\arraybackslash}m{0.9cm} >{\raggedright\arraybackslash}m{3.2cm}@{}}
-\toprule \textbf{Glifo} & \textbf{Qué es} & \textbf{Comando} & \textbf{Usos} & \textbf{Páginas}\\ \midrule \endhead
-\bottomrule \endfoot \bottomrule \endlastfoot
-\gT{cmex10}{0} & \fila paréntesis izquierdo, tamaño «big» & \cmd{big(} & 20 & 5–6, 14, 18, 20, 23, 26, 30, 34, 37, 39\\
-\gT{cmex10}{1} & \fila paréntesis derecho, tamaño «big» & \cmd{big)} & 20 & 5–6, 14, 18, 20, 23, 26, 30, 34, 37, 39\\
-\gT{cmex10}{2} & \fila corchete izquierdo, tamaño «big» & \cmd{big[} & 14 & 4, 18, 21, 29–31\\
-\gT{cmex10}{3} & \fila corchete derecho, tamaño «big» & \cmd{big]} & 14 & 4, 18, 21, 29–31\\
-\gT{cmex10}{12} & \fila tramo de barra extensible (valor absoluto grande) & \cmd{left|} & 34 & 5, 13, 28–29, 37\\
-\gT{cmex10}{13} & \fila tramo de doble barra extensible (norma grande) & \cmd{left\textbackslash|} & 22 & 13\\
-\gT{cmex10}{16} & \fila paréntesis izquierdo, tamaño «Big» & \cmd{Big(} & 16 & 4–5, 13–14, 31, 34–35, 38\\
-\gT{cmex10}{17} & \fila paréntesis derecho, tamaño «Big» & \cmd{Big)} & 16 & 4–5, 13–14, 31, 34–35, 38\\
-\gT{cmex10}{40} & \fila llave izquierda de definición por casos & \cmd{begin\{cases\}} & 1 & 38\\
-\gT{cmex10}{104} & \fila corchete izquierdo, tamaño «Big» & \cmd{Big[} & 2 & 34–35\\
-\gT{cmex10}{105} & \fila corchete derecho, tamaño «Big» & \cmd{Big]} & 2 & 34–35\\
-\gT{cmex10}{112} & \fila raíz cuadrada grande & \cmd{sqrt} & 1 & 25\\
-\end{longtable}
-\needspace{6\baselineskip}
-\subsection*{AMS Symbols A \textmd{\textit{(msam10, American Mathematical Society)}}}
-\begin{longtable}{@{}>{\centering\arraybackslash}m{1.6cm} >{\raggedright\arraybackslash}m{5.8cm} >{\raggedright\arraybackslash}m{3.0cm} >{\raggedleft\arraybackslash}m{0.9cm} >{\raggedright\arraybackslash}m{3.2cm}@{}}
-\toprule \textbf{Glifo} & \textbf{Qué es} & \textbf{Comando} & \textbf{Usos} & \textbf{Páginas}\\ \midrule \endhead
-\bottomrule \endfoot \bottomrule \endlastfoot
-\gT{msam10}{4} & \fila cuadrado negro de fin de demostración & \cmd{blacksquare} & 35 & 2–5, 7–11, 13, 15–17, 19–23, 25–31, 33–35, 37–38\\
-\gT{msam10}{88} & \fila visto bueno (verificación) & \cmd{checkmark} & 3 & 6, 22, 35\\
-\end{longtable}
-\needspace{6\baselineskip}
-\subsection*{AMS Symbols B \textmd{\textit{(msbm10, American Mathematical Society)}}}
-\begin{longtable}{@{}>{\centering\arraybackslash}m{1.6cm} >{\raggedright\arraybackslash}m{5.8cm} >{\raggedright\arraybackslash}m{3.0cm} >{\raggedleft\arraybackslash}m{0.9cm} >{\raggedright\arraybackslash}m{3.2cm}@{}}
-\toprule \textbf{Glifo} & \textbf{Qué es} & \textbf{Comando} & \textbf{Usos} & \textbf{Páginas}\\ \midrule \endhead
-\bottomrule \endfoot \bottomrule \endlastfoot
-\gT{msbm10}{63} & \fila conjunto vacío & \cmd{varnothing} & 2 & 21–22\\
-\gT{msbm10}{78} & \fila naturales & \cmd{mathbb\{N\}} & 4 & 5, 13, 19, 24\\
-\gT{msbm10}{81} & \fila racionales & \cmd{mathbb\{Q\}} & 7 & 24, 38\\
-\gT{msbm10}{82} & \fila reales & \cmd{mathbb\{R\}} & 24 & 1, 9, 12–13, 16–17, 20, 23, 25–28, 30–32, 35, 37\\
-\end{longtable}
-\subsection*{Símbolos compuestos}
-Algunos símbolos del documento no son un glifo sino varios pegados; en la tabla de arriba aparecen
-por piezas:
-\begin{center}
-\begin{tabular}{@{}c l@{}}
-\toprule
-\textbf{Se ve} & \textbf{Piezas}\\ \midrule
-$\implies$ & cuerpo «=» de Euler Fraktur + punta $\Rightarrow$ de Euler Extension\\
-$\neq$ & barra de negación de Computer Modern + el «=» de tu letra (*)\\
-$\mapsto$ & pie de Computer Modern + flecha de Euler Extension\\
-$\sqrt{x}$ & signo de raíz de Computer Modern + una raya horizontal\\
-$\dots$ & tres puntos de Euler Roman (en el texto normal «…» es de tu letra)\\
-$\Big(\ \Big)$, $\big[\ \big]$ & tamaños fijos de Computer Modern Extension\\
-\bottomrule
-\end{tabular}
-\end{center}
-(*) La barra está pensada para el «=» de Computer Modern, que es más ancho que el tuyo, y por eso
-queda corrida hacia la izquierda: se nota en las 7 apariciones de «distinto de» del documento
-(páginas 21--23, 25 y 38). Se arregla dibujando el «distinto de» con tu propia barra «/».
+\textbf{Quitadas} (12): las gráficas en 3D, los mapas de calor y las cuadrículas que
+no se parecían a nada de lo que dibujas: \textit{p01\_particiones}, \textit{p02\_refinamiento}, \textit{p03\_particion\_comun}, \textit{p04\_darboux\_2d}, \textit{p06\_diagonal}, \textit{p07\_triangulo}, \textit{p09\_dirichlet}, \textit{p10\_continuidad\_uniforme}, \textit{p16\_rectas}, \textit{p18\_region}, \textit{p19\_simetria}, \textit{p20\_secciones}.
+El texto de esos problemas se ajustó para no mencionarlas.
 
-\section*{2. Símbolos de las figuras}
-Las figuras se dibujaron con matplotlib usando tu fuente; estos símbolos no estaban en ella y matplotlib
-los tomó de su fuente de respaldo. La columna «Problema» dice en la figura de qué problema aparece.
-\begin{longtable}{@{}>{\centering\arraybackslash}m{1.5cm} >{\raggedright\arraybackslash}m{3.6cm} >{\raggedright\arraybackslash}m{3.5cm} >{\raggedleft\arraybackslash}m{0.95cm} >{\raggedright\arraybackslash}m{2.4cm} >{\raggedright\arraybackslash}m{2.0cm}@{}}
-\toprule \textbf{Glifo} & \textbf{Qué es} & \textbf{Fuente} & \textbf{Usos} & \textbf{Páginas} & \textbf{Problema}\\ \midrule \endhead
-\bottomrule \endfoot \bottomrule \endlastfoot
-\gF{STIXGeneral.ttf}{8614} & \fila se manda a & \textit{STIXGeneral.ttf} & 1 & 39 & 35\\
-\gF{STIXGeneral.ttf}{8748} & \fila integral doble & \textit{STIXGeneral.ttf} & 1 & 36 & 33\\
-\gF{STIXGeneralItalic.ttf}{8474} & \fila racionales (doble trazo) & \textit{STIXGeneralItalic.ttf} & 2 & 25, 39 & 24, 35\\
-\gF{cmex10.ttf}{88} & \fila sumatoria & \textit{cmex10.ttf} & 2 & 16, 18 & 17, 18\\
-\gF{cmex10.ttf}{90} & \fila integral & \textit{cmex10.ttf} & 6 & 11–12, 15, 28, 34 & 11, 12, 16, 27, 32\\
-\gF{cmmi10.ttf}{34} & \fila épsilon & \textit{cmmi10.ttf} & 5 & 6, 8 & 5, 7\\
-\gF{cmmi10.ttf}{177} & \fila delta & \textit{cmmi10.ttf} & 2 & 8, 33 & 7, 31\\
-\gF{cmr10.ttf}{162} & \fila delta mayúscula & \textit{cmr10.ttf} & 2 & 27 & 26\\
-\gF{cmsy10.ttf}{33} & \fila flecha & \textit{cmsy10.ttf} & 2 & 6, 19 & 5, 19\\
-\gF{cmsy10.ttf}{41} & \fila implicación & \textit{cmsy10.ttf} & 1 & 8 & 7\\
-\gF{cmsy10.ttf}{48} & \fila prima & \textit{cmsy10.ttf} & 13 & 3, 16 & 1, 17\\
-\gF{cmsy10.ttf}{49} & \fila infinito & \textit{cmsy10.ttf} & 1 & 30 & 29\\
-\gF{cmsy10.ttf}{50} & \fila pertenece & \textit{cmsy10.ttf} & 2 & 25, 36 & 24, 33\\
-\gF{cmsy10.ttf}{91} & \fila unión & \textit{cmsy10.ttf} & 3 & 3, 18 & 1, 18\\
-\gF{cmsy10.ttf}{92} & \fila intersección & \textit{cmsy10.ttf} & 1 & 39 & 35\\
-\gF{cmsy10.ttf}{95} & \fila partición común & \textit{cmsy10.ttf} & 1 & 18 & 18\\
-\gF{cmsy10.ttf}{100} & \fila techo, izquierda & \textit{cmsy10.ttf} & 1 & 6 & 5\\
-\gF{cmsy10.ttf}{101} & \fila techo, derecha & \textit{cmsy10.ttf} & 1 & 6 & 5\\
-\gF{cmsy10.ttf}{162} & \fila punto centrado & \textit{cmsy10.ttf} & 2 & 24 & 23\\
-\gF{cmsy10.ttf}{167} & \fila más o menos & \textit{cmsy10.ttf} & 1 & 6 & 5\\
-\gF{cmsy10.ttf}{177} & \fila composición & \textit{cmsy10.ttf} & 1 & 37 & 34\\
-\gF{cmsy10.ttf}{184} & \fila mayor o igual & \textit{cmsy10.ttf} & 2 & 16, 29 & 17, 28\\
-\gF{cmsy10.ttf}{188} & \fila aproximadamente igual & \textit{cmsy10.ttf} & 6 & 4, 7, 26 & 4, 6, 25\\
-\gF{cmsy10.ttf}{189} & \fila subconjunto & \textit{cmsy10.ttf} & 2 & 16 & 17\\
-\gF{cmsy10.ttf}{8729} & \fila menor o igual & \textit{cmsy10.ttf} & 13 & 11–12, 15, 24–25, 28, 33 & 11, 12, 16, 23, 24, 27, 31\\
-\end{longtable}
-\section*{Apéndice A. Lo que está en tu fuente pero no en tu muestra}
-Esto \emph{no} viene de una tipografía externa, pero tampoco de tu mano: lo dibujé yo con la misma
-«pluma» de grosor constante que uso para re-trazar tus letras, porque la muestra no lo traía. Lo
-incluyo para que tengas el panorama completo de lo que no es tuyo.
-
-\textbf{Signos dibujados con la pluma} (¿ y ¡ son ? y ! girados; \$ es tu S con una barra):
-\begin{center}
-\fbox{\fontsize{20}{24}\selectfont\strut\char46\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char44\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char59\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char58\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char33\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char63\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char191\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char161\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char45\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char8211\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char8212\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char8722\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char43\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char61\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char60\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char62\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char47\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char92\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char124\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char95\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char39\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char34\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char8216\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char8217\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char8220\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char8221\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char126\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char94\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char96\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char176\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char183\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char8226\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char215\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char8230\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char38\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char171\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char187\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char36\relax}\ \fbox{\fontsize{20}{24}\selectfont\strut\char305\relax}
-\end{center}
-\textbf{Letras con tilde}: la letra es tuya, la tilde o la diéresis la dibujé yo:
-\begin{center}
-\fbox{\fontsize{20}{24}\selectfont\strut á}\ \fbox{\fontsize{20}{24}\selectfont\strut é}\ \fbox{\fontsize{20}{24}\selectfont\strut í}\ \fbox{\fontsize{20}{24}\selectfont\strut ó}\ \fbox{\fontsize{20}{24}\selectfont\strut ú}\ \fbox{\fontsize{20}{24}\selectfont\strut ü}\ \fbox{\fontsize{20}{24}\selectfont\strut ñ}\ \fbox{\fontsize{20}{24}\selectfont\strut à}\ \fbox{\fontsize{20}{24}\selectfont\strut è}\ \fbox{\fontsize{20}{24}\selectfont\strut â}\ \fbox{\fontsize{20}{24}\selectfont\strut ê}\ \fbox{\fontsize{20}{24}\selectfont\strut Á}\ \fbox{\fontsize{20}{24}\selectfont\strut É}\ \fbox{\fontsize{20}{24}\selectfont\strut Í}\ \fbox{\fontsize{20}{24}\selectfont\strut Ó}\ \fbox{\fontsize{20}{24}\selectfont\strut Ú}\ \fbox{\fontsize{20}{24}\selectfont\strut Ü}\ \fbox{\fontsize{20}{24}\selectfont\strut Ñ}
-\end{center}
-\textbf{Negrita y cursiva}: no son muestras aparte. La negrita es tu trazo con una pluma más gruesa
-y la cursiva es tu letra inclinada 11°; por ejemplo:
-\textbf{negrita}, \textit{cursiva}, \textbf{\textit{las dos}}.
-
-\clearpage
-\section*{Apéndice B. Plantilla para escribirlos a mano}
-Son los 54 símbolos distintos de las tablas anteriores (sin repetir tamaños). Si
-escribes cada uno dentro de su caja (con lapicero o lápiz oscuro, apoyado en la línea de base) y me
-mandas una foto derecha y bien iluminada, los paso a tu fuente igual que hice con el alfabeto, y el
-documento deja de depender de Euler y Computer Modern. Los delimitadores grandes no hacen falta: tus
-paréntesis, corchetes y llaves ya están en la muestra, aunque estirarlos cambia el grosor del trazo.
-
-\needspace{9\baselineskip}\subsection*{Letras griegas}
-\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
-\draw[gris!70,line width=0.5pt] (0.0,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (0.0,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (0.0,0.0) {\small {\font\gx=eurm10 at 14pt\gx\char11\relax}};
-\draw[gris!70,line width=0.5pt] (2.35,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (2.35,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (2.35,0.0) {\small {\font\gx=eurm10 at 14pt\gx\char12\relax}};
-\draw[gris!70,line width=0.5pt] (4.7,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (4.7,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (4.7,0.0) {\small {\font\gx=eurm10 at 14pt\gx\char13\relax}};
-\draw[gris!70,line width=0.5pt] (7.050000000000001,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (7.050000000000001,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (7.050000000000001,0.0) {\small {\font\gx=eurm10 at 14pt\gx\char14\relax}};
-\draw[gris!70,line width=0.5pt] (9.4,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (9.4,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (9.4,0.0) {\small {\font\gx=eurm10 at 14pt\gx\char34\relax}};
-\draw[gris!70,line width=0.5pt] (11.75,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (11.75,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (11.75,0.0) {\small {\font\gx=eurm10 at 14pt\gx\char17\relax}};
-\draw[gris!70,line width=0.5pt] (14.100000000000001,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (14.100000000000001,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (14.100000000000001,0.0) {\small {\font\gx=eurm10 at 14pt\gx\char26\relax}};
-\draw[gris!70,line width=0.5pt] (0.0,-2.75) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (0.0,-4.2) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (0.0,-2.75) {\small {\font\gx=eurm10 at 14pt\gx\char39\relax}};
-\draw[gris!70,line width=0.5pt] (2.35,-2.75) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (2.35,-4.2) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (2.35,-2.75) {\small {\font\gx=eurm10 at 14pt\gx\char0\relax}};
-\draw[gris!70,line width=0.5pt] (4.7,-2.75) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (4.7,-4.2) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (4.7,-2.75) {\small {\font\gx=eurm10 at 14pt\gx\char1\relax}};
-\node[text=gris,font=\scriptsize,align=center] at (5.75,-4.55) {ya está en\\tu muestra};
-\end{tikzpicture}\end{center}
-\needspace{9\baselineskip}\subsection*{Relaciones}
-\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
-\draw[gris!70,line width=0.5pt] (0.0,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (0.0,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (0.0,0.0) {\small {\font\gx=cmsy10 at 14pt\gx\char20\relax}};
-\draw[gris!70,line width=0.5pt] (2.35,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (2.35,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (2.35,0.0) {\small {\font\gx=cmsy10 at 14pt\gx\char21\relax}};
-\draw[gris!70,line width=0.5pt] (4.7,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (4.7,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (4.7,0.0) {\small {\font\gx=cmsy10 at 14pt\gx\char25\relax}};
-\draw[gris!70,line width=0.5pt] (7.050000000000001,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (7.050000000000001,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (7.050000000000001,0.0) {\small {\font\gx=cmsy10 at 14pt\gx\char17\relax}};
-\draw[gris!70,line width=0.5pt] (9.4,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (9.4,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (9.4,0.0) {\small {\font\gx=cmsy10 at 14pt\gx\char50\relax}};
-\draw[gris!70,line width=0.5pt] (11.75,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (11.75,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (11.75,0.0) {\small {\font\gx=cmsy10 at 14pt\gx\char26\relax}};
-\draw[gris!70,line width=0.5pt] (14.100000000000001,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (14.100000000000001,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (14.100000000000001,0.0) {\small {\font\gx=cmsy10 at 14pt\gx\char19\relax}};
-\draw[gris!70,line width=0.5pt] (0.0,-2.75) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (0.0,-4.2) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (0.0,-2.75) {\small $\neq$};
-\end{tikzpicture}\end{center}
-\needspace{9\baselineskip}\subsection*{Operadores}
-\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
-\draw[gris!70,line width=0.5pt] (0.0,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (0.0,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (0.0,0.0) {\small {\font\gx=euex10 at 14pt\gx\char88\relax}};
-\draw[gris!70,line width=0.5pt] (2.35,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (2.35,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (2.35,0.0) {\small {\font\gx=euex10 at 14pt\gx\char89\relax}};
-\draw[gris!70,line width=0.5pt] (4.7,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (4.7,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (4.7,0.0) {\small {\font\gx=euex10 at 14pt\gx\char90\relax}};
-\draw[gris!70,line width=0.5pt] (7.050000000000001,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (7.050000000000001,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (7.050000000000001,0.0) {\small {\font\gx=[/usr/local/lib/python3.13/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneral.ttf] at 14pt\gx\char8748\relax}};
-\draw[gris!70,line width=0.5pt] (9.4,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (9.4,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (9.4,0.0) {\small {\font\gx=cmsy10 at 14pt\gx\char91\relax}};
-\draw[gris!70,line width=0.5pt] (11.75,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (11.75,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (11.75,0.0) {\small {\font\gx=cmsy10 at 14pt\gx\char92\relax}};
-\draw[gris!70,line width=0.5pt] (14.100000000000001,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (14.100000000000001,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (14.100000000000001,0.0) {\small {\font\gx=eusm10 at 14pt\gx\char95\relax}};
-\draw[gris!70,line width=0.5pt] (0.0,-2.75) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (0.0,-4.2) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (0.0,-2.75) {\small {\font\gx=cmsy10 at 14pt\gx\char2\relax}};
-\draw[gris!70,line width=0.5pt] (2.35,-2.75) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (2.35,-4.2) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (2.35,-2.75) {\small {\font\gx=cmsy10 at 14pt\gx\char1\relax}};
-\draw[gris!70,line width=0.5pt] (4.7,-2.75) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (4.7,-4.2) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (4.7,-2.75) {\small {\font\gx=cmsy10 at 14pt\gx\char3\relax}};
-\draw[gris!70,line width=0.5pt] (7.050000000000001,-2.75) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (7.050000000000001,-4.2) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (7.050000000000001,-2.75) {\small {\font\gx=cmsy10 at 14pt\gx\char6\relax}};
-\draw[gris!70,line width=0.5pt] (9.4,-2.75) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (9.4,-4.2) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (9.4,-2.75) {\small {\font\gx=cmsy10 at 14pt\gx\char14\relax}};
-\draw[gris!70,line width=0.5pt] (11.75,-2.75) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (11.75,-4.2) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (11.75,-2.75) {\small {\font\gx=cmsy10 at 14pt\gx\char112\relax}};
-\end{tikzpicture}\end{center}
-\needspace{9\baselineskip}\subsection*{Flechas y lógica}
-\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
-\draw[gris!70,line width=0.5pt] (0.0,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (0.0,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (0.0,0.0) {\small {\font\gx=euex10 at 14pt\gx\char33\relax}};
-\draw[gris!70,line width=0.5pt] (2.35,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (2.35,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (2.35,0.0) {\small {\font\gx=euex10 at 14pt\gx\char35\relax}};
-\draw[gris!70,line width=0.5pt] (4.7,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (4.7,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (4.7,0.0) {\small {\font\gx=euex10 at 14pt\gx\char41\relax}};
-\draw[gris!70,line width=0.5pt] (7.050000000000001,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (7.050000000000001,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (7.050000000000001,0.0) {\small {\font\gx=euex10 at 14pt\gx\char40\relax}};
-\draw[gris!70,line width=0.5pt] (9.4,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (9.4,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (9.4,0.0) {\small $\implies$};
-\draw[gris!70,line width=0.5pt] (11.75,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (11.75,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (11.75,0.0) {\small $\mapsto$};
-\draw[gris!70,line width=0.5pt] (14.100000000000001,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (14.100000000000001,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (14.100000000000001,0.0) {\small {\font\gx=cmsy10 at 14pt\gx\char56\relax}};
-\draw[gris!70,line width=0.5pt] (0.0,-2.75) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (0.0,-4.2) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (0.0,-2.75) {\small {\font\gx=cmsy10 at 14pt\gx\char57\relax}};
-\end{tikzpicture}\end{center}
-\needspace{9\baselineskip}\subsection*{Conjuntos y otros}
-\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
-\draw[gris!70,line width=0.5pt] (0.0,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (0.0,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (0.0,0.0) {\small {\font\gx=msbm10 at 14pt\gx\char78\relax}};
-\draw[gris!70,line width=0.5pt] (2.35,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (2.35,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (2.35,0.0) {\small {\font\gx=msbm10 at 14pt\gx\char81\relax}};
-\draw[gris!70,line width=0.5pt] (4.7,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (4.7,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (4.7,0.0) {\small {\font\gx=msbm10 at 14pt\gx\char82\relax}};
-\draw[gris!70,line width=0.5pt] (7.050000000000001,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (7.050000000000001,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (7.050000000000001,0.0) {\small {\font\gx=msbm10 at 14pt\gx\char63\relax}};
-\draw[gris!70,line width=0.5pt] (9.4,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (9.4,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (9.4,0.0) {\small {\font\gx=euex10 at 14pt\gx\char49\relax}};
-\draw[gris!70,line width=0.5pt] (11.75,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (11.75,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (11.75,0.0) {\small {\font\gx=cmsy8 at 14pt\gx\char48\relax}};
-\draw[gris!70,line width=0.5pt] (14.100000000000001,0.0) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (14.100000000000001,-1.45) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (14.100000000000001,0.0) {\small {\font\gx=eurm10 at 14pt\gx\char96\relax}};
-\draw[gris!70,line width=0.5pt] (0.0,-2.75) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (0.0,-4.2) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (0.0,-2.75) {\small {\font\gx=cmsy10 at 14pt\gx\char107\relax}};
-\draw[gris!70,line width=0.5pt] (2.35,-2.75) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (2.35,-4.2) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (2.35,-2.75) {\small {\font\gx=cmsy10 at 14pt\gx\char100\relax}};
-\draw[gris!70,line width=0.5pt] (4.7,-2.75) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (4.7,-4.2) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (4.7,-2.75) {\small {\font\gx=cmsy10 at 14pt\gx\char101\relax}};
-\draw[gris!70,line width=0.5pt] (7.050000000000001,-2.75) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (7.050000000000001,-4.2) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (7.050000000000001,-2.75) {\small {\font\gx=msam10 at 14pt\gx\char4\relax}};
-\draw[gris!70,line width=0.5pt] (9.4,-2.75) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (9.4,-4.2) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (9.4,-2.75) {\small {\font\gx=msam10 at 14pt\gx\char88\relax}};
-\draw[gris!70,line width=0.5pt] (11.75,-2.75) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (11.75,-4.2) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (11.75,-2.75) {\small {\font\gx=cmsy10 at 14pt\gx\char76\relax}};
-\draw[gris!70,line width=0.5pt] (14.100000000000001,-2.75) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (14.100000000000001,-4.2) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (14.100000000000001,-2.75) {\small {\font\gx=cmsy10 at 14pt\gx\char82\relax}};
-\draw[gris!70,line width=0.5pt] (0.0,-5.5) rectangle ++(2.1,-2.1);
-\draw[gris!40,dashed,line width=0.3pt] (0.0,-6.95) -- ++(2.1,0);
-\node[anchor=north west,inner sep=2pt,text=gris] at (0.0,-5.5) {\small {\font\gx=cmsy10 at 14pt\gx\char85\relax}};
-\end{tikzpicture}\end{center}
 \end{document}

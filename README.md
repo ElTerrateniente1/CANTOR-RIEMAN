@@ -36,16 +36,17 @@ guía y un video que hacen el puente hacia el análisis funcional.
 
 | Archivo | Contenido |
 |---|---|
-| [`analisis2/Solucion_problemas_propuestos_Analisis_2.pdf`](analisis2/Solucion_problemas_propuestos_Analisis_2.pdf) | **Documento único en letra manuscrita** (39 págs.): primero los teoremas de los apuntes (problemas 1–15: Lema 1, Teoremas 1–8, Ejemplos 1–3 y tres lemas en $\mathbb{R}^n$), luego los 20 problemas propuestos (problemas 16–35), cada uno como *Planteamiento del problema k* / *Desarrollo del problema k*. |
+| [`analisis2/Solucion_problemas_propuestos_Analisis_2.pdf`](analisis2/Solucion_problemas_propuestos_Analisis_2.pdf) | **Documento único en letra manuscrita** (31 págs., blanco y negro, sin recuadros, renglones levemente curvos): primero los teoremas de los apuntes (problemas 1–15: Lema 1, Teoremas 1–8, Ejemplos 1–3 y tres lemas en $\mathbb{R}^n$), luego los 20 problemas propuestos (problemas 16–35), cada uno como *Planteamiento del problema k* / *Desarrollo del problema k*. |
 | [`analisis2/Solucionario_Problemas_Analisis_2.pdf`](analisis2/Solucionario_Problemas_Analisis_2.pdf) | Los 20 problemas resueltos (25 págs.): enunciado, desarrollo, demostración, figura y respuesta; tabla resumen al final. |
 | [`analisis2/Apuntes_Integral_Riemann_desarrollados.pdf`](analisis2/Apuntes_Integral_Riemann_desarrollados.pdf) | Los apuntes escaneados transcritos y completados (Lema 1, Teoremas 1–8, ejemplos $x^2$ con $n=8$, $\lim s_n=1/3$, $e^{-x}$ con $n=4$) y mapa de dependencias. |
 | [`analisis2/Guia_Riemann_a_Analisis_Funcional.pdf`](analisis2/Guia_Riemann_a_Analisis_Funcional.pdf) | Guía (17 págs.): repaso de Riemann, la integral como funcional, Banach, Hilbert, operadores, dual y Hahn–Banach, Baire, compactos y espectro; diccionario, 10 ejercicios con respuesta y capítulos del video. |
 | `Video/Riemann_a_Analisis_Funcional.mp4` | Video narrado (≈ 12:45, 1920×1080) con subtítulos incrustados (pista `mov_text`) y capítulos. |
 | [`Video/Riemann_a_Analisis_Funcional.srt`](Video/Riemann_a_Analisis_Funcional.srt), [`Video/guion.md`](Video/guion.md) | Subtítulos y guion con tiempos. |
 | `analisis2/*.tex`, `analisis2/apuntes.sty` | Fuentes LaTeX y estilo común. |
-| [`analisis2/Elementos_tipograficos_externos.pdf`](analisis2/Elementos_tipograficos_externos.pdf) | Inventario (10 págs.) de todo lo que en el documento manuscrito **no** sale de la muestra: los símbolos matemáticos tomados de Euler, Computer Modern, AMS y STIX (glifo, comando, usos y páginas), lo dibujado sintéticamente para la fuente y una plantilla para escribir esos símbolos a mano. Lo genera `analisis2/elementos_externos.py` leyendo el PDF compilado. |
-| `analisis2/apuntes_mano.sty`, `analisis2/unir_solucion.py`, `analisis2/figuras_mano/` | Estilo LuaLaTeX con la letra manuscrita, script que arma el documento único a partir de los apuntes y el solucionario, y las figuras rotuladas con la misma letra. |
-| `fuente/` | La tipografía *Letra Kevin* (Regular, Bold, Italic, BoldItalic, TTF) construida a partir de la muestra manuscrita `muestra_letra.jpg`: `construir_fuente.py` (vectorización) y `cajas.py` (recorte de cada letra). `prueba.png` es la hoja de muestra. |
+| [`analisis2/Elementos_tipograficos_externos.pdf`](analisis2/Elementos_tipograficos_externos.pdf) | Inventario (3 págs.) de lo que en el documento manuscrito **no** sale de la mano de Kevin: comprueba que no queda ningún glifo de tipografías externas, lista los signos trazados sintéticamente con la pluma (con usos y páginas), las rayas que traza LaTeX y el origen de cada figura. Lo genera `analisis2/elementos_externos.py` leyendo el PDF compilado. |
+| `analisis2/apuntes_mano.sty`, `analisis2/mano.lua`, `analisis2/unir_solucion.py` | Estilo LuaLaTeX con la letra manuscrita (también los símbolos matemáticos), `mano.lua` (al compilar: variante al azar de cada letra, renglón que sube levemente letra a letra, pequeños desalineos) y el script que arma el documento único a partir de los apuntes y el solucionario. |
+| `analisis2/figuras/dibujos/`, `analisis2/figuras/dibujos_kevin.py`, `analisis2/figuras/figuras_kevin.py`, `analisis2/figuras_kevin/` | Fotos de los dibujos de Kevin (lemas y teoremas), el script que las limpia y recorta, las gráficas de los problemas rehechas en su estilo (matplotlib) y el resultado que usa el documento. |
+| `fuente/` | La tipografía *Letra Kevin* (Regular, Bold, Italic, BoldItalic, TTF) construida a partir de las muestras manuscritas `muestra_letra.jpg` (alfabeto) y `muestra_simbolos.jpg` (símbolos matemáticos y segundo alfabeto): `construir_fuente.py` (vectorización), `cajas.py` (recorte de cada letra), `segmentar_simbolos.py` → `mascaras2/` (recorte de los símbolos) y `muestra2.py` (símbolos, puntuación y variantes). `variantes_kevin.lua` lista las variantes de cada carácter. `prueba.png` es la hoja de muestra. |
 | `analisis2/figuras/*.py` | Figuras (matplotlib): `figuras_problemas.py`, `figuras_apuntes.py`, `figuras_guia.py`; estilo en `estilo.py`. |
 | `Video/guion_video.py`, `Video/escenas.py`, `Video/generar_video.py` | Guion por escenas, dibujo de cada cuadro y montaje (TTS + ffmpeg). |
 
@@ -74,10 +75,9 @@ cd ../analisis2 && latexmk -g -pdf Guia_Riemann_a_Analisis_Funcional.tex   # inc
 Documento único en letra manuscrita (necesita LuaLaTeX: `texlive-luatex`):
 
 ```bash
-cd fuente && python3 construir_fuente.py muestra_letra.jpg . && cd ..    # LetraKevin-*.ttf
+cd fuente && python3 segmentar_simbolos.py && python3 construir_fuente.py muestra_letra.jpg . && cd ..
 cd analisis2/figuras
-LETRA_MANO=../../fuente FIG_DIR=../figuras_mano python3 figuras_problemas.py
-LETRA_MANO=../../fuente FIG_DIR=../figuras_mano python3 figuras_apuntes.py
+python3 dibujos_kevin.py && python3 figuras_kevin.py      # -> ../figuras_kevin/
 cd .. && python3 unir_solucion.py
 lualatex Solucion_problemas_propuestos_Analisis_2.tex && lualatex Solucion_problemas_propuestos_Analisis_2.tex
 python3 elementos_externos.py             # inventario de glifos externos (necesita pdfminer.six)
@@ -85,6 +85,7 @@ lualatex Elementos_tipograficos_externos.tex && lualatex Elementos_tipograficos_
 ```
 
 Sobre la letra: los trazos se re-dibujan con una pluma de grosor constante, así que la letra
-se parece a la muestra pero no es una copia píxel a píxel. Lo que no aparece en la muestra
-(signos de puntuación, tildes, `¿ ¡`, `+ = < > −`) se dibujó sintéticamente con la misma pluma.
-Los símbolos matemáticos (∫, Σ, ≤, letras griegas) vienen de la fuente Euler, no de la muestra.
+se parece a la muestra pero no es una copia píxel a píxel. Los símbolos matemáticos (∫, Σ, ≤,
+letras griegas, ℝ, flechas…) salen de la segunda hoja; la puntuación, del «;» manuscrito. Lo que
+no está en ninguna de las dos hojas (`< > | ? ‖ ′ ✓ ⌈ ⌉`, comillas, tildes…) se dibujó
+sintéticamente con la misma pluma; el inventario dice cuáles y dónde se usan.

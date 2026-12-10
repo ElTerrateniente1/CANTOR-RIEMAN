@@ -51,10 +51,10 @@ w(r'''\documentclass[12pt]{article}
 \begin{document}
 \thispagestyle{empty}
 \begin{center}
-{\color{tinta}\rule{\linewidth}{1.2pt}\par\vspace{0.35cm}
+{\vspace{0.35cm}
 {\fontsize{30}{36}\selectfont\bfseries Solución de problemas propuestos\par}\vspace{0.2cm}
 {\fontsize{26}{32}\selectfont\bfseries Análisis 2\par}
-\vspace{0.35cm}\rule{\linewidth}{1.2pt}\par}
+\vspace{0.35cm}\par}
 \vspace{0.2cm}
 {\large\color{gris}La integral de Riemann: primero los teoremas de los apuntes (problemas 1 a 15),
 luego los 20 problemas propuestos (problemas 16 a 35).\par}
@@ -218,8 +218,7 @@ for i in range(1, len(bloques), 2):
     problema(etq, f'Problema propuesto {k}: {titulo}', plan, des)
 
 w(r'''\vspace{1cm}
-{\color{tinta}\rule{\linewidth}{0.6pt}}
-\textbf{\color{tinta}Referencias.}
+\textbf{Referencias.}
 \begin{itemize}
 \item M. Spivak, \emph{Calculus}, cap. 13 (Integrales): Lema 1 y Teoremas 1 a 8.
 \item M. Spivak, \emph{Calculus on Manifolds}, cap. 3: criterio de Lebesgue (Teorema 3-8) y Fubini (Teorema 3-10).
@@ -229,5 +228,63 @@ w(r'''\vspace{1cm}
 
 \end{document}''')
 
-open(os.path.join(AQUI, 'Solucion_problemas_propuestos_Analisis_2.tex'), 'w').write('\n'.join(out))
+# ------------------------------------------------------------------ versión «a mano»
+# figuras que no se parecen a los dibujos de Kevin (rejillas, 3D, mapas de color): fuera
+QUITADAS = ['p01_particiones', 'p02_refinamiento', 'p03_particion_comun', 'p04_darboux_2d',
+            'p06_diagonal', 'p07_triangulo', 'p09_dirichlet', 'p10_continuidad_uniforme',
+            'p16_rectas', 'p18_region', 'p19_simetria', 'p20_secciones']
+# pies de figura que hablaban de colores o de la figura vieja
+PIES = {
+    r'Lema 1. Al añadir $z$, el rectángulo inferior de la derecha sube de $m_k$ a' + '\n'
+    "$m''$: la suma inferior gana el área aqua.":
+    r'Lema 1. Izquierda: el rectángulo inferior $m_k(x_k-x_{k-1})$. Derecha: al añadir $z$, el'
+    '\n' r'rectángulo de la derecha sube hasta el mínimo de $f$ en $[z,x_k]$; lo que gana la suma'
+    '\n' "inferior es la ``ganancia''.",
+    r'Los rectángulos naranjas (la diferencia $S-s$)': r'Los rectángulos rayados (la diferencia $S-s$)',
+    r'Sumas inferiores (azul) y exceso de las superiores (naranja)' + '\n' + r'con $n=6$':
+    r'Rectángulos de las sumas inferiores y, rayado, el exceso de las' + '\n' + r'superiores, con $n=6$',
+    r'Problema 32. Cada sección $x=$ constante tiene área':
+    r'Problema 32. La sección $x=$ constante de la región bajo $x^2y$ tiene área',
+    '\n(círculos rojos de la figura). Faltan vértices': '.\nFaltan vértices',
+}
+
+
+def quitar_figura(txt, nombre):
+    """Borra \\figura[...]{nombre}{pie} (el pie puede tener llaves y varias líneas)."""
+    m = re.search(r'\\figura(?:aqui)?(?:\[[^\]]*\])?\{' + nombre + r'\}\{', txt)
+    if not m:
+        return txt
+    i, nivel = m.end(), 1
+    while nivel:
+        nivel += {'{': 1, '}': -1}.get(txt[i], 0)
+        i += 1
+    while i < len(txt) and txt[i] == '\n':
+        i += 1
+    return txt[:m.start()] + txt[i:]
+
+
+def a_mano(txt):
+    for n in QUITADAS:
+        txt = quitar_figura(txt, n)
+        assert n not in txt, n
+    for a, b in PIES.items():
+        assert a in txt, a[:60]
+        txt = txt.replace(a, b)
+    # tamaños de las gráficas redibujadas (ahora con un solo panel o con letra más chica)
+    txt = txt.replace(r'\figura[0.85]{p17_separable}', r'\figura[0.5]{p17_separable}')
+    txt = txt.replace(r'\figura[0.62]{p13_linealidad}', r'\figura[0.86]{p13_linealidad}')
+    # diagrama de los teoremas: sin cajas, flechas a pulso
+    txt = re.sub(r'caja/\.style=\{[^}]*\}', r'caja/.style={font=\\small,align=center,inner sep=2pt}', txt)
+    txt = txt.replace(r'flecha/.style={-{Stealth[length=2mm]},tinta}',
+                      r'flecha/.style={-{Straight Barb[length=1.8mm]},line width=.6pt,'
+                      r'decorate,decoration={random steps,segment length=6pt,amplitude=.5pt}}')
+    # decimales con coma, como los escribe Kevin (no en tamaños ni anchos de figura)
+    txt = re.sub(r'(?<![\[\d.])(\d+)\.(\d+)(?!\d|\s*(?:pt|cm|em|ex|mm|\\linewidth|\]))', r'\1{,}\2', txt)
+    # con coma decimal, en conjuntos y pares de números el separador es «;»
+    txt = re.sub(r'(\\\{|\()([0-9{},]*\{,\}[0-9{},]*)(\\\}|\))',
+                 lambda m: m[1] + re.sub(r'(?<!\{),(?!\})', r';\\,', m[2]) + m[3], txt)
+    return txt
+
+
+open(os.path.join(AQUI, 'Solucion_problemas_propuestos_Analisis_2.tex'), 'w').write(a_mano('\n'.join(out)))
 print('ok')
