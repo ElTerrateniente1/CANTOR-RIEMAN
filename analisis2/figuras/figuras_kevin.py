@@ -7,10 +7,16 @@ las regiones se rayan en diagonal en vez de colorearse; las líneas tiemblan un 
 Sólo se rehacen las que se parecen a las suyas (funciones de una variable con
 rectángulos de Darboux o áreas); las de rejillas, 3D y mapas de color se quitaron.
 
+Una sola pluma: todas las líneas miden PLUMA pt y la letra (Letra Kevin Trazo, de pluma
+fina) lleva un contorno que completa el mismo grosor a cualquier tamaño, igual que en el
+documento. Cada figura se dibuja a su tamaño final (ANCHO) y LaTeX la incluye sin escalar,
+así el grosor no cambia al meterla en la página.
+
 Uso:  FIG_DIR=../figuras_kevin python3 figuras_kevin.py
 """
 import glob
 import os
+import re
 
 import matplotlib
 
@@ -18,20 +24,27 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib import font_manager  # noqa: E402
+from matplotlib import patheffects  # noqa: E402
 from matplotlib.patches import Polygon  # noqa: E402
+from matplotlib.text import Text  # noqa: E402
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 FUENTE = os.path.join(AQUI, "..", "..", "fuente")
 SALIDA = os.environ.get("FIG_DIR", os.path.join(AQUI, "..", "figuras_kevin"))
 
-for f in glob.glob(os.path.join(FUENTE, "LetraKevin-*.ttf")):
+PLUMA = 0.72 * 72 / 72.27   # 0,72 pt de TeX en puntos de matplotlib (bp): como apuntes_mano.sty
+PLUMA_FINA = 24             # pluma de Letra Kevin Trazo (unidades por cada 1000)
+ANCHO_TEXTO = 472.36 / 72.27  # \linewidth del documento, en pulgadas
+
+for f in glob.glob(os.path.join(FUENTE, "LetraKevinTrazo-*.ttf")):
     font_manager.fontManager.addfont(f)
 plt.rcParams.update({
-    "font.family": "Letra Kevin", "font.size": 11,
-    "mathtext.fontset": "custom", "mathtext.rm": "Letra Kevin",
-    "mathtext.it": "Letra Kevin:italic", "mathtext.bf": "Letra Kevin:bold",
-    "mathtext.sf": "Letra Kevin", "mathtext.fallback": "cm",
-    "lines.linewidth": 1.25, "lines.solid_capstyle": "round",
+    "font.family": "Letra Kevin Trazo", "font.size": 10,
+    "mathtext.fontset": "custom", "mathtext.rm": "Letra Kevin Trazo",
+    "mathtext.it": "Letra Kevin Trazo:italic", "mathtext.bf": "Letra Kevin Trazo",
+    "mathtext.sf": "Letra Kevin Trazo", "mathtext.fallback": "cm",
+    "lines.linewidth": PLUMA, "lines.solid_capstyle": "round", "lines.dash_capstyle": "round",
+    "lines.scale_dashes": False,
     "path.sketch": (0.7, 70, 1.2),       # temblor del bolígrafo
     "savefig.bbox": "tight", "savefig.pad_inches": 0.04, "pdf.fonttype": 42,
 })
@@ -46,8 +59,9 @@ def coma(v):
 
 
 # ---------------------------------------------------------------- trazos a mano
-def trazo(ax, xs, ys, lw=1.25, ls="-", temblor=0.004, **kw):
-    """Polilínea con una ondulación lenta (además del temblor de path.sketch)."""
+def trazo(ax, xs, ys, lw=None, ls="-", temblor=0.004, **kw):
+    """Polilínea con una ondulación lenta (además del temblor de path.sketch).
+    El grosor es siempre PLUMA (el argumento lw se ignora: una sola pluma)."""
     xs, ys = np.asarray(xs, float), np.asarray(ys, float)
     if len(xs) == 2:
         t = np.linspace(0, 1, 30)
@@ -59,7 +73,7 @@ def trazo(ax, xs, ys, lw=1.25, ls="-", temblor=0.004, **kw):
     a = rng.uniform(0.4, 1.0) * temblor
     dx = a * (x1 - x0) * np.sin(2 * np.pi * f * t + fase)
     dy = a * (y1 - y0) * np.sin(2 * np.pi * f * t + fase + 1.3)
-    return ax.plot(xs + dx * 0.3, ys + dy, color=TINTA, lw=lw, ls=ls, **kw)
+    return ax.plot(xs + dx * 0.3, ys + dy, color=TINTA, lw=PLUMA, ls=ls, **kw)
 
 
 def segmento(ax, p, q, sobra=0.0, **kw):
@@ -99,7 +113,7 @@ def rayado(ax, xs, ys, ang=55, sep=None, lw=0.6):
         p1 = nrm * cc + d * 3
         X = [x0 + p0[0] * (x1 - x0), x0 + p1[0] * (x1 - x0)]
         Y = [y0 + p0[1] * (y1 - y0), y0 + p1[1] * (y1 - y0)]
-        ln, = ax.plot(X, Y, color=TINTA, lw=lw, solid_capstyle="round")
+        ln, = ax.plot(X, Y, color=TINTA, lw=PLUMA, solid_capstyle="round")
         ln.set_clip_path(pol)
         c += sep * rng.uniform(0.8, 1.25)
 
@@ -123,7 +137,7 @@ def ejes(ax, xr, yr, xticks=(), yticks=(), ox=0.0, oy=0.0):
 
 
 def punto(ax, x, y, lleno=True):
-    ax.plot([x], [y], "o", ms=4.5, mfc=TINTA if lleno else "white", mec=TINTA, mew=1.1)
+    ax.plot([x], [y], "o", ms=4.0, mfc=TINTA if lleno else "white", mec=TINTA, mew=PLUMA)
 
 
 def titulo(ax, s, y=1.04):
@@ -131,15 +145,42 @@ def titulo(ax, s, y=1.04):
             rotation=rng.uniform(-1.5, 1.5))
 
 
+ESCALA = [1.0]   # factor del tamaño de la figura (lo ajusta __main__ para llegar a OBJETIVO)
+# ancho final (fracción de \linewidth) de cada figura: el que tenían en el documento
+OBJETIVO = {"p08_salto_puntual": 0.92, "p11_monotona": 0.92, "p13_linealidad": 0.86,
+            "p14_producto": 0.8, "p15_salto": 0.8, "p17_separable": 0.5}
+
+
+def lienzo(*args, figsize=(6, 3), **kw):
+    return plt.subplots(*args, figsize=(figsize[0] * ESCALA[0], figsize[1] * ESCALA[0]), **kw)
+
+
+def con_pluma(fig):
+    """Contorno a cada texto para que el trazo de la letra mida PLUMA (como en LaTeX)."""
+    for t in fig.findobj(Text):
+        if not t.get_text():
+            continue
+        w = max(PLUMA - PLUMA_FINA / 1000 * t.get_fontsize(), 0.02)
+        t.set_path_effects([patheffects.Stroke(linewidth=w, foreground=TINTA,
+                                               capstyle="round", joinstyle="round"),
+                            patheffects.Normal()])
+
+
 def guardar(fig, nombre):
     os.makedirs(SALIDA, exist_ok=True)
-    fig.savefig(os.path.join(SALIDA, nombre + ".pdf"))
+    con_pluma(fig)
+    ruta = os.path.join(SALIDA, nombre + ".pdf")
+    fig.savefig(ruta)
     plt.close(fig)
+    # se incluye sin escalar: no puede ser más ancha que el texto
+    caja = re.search(rb"/MediaBox \[ *0 0 ([\d.]+) ([\d.]+)", open(ruta, "rb").read())
+    ancho = float(caja[1]) / 72
+    return ancho
 
 
 # ---------------------------------------------------------------- problema 23
 def p08():
-    fig, axs = plt.subplots(1, 2, figsize=(7.4, 3.0), gridspec_kw={"wspace": 0.25})
+    fig, axs = lienzo(1, 2, figsize=(0.92 * ANCHO_TEXTO, 2.45), gridspec_kw={"wspace": 0.25})
     x = np.linspace(0, 1, 200)
     for ax, n in zip(axs, [8, 32]):
         ejes(ax, (-0.08, 1.1), (-1.0, 8.0),
@@ -153,7 +194,7 @@ def p08():
         punto(ax, 0.5, 0.25, lleno=False)
         punto(ax, 0.5, 7)
         titulo(ax, rf"$n={n}$: el pico aporta $\leq 2\cdot 7/n$ a $S-s$")
-    guardar(fig, "p08_salto_puntual")
+    return guardar(fig, "p08_salto_puntual")
 
 
 # ---------------------------------------------------------------- problema 26
@@ -162,7 +203,7 @@ def p11():
     a, b, n = 0.0, 4.0, 8
     pts = np.linspace(a, b, n + 1)
     d = (b - a) / n
-    fig, axs = plt.subplots(1, 2, figsize=(7.4, 3.0),
+    fig, axs = lienzo(1, 2, figsize=(0.92 * ANCHO_TEXTO, 2.45),
                             gridspec_kw={"wspace": 0.12, "width_ratios": [3, 1.3]})
     ax = axs[0]
     ejes(ax, (-0.3, 4.4), (-0.4, 3.2), [(a, "a"), (b, "b")], [])
@@ -190,7 +231,7 @@ def p11():
     ax.text(d + 0.22, (f(a) + f(b)) / 2, r"$f(b)-f(a)$", va="center", rotation=-3)
     ax.text(d / 2, f(a) - 0.3, r"$\Delta=\frac{b-a}{n}$", ha="center")
     titulo(ax, r"apilados: $S-s=\Delta\,(f(b)-f(a))$")
-    guardar(fig, "p11_monotona")
+    return guardar(fig, "p11_monotona")
 
 
 # ---------------------------------------------------------------- problema 28
@@ -198,7 +239,7 @@ def p13():
     x = np.linspace(0, 1, 300)
     f = 1.2 + 0.8 * np.cos(2 * np.pi * x)
     g = 1.2 - 0.8 * np.cos(2 * np.pi * x) + 0.2 * x
-    fig, ax = plt.subplots(figsize=(5.6, 3.0))
+    fig, ax = lienzo(figsize=(0.86 * ANCHO_TEXTO, 2.9))
     ejes(ax, (-0.06, 1.35), (-0.3, 3.6), [], [])
     trazo(ax, x, f)
     # g con rayitas cruzadas, como su «+++ f»
@@ -210,16 +251,16 @@ def p13():
     for y, et in ((f.min(), r"$\inf f=\inf g$"),
                   (f.min() + g.min(), r"$\inf f+\inf g$"), ((f + g).min(), r"$\inf(f+g)$")):
         trazo(ax, [0, 1.02], [y, y], lw=0.7, ls=(0, (2, 3)))
-        ax.text(1.04, y, et, va="center", fontsize=10)
-    ax.text(0.04, 3.35, r"—— $f$      $+\!+\!+$ $g$      - - - $f+g$", fontsize=10)
+        ax.text(1.04, y, et, va="center", fontsize=9)
+    ax.text(0.04, 3.35, r"—— $f$      $+\!+\!+$ $g$      - - - $f+g$", fontsize=9)
     titulo(ax, r"los ínfimos se alcanzan en puntos distintos: $\inf(f+g)\geq\inf f+\inf g$")
-    guardar(fig, "p13_linealidad")
+    return guardar(fig, "p13_linealidad")
 
 
 # ---------------------------------------------------------------- problema 29
 def p14():
     x = np.linspace(0.012, 1, 300)
-    fig, axs = plt.subplots(1, 2, figsize=(6.8, 3.0), gridspec_kw={"wspace": 0.3})
+    fig, axs = lienzo(1, 2, figsize=(0.8 * ANCHO_TEXTO, 2.35), gridspec_kw={"wspace": 0.3})
     for ax, fx, tit in ((axs[0], 1 / np.sqrt(x), r"$f=g=x^{-1/2}$: área impropia $=2$"),
                         (axs[1], 1 / x, r"$fg=x^{-1}$: área $=+\infty$")):
         ejes(ax, (-0.1, 1.15), (-1.0, 12.5), [(0, "0"), (1, "1")], [(5, "5"), (10, "10")])
@@ -227,7 +268,7 @@ def p14():
         trazo(ax, x[m], fx[m])
         rayado(ax, np.r_[x[m], 1, x[m][0]], np.r_[fx[m], 0, 0], ang=60, sep=0.03, lw=0.5)
         titulo(ax, tit)
-    guardar(fig, "p14_producto")
+    return guardar(fig, "p14_producto")
 
 
 # ---------------------------------------------------------------- problema 30
@@ -235,7 +276,7 @@ def p15():
     def f(t):
         return t if t < 0 else t + 2
     n = 6
-    fig, ax = plt.subplots(figsize=(6.4, 3.2))
+    fig, ax = lienzo(figsize=(0.8 * ANCHO_TEXTO, 2.6))
     ejes(ax, (-1.2, 2.3), (-1.5, 4.6), [(-1, "-1"), (0, "0"), (1, "1"), (2, "2")],
          [(2, "2"), (4, "4")])
     for pts in (np.linspace(-1, 0, n + 1), np.linspace(0, 2, n + 1)):
@@ -253,12 +294,12 @@ def p15():
     punto(ax, 0, 0, lleno=False)
     punto(ax, 0, 2)
     titulo(ax, r"salto en $0$: la última celda de $[-1,0]$ tiene $M=f(0)=2$; $S-s=7/n$")
-    guardar(fig, "p15_salto")
+    return guardar(fig, "p15_salto")
 
 
 # ---------------------------------------------------------------- problema 32
 def p17():
-    fig, ax = plt.subplots(figsize=(4.4, 3.2))
+    fig, ax = lienzo(figsize=(0.5 * ANCHO_TEXTO, 2.4))
     ejes(ax, (-0.15, 2.3), (-2.0, 17.5), [(0, "0"), (1, "1"), (2, "2")],
          [(4, "4"), (8, "8"), (16, "16")])
     x = np.linspace(0, 2, 150)
@@ -267,12 +308,20 @@ def p17():
     rayado(ax, np.r_[x, 2], np.r_[4 * x ** 2, 0], ang=60, sep=0.03, lw=0.5)
     ax.text(1.0, 12, r"$A(x)=4x^2$", ha="right")
     titulo(ax, r"$A(x)=\int_1^3x^2y\,dy=4x^2$;   $\int_0^2A=\frac{32}{3}$")
-    guardar(fig, "p17_separable")
+    return guardar(fig, "p17_separable")
 
 
 TODAS = [p08, p11, p13, p14, p15, p17]
 
 if __name__ == "__main__":
-    for fn in TODAS:
-        fn()
-        print("ok", fn.__name__)
+    for i, fn in enumerate(TODAS):
+        ESCALA[0] = 1.0
+        for _ in range(4):
+            rng = np.random.default_rng(1204 + i)   # el mismo temblor en cada intento
+            globals()["rng"] = rng
+            ancho = fn() / ANCHO_TEXTO
+            nombre = [n for n in OBJETIVO if n.startswith(fn.__name__ + "_")][0]
+            if abs(ancho - OBJETIVO[nombre]) < 0.005:
+                break
+            ESCALA[0] *= OBJETIVO[nombre] / ancho
+        print("ok", nombre, f"{ancho:.3f} del ancho de texto")

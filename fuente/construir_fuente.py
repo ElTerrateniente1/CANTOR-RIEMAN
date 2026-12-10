@@ -32,6 +32,7 @@ from skimage.morphology import remove_small_holes, skeletonize
 from cajas import CAJAS
 
 UPM = 1000
+PLUMA_FINA = 24     # pluma de la versión «Trazo» (unidades de fuente)
 CAP, XH, ASC, DESC = 700, 470, 730, -235
 R = 0.5            # píxeles de trabajo por unidad de fuente
 LSB = 42           # margen lateral
@@ -426,6 +427,94 @@ def glifo_acento(nombre, pluma):
     return glifo_trazos(ACENTOS[nombre], pluma)
 
 
+# --------------------------------------------------------------- delimitadores estirados
+# Para paréntesis, corchetes, llaves, barras y la raíz altos: se estira el ESQUELETO y se vuelve
+# a trazar con la misma pluma, así el trazo no engorda (lo que sí pasa si se estira el glifo).
+ESTIRABLES = "()[]{}|‖⌈⌉⌊⌋⟨⟩√"
+FACTORES = [1.2 ** k for k in range(1, 11)]        # alto: ×1,2 … ×6,2
+ESTIRADO_BASE = 0xF000                               # código = F000 + 16·índice + k
+
+
+def rasterizar(g, margen=20):
+    """Contornos del glifo -> máscara en píxeles de trabajo (y el origen en unidades)."""
+    x0, y0, x1, y1 = g.caja()
+    ox, oy = x0 - margen, y1 + margen
+    W = int((x1 - x0 + 2 * margen) * R) + 3
+    H = int((y1 - y0 + 2 * margen) * R) + 3
+    polis = []
+    for ini, segs in g.c:
+        pts, cur = [ini], ini
+        for s in segs:
+            if s[0] == "L":
+                pts.append(s[1])
+            else:
+                p0, p1, p2, p3 = (np.array(q, float) for q in (cur, s[1], s[2], s[3]))
+                for t in np.linspace(0, 1, 12)[1:]:
+                    pts.append(tuple((1 - t) ** 3 * p0 + 3 * (1 - t) ** 2 * t * p1
+                                     + 3 * (1 - t) * t ** 2 * p2 + t ** 3 * p3))
+            cur = s[-1]
+        polis.append(np.array([[(x - ox) * R * 8, (oy - y) * R * 8] for x, y in pts], np.int32))
+    img = np.zeros((H, W), np.uint8)
+    cv2.fillPoly(img, polis, 1, cv2.LINE_8, shift=3)
+    return img.astype(bool), ox, oy
+
+
+# zonas (alto relativo, 0 = abajo) que NO se estiran: las puntas de los corchetes, el pico de
+# las llaves y la «v» de la raíz conservan su forma; se alarga sólo el tramo recto
+ZONAS_FIJAS = {
+    "[": [(0, .16), (.84, 1)], "]": [(0, .16), (.84, 1)],
+    "⌈": [(.84, 1)], "⌉": [(.84, 1)], "⌊": [(0, .16)], "⌋": [(0, .16)],
+    "{": [(0, .12), (.38, .62), (.88, 1)], "}": [(0, .12), (.38, .62), (.88, 1)],
+    "√": [(0, .5)],
+}
+
+
+def estirar(g, fx, fy, pluma, fijas=()):
+    m, ox, oy = rasterizar(g)
+    esq = podar(skeletonize(m), int(26 * R))
+    ys, xs = np.nonzero(esq)
+    X, Y = ox + xs / R, oy - ys / R
+    cx, cy = (X.min() + X.max()) / 2, (Y.min() + Y.max()) / 2
+    y0, h = Y.min(), Y.max() - Y.min()
+    # escala vertical por tramos: fx en las zonas fijas, lo que falte en el resto
+    K = sum(b - a for a, b in fijas)
+    sr = (fy - fx * K) / (1 - K)
+    u = np.linspace(0, 1, 401)
+    esc = np.full_like(u, sr)
+    for a, b in fijas:
+        esc[(u >= a) & (u <= b)] = fx
+    acum = np.concatenate([[0], np.cumsum((esc[1:] + esc[:-1]) / 2 * np.diff(u))])
+    Y2 = y0 + h * np.interp((Y - y0) / h, u, acum)
+    Y2 += cy - (Y2.min() + Y2.max()) / 2
+    X2 = cx + (X - cx) * fx
+    marg = 10
+    nox, noy = X2.min() - marg, Y2.max() + marg
+    W = int((X2.max() - nox + marg) * R) + 3
+    H = int((noy - Y2.min() + marg) * R) + 3
+    img = np.zeros((H, W), np.uint8)
+    P = np.stack([(X2 - nox) * R * 8, (noy - Y2) * R * 8], 1).round().astype(np.int32)
+    indice = {(y, x): i for i, (y, x) in enumerate(zip(ys, xs))}
+    for i, (y, x) in enumerate(zip(ys, xs)):
+        for dy, dx in ((0, 1), (1, -1), (1, 0), (1, 1)):
+            j = indice.get((y + dy, x + dx))
+            if j is not None:
+                cv2.line(img, tuple(map(int, P[i])), tuple(map(int, P[j])), 1, 1, cv2.LINE_8, shift=3)
+    return glifo_de_esqueleto(skeletonize(img > 0), 0, pluma, nox, noy)
+
+
+def estirados(glifos, pluma):
+    """{código: (carácter base, k, Glifo)} con los delimitadores estirados."""
+    out = {}
+    for i, ch in enumerate(ESTIRABLES):
+        if ch not in glifos:
+            continue
+        for k, F in enumerate(FACTORES, 1):
+            fx = 1.0 if ch in "|‖" else min(1.25 if ch == "√" else 1.35, math.sqrt(F))
+            out[ESTIRADO_BASE + 16 * i + k] = (ch, k, estirar(glifos[ch], fx, F, pluma,
+                                                             ZONAS_FIJAS.get(ch, ())))
+    return out
+
+
 # --------------------------------------------------------------- ensamblar la fuente
 def construir(oscuro, pluma, inclinacion=0.0):
     glifos = {}
@@ -491,10 +580,12 @@ def construir(oscuro, pluma, inclinacion=0.0):
         if ch in variantes and ch.isalpha():
             extra.append(muestra2.deformar(variantes[ch][0], rng))
         variantes[ch] = variantes.get(ch, []) + extra
+    altos = estirados(glifos, pluma)
     if inclinacion:
         glifos = {k: v.inclinar(inclinacion) for k, v in glifos.items()}
         variantes = {k: [v.inclinar(inclinacion) for v in vs] for k, vs in variantes.items()}
-    return glifos, variantes
+        altos = {c: (ch, k, g.inclinar(inclinacion)) for c, (ch, k, g) in altos.items()}
+    return glifos, variantes, altos
 
 
 def nombre_glifo(cp):
@@ -523,8 +614,9 @@ def escribir_lua(tabla, ruta):
         f.write("}\n")
 
 
-def guardar(glifos, ruta, familia, estilo, pluma, variantes=None):
+def guardar(glifos, ruta, familia, estilo, pluma, variantes=None, altos=None):
     variantes = variantes or {}
+    altos = altos or {}
     tabla = tabla_variantes(variantes)
     orden = [".notdef", "space"]
     cmap = {32: "space", 160: "space"}
@@ -539,6 +631,10 @@ def guardar(glifos, ruta, familia, estilo, pluma, variantes=None):
         for a in alts:
             orden.append(nombre_var[a])
             cmap[a] = nombre_var[a]
+    nombre_alto = {c: f"{nombre_glifo(ord(ch))}.v{k}" for c, (ch, k, _) in altos.items()}
+    for c in altos:
+        orden.append(nombre_alto[c])
+        cmap[c] = nombre_alto[c]
     fb = FontBuilder(UPM, isTTF=True)
     fb.setupGlyphOrder(orden)
     fb.setupCharacterMap(cmap)
@@ -580,6 +676,11 @@ def guardar(glifos, ruta, familia, estilo, pluma, variantes=None):
             nv = nombre_var[cp]
             tt[nv] = pluma_tt(gv.mover(iz - vx0, 0))
             hm[nv] = (ancho, int(round(iz)))
+    for c, (ch, k, g) in altos.items():
+        x0, y0, x1, y1 = g.caja()
+        ancho = int(round(x1 - x0 + 2 * LSB))
+        tt[nombre_alto[c]] = pluma_tt(g.mover(LSB - x0, 0))
+        hm[nombre_alto[c]] = (ancho, LSB)
     fb.setupGlyf(tt)
     fb.setupHorizontalMetrics(hm)
     fb.setupHorizontalHeader(ascent=950, descent=-300, lineGap=0)
@@ -625,15 +726,20 @@ if __name__ == "__main__":
     muestra, salida = sys.argv[1], sys.argv[2]
     os.makedirs(salida, exist_ok=True)
     oscuro = mapa_oscuridad(muestra)
-    variantes = [("Regular", 60, 0.0), ("Bold", 92, 0.0), ("Italic", 60, 11.0), ("Bold Italic", 92, 11.0)]
+    # «Letra Kevin»: pluma de 60 unidades, para usar la letra sola (sin negrita: una sola pluma).
+    # «Letra Kevin Trazo»: el mismo esqueleto con una pluma fina (PLUMA_FINA); el documento le
+    # añade un trazo de ancho fijo en el PDF, así el grosor es el mismo a cualquier tamaño.
+    variantes = [("Letra Kevin", "Regular", 60, 0.0), ("Letra Kevin", "Italic", 60, 11.0),
+                 ("Letra Kevin Trazo", "Regular", PLUMA_FINA, 0.0),
+                 ("Letra Kevin Trazo", "Italic", PLUMA_FINA, 11.0)]
     if "--prueba" in sys.argv:
         variantes = variantes[:1]
-    for estilo, pluma, inc in variantes:
-        glifos, alternos = construir(oscuro, pluma, inc)
-        ruta = os.path.join(salida, f"LetraKevin-{estilo.replace(' ', '')}.ttf")
-        guardar(glifos, ruta, "Letra Kevin", estilo, pluma, alternos)
-        if estilo == "Regular":
+    for familia, estilo, pluma, inc in variantes:
+        glifos, alternos, altos = construir(oscuro, pluma, inc)
+        ruta = os.path.join(salida, f"{familia.replace(' ', '')}-{estilo.replace(' ', '')}.ttf")
+        guardar(glifos, ruta, familia, estilo, pluma, alternos, altos)
+        if (familia, estilo) == ("Letra Kevin", "Regular"):
             escribir_lua(tabla_variantes(alternos), os.path.join(salida, "variantes_kevin.lua"))
-        print("escrita", ruta, len(glifos), "glifos +", sum(map(len, alternos.values())), "variantes")
+        print("escrita", ruta, len(glifos), "glifos +", sum(map(len, alternos.values())), "variantes +", len(altos), "estirados")
     hoja_de_prueba(os.path.join(salida, "LetraKevin-Regular.ttf"),
                    os.path.join(salida, "prueba.png"), PRUEBA)

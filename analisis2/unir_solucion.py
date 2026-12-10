@@ -52,8 +52,8 @@ w(r'''\documentclass[12pt]{article}
 \thispagestyle{empty}
 \begin{center}
 {\vspace{0.35cm}
-{\fontsize{30}{36}\selectfont\bfseries Solución de problemas propuestos\par}\vspace{0.2cm}
-{\fontsize{26}{32}\selectfont\bfseries Análisis 2\par}
+{\fontsize{22}{28}\selectfont Solución de problemas propuestos\par}\vspace{0.2cm}
+{\fontsize{19}{24}\selectfont Análisis 2\par}
 \vspace{0.35cm}\par}
 \vspace{0.2cm}
 {\large\color{gris}La integral de Riemann: primero los teoremas de los apuntes (problemas 1 a 15),
@@ -149,8 +149,7 @@ problema('pr:teo7', 'Teorema 7 (cotas de la integral)',
 problema('pr:teo8', r'Teorema 8 ($F(x)=\int_a^x f$ es continua)',
          r'Demuestre el \textbf{Teorema 8}: si $f$ es integrable en $[a,b]$ y $F(x)=\int_a^xf$, entonces '
          r'$F$ es continua en $[a,b]$.',
-         L(A, 377, 398).replace('centrales de la guía', 'centrales de la guía de análisis funcional') + '\n\n' + r'\textbf{\color{tinta}Cómo encajan los Teoremas 1 a 8.}' + '\n'
-         + L(A, 401, 417))
+         L(A, 377, 398).replace('centrales de la guía', 'centrales de la guía de análisis funcional'))
 
 # lemas en R^n (del solucionario, sección "Lo que voy a usar")
 problema('lem:vol', r'Lema en $\R^n$: volumen aditivo',
@@ -273,11 +272,7 @@ def a_mano(txt):
     # tamaños de las gráficas redibujadas (ahora con un solo panel o con letra más chica)
     txt = txt.replace(r'\figura[0.85]{p17_separable}', r'\figura[0.5]{p17_separable}')
     txt = txt.replace(r'\figura[0.62]{p13_linealidad}', r'\figura[0.86]{p13_linealidad}')
-    # diagrama de los teoremas: sin cajas, flechas a pulso
-    txt = re.sub(r'caja/\.style=\{[^}]*\}', r'caja/.style={font=\\small,align=center,inner sep=2pt}', txt)
-    txt = txt.replace(r'flecha/.style={-{Stealth[length=2mm]},tinta}',
-                      r'flecha/.style={-{Straight Barb[length=1.8mm]},line width=.6pt,'
-                      r'decorate,decoration={random steps,segment length=6pt,amplitude=.5pt}}')
+    assert 'tikzpicture' not in txt   # el mapa de los teoremas se quitó
     # decimales con coma, como los escribe Kevin (no en tamaños ni anchos de figura)
     txt = re.sub(r'(?<![\[\d.])(\d+)\.(\d+)(?!\d|\s*(?:pt|cm|em|ex|mm|\\linewidth|\]))', r'\1{,}\2', txt)
     # con coma decimal, en conjuntos y pares de números el separador es «;»

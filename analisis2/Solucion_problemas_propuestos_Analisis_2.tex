@@ -5,8 +5,8 @@
 \thispagestyle{empty}
 \begin{center}
 {\vspace{0.35cm}
-{\fontsize{30}{36}\selectfont\bfseries Solución de problemas propuestos\par}\vspace{0.2cm}
-{\fontsize{26}{32}\selectfont\bfseries Análisis 2\par}
+{\fontsize{22}{28}\selectfont Solución de problemas propuestos\par}\vspace{0.2cm}
+{\fontsize{19}{24}\selectfont Análisis 2\par}
 \vspace{0.35cm}\par}
 \vspace{0.2cm}
 {\large\color{gris}La integral de Riemann: primero los teoremas de los apuntes (problemas 1 a 15),
@@ -355,25 +355,6 @@ El Teorema 8 dice que el operador $V$ que manda $f$ a $F=Vf$ convierte funciones
 discontinuas) en funciones continuas, y con la cota $\norm{Vf}_\infty\le(b-a)\norm{f}_\infty$. Es
 el \emph{operador de Volterra}, uno de los ejemplos centrales de la guía de análisis funcional.
 \end{observacion}
-
-\textbf{\color{tinta}Cómo encajan los Teoremas 1 a 8.}
-\begin{center}
-\begin{tikzpicture}[node distance=0.9cm and 1.3cm,
-  caja/.style={font=\small,align=center,inner sep=2pt},
-  flecha/.style={-{Straight Barb[length=1.8mm]},line width=.6pt,decorate,decoration={random steps,segment length=6pt,amplitude=.5pt}}]
-\node[caja] (L1) {Lema 1};
-\node[caja,right=of L1] (T1) {Teorema 1\\$L(P_1)\le U(P_2)$};
-\node[caja,right=of T1] (T2) {Teorema 2\\criterio $\eps$--$P$};
-\node[caja,below=of L1] (T3) {Teorema 3\\continuas};
-\node[caja,below=of T1] (T5) {Teoremas 5 y 6\\linealidad};
-\node[caja,below=of T2] (T4) {Teorema 4\\aditividad};
-\node[caja,below=of T5] (T7) {Teorema 7\\cotas};
-\node[caja,below=of T4] (T8) {Teorema 8\\$F$ continua};
-\draw[flecha] (L1)--(T1); \draw[flecha] (T1)--(T2);
-\draw[flecha] (T2)--(T3); \draw[flecha] (T2)--(T5); \draw[flecha] (T2)--(T4);
-\draw[flecha] (T4)--(T8); \draw[flecha] (T7)--(T8); \draw[flecha] (L1)--(T7);
-\end{tikzpicture}
-\end{center}
 
 \planteamiento{lem:vol}{Lema en $\R^n$: volumen aditivo}
 \begin{enunciado}

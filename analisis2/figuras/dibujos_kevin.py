@@ -1,8 +1,9 @@
 """Figuras de la Parte I (lemas y teoremas) a partir de los dibujos a mano de Kevin.
 
-Lee las fotos de figuras/dibujos/, quita la sombra y el gris del papel (blanco y
-negro, conservando el gris del lápiz en los sombreados), recorta cada dibujo y lo
-guarda en figuras_kevin/ como PNG.
+Lee las fotos de figuras/dibujos/, quita la sombra y el gris del papel, recorta cada
+dibujo y lo adelgaza hasta la pluma del documento (PLUMA pt, la de la letra) al tamaño al
+que entra en el documento: ver repasar(). La forma de cada línea es la de su dibujo; sólo
+cambia el grosor. Se guarda en figuras_kevin/ como PNG de 600 ppp.
 
 Correcciones hechas con sus propios trazos (no se añade letra de imprenta):
   * hoja 2, L(f,P4): decía «0,6064»; el valor es 0,6664 -> el tercer decimal se
@@ -11,13 +12,31 @@ Correcciones hechas con sus propios trazos (no se añade letra de imprenta):
 """
 import os
 
+import sys
+
 import cv2
 import numpy as np
 from skimage.filters import apply_hysteresis_threshold
+from skimage.morphology import remove_small_holes, skeletonize
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 FOTOS = os.path.join(AQUI, "dibujos")
 SALIDA = os.environ.get("FIG_DIR", os.path.join(AQUI, "..", "figuras_kevin"))
+sys.path.insert(0, os.path.join(AQUI, "..", "..", "fuente"))
+from construir_fuente import podar  # noqa: E402
+
+PLUMA = 0.72          # grosor del trazo en pt (el mismo que la letra: apuntes_mano.sty)
+ANCHO_TEXTO = 472.36  # \linewidth en pt (A4 con márgenes de 2,2 cm)
+PPP = 600
+T_PX = PLUMA / 72.27 * PPP   # diámetro de la pluma en píxeles de la salida
+UMBRAL_OSCURO = 50   # núcleo de la tinta (limpiar() ya dejó el papel en 255, la tinta en 0)
+UMBRAL_CLARO = 190   # trazo gris (lápiz) que sí cuenta si está lejos de la tinta oscura
+HALO = 3             # px de la foto: ancho del desenfoque gris alrededor de la tinta
+HUECO_MIN = 12       # px de la foto: huecos más chicos son poros del trazo, no bucles
+LAPIZ = {"a01_lema1"}  # dibujos hechos a lápiz: el núcleo se mide relativo a su gris
+# fracción de \linewidth con la que entra cada figura (\figura[...] en el documento)
+FRACCION = {"a01_lema1": 0.92, "a02_x2_n8": 0.92, "a03_limite_sn": 0.75, "a04_exp_n4": 0.92,
+            "a05_continua": 0.85, "a07_teorema6": 0.7, "p12_cotas": 0.62, "a06_teorema8": 0.92}
 
 
 def oscuridad(ruta):
@@ -101,11 +120,76 @@ def lado_a_lado(a, b, sep=60):
     return out
 
 
+def disco(radio):
+    n = 2 * int(np.ceil(radio)) + 1
+    return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
+
+
+def repasar(img, fraccion, diag=None, lapiz=False):
+    """Adelgaza el dibujo hasta la pluma del documento, al tamaño con que entra en él.
+
+    1. Tinta: el núcleo oscuro de cada trazo (gris < UMBRAL_OSCURO), que deja abiertos los
+       huecos de los números pequeños y separa trazos vecinos; el desenfoque de la foto
+       (halo gris alrededor de la tinta) se descarta. Los trazos sólo grises (lápiz, rayas
+       finas) se toman con UMBRAL_CLARO cuando están lejos de la tinta oscura. Si el dibujo
+       es de lápiz (lapiz=True), el núcleo se mide relativo al gris máximo de la zona.
+    2. Cada trazo se describe por su línea central (esqueleto) y su grosor en cada punto y
+       se vuelve a dibujar con el grosor reducido en la misma cantidad r en todas partes:
+       el trazo normal queda de PLUMA pt y nunca más fino que eso; lo que él hizo más grueso
+       que lo normal (números rellenos, el eje repasado) queda más grueso en la misma medida.
+    La forma (bucles, números, el temblor del pulso) es la de su dibujo.
+    """
+    h, w = img.shape
+    W = int(round(fraccion * ANCHO_TEXTO / 72.27 * PPP))
+    k = W / w
+    if lapiz:
+        osc = cv2.GaussianBlur(255 - img.astype(np.float32), (0, 0), 1.5)
+        tope = cv2.GaussianBlur(cv2.dilate(osc, disco(20)), (0, 0), 8)
+        nucleo = (osc > np.maximum(0.5 * tope, 40)).astype(np.float32)
+    img = cv2.resize(img, (W, int(round(h * k))), interpolation=cv2.INTER_CUBIC)
+    tam = (img.shape[1], img.shape[0])
+    suave = lambda m: cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.0) > 0.5  # noqa: E731
+    if lapiz:
+        oscura = cv2.resize(nucleo, tam, interpolation=cv2.INTER_LINEAR) > 0.5
+    else:
+        oscura = suave(img < UMBRAL_OSCURO)
+    clara = suave(img < UMBRAL_CLARO)
+    # lo gris cuenta sólo lejos de la tinta oscura (trazo de lápiz), no como halo
+    lejos = clara & ~cv2.dilate(oscura.astype(np.uint8), disco(HALO * k)).astype(bool)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(lejos.astype(np.uint8), 8)
+    lejos = np.isin(lab, [i for i in range(1, n) if st[i, 4] >= 60 * k * k])
+    lejos = cv2.dilate(lejos.astype(np.uint8), disco(HALO * k + 1)).astype(bool) & clara
+    tinta = oscura | lejos
+    n, lab, st, _ = cv2.connectedComponentsWithStats(tinta.astype(np.uint8), 8)
+    tinta[np.isin(lab, [i for i in range(1, n) if st[i, 4] < 40 * k * k])] = False
+    tinta = remove_small_holes(tinta, max_size=int(HUECO_MIN * k * k))
+    dist = cv2.distanceTransform(tinta.astype(np.uint8), cv2.DIST_L2, 5)
+    esq = skeletonize(tinta)
+    normal = 2 * np.median(dist[esq])            # grosor típico de su trazo (px)
+    esq = podar(esq, int(10 * k))                # sin las ramitas que salen del borde
+    r = max(0.0, (normal - T_PX) / 2)
+    # discos sobre el esqueleto, con radio = grosor local - r (y al menos la pluma)
+    S = 2                                         # sobremuestreo para suavizar el borde
+    lienzo = np.zeros((img.shape[0] * S, img.shape[1] * S), np.uint8)
+    ys, xs = np.nonzero(esq)
+    rad = np.maximum(dist[ys, xs] - r, T_PX / 2)
+    for x, y, q in zip(xs, ys, rad):
+        cv2.circle(lienzo, (int(x * S * 16 + 8), int(y * S * 16 + 8)), int(q * S * 16), 255, -1,
+                   cv2.LINE_8, shift=4)
+    a = cv2.resize(lienzo, tam, interpolation=cv2.INTER_AREA) / 255.0
+    if diag is not None:
+        diag.update(grueso=normal, r=r)
+    return (255 * (1 - a)).astype(np.uint8)
+
+
 def guardar(img, nombre):
     os.makedirs(SALIDA, exist_ok=True)
-    # 0.5: las fotos tienen ~500 ppp a tamaño de figura; 250 ppp bastan para imprimir
-    img = cv2.resize(img, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
-    cv2.imwrite(os.path.join(SALIDA, nombre + ".png"), img)
+    d = {}
+    out = repasar(img, FRACCION[nombre], d, lapiz=nombre in LAPIZ)
+    print(f"{nombre}: trazo original {d['grueso'] / PPP * 72.27:.2f} pt -> pluma {PLUMA} pt")
+    cv2.imwrite(os.path.join(SALIDA, nombre + ".png"), out)
+    # resolución para LaTeX: con \figura[f] el ancho ya es f·\linewidth; los ppp sólo
+    # fijan la nitidez
 
 
 def pagina(nombre):

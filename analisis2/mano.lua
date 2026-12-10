@@ -130,10 +130,35 @@ procesar_v = function(n, base)
   end
 end
 
+-- Pluma de grosor fijo. Letra Kevin Trazo está hecha con una pluma fina (p0 unidades
+-- por cada 1000); a cada tamaño de letra se le añade en el PDF un trazo (modo 2: relleno
+-- + contorno) de ancho  T - p0·tamaño/1000, de modo que el trazo visible mide T a
+-- cualquier tamaño: títulos, subíndices, integrales grandes y paréntesis altos.
+local BP = 72 / 72.27            -- pt de TeX -> bp del PDF
+local ANCHO_PDF = 72.27 / 72000  -- el PDF recibe ancho·ANCHO_PDF (medido)
+
+function M.pluma(T, p0)
+  M.T, M.p0 = T, p0
+  luatexbase.add_to_callback("luaotfload.patch_font", function(t)
+    local n = (t.name or "") .. ((t.properties and t.properties.filename) or "")
+    if n:find("LetraKevinTrazo") then
+      local tam = t.size / PT * BP
+      local extra = math.max(T * BP - p0 / 1000 * tam, 0.02)
+      t.mode = 2
+      t.width = math.floor(extra / ANCHO_PDF + 0.5)
+    end
+  end, "mano.pluma")
+end
+
 function M.pagina(nbox)
   local b = tex.getbox(nbox)
   if not b or not b.head then return end
   if b.id == VLIST then procesar_v(b.head, 0) else procesar_h(b.head, 0, 0) end
+  -- uniones y puntas redondas en el contorno de la letra (como una pluma de punta redonda)
+  local lit = node.new("whatsit", "pdf_literal")
+  lit.mode = 1
+  lit.data = "1 j 1 J"
+  b.head = node.insert_before(b.head, b.head, lit)
 end
 
 return M

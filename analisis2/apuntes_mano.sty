@@ -1,6 +1,6 @@
 % Estilo del solucionario manuscrito (LuaLaTeX): blanco y negro, sin recuadros, con la
-% letra y los símbolos escritos a mano (fuente LetraKevin) y la línea levemente
-% irregular que hace mano.lua al enviar cada página.
+% letra y los símbolos escritos a mano (fuente LetraKevin Trazo), una sola pluma de grosor
+% fijo para todo (títulos, fórmulas, rayas) y la línea levemente irregular que hace mano.lua.
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{apuntes_mano}[2026/12/10 Solucionario manuscrito]
 
@@ -8,10 +8,17 @@
 \RequirePackage{euler}          % sólo para los parámetros de las fórmulas (antes de fontspec)
 \RequirePackage{fontspec}
 \RequirePackage[spanish,es-minimal,es-tabla]{babel}
-\setmainfont{LetraKevin}[
+% ---------- una sola pluma: grosor del trazo en todo el documento
+\newdimen\kev@T \kev@T=0.72pt
+\directlua{
+  mano = dofile(kpse.find_file("mano.lua") or "mano.lua")
+  mano.pluma(0.72, 24)   % grosor (pt) y pluma fina de la fuente (unidades)
+}
+% sin negrita: la «negrita» es la misma letra (una pluma no cambia de grosor)
+\setmainfont{LetraKevinTrazo}[
   Path=../fuente/, Extension=.ttf,
-  UprightFont=*-Regular, BoldFont=*-Bold,
-  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic,
+  UprightFont=*-Regular, BoldFont=*-Regular,
+  ItalicFont=*-Italic, BoldItalicFont=*-Italic,
   Ligatures=TeX]
 % letras, dígitos, + - = ( ) [ ] / < > y puntuación de las fórmulas con la misma letra
 \RequirePackage[defaultmathsizes]{mathastext}
@@ -19,8 +26,6 @@
 \RequirePackage[a4paper,margin=2.2cm]{geometry}
 \RequirePackage{graphicx}
 \RequirePackage{xcolor}
-\RequirePackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathmorphing}
 \RequirePackage{enumitem}
 \RequirePackage{array}
 \RequirePackage{titlesec}
@@ -49,8 +54,8 @@
 % ---------- estructura: Planteamiento / Desarrollo del problema k
 \setcounter{secnumdepth}{0}
 \newcounter{problema}
-\titleformat{\section}{\Large\bfseries}{}{0em}{}
-\titleformat{\subsection}{\large\bfseries}{}{0em}{}
+\titleformat{\section}{\Large}{}{0em}{}
+\titleformat{\subsection}{\large}{}{0em}{}
 \titlespacing*{\section}{0pt}{3.2ex plus 1ex}{0.6ex}
 \titlespacing*{\subsection}{0pt}{2.2ex plus .5ex}{0.8ex}
 
@@ -61,7 +66,7 @@
   {\itshape #2\par}\vspace{2pt}}
 \newcommand{\desarrolloproblema}{\subsection{Desarrollo del problema \theproblema}}
 \newcommand{\parte}[1]{\clearpage
-  \begin{center}{\Huge\bfseries #1\par}\end{center}\vspace{6pt}
+  \begin{center}{\LARGE #1\par}\end{center}\vspace{6pt}
   \pdfbookmark[0]{#1}{parte.#1}}
 
 % ---------- teoremas y demostraciones
@@ -72,15 +77,15 @@
 \newtheorem*{nota}{Nota}
 \renewenvironment{proof}[1][Demostración]{%
   \par\pushQED{\qed}\normalfont\topsep2pt\relax
-  \trivlist\item[\hskip\labelsep\bfseries #1:]\ignorespaces}{%
+  \trivlist\item[\hskip\labelsep #1:]\ignorespaces}{%
   \popQED\endtrivlist\@endpefalse}
 \renewcommand{\qedsymbol}{\kev@g{"25A0}}
 \newenvironment{desarrollo}{\par\pushQED{\qed}}{\popQED\par}
 
 % ---------- lo que antes iba en recuadros: ahora texto corrido con su rótulo
 \newenvironment{enunciado}{\par}{\par}
-\newenvironment{resultado}{\par\textbf{Respuesta:}\ }{\par}
-\newenvironment{duda}{\par\textbf{Matiz / supuesto que hago:}\ }{\par}
+\newenvironment{resultado}{\par Respuesta:\ }{\par}
+\newenvironment{duda}{\par Matiz / supuesto que hago:\ }{\par}
 \renewcommand{\boxed}[1]{#1}
 
 % ---------- notación
@@ -88,14 +93,34 @@
 \newcommand{\diam}{\operatorname{diam}}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\ind}{\mathbf{1}}
+% las gráficas PDF ya están dibujadas a su tamaño final (mismo grosor de pluma): sin escalar;
+% las fotos de los dibujos se re-trazaron para el ancho #1\linewidth
 \newcommand{\figura}[3][0.92]{\begin{center}
-  \includegraphics[width=#1\linewidth]{#2}\par\vspace{2pt}
+  \IfFileExists{figuras_kevin/#2.pdf}{\includegraphics{#2}}%
+    {\includegraphics[width=#1\linewidth]{#2}}\par\vspace{2pt}
   {\small #3}\end{center}}
 \let\figuraaqui\figura
 \graphicspath{{figuras_kevin/}}
 
 % ---------- página: sólo el número abajo
 \pagestyle{plain}
+
+% ---------- rayas (fracción, barras, tablas) con el mismo grosor que la letra
+% (global: LaTeX vuelve a cargar los parámetros de la fuente al cambiar de tamaño)
+\def\kev@reglas{%
+  \global\Umathfractionrule\displaystyle\kev@T \global\Umathfractionrule\crampeddisplaystyle\kev@T
+  \global\Umathfractionrule\textstyle\kev@T \global\Umathfractionrule\crampedtextstyle\kev@T
+  \global\Umathfractionrule\scriptstyle\kev@T \global\Umathfractionrule\crampedscriptstyle\kev@T
+  \global\Umathfractionrule\scriptscriptstyle\kev@T \global\Umathfractionrule\crampedscriptscriptstyle\kev@T
+  \global\Umathoverbarrule\displaystyle\kev@T \global\Umathoverbarrule\crampeddisplaystyle\kev@T
+  \global\Umathoverbarrule\textstyle\kev@T \global\Umathoverbarrule\crampedtextstyle\kev@T
+  \global\Umathoverbarrule\scriptstyle\kev@T \global\Umathoverbarrule\crampedscriptstyle\kev@T
+  \global\Umathunderbarrule\displaystyle\kev@T \global\Umathunderbarrule\crampeddisplaystyle\kev@T
+  \global\Umathunderbarrule\textstyle\kev@T \global\Umathunderbarrule\crampedtextstyle\kev@T
+  \global\Umathunderbarrule\scriptstyle\kev@T \global\Umathunderbarrule\crampedscriptstyle\kev@T}
+\addto@hook\every@math@size{\kev@reglas}
+\AtBeginDocument{\kev@reglas}
+\setlength{\arrayrulewidth}{\kev@T}
 
 % =====================================================================
 % Símbolos matemáticos con los glifos manuscritos de LetraKevin
@@ -175,33 +200,54 @@
   \renewcommand\iint{\DOTSI\kev@op{"222C}{1.75}\ilimits@}%
   \renewcommand\iiint{\DOTSI\kev@op{"222D}{1.75}\ilimits@}}
 
-% ---------- delimitadores grandes: el paréntesis / barra manuscrito estirado
+% ---------- delimitadores grandes: la fuente trae cada delimitador estirado ×1,2^k (k=1..10),
+% hecho estirando el esqueleto y volviendo a trazarlo con la misma pluma (código F000+16i+k).
+% Se elige el primero que alcanza la altura pedida y se ajusta el tamaño de letra; nunca se
+% deforma el glifo con \scalebox (eso engrosaría el trazo).
 \newbox\kev@caja
+\newcount\kev@k
+\newdimen\kev@arriba
 \def\kev@codigo#1{%
-  \let\kev@cod\@empty \def\kev@ancho{1}%
-  \ifx#1(\def\kev@cod{"28}\fi \ifx#1)\def\kev@cod{"29}\fi
-  \ifx#1[\def\kev@cod{"5B}\fi \ifx#1]\def\kev@cod{"5D}\fi
-  \ifx#1\{\def\kev@cod{"7B}\fi \ifx#1\}\def\kev@cod{"7D}\fi
-  \ifx#1\lbrace\def\kev@cod{"7B}\fi \ifx#1\rbrace\def\kev@cod{"7D}\fi
-  \ifx#1\langle\def\kev@cod{"27E8}\fi \ifx#1\rangle\def\kev@cod{"27E9}\fi
-  \ifx#1\lceil\def\kev@cod{"2308}\fi \ifx#1\rceil\def\kev@cod{"2309}\fi
-  \ifx#1|\def\kev@cod{"7C}\def\kev@ancho{0}\fi
-  \ifx#1\vert\def\kev@cod{"7C}\def\kev@ancho{0}\fi
-  \ifx#1\lvert\def\kev@cod{"7C}\def\kev@ancho{0}\fi
-  \ifx#1\rvert\def\kev@cod{"7C}\def\kev@ancho{0}\fi
-  \ifx#1\|\def\kev@cod{"2016}\def\kev@ancho{0}\fi
-  \ifx#1\Vert\def\kev@cod{"2016}\def\kev@ancho{0}\fi
-  \ifx#1\lVert\def\kev@cod{"2016}\def\kev@ancho{0}\fi
-  \ifx#1\rVert\def\kev@cod{"2016}\def\kev@ancho{0}\fi}
+  \let\kev@cod\@empty
+  \ifx#1(\def\kev@cod{"28}\def\kev@idx{0}\fi \ifx#1)\def\kev@cod{"29}\def\kev@idx{1}\fi
+  \ifx#1[\def\kev@cod{"5B}\def\kev@idx{2}\fi \ifx#1]\def\kev@cod{"5D}\def\kev@idx{3}\fi
+  \ifx#1\{\def\kev@cod{"7B}\def\kev@idx{4}\fi \ifx#1\}\def\kev@cod{"7D}\def\kev@idx{5}\fi
+  \ifx#1\lbrace\def\kev@cod{"7B}\def\kev@idx{4}\fi \ifx#1\rbrace\def\kev@cod{"7D}\def\kev@idx{5}\fi
+  \ifx#1|\def\kev@cod{"7C}\def\kev@idx{6}\fi \ifx#1\vert\def\kev@cod{"7C}\def\kev@idx{6}\fi
+  \ifx#1\lvert\def\kev@cod{"7C}\def\kev@idx{6}\fi \ifx#1\rvert\def\kev@cod{"7C}\def\kev@idx{6}\fi
+  \ifx#1\|\def\kev@cod{"2016}\def\kev@idx{7}\fi \ifx#1\Vert\def\kev@cod{"2016}\def\kev@idx{7}\fi
+  \ifx#1\lVert\def\kev@cod{"2016}\def\kev@idx{7}\fi \ifx#1\rVert\def\kev@cod{"2016}\def\kev@idx{7}\fi
+  \ifx#1\lceil\def\kev@cod{"2308}\def\kev@idx{8}\fi \ifx#1\rceil\def\kev@cod{"2309}\def\kev@idx{9}\fi
+  \ifx#1\lfloor\def\kev@cod{"230A}\def\kev@idx{10}\fi \ifx#1\rfloor\def\kev@cod{"230B}\def\kev@idx{11}\fi
+  \ifx#1\langle\def\kev@cod{"27E8}\def\kev@idx{12}\fi \ifx#1\rangle\def\kev@cod{"27E9}\def\kev@idx{13}\fi}
+\def\kev@fuente#1{\usefont{TU}{\rmdefault}{m}{n}\fontsize{#1}{0}\selectfont}
+\def\kev@busca{%
+  \let\kev@sig\relax
+  \ifdim\dimexpr\ht\kev@caja+\dp\kev@caja\relax<\dimen@
+    \ifnum\kev@k<10
+      \advance\kev@k\@ne
+      \setbox\kev@caja\hbox{\kev@fuente{\kev@tamano}\char\numexpr"F000+16*\kev@idx+\kev@k\relax}%
+      \let\kev@sig\kev@busca
+    \fi
+  \fi
+  \kev@sig}
+% \kev@estira{alto total}{tamaño de letra en pt}: deja en \kev@caja el delimitador \kev@cod
+\def\kev@estira#1#2{%
+  \dimen@=#1\relax \def\kev@tamano{#2}\kev@k=\z@
+  \setbox\kev@caja\hbox{\kev@fuente{#2}\char\kev@cod\relax}%
+  \kev@busca
+  \ifnum\kev@k=\z@ \edef\kev@c{\number\kev@cod}\else
+    \edef\kev@c{\number\numexpr"F000+16*\kev@idx+\kev@k\relax}\fi
+  \ifdim\dimexpr\ht\kev@caja+\dp\kev@caja\relax<\dimen@ \kev@ajusta\else
+    \ifnum\kev@k>\z@ \kev@ajusta\fi\fi}
+\def\kev@ajusta{%
+  \edef\kev@s{\fpeval{round(\kev@tamano*(\the\dimen@)/(\the\dimexpr\ht\kev@caja+\dp\kev@caja\relax),1)}}%
+  \setbox\kev@caja\hbox{\kev@fuente{\kev@s}\char\kev@c\relax}}
 % \kev@delim{delimitador}{alto total}{tamaño de letra en pt}: caja centrada en el eje
 \def\kev@delim#1#2#3{%
   \kev@codigo{#1}%
   \ifx\kev@cod\@empty\else
-    \setbox\kev@caja\hbox{\usefont{TU}{\rmdefault}{m}{n}\fontsize{#3}{0}\selectfont
-      \char\kev@cod\relax}%
-    \edef\kev@f{\fpeval{max(1,(#2)/(\the\ht\kev@caja+\the\dp\kev@caja))}}%
-    \edef\kev@fx{\fpeval{\kev@ancho=0 ? 1 : min(1.35,sqrt(\kev@f))}}%
-    \vcenter{\hbox{\scalebox{\kev@fx}[\kev@f]{\box\kev@caja}}}%
+    \kev@estira{#2}{#3}\vcenter{\hbox{\box\kev@caja}}%
   \fi}
 \def\bBigg@#1#2{\leavevmode@ifvmode
   {\hbox{$\m@th\kev@delim{#2}{\the\dimexpr#1\big@size\relax}{\f@size}$}}}
@@ -229,24 +275,19 @@
     \array{@{}l@{\quad}l@{}}#1\endarray$}%
   \mathopen{\kev@delim\{{\the\dimexpr\ht\z@+\dp\z@+.15em\relax}{\f@size}}\mathinner{\box\z@}}
 
-% ---------- raíz: el signo manuscrito estirado y una raya encima
+% ---------- raíz: el signo manuscrito (estirado desde el esqueleto) y una raya del mismo grosor
 \def\kev@raiz#1#2{%
   \setbox\z@\hbox{$\m@th#1#2$}%
-  \dimen@\dimexpr\ht\z@+.16em\relax
   \dimen@ii\dimexpr\dp\z@+.1em\relax
-  \setbox\kev@caja\hbox{\usefont{TU}{\rmdefault}{m}{n}\fontsize{\kev@tam#1}{0}\selectfont
-    \char"221A\relax}%
-  \edef\kev@f{\fpeval{(\the\dimen@+\the\dimen@ii)/(\the\ht\kev@caja+\the\dp\kev@caja)}}%
-  \setbox\kev@caja\hbox{\scalebox{\fpeval{min(1.25,max(.8,sqrt(\kev@f)))}}[\kev@f]{\box\kev@caja}}%
-  \hbox{\raise\dimexpr\dimen@-\ht\kev@caja\relax\box\kev@caja\kern-.07em
-    \vbox{\hrule height .055em\kern\dimexpr\dimen@-\ht\z@-.055em\relax\box\z@}}}
+  \kev@arriba=\dimexpr\ht\z@+.16em\relax
+  \def\kev@cod{"221A}\def\kev@idx{14}%
+  \kev@estira{\the\dimexpr\kev@arriba+\dimen@ii\relax}{\kev@tam#1}%
+  \hbox{\raise\dimexpr\kev@arriba-\ht\kev@caja\relax\box\kev@caja\kern-.07em
+    \vbox{\hrule height\kev@T\kern\dimexpr\kev@arriba-\ht\z@-\kev@T\relax\box\z@}}}
 \def\sqrtsign#1{\mathpalette\kev@raiz{#1}}
 
 % ---------- mano.lua: variantes de cada letra y renglón que sube
-\directlua{
-  mano = dofile(kpse.find_file("mano.lua") or "mano.lua")
-  mano.cargar("../fuente/variantes_kevin.lua")
-}
+\directlua{mano.cargar("../fuente/variantes_kevin.lua")}
 \AddToHook{shipout/before}{\directlua{mano.pagina(\the\ShipoutBox)}}
 
 \endinput

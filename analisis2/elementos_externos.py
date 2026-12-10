@@ -315,7 +315,7 @@ def main():
 \newcommand{\fila}{\rule{0pt}{2.6ex}}
 \begin{document}
 \begin{center}
-{\fontsize{24}{30}\selectfont\bfseries Elementos tipográficos externos\par}\vspace{0.2cm}
+{\fontsize{22}{28}\selectfont Elementos tipográficos externos\par}\vspace{0.2cm}
 {\large Lo que en «Solución de problemas propuestos -- Análisis 2» no sale de tu mano\par}
 \end{center}
 \vspace{0.3cm}
@@ -332,18 +332,26 @@ cada símbolo que matplotlib tuvo que pedir a su fuente de respaldo.
 fórmulas, ni en las figuras. La versión anterior tenía 80 glifos externos distintos (Euler, Computer
 Modern, AMS, y en las figuras BaKoMa y STIX); ahora todos esos símbolos salen de tu segunda hoja.
 
-Eso no quiere decir que todo sea de tu mano. Hay tres cosas que no lo son y las detallo abajo:
+Eso no quiere decir que todo sea de tu mano. Hay cuatro cosas que no lo son y las detallo abajo:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
 \item unos pocos signos que no estaban en ninguna de tus dos hojas y que tracé yo con la misma
 «pluma» con la que re-trazo tus letras (sección 2);
-\item las rayas que \LaTeX{} traza solo: la de las fracciones, la de encima de la raíz, las de las
-tablas y las flechas del mapa de dependencias (sección 3);
-\item las seis gráficas que no dibujaste tú y que rehíce con tu letra y tu forma de graficar (sección 4).
+\item los paréntesis, barras, llaves y raíces grandes: son los tuyos estirados (sección 3);
+\item las rayas que \LaTeX{} traza solo: la de las fracciones, la de encima de la raíz y las de las
+tablas (sección 4);
+\item las seis gráficas que no dibujaste tú y que rehíce con tu letra y tu forma de graficar (sección 5).
 \end{enumerate}
+
+\textbf{Una sola pluma.} Todo el documento (texto, títulos, fórmulas, índices, rayas y figuras) está
+trazado con el mismo grosor: 0,72\,pt, como si fuera una pluma de punta fija. No hay negritas: los
+títulos son tu misma letra, solo un poco más grande, con el mismo trazo. Para lograrlo la fuente
+\textit{Letra Kevin Trazo} tiene un trazo base finísimo y, al compilar, \textit{mano.lua} le añade un
+contorno que depende del tamaño de la letra, de modo que el grosor total sea 0,72\,pt en cualquier
+tamaño (en el texto normal, en un subíndice o en el título).
 ''')
     else:
         a(rf'''\textbf{{Atención:}} quedan {len(externos_txt)} glifos externos en el texto y {len(externos_fig)}
-en las figuras (tabla de la sección 5), y {len(reg)} símbolos que matplotlib tomó de su respaldo.
+en las figuras (tabla de la sección 6), y {len(reg)} símbolos que matplotlib tomó de su respaldo.
 ''')
 
     # ------------------------------------------------ 1. hojas
@@ -400,23 +408,30 @@ y me mandas la foto, los cambio por los tuyos como hice con la hoja 2.
 ''')
 
     # ------------------------------------------------ 3. rayas
-    a(r'''\section*{3. Lo que no es un glifo}
+    a(r'''\section*{3. Los signos estirados}
+Cuando un paréntesis, un corchete, una llave, una barra de valor absoluto o una raíz tienen que
+abarcar una fracción o una suma, no se agranda la letra (eso engordaría el trazo): se estira tu
+signo a lo alto, en diez pasos de 20\,\%, y se vuelve a trazar con la misma pluma. Los extremos de los
+corchetes, el pico de la llave y la «v» de la raíz no se estiran, para que no se deformen. La
+forma es la tuya, pero el estiramiento lo hice yo.
+
+\section*{4. Lo que no es un glifo}
 Estas cosas no son letras de ninguna tipografía (ni tuya ni externa): son rayas que dibuja el
 programa, y por eso no aparecen en el conteo.
 \begin{itemize}[leftmargin=1.2em,itemsep=2pt]
 \item \textbf{Raya de fracción} y \textbf{raya de encima de la raíz} (el signo de la raíz es tuyo; la
-raya que lo prolonga, no). Son rectas perfectas, y es lo que más se nota a máquina.
+raya que lo prolonga, no). Tienen el mismo grosor que la pluma (0,72\,pt), pero son rectas
+perfectas, y es lo que más se nota a máquina.
 \item \textbf{Rayas de las tablas} (la de la suma de Darboux del problema 4, etc.).
 \item \textbf{Barras de $\overline{\int}$ y $\underline{\int}$} (integral superior e inferior) y de $\overline{A}$, $\underline{A}$.
-\item \textbf{Flechas del mapa de dependencias}: las dibuja TikZ con un trazo que tiembla un poco, pero
-el temblor es generado.
 \end{itemize}
-Lo que pediste quitar ya no está: no hay recuadros, ni colores, ni rayas de título.
+Lo que pediste quitar ya no está: no hay recuadros, ni colores, ni rayas de título, ni el mapa de
+dependencias de los Teoremas 1--8.
 ''')
 
     # ------------------------------------------------ 4. figuras
     figs = sorted(fig2prob, key=lambda f: (min(fig2prob[f]), f))
-    a(r'''\section*{4. Las figuras}
+    a(r'''\section*{5. Las figuras}
 {\small
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{4.6cm}@{}}
 \textbf{Figura} & \textbf{Problema} & \textbf{De dónde sale} & \textbf{Retoques}\\ \endhead
@@ -425,15 +440,25 @@ Lo que pediste quitar ya no está: no hay recuadros, ni colores, ni rayas de tí
         org, ret = FIGURAS.get(f, ('rehecha con matplotlib en tu estilo', ''))
         a(rf'\textit{{{f.replace("_", chr(92) + "_")}}} & {", ".join(map(str, sorted(fig2prob[f])))} & {org} & {ret}\\')
     a(r'''\end{longtable}}
-\textbf{Fotos de tus dibujos.} Solo limpié el fondo (papel blanco), las pasé a escala de grises
-conservando el gris del lápiz y quité los bordes de la hoja. Los dos retoques usan trazos tuyos
-recortados de la misma hoja. No toqué otras cosas que dejaste así en el dibujo: el «(con un salto» sin
+\textbf{Fotos de tus dibujos.} Limpié el fondo (papel blanco), quité los bordes de la hoja y
+adelgacé cada trazo hasta la pluma del documento: el programa (\textit{dibujos\_kevin.py}) busca la
+línea central de cada trazo y lo vuelve a dibujar con el grosor reducido en la misma cantidad en
+todas partes, de modo que tu trazo normal (entre 1,0 y 1,7\,pt en la foto) queda de 0,72\,pt. El lápiz
+gris del primer dibujo del Lema 1 pasa a ser tinta negra. Lo que hiciste más grueso de lo normal
+(el eje repasado, los números rellenos) queda algo más grueso en la misma proporción, y donde dos
+trazos se cruzan queda un pequeño engrosamiento. Los números muy pequeños que ya se veían
+borrosos en la foto (por ejemplo $\frac18$ y $\frac28$ del primer dibujo con $n=8$) siguen viéndose
+borrosos: el programa no los reescribe. Los dos retoques usan trazos tuyos recortados de la misma
+hoja. No toqué otras cosas que dejaste así en el dibujo: el «(con un salto» sin
 cerrar, la $\int_a f$ sin el límite superior y los valores aproximados del eje de la figura del
 límite de $s_n$.
 
 \textbf{Gráficas rehechas.} Las de los problemas que no tenían dibujo tuyo: la letra es tu fuente; el
 trazo es una línea con un temblor generado (no es tu pulso), con ejes que se cruzan y marcas que
 atraviesan el eje como en tus dibujos, rayado a mano en lugar de relleno y decimales con coma.
+Líneas y letras van con la misma pluma de 0,72\,pt; cada figura se dibuja al tamaño exacto con que
+entra en la página (no se escala después, porque eso cambiaría el grosor), y su texto queda guardado
+como trazos.
 
 \textbf{Quitadas} (''' + str(len(QUITADAS)) + r'''): las gráficas en 3D, los mapas de calor y las cuadrículas que
 no se parecían a nada de lo que dibujas: ''' + ', '.join(r'\textit{' + q.replace('_', r'\_') + '}' for q in QUITADAS) + r'''.
@@ -442,7 +467,7 @@ El texto de esos problemas se ajustó para no mencionarlas.
 
     # ------------------------------------------------ 5. externos (solo si quedara alguno)
     if inv:
-        a(r'''\section*{5. Glifos externos que quedan}
+        a(r'''\section*{6. Glifos externos que quedan}
 \begin{longtable}{@{}l r l l l@{}}
 \textbf{Fuente} & \textbf{Código} & \textbf{Qué es} & \textbf{Veces} & \textbf{Páginas}\\ \endhead
 ''')
