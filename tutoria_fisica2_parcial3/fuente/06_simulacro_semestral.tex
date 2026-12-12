@@ -1,0 +1,378 @@
+\documentclass[11pt]{article}
+\input{preambulo}
+\fancyhead[L]{\small Física II -- Simulacro del examen semestral}
+\fancyhead[R]{\small Material de tutoría (no es un examen oficial)}
+\newcommand{\grupo}[1]{\par\medskip{\color{azul}\bfseries Grupo #1}\par\smallskip}
+\newcommand{\p}[1]{\par\smallskip\textbf{#1.-} }
+\newcommand{\vB}{\vec B}
+\newcommand{\sol}[2]{\par\bigskip\noindent{\color{azul}\bfseries Pregunta #1.}\ {\small\color{gris}(#2)}\par\nopagebreak\smallskip}
+\newcommand{\rub}[1]{\par\smallskip\noindent{\footnotesize\color{gris}\textbf{Rúbrica:} #1}\par}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries SIMULACRO DEL EXAMEN SEMESTRAL}\\[2pt]
+{\large Física II -- formato del profesor}\\[2pt]
+{\normalsize Contenido: electrostática, dieléctricos, capacitores, corriente continua, magnetismo e inducción}
+\end{center}
+\noindent\rule{\linewidth}{0.6pt}\\
+{\small De las 20 preguntas propuestas, resuelva \textbf{únicamente 4}: cada 5 preguntas consecutivas forman un grupo; escoja \textbf{una pregunta de cada grupo}. Resuelva a mano, con letra clara, declarando la notación que use. Tiempo: \textbf{2 horas}. Puntaje: 25 puntos por pregunta. Constantes: $k=8.99\times10^{9}\uu{N\,m^2/C^2}$, $\varepsilon_0=8.85\times10^{-12}\uu{F/m}$, $\mu_0=4\pi\times10^{-7}\uu{T\,m/A}$, $e=1.60\times10^{-19}\uu C$, $m_e=9.11\times10^{-31}\uu{kg}$.}\\
+\noindent\rule{\linewidth}{0.6pt}\\[2pt]
+Apellidos y nombres: \rule{6.5cm}{0.4pt}\hfill Fecha: \rule{3cm}{0.4pt}\par\medskip
+
+%=====================================================================
+\grupo{I}
+\p{1} Describa los aportes de Michael Faraday y de James Clerk Maxwell al desarrollo de la electricidad y el magnetismo. ¿Qué experimento llevó a Faraday a la ley de inducción y qué predicción hizo Maxwell a partir de sus ecuaciones?
+
+\p{2} ¿Qué propiedades fundamentales tiene la carga eléctrica? Defina carga puntual y carga de prueba. Formule la ley de Coulomb en el vacío y en un dieléctrico uniforme, isotrópico e infinito, y explique por qué la fuerza disminuye en el dieléctrico.
+
+\p{3} ¿Qué es una línea de fuerza del campo eléctrico? Enuncie sus propiedades y justifique por qué dos líneas no pueden cruzarse. Dibuje las líneas de un dipolo y de dos cargas positivas iguales, e indique dónde se anula el campo en el segundo caso.
+
+\p{4} Dos cargas puntuales $+q$ y $-q$ están en $(a,0,0)$ y $(-a,0,0)$. Usando el principio de superposición, calcule el vector $\vE$:
+(a) en un punto $(0,y,0)$ de la mediatriz;
+(b) en un punto $(x,0,0)$ del eje con $x>a$.
+Obtenga las expresiones aproximadas para puntos muy lejanos en función del momento dipolar $p=2qa$.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[->,gris] (-3,0)--(3.3,0) node[right]{$x$};
+\draw[->,gris] (0,-0.4)--(0,2.3) node[above]{$y$};
+\fill[rojo] (1.3,0) circle(3pt) node[below]{$+q$};
+\fill[azul] (-1.3,0) circle(3pt) node[below]{$-q$};
+\fill (0,1.8) circle(1.5pt) node[right]{$(0,y,0)$};
+\fill (2.6,0) circle(1.5pt) node[above]{$(x,0,0)$};
+\draw[|<->|] (0,-0.55)--(1.3,-0.55) node[midway,below]{$a$};
+\end{tikzpicture}
+\end{center}
+
+\p{5} Una esfera conductora de radio $R$ y carga $Q>0$ está rodeada por una capa dieléctrica concéntrica de radio exterior $R_1$ y constante dieléctrica $K$; fuera de ella hay vacío. Usando la ley de Gauss para el vector de inducción, calcule $\vD$, $\vE$ y $\vec P$ en todas las regiones, y las densidades superficiales de carga de polarización en $r=R$ y en $r=R_1$.
+
+%=====================================================================
+\grupo{II}
+\p{6} Una esfera aislante de radio $R$ tiene carga distribuida uniformemente con densidad $\rho$. Calcule el potencial $\varphi(r)$ dentro y fuera de ella (con $\varphi(\infty)=0$). ¿Cuánto vale el potencial en el centro comparado con el de la superficie?
+
+\p{7} Un cascarón cilíndrico aislante muy largo, de radio interior $a$ y radio exterior $b$, tiene una densidad volumétrica de carga uniforme $\rho$. Calcule el campo eléctrico en las tres regiones y represente $E(r)$ gráficamente.
+
+\p{8} ¿A qué se denomina fuente de corriente, fem y resistencia interna? Al medir la tensión entre los bornes de una batería se obtienen $1.80\uu V$ cuando entrega $0.200\uu A$, y $1.60\uu V$ cuando entrega $0.400\uu A$. Calcule su fem, su resistencia interna y la corriente de cortocircuito.
+
+\p{9} Deduzca la capacitancia de un capacitor esférico de radios $R_1<R_2$ lleno de un dieléctrico de permitividad $\varepsilon$, y su energía cuando tiene carga $Q$. Verifique la energía integrando la densidad $w=\frac12\varepsilon E^2$. Obtenga como caso límite la capacitancia de una esfera aislada.
+
+\p{10} En el circuito de la figura, $C_1=2.0\uu{\mu F}$, $C_2=3.0\uu{\mu F}$ y $C_3=4.0\uu{\mu F}$, y $U=10\uu V$. Calcule la capacitancia equivalente, y la carga y la tensión de cada capacitor. ¿Qué energía almacena el sistema?
+\begin{center}
+\begin{circuitikz}[scale=0.85,transform shape]
+\draw (0,0) to[battery1,l=$U$] (0,3) -- (2,3) to[C,l=$C_1$] (4,3) to[C,l=$C_2$] (6,3) -- (6,0) -- (0,0);
+\draw (2,3) -- (2,1.5) to[C,l_=$C_3$] (6,1.5);
+\end{circuitikz}
+\end{center}
+
+%=====================================================================
+\grupo{III}
+\p{11} Un capacitor plano tiene placas de área $S=200\uu{cm^2}$ separadas $d=2.0\uu{mm}$. Entre ellas hay una lámina de vidrio ($K=5.0$) de $1.0\uu{mm}$ de espesor, paralela a las placas, y el resto es aire. Se conecta a $U=100\uu V$. Calcule la capacitancia, la carga, $\vD$ y $\vE$ en el aire y en el vidrio, y la densidad de carga de polarización en la superficie del vidrio.
+
+\p{12} En un alambre cilíndrico de radio $a$, la densidad de corriente varía con la distancia al eje según $j=j_0\big(1-r^2/a^2\big)$. Calcule la intensidad de corriente. ¿Qué densidad de corriente \emph{uniforme} daría la misma intensidad?
+
+\p{13} En el circuito de la figura, $\fem_1=10\uu V$, $R_1=2.0\ohm$, $\fem_2=4.0\uu V$, $R_2=4.0\ohm$ y $R_3=4.0\ohm$ (resistencias internas despreciables). Usando las reglas de Kirchhoff, calcule las corrientes en las tres ramas y la diferencia de potencial $\varphi_A-\varphi_B$. Compruebe el balance de potencias.
+\begin{center}
+\begin{circuitikz}[scale=0.85,transform shape]
+\draw (0,0) to[battery1,invert,l=$\fem_1$] (0,2) to[R,l=$R_1$] (0,4) -- (3,4);
+\draw (3,0) to[battery1,invert,l=$\fem_2$] (3,2) to[R,l=$R_2$] (3,4) -- (6,4);
+\draw (6,4) to[R,l=$R_3$] (6,0) -- (0,0);
+\draw (3,4) node[circ]{} node[above]{$A$};
+\draw (3,0) node[circ]{} node[below]{$B$};
+\end{circuitikz}
+\end{center}
+
+\par\noindent\begin{minipage}{\linewidth}\p{14} En el circuito de la figura, ¿qué valor debe tener $R_x$ para que la resistencia equivalente entre $a$ y $b$ no cambie al cerrar el interruptor $K$? Calcule esa resistencia equivalente.
+\begin{center}
+\begin{circuitikz}[scale=0.85,transform shape]
+\draw (0,0) node[circ]{} node[left]{$a$} -- (0,1) -- (1,1) to[R,l=$R$] (3,1) node[circ](c){} to[R,l=$R_x$] (5,1) -- (6,1) -- (6,0) node[circ]{} node[right]{$b$};
+\draw (0,0) -- (0,-1) -- (1,-1) to[R,l_=$3R$] (3,-1) node[circ](d){} to[R,l_=$6R$] (5,-1) -- (6,-1) -- (6,0);
+\draw (3,1) to[nos,l=$K$] (3,-1);
+\end{circuitikz}
+\end{center}
+\end{minipage}
+
+\p{15} Un capacitor de $C=100\uu{\mu F}$, inicialmente descargado, se carga a través de una resistencia $R=10.0\uu{k\Omega}$ con una fuente de $\fem=12.0\uu V$. Deduzca $q(t)$ e $i(t)$. Calcule la constante de tiempo, la corriente inicial, el tiempo para alcanzar el $90\%$ de la carga final, la energía final del capacitor y el calor disipado en $R$ durante toda la carga.
+
+%=====================================================================
+\grupo{IV}
+\p{16} Usando la ley de Biot--Savart, deduzca el campo magnético de un segmento recto de corriente $I$ en un punto a distancia $d$ de él. Con ese resultado, calcule $B$ en el centro de una espira cuadrada de lado $a$. Compárelo con el de una espira circular del mismo perímetro.
+
+\p{17} Deduzca la fuerza por unidad de longitud entre dos alambres rectos, largos y paralelos, con corrientes $I_1$ e $I_2$ separados una distancia $d$. Calcúlela para $I_1=I_2=10.0\uu A$ y $d=5.0\uu{cm}$. ¿Se atraen o se repelen si las corrientes van en el mismo sentido? Justifique con la regla de la mano derecha.
+
+\p{18} Un electrón, acelerado desde el reposo por una diferencia de potencial de $500\uu V$, entra perpendicularmente en un campo magnético uniforme $B=1.00\uu{mT}$. Calcule su velocidad, el radio de su órbita, el período y la frecuencia del movimiento. Explique por qué la fuerza magnética no cambia la energía cinética del electrón.
+
+\p{19} Una barra conductora de longitud $L$ se desliza con velocidad constante $v$ sobre dos rieles paralelos unidos por una resistencia $R$, en un campo magnético uniforme $\vB$ perpendicular al plano de los rieles. Calcule la fem inducida (por la ley de Faraday y por la fuerza de Lorentz), la corriente y su sentido, y la fuerza externa necesaria para mantener $v$ constante. Demuestre que la potencia mecánica es igual a la potencia de Joule y relacione el resultado con la regla de Lenz.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\foreach \x in {0.4,1.2,...,5.2} \foreach \y in {0.4,1.2} \node[gris] at (\x,\y) {$\times$};
+\draw[thick] (0,0)--(5.6,0); \draw[thick] (0,1.6)--(5.6,1.6);
+\draw (0,0)--(0,0.5); \draw (0,1.1)--(0,1.6);
+\draw[fill=white] (-0.15,0.5) rectangle (0.15,1.1); \node[left] at (-0.15,0.8) {$R$};
+\draw[line width=2.5pt,azul] (3.6,-0.2)--(3.6,1.8);
+\draw[->,thick,rojo] (3.75,0.8)--(4.8,0.8) node[right]{$\vec v$};
+\node[right] at (5.6,1.6) {$\vB$ (entrante)};
+\node[left,azul] at (3.55,1.9) {$L$};
+\end{tikzpicture}
+\end{center}
+
+\p{20} Escriba las cuatro ecuaciones de Maxwell en forma integral y diferencial, y explique el significado físico de cada una. Enuncie la ley de Ampère y úsela para calcular $B$ de un alambre infinito y dentro de un solenoide largo. ¿Por qué Maxwell tuvo que añadir la corriente de desplazamiento?
+
+%=====================================================================
+\newpage
+\fancyhead[L]{\small Física II -- Simulacro semestral: solucionario}
+\section*{Solucionario}
+\addcontentsline{toc}{section}{Solucionario}
+{\small En cada pregunta se indica la rúbrica sugerida para los 25 puntos. Las respuestas teóricas se escriben como se esperaría en el examen; ver también la guía del semestral, sección 3.}
+
+%--------------------------------------------------------------------
+\sol{1}{teoría, historia}
+\textbf{Faraday} (1791--1867): descubrió la \emph{inducción electromagnética} (1831). Enrolló dos bobinas en un anillo de hierro y observó que el galvanómetro de la segunda bobina solo se desviaba en el instante de cerrar o abrir el circuito de la primera, es decir, cuando la corriente, y por tanto el flujo magnético, \emph{variaba}. Lo confirmó moviendo un imán dentro de una bobina. Además: introdujo las líneas de fuerza y la idea de campo; enunció las leyes de la electrólisis; estudió los dieléctricos (constante dieléctrica); construyó el primer motor y el primer generador (disco de Faraday); e ideó la jaula de Faraday.
+
+\textbf{Maxwell} (1831--1879): dio forma matemática a las ideas de Faraday y unificó electricidad, magnetismo y óptica en cuatro ecuaciones (1865). Introdujo la \emph{corriente de desplazamiento} $\partial\vD/\partial t$. \textbf{Predicción}: los campos se propagan como ondas con rapidez $c=1/\sqrt{\varepsilon_0\mu_0}\approx3.0\times10^8\uu{m/s}$, igual a la medida de la luz; por lo tanto, la luz es una onda electromagnética. Hertz lo comprobó en 1887.
+\rub{Faraday 10 pts (experimento 6 pts); Maxwell 10 pts (predicción 5 pts); claridad 5 pts.}
+
+%--------------------------------------------------------------------
+\sol{2}{teoría}
+Propiedades de la carga: existe en dos signos; está \emph{cuantizada} ($q=ne$); se \emph{conserva} en un sistema aislado; es \emph{invariante} (no depende de la velocidad); es aditiva. \textbf{Carga puntual}: cuerpo cargado de dimensiones despreciables frente a las distancias del problema. \textbf{Carga de prueba}: carga puntual positiva tan pequeña que no altera la distribución que crea el campo.
+\[
+\vec F_{12}=\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{r^2}\hat r_{12}\ \ (\text{vacío}),\qquad\vec F_{12}=\frac{1}{4\pi\varepsilon}\frac{q_1q_2}{r^2}\hat r_{12}=\frac{\vec F_0}{K}\ \ (\text{dieléctrico}).
+\]
+\textbf{Por qué disminuye}: el dieléctrico se polariza. Alrededor de cada carga se acumulan cargas ligadas de signo opuesto que la apantallan parcialmente, así que el campo neto de cada carga es $K$ veces menor.
+\rub{propiedades 8; definiciones 5; las dos leyes 7; explicación 5.}
+
+%--------------------------------------------------------------------
+\sol{3}{teoría}
+Línea de fuerza: curva tangente en cada punto al vector $\vE$, con el sentido de $\vE$. Su densidad (líneas por unidad de área perpendicular) es proporcional a $E$. Propiedades:
+\begin{enumerate}[nosep]
+\item Salen de las cargas positivas y terminan en las negativas o en el infinito.
+\item No se cruzan: en el punto de cruce habría dos tangentes, es decir, dos valores de $\vE$, pero el campo es una función única del punto.
+\item Son perpendiculares a las superficies equipotenciales y a la superficie de los conductores.
+\item En electrostática no son cerradas, porque $\oint\vE\cdot d\vec l=0$.
+\item El número de líneas que sale de una carga es proporcional a $q$ (ley de Gauss).
+\end{enumerate}
+Dipolo: las líneas salen de $+q$ y se curvan hasta $-q$. Dos cargas positivas iguales: las líneas se «repelen» y en el punto medio hay un punto neutro, $\vE=0$.
+\rub{definición 5; propiedades 10 (justificar el no cruce: 4); dibujos 10.}
+
+%--------------------------------------------------------------------
+\sol{4}{superposición}
+\textbf{(a) Mediatriz.} Ambas cargas están a $r=\sqrt{a^2+y^2}$. El campo de $+q$ apunta desde $(a,0)$ hacia el punto: $\frac{kq}{r^2}\frac{(-a,y)}{r}$. El de $-q$ apunta hacia $(-a,0)$: $\frac{kq}{r^2}\frac{(-a,-y)}{r}$. Al sumar, las componentes $y$ se cancelan:
+\[
+\vE=-\frac{2kqa}{(a^2+y^2)^{3/2}}\hat x\ \xrightarrow{\ y\gg a\ }\ \vE\approx-\frac{kp}{y^3}\hat x.
+\]
+\textbf{(b) Eje, $x>a$.}
+\[
+E_x=kq\left[\frac{1}{(x-a)^2}-\frac{1}{(x+a)^2}\right]=\frac{4kqax}{(x^2-a^2)^2}\ \xrightarrow{\ x\gg a\ }\ \vE\approx\frac{2kp}{x^3}\hat x.
+\]
+En el eje el campo lejano es el doble que en la mediatriz y tiene sentido opuesto; ambos decaen como $1/r^3$.
+\rub{planteamiento vectorial 8; (a) 7; (b) 7; límites 3.}
+
+%--------------------------------------------------------------------
+\sol{5}{Gauss en dieléctricos}
+Por simetría, $\vD=D(r)\hat r$. Con una esfera gaussiana de radio $r$: $D\,4\pi r^2=q_{libre}$.
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Región & $D$ & $E$ & $P$\\
+\midrule
+$r<R$ (conductor) & $0$ & $0$ & $0$\\
+$R<r<R_1$ (dieléctrico) & $\dfrac{Q}{4\pi r^2}$ & $\dfrac{Q}{4\pi K\varepsilon_0r^2}$ & $\dfrac{Q}{4\pi r^2}\Big(1-\dfrac1K\Big)$\\
+$r>R_1$ (vacío) & $\dfrac{Q}{4\pi r^2}$ & $\dfrac{Q}{4\pi\varepsilon_0r^2}$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Cargas de polarización ($\sigma_{pol}=\vec P\cdot\hat n$, con $\hat n$ saliendo del dieléctrico):
+\[
+\sigma_{pol}(R)=-\frac{Q}{4\pi R^2}\Big(1-\frac1K\Big),\qquad\sigma_{pol}(R_1)=+\frac{Q}{4\pi R_1^2}\Big(1-\frac1K\Big).
+\]
+Las cargas totales en ambas superficies son $\mp Q(1-1/K)$: el dieléctrico sigue siendo neutro. $D$ es continuo en $R_1$, mientras que $E$ salta en un factor $K$.
+\rub{Gauss para $\vD$ 6; tabla 12; $\sigma_{pol}$ 5; comentario 2.}
+
+%--------------------------------------------------------------------
+\sol{6}{potencial}
+Por Gauss: $E=\frac{\rho r}{3\varepsilon_0}$ dentro y $E=\frac{\rho R^3}{3\varepsilon_0r^2}$ fuera.
+\textbf{Fuera}: $\varphi=\int_r^\infty E\,dr=\frac{\rho R^3}{3\varepsilon_0r}$.
+\textbf{Dentro}:
+\[
+\varphi(r)=\int_r^RE\,dr+\varphi(R)=\frac{\rho}{6\varepsilon_0}(R^2-r^2)+\frac{\rho R^2}{3\varepsilon_0}=\boxed{\frac{\rho(3R^2-r^2)}{6\varepsilon_0}}.
+\]
+$\varphi(0)=\frac{\rho R^2}{2\varepsilon_0}=\frac32\varphi(R)$: el centro está a un potencial $1.5$ veces mayor que la superficie.
+\rub{campo por Gauss 8; potencial exterior 5; interior 9; comparación 3.}
+
+%--------------------------------------------------------------------
+\sol{7}{Gauss, simetría cilíndrica}
+Gaussiana: un cilindro coaxial de radio $r$ y longitud $h$; $E\,2\pi rh=q_{int}/\varepsilon_0$.
+\[
+E=\begin{cases}0,& r<a\\[2pt] \dfrac{\rho(r^2-a^2)}{2\varepsilon_0r},& a<r<b\\[8pt] \dfrac{\rho(b^2-a^2)}{2\varepsilon_0r},& r>b\end{cases}
+\]
+Gráfica: nulo hasta $a$; crece desde 0 en $a$ hasta su máximo en $b$; luego decrece como $1/r$. Es continuo en $a$ y en $b$, porque no hay cargas superficiales.
+\rub{superficie gaussiana y flujo 7; tres regiones 15; gráfica 3.}
+
+%--------------------------------------------------------------------
+\sol{8}{fuente de corriente}
+\textbf{Fuente de corriente}: dispositivo donde fuerzas no electrostáticas (químicas, magnéticas, etc.) separan las cargas y llevan las positivas al borne $+$ en contra del campo electrostático. \textbf{Fem}: trabajo de las fuerzas extrañas por unidad de carga, $\fem=A^*/q$. \textbf{Resistencia interna}: la de los materiales de la propia fuente.
+
+$U=\fem-Ir$: $1.80=\fem-0.200r$ y $1.60=\fem-0.400r$. Restando, $0.20=0.200r$, de donde
+\[
+r=\boxed{1.00\ohm},\qquad\fem=\boxed{2.00\uu V},\qquad I_{cc}=\frac{\fem}{r}=\boxed{2.00\uu A}.
+\]
+\rub{definiciones 10; sistema de ecuaciones 10; cortocircuito 5.}
+
+%--------------------------------------------------------------------
+\sol{9}{capacitores}
+Con carga $\pm Q$ en las armaduras, por Gauss: $E=\frac{Q}{4\pi\varepsilon r^2}$ para $R_1<r<R_2$.
+\[
+U=\int_{R_1}^{R_2}E\,dr=\frac{Q}{4\pi\varepsilon}\Big(\frac1{R_1}-\frac1{R_2}\Big)\ \Rightarrow\ C=\frac{Q}{U}=\boxed{\frac{4\pi\varepsilon R_1R_2}{R_2-R_1}},\qquad W=\frac{Q^2}{2C}=\frac{Q^2(R_2-R_1)}{8\pi\varepsilon R_1R_2}.
+\]
+\textbf{Verificación}:
+\[
+W=\int_{R_1}^{R_2}\frac{\varepsilon}{2}\Big(\frac{Q}{4\pi\varepsilon r^2}\Big)^24\pi r^2dr=\frac{Q^2}{8\pi\varepsilon}\Big(\frac{1}{R_1}-\frac{1}{R_2}\Big)\ \checkmark.
+\]
+Si $R_2\to\infty$: $C=4\pi\varepsilon R_1$ (esfera aislada).
+\rub{campo 5; tensión 6; $C$ 5; energía 5; límite 4.}
+
+%--------------------------------------------------------------------
+\sol{10}{redes de capacitores}
+$C_1$ y $C_2$ están en serie: $C_{12}=\frac{2\cdot3}{5}=1.2\uu{\mu F}$. El conjunto está en paralelo con $C_3$: $C_{eq}=\boxed{5.2\uu{\mu F}}$.
+\begin{itemize}[nosep]
+\item Rama serie: $Q_1=Q_2=C_{12}U=12\uu{\mu C}$, $U_1=\frac{12}{2}=6.0\uu V$ y $U_2=\frac{12}{3}=4.0\uu V$ (suman $10\uu V$ \checkmark).
+\item $C_3$: $U_3=10\uu V$ y $Q_3=40\uu{\mu C}$.
+\end{itemize}
+$W=\frac12C_{eq}U^2=\frac12(5.2\times10^{-6})(100)=\boxed{2.6\times10^{-4}\uu J}$.
+\rub{$C_{eq}$ 8; cargas y tensiones 12; energía 5.}
+
+%--------------------------------------------------------------------
+\sol{11}{capacitor con dos dieléctricos}
+Equivale a dos capacitores en serie, o a la suma de las caídas de tensión: $U=E_ad_a+E_vd_v$, con $D$ igual en ambos medios ($D=\sigma$).
+\[
+U=\frac{\sigma}{\varepsilon_0}\Big(d_a+\frac{d_v}{K}\Big)\ \Rightarrow\ C=\frac{\varepsilon_0S}{d_a+d_v/K}=\frac{8.85\times10^{-12}(0.0200)}{1.0\times10^{-3}+0.2\times10^{-3}}=\boxed{148\uu{pF}}.
+\]
+\begin{itemize}[nosep]
+\item $Q=CU=14.8\uu{nC}$ y $D=\sigma=Q/S=7.38\times10^{-7}\uu{C/m^2}$ (igual en el aire y en el vidrio).
+\item $E_a=\frac{D}{\varepsilon_0}=8.33\times10^4\uu{V/m}$ y $E_v=\frac{E_a}{K}=1.67\times10^4\uu{V/m}$. Comprobación: $83.3+16.7=100\uu V$ \checkmark.
+\item $\sigma_{pol}=P=D\big(1-\frac1K\big)=5.90\times10^{-7}\uu{C/m^2}$, con signo opuesto al de la placa adyacente.
+\end{itemize}
+\rub{$C$ 8; $Q$ y $D$ 5; campos 8; $\sigma_{pol}$ 4.}
+
+%--------------------------------------------------------------------
+\sol{12}{densidad de corriente}
+Con anillos de área $dA=2\pi r\,dr$:
+\[
+I=\int_0^aj_0\Big(1-\frac{r^2}{a^2}\Big)2\pi r\,dr=2\pi j_0\Big(\frac{a^2}{2}-\frac{a^2}{4}\Big)=\boxed{\frac{\pi a^2j_0}{2}}.
+\]
+Una densidad uniforme equivalente es $\bar j=\frac{I}{\pi a^2}=\frac{j_0}{2}$: la mitad del valor en el eje.
+\rub{$I=\int\vj\cdot d\vec S$ y $dA$ correcto 10; integral 10; interpretación 5.}
+
+%--------------------------------------------------------------------
+\sol{13}{Kirchhoff}
+Se toman $\varphi_B=0$ y las corrientes $I_1$, $I_2$ subiendo hacia $A$ por sus ramas e $I_3$ bajando por $R_3$. \textbf{Nodo $A$}: $I_1+I_2=I_3$. \textbf{Mallas}:
+\[
+\fem_1-I_1R_1=\varphi_A,\qquad\fem_2-I_2R_2=\varphi_A,\qquad I_3R_3=\varphi_A.
+\]
+Sustituyendo en la ecuación del nodo:
+\[
+\frac{10-\varphi_A}{2}+\frac{4-\varphi_A}{4}=\frac{\varphi_A}{4}\ \Rightarrow\ \varphi_A-\varphi_B=\boxed{6.0\uu V}.
+\]
+$I_1=\boxed{2.0\uu A}$; $I_2=\frac{4-6}{4}=\boxed{-0.50\uu A}$ (circula al revés: la fuente 2 \emph{se carga}); $I_3=\boxed{1.5\uu A}$.
+
+\textbf{Balance}: la fuente 1 entrega $\fem_1I_1=20\uu W$ y la fuente 2 recibe $\fem_2|I_2|=2\uu W$, así que la potencia neta es $18\uu W$. Joule: $I_1^2R_1+I_2^2R_2+I_3^2R_3=8+1+9=18\uu W$ \checkmark.
+\rub{nodo 5; mallas con signos 10; resultados 6; balance 4.}
+
+%--------------------------------------------------------------------
+\sol{14}{puente con interruptor}
+Si al cerrar $K$ no cambia nada, por $K$ no pasa corriente, así que $\varphi_c=\varphi_d$. La caída en $R$ debe ser igual a la caída en $3R$, en la proporción de cada rama:
+\[
+\frac{R}{R+R_x}=\frac{3R}{3R+6R}\ \Rightarrow\ \frac{R}{R_x}=\frac{3R}{6R}\ \Rightarrow\ \boxed{R_x=2R}.
+\]
+Con $K$ abierto: $(R+2R)\|(3R+6R)=\frac{3R\cdot9R}{12R}=\boxed{\tfrac94R}$. Comprobación con $K$ cerrado: $(R\|3R)+(2R\|6R)=\frac34R+\frac32R=\frac94R$ \checkmark.
+\rub{argumento físico (sin corriente por $K$) 10; $R_x$ 8; $R_{eq}$ y comprobación 7.}
+
+%--------------------------------------------------------------------
+\sol{15}{circuito RC}
+Malla: $\fem=iR+\frac qC$, con $i=\frac{dq}{dt}$. Separando variables:
+\[
+\int_0^q\frac{dq}{C\fem-q}=\int_0^t\frac{dt}{RC}\ \Rightarrow\ q=C\fem\big(1-e^{-t/\tau}\big),\qquad i=\frac{\fem}{R}e^{-t/\tau},\qquad\tau=RC.
+\]
+\begin{itemize}[nosep]
+\item $\tau=(10^4)(10^{-4})=\boxed{1.00\uu s}$ e $I_0=\frac{12}{10^4}=\boxed{1.20\uu{mA}}$.
+\item $90\%$: $e^{-t/\tau}=0.1$, de donde $t=\tau\ln10=\boxed{2.30\uu s}$.
+\item $W_C=\frac12C\fem^2=\frac12(10^{-4})(144)=\boxed{7.20\uu{mJ}}$.
+\item Calor: $Q=\int_0^\infty i^2R\,dt=\frac{\fem^2}{R}\frac{\tau}{2}=\frac12C\fem^2=\boxed{7.20\uu{mJ}}$. La fuente entrega $C\fem^2=14.4\uu{mJ}$: la mitad queda en el capacitor y la otra mitad se disipa, \emph{sin importar} el valor de $R$.
+\end{itemize}
+\rub{ecuación diferencial y solución 10; valores numéricos 10; calor 5.}
+
+%--------------------------------------------------------------------
+\sol{16}{Biot--Savart}
+Segmento recto, con $\theta$ medido desde la perpendicular trazada desde el punto: $l=d\tan\theta$, $r=d\sec\theta$ y $|d\vec l\times\hat r|=dl\cos\theta$, de donde
+\[
+B=\frac{\mu_0I}{4\pi}\int\frac{dl\cos\theta}{r^2}=\frac{\mu_0I}{4\pi d}\int_{\theta_1}^{\theta_2}\cos\theta\,d\theta=\frac{\mu_0I}{4\pi d}(\sin\theta_2-\sin\theta_1).
+\]
+\textbf{Espira cuadrada}: cada lado está a $d=a/2$ del centro y lo ve con $\theta$ entre $-45^\circ$ y $45^\circ$:
+\[
+B_{lado}=\frac{\mu_0I}{4\pi(a/2)}\cdot2\cdot\frac{\sqrt2}{2}=\frac{\sqrt2\mu_0I}{2\pi a}.
+\]
+Los cuatro lados dan campos en el mismo sentido (perpendicular al plano, regla de la mano derecha): $B=\boxed{\frac{2\sqrt2\,\mu_0I}{\pi a}}\approx0.900\frac{\mu_0I}{a}$.
+
+\textbf{Comparación}: una espira circular de igual perímetro tiene $2\pi R=4a$, es decir $R=\frac{2a}{\pi}$, y $B=\frac{\mu_0I}{2R}=\frac{\pi\mu_0I}{4a}\approx0.785\frac{\mu_0I}{a}$. El cuadrado da un campo central aproximadamente $15\%$ mayor: sus lados pasan más cerca del centro.
+\rub{deducción del segmento 12; cuadrado 9; comparación 4.}
+
+%--------------------------------------------------------------------
+\sol{17}{fuerza de Ampère}
+El alambre 1 crea en el 2 el campo $B_1=\frac{\mu_0I_1}{2\pi d}$ (por Biot--Savart o Ampère), perpendicular al alambre 2. Fuerza de Ampère sobre un tramo $l$ del alambre 2: $F=I_2lB_1$, de donde
+\[
+\frac{F}{l}=\frac{\mu_0I_1I_2}{2\pi d}=\frac{(4\pi\times10^{-7})(10.0)(10.0)}{2\pi(0.050)}=\boxed{4.0\times10^{-4}\uu{N/m}}.
+\]
+\textbf{Mismo sentido: se atraen.} Con $I_1$ hacia $+z$ en el origen, en la posición del alambre 2, $(d,0)$, el campo es $\vB_1=B_1\hat y$. Entonces $\vec F_2=I_2l\,\hat z\times B_1\hat y=-I_2lB_1\hat x$: apunta hacia el alambre 1. Por la tercera ley de Newton, el alambre 1 sufre la fuerza opuesta.
+\rub{campo del alambre 5; fuerza 8; numérico 5; justificación del sentido 7.}
+
+%--------------------------------------------------------------------
+\sol{18}{fuerza de Lorentz}
+Energía: $eU=\frac12mv^2$, de donde
+\[
+v=\sqrt{\frac{2eU}{m}}=\sqrt{\frac{2(1.60\times10^{-19})(500)}{9.11\times10^{-31}}}=\boxed{1.33\times10^7\uu{m/s}}.
+\]
+La fuerza de Lorentz es centrípeta: $evB=\frac{mv^2}{r}$, así que $r=\frac{mv}{eB}=\frac{(9.11\times10^{-31})(1.33\times10^7)}{(1.60\times10^{-19})(1.00\times10^{-3})}=\boxed{7.55\uu{cm}}$.
+\[
+T=\frac{2\pi m}{eB}=\boxed{3.58\times10^{-8}\uu s},\qquad f=\frac1T=\boxed{28.0\uu{MHz}}.
+\]
+\textbf{No cambia la energía}: $\vec F=-e\,\vec v\times\vB$ es siempre perpendicular a $\vec v$, así que su potencia es $\vec F\cdot\vec v=0$. Solo curva la trayectoria. (Es válido no relativista: $v\approx0.044c$.)
+\rub{velocidad 6; radio 7; $T$ y $f$ 6; explicación 6.}
+
+%--------------------------------------------------------------------
+\sol{19}{Faraday--Lenz}
+\textbf{Faraday}: si $x$ es la posición de la barra, $\Phi=BLx$ y $|\fem|=\frac{d\Phi}{dt}=BLv$. \textbf{Lorentz}: sobre cada portador, $\vec F=q\vec v\times\vB$, a lo largo de la barra; es una fuerza extraña por unidad de carga $E^*=vB$, y $\fem=\int\vec E^*\cdot d\vec l=vBL$. Las dos vías coinciden.
+
+$I=\frac{BLv}{R}$. \textbf{Sentido} (figura, $\vB$ entrante, $\vec v$ a la derecha): el flujo entrante aumenta. Por Lenz, la corriente crea un campo saliente dentro del circuito, es decir, circula en sentido antihorario: hacia arriba por la barra. Lo mismo da $q\vec v\times\vB$ con $\hat x\times(-\hat z)=+\hat y$.
+
+\textbf{Fuerza}: sobre la barra actúa la fuerza de Ampère $F_A=ILB=\frac{B^2L^2v}{R}$, opuesta a $\vec v$. Para mantener $v$ constante se necesita $F_{ext}=\frac{B^2L^2v}{R}$, en el sentido del movimiento.
+\[
+P_{mec}=F_{ext}v=\frac{B^2L^2v^2}{R}=\frac{(BLv)^2}{R}=I^2R=P_{Joule}\ \checkmark
+\]
+\textbf{Lenz}: la corriente inducida \emph{frena} la barra; si la impulsara, la barra se aceleraría sola y se violaría la conservación de la energía. El signo $-$ de $\fem=-d\Phi/dt$ expresa esa oposición.
+\rub{fem por dos vías 7; corriente y sentido 6; fuerza 5; balance y Lenz 7.}
+
+%--------------------------------------------------------------------
+\sol{20}{Maxwell}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Integral & Diferencial & Significado\\
+\midrule
+$\oint\vD\cdot d\vec S=q_{libre}$ & $\nabla\cdot\vD=\rho$ & las cargas son fuentes de $\vE$\\
+$\oint\vB\cdot d\vec S=0$ & $\nabla\cdot\vB=0$ & no hay monopolos; líneas de $\vB$ cerradas\\
+$\oint\vE\cdot d\vec l=-\dfrac{d}{dt}\displaystyle\int\vB\cdot d\vec S$ & $\nabla\times\vE=-\dfrac{\partial\vB}{\partial t}$ & $\vB$ variable induce $\vE$ (Faraday)\\
+$\oint\vec H\cdot d\vec l=I+\dfrac{d}{dt}\displaystyle\int\vD\cdot d\vec S$ & $\nabla\times\vec H=\vj+\dfrac{\partial\vD}{\partial t}$ & corrientes y $\vE$ variable crean $\vB$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Ampère} (estática, vacío): $\oint\vB\cdot d\vec l=\mu_0I_{enl}$.
+\begin{itemize}[nosep]
+\item \emph{Alambre}: con una circunferencia de radio $d$, $B\,2\pi d=\mu_0I$, así que $B=\frac{\mu_0I}{2\pi d}$.
+\item \emph{Solenoide} con $n$ espiras por metro: con un rectángulo de lado $l$ (un lado dentro, otro fuera, donde $B\approx0$), $Bl=\mu_0nlI$, así que $B=\mu_0nI$, uniforme.
+\end{itemize}
+\textbf{Corriente de desplazamiento}: al cargar un capacitor, una superficie apoyada en el mismo contorno puede cortar el cable (encierra $I$) o pasar entre las placas (encierra $0$). La ley de Ampère sin corrección da dos resultados distintos. Además, $\nabla\cdot(\nabla\times\vec H)=0$ exige $\nabla\cdot\vj=0$, lo que contradice la continuidad, $\nabla\cdot\vj=-\partial\rho/\partial t$, cuando la carga varía. Con $\partial\vD/\partial t$: $\nabla\cdot\vj+\partial\rho/\partial t=0$ \checkmark. Entre las placas, $\varepsilon_0\frac{d\Phi_E}{dt}=\frac{dQ}{dt}=I$, y la ley queda consistente.
+\rub{tabla 10; significados 5; aplicaciones de Ampère 5; corriente de desplazamiento 5.}
+
+\end{document}
