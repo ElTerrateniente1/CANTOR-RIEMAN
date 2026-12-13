@@ -1,0 +1,420 @@
+\section{Ejercicios resueltos de los exámenes}
+\subsection{Primer parcial}
+\sol{P1-9. Dos esferitas colgadas}
+$m=0.1\uu g$, $L=35.0\uu{cm}$, ángulo entre los hilos $60^\circ$ (cada hilo a $30^\circ$ de la vertical; \emph{si el $60^\circ$ fuera con la vertical, cambia el resultado}). Equilibrio: $T\cos30^\circ=mg$ y $T\sin30^\circ=F$, así que $F=mg\tan30^\circ=5.66\times10^{-4}\uu N$. Separación $r=2L\sin30^\circ=0.350\uu m$. $F=kq^2/r^2$, por lo tanto
+\[
+q=r\sqrt{F/k}=0.350\sqrt{\frac{5.66\times10^{-4}}{8.99\times10^9}}=\boxed{8.78\times10^{-8}\uu C\approx87.8\uu{nC}}.
+\]
+
+\sol{P1-10. Hexágono con cargas iguales}
+Hexágono en el plano $xz$, con distancia del centro a cada vértice igual a $L$. \textbf{Centro}: las cargas opuestas se cancelan por pares, $\vE=0$. \textbf{Eje} $(0,y,0)$: cada carga está a $\sqrt{L^2+y^2}$; las componentes en el plano se cancelan y solo suman las componentes $y$:
+\[
+\vE=\frac{6kq^*y}{(L^2+y^2)^{3/2}}\hat y.
+\]
+
+\sol{P1-11. Alambre de 20.0 m; punto $(0,10,0)$ m}
+$\lambda=10\uu{nC/cm}=1.0\times10^{-6}\uu{C/m}$, $a=10\uu m$, $x_1=0$, $x_2=20\uu m$: $\sin\theta_2=20/\sqrt{500}=0.894$, $\cos\theta_2=0.447$, $\sin\theta_1=0$, $\cos\theta_1=1$; $k\lambda/a=899\uu{N/C}$.
+\[
+E_x=899(0.447-1)=-497\uu{N/C},\qquad E_y=899(0.894)=804\uu{N/C},\]\[\boxed{\vE=(-497\,\hat x+804\,\hat y)\uu{N/C}},\ |E|=945\uu{N/C}.
+\]
+(Verificado por integración numérica.)
+
+\sol{P1-12. Medio anillo de 60.0 cm con 30 nC}
+$R=L/\pi=0.191\uu m$, $\lambda=Q/L=5.0\times10^{-8}\uu{C/m}$. Por simetría solo queda la componente sobre el eje de simetría: $E=\int_0^\pi\frac{k\lambda R\,d\theta}{R^2}\sin\theta=\frac{2k\lambda}{R}=\boxed{4.71\times10^3\uu{N/C}}$.
+
+\sol{P1-13. Rectángulo de alambre $L\times2L$; punto $(0,2L,0)$}
+Cada lado es un segmento finito. Para un segmento de semilongitud $h$ a distancia perpendicular $d$ del punto: $E=\frac{2k\lambda h}{d\sqrt{h^2+d^2}}$, dirigido desde el segmento hacia el punto; su componente sobre el eje es $E\cdot\frac{2L}{d}$ (las demás se cancelan por simetría).
+\begin{itemize}
+\item Lados de $2L$ ($h=L$, $d=\frac{\sqrt{17}}2L$): $E_y=\frac{32}{\sqrt{17}\sqrt{357}}\frac{k\lambda}{L}=0.4108\frac{k\lambda}L$ cada uno.
+\item Lados de $L$ ($h=L/2$, $d=\sqrt5L$): $E_y=\frac{4}{\sqrt{525}}\frac{k\lambda}{L}=0.1746\frac{k\lambda}L$ cada uno.
+\end{itemize}
+\[
+\vE=2(0.4108+0.1746)\frac{k\lambda}{L}\hat y=\boxed{1.171\,\frac{k\lambda}{L}\hat y}\quad(\text{verificado numéricamente}).
+\]
+
+\sol{P1-14. Cilindro hueco con $\sigma$; campo en su eje}
+Se suman anillos de radio $R$ a la altura $s$, con $dq=\sigma2\pi R\,ds$:
+\[
+E_y=\frac{\sigma R}{2\varepsilon_0}\left[\frac{1}{\sqrt{R^2+(y-H)^2}}-\frac{1}{\sqrt{R^2+y^2}}\right].
+\]
+En $(0,H,0)$: $\frac{\sigma R}{2\varepsilon_0}\big(\frac1R-\frac1{\sqrt{R^2+H^2}}\big)$, hacia $+y$. En $(0,0,0)$: el mismo módulo hacia $-y$. En $(0,H/2,0)$: $0$ por simetría. \emph{Matiz}: en un conductor real $\sigma$ no sería uniforme; el enunciado lo idealiza.
+
+\sol{P1-17 y P2-10. Dos planos que se cortan formando un ángulo $\alpha$}
+Cada plano crea un campo de módulo $\frac{\sigma}{2\varepsilon_0}$, perpendicular a sí mismo. \textbf{Cargas iguales ($+\sigma,+\sigma$)}: en la cuña de abertura $\alpha$ y en su opuesta, $E=\frac{\sigma}{\varepsilon_0}\sin\frac\alpha2$; en las dos cuñas de abertura $\pi-\alpha$, $E=\frac\sigma{\varepsilon_0}\cos\frac\alpha2$; en ambos casos dirigido a lo largo de la bisectriz, alejándose de la arista. \textbf{Cargas $\pm\sigma$ en un dieléctrico}: $D=\sigma\cos\frac\alpha2$ en la cuña $\alpha$ y su opuesta, $D=\sigma\sin\frac\alpha2$ en las otras dos, perpendicular a la bisectriz correspondiente; $E=D/\varepsilon$. (El ángulo entre los dos vectores es $\pi-\alpha$ o $\alpha$ según la región; se suman con $2E_0\cos(\text{ángulo}/2)$.)
+
+\sol{P1-18 y Semestral 7. Cilindro largo con $\rho$}
+Gauss con un cilindro coaxial: dentro, $E=\frac{\rho r}{2\varepsilon_0}$; fuera, $E=\frac{\rho R^2}{2\varepsilon_0r}$; en el eje, $0$; en la superficie, $\frac{\rho R}{2\varepsilon_0}$ (máximo). \textbf{En agua} (semestral): conviene usar $\vD$, que no depende del medio: $D=\frac{\rho r}{2}$ dentro y $D=\frac{\rho R^2}{2r}$ fuera. Fuera, $E=\frac{D}{\varepsilon}=\frac{\rho R^2}{2\varepsilon r}$. Dentro, $E=D/\varepsilon_{cil}$ con la permitividad del propio material (si no la dan, se toma $\varepsilon_0$; dilo explícitamente). En la superficie $E$ es \emph{discontinuo}: $E_{afuera}/E_{adentro}=\varepsilon_{cil}/\varepsilon$.
+
+\sol{P1-19. Cascarón esférico aislante con $\rho$}
+$E=0$ si $r<R_1$; $E=\frac{\rho(r^3-R_1^3)}{3\varepsilon_0r^2}$ si $R_1<r<R_2$; $E=\frac{\rho(R_2^3-R_1^3)}{3\varepsilon_0r^2}$ si $r>R_2$. El campo es continuo en $R_1$ y en $R_2$, porque no hay cargas superficiales.
+
+\sol{P1-20. Cilindros coaxiales con $+\sigma$ y $-\sigma$}
+$r<R_1$: $E=0$. $R_1<r<R_2$: $E=\frac{\sigma R_1}{\varepsilon_0r}$. $r>R_2$: $E=\frac{\sigma(R_1-R_2)}{\varepsilon_0r}$, dirigido hacia el eje, porque la carga negativa exterior es mayor cuando las \emph{densidades} son iguales. Si en cambio las \emph{cargas} fueran iguales y opuestas, el campo exterior sería nulo.
+
+\subsection{Segundo parcial}
+\sol{P2-4. Rectángulo $l\times L$ con cargas en los vértices; eje $(0,y,0)$}
+Cada vértice está a $\sqrt{y^2+\frac{l^2+L^2}{4}}$, así que $\varphi=\frac{4kq^*}{\sqrt{y^2+(l^2+L^2)/4}}$ y $E_y=-\frac{d\varphi}{dy}=\frac{4kq^*y}{\big(y^2+(l^2+L^2)/4\big)^{3/2}}$.
+
+\sol{P2-5. Cubo con cargas en los vértices}
+Centro: 8 vértices a $\frac{\sqrt3}{2}l$, así que $\varphi_c=\frac{16}{\sqrt3}\frac{kq^*}{l}$. Centro de una cara: 4 vértices a $\frac{l}{\sqrt2}$ y 4 a $\sqrt{\frac32}\,l$, así que $\varphi_f=\big(4\sqrt2+4\sqrt{\tfrac23}\big)\frac{kq^*}l$.
+\[
+\varphi_c-\varphi_f=\Big(\frac{16}{\sqrt3}-4\sqrt2-4\sqrt{\tfrac23}\Big)\frac{kq^*}{l}=\boxed{0.315\,\frac{kq^*}{l}}\quad(\text{verificado}).
+\]
+
+\sol{P2-6 y P2-7. Anillo y disco}
+Anillo: $\varphi=\frac{\lambda R}{2\varepsilon_0\sqrt{R^2+y^2}}$ y $E_y=\frac{\lambda Ry}{2\varepsilon_0(R^2+y^2)^{3/2}}$. Disco: $\varphi=\frac{\sigma}{2\varepsilon_0}(\sqrt{R^2+y^2}-|y|)$ y $E_y=\frac{\sigma}{2\varepsilon_0}\big(1-\frac{y}{\sqrt{R^2+y^2}}\big)$.
+
+\sol{P2-8. Alambre de 0 a $L$; punto $(L/2,L,0)$}
+\[
+\varphi(y)=k\lambda\ln\frac{\frac L2+\sqrt{\frac{L^2}4+y^2}}{-\frac L2+\sqrt{\frac{L^2}{4}+y^2}}\ \Rightarrow\ \varphi(L)=2k\lambda\ln\frac{1+\sqrt5}{2}=\boxed{0.962\,k\lambda}.
+\]
+Por simetría $E_x=0$; $E_y=-\frac{d\varphi}{dy}\big|_{y=L}=\frac{2k\lambda}{L\sqrt5}=\boxed{0.894\,\frac{k\lambda}{L}}$ (verificado).
+
+\sol{P2-11. Esfera aislante con $\rho$ en un dieléctrico}
+$\oint\vD\cdot d\vec S=q_{libre}$: $D=\frac{\rho r}{3}$ si $r<R$ y $D=\frac{\rho R^3}{3r^2}$ si $r>R$, radial. No depende de $\varepsilon$; el que sí depende es $E=D/\varepsilon$ en cada medio.
+
+\sol{P2-13. Esfera conductora dentro de un cascarón dieléctrico $K$}
+$q=4\pi R^2\sigma$. En el cascarón: $D=\frac{q}{4\pi r^2}$, $E=\frac{D}{K\varepsilon_0}$, $P=D\big(1-\frac1K\big)$.
+\[
+\sigma^-_{pol}(R_1)=-\sigma\frac{R^2}{R_1^2}\Big(1-\frac1K\Big),\qquad\sigma^+_{pol}(R_2)=+\sigma\frac{R^2}{R_2^2}\Big(1-\frac1K\Big).
+\]
+Las cargas totales de polarización en ambas superficies son iguales y opuestas (el cascarón es neutro).
+
+\sol{P2-14. Triángulo equilátero en un dieléctrico}
+Sobre cada carga actúan dos fuerzas $F_0=\frac{q^{*2}}{4\pi\varepsilon l^2}$ separadas $60^\circ$:
+\[
+F=2F_0\cos30^\circ=\boxed{\frac{\sqrt3\,q^{*2}}{4\pi\varepsilon l^2}},
+\]
+dirigida hacia afuera, a lo largo de la mediana.
+
+\sol{P2-15. Cuadrado de alambre de 100.0 cm, $\lambda=10\uu{nC/cm}$, $z=15.0\uu{cm}$}
+Lado $25.0\uu{cm}$, $h=12.5\uu{cm}$, $d=\sqrt{15^2+12.5^2}=19.53\uu{cm}$, $k\lambda=8.99\times10^3\uu{N\,m/C}$. Cada lado: $E=\frac{2k\lambda h}{d\sqrt{h^2+d^2}}=4.96\times10^4\uu{N/C}$, con componente axial $E\frac zd=3.81\times10^4\uu{N/C}$. Total: $\boxed{1.53\times10^5\uu{N/C}}$ a lo largo del eje (verificado).
+
+\sol{P2-16. Cilindro conductor hueco en un dieléctrico; potencial en el eje ($y>H$)}
+\[
+\varphi=\frac{\sigma R}{2\varepsilon}\ln\frac{y+\sqrt{R^2+y^2}}{(y-H)+\sqrt{R^2+(y-H)^2}},\qquad E_y=-\frac{d\varphi}{dy}=\frac{\sigma R}{2\varepsilon}\left[\frac{1}{\sqrt{R^2+(y-H)^2}}-\frac{1}{\sqrt{R^2+y^2}}\right],
+\]
+usando $\frac{d}{dy}\ln\big(u+\sqrt{R^2+u^2}\big)=\frac{1}{\sqrt{R^2+u^2}}$.
+
+\sol{P2-17. Esfera conductora en un dieléctrico infinito}
+Fuera: $\varphi=\frac{\sigma R^2}{\varepsilon r}$. Dentro: constante, igual al valor en la superficie, $\varphi=\frac{\sigma R}{\varepsilon}$.
+
+\sol{P2-18. Capacitor cilíndrico}
+$C=\frac{2\pi\varepsilon H}{\ln(R_2/R_1)}$; $W=\frac{Q^2}{2C}=\frac{Q^2\ln(R_2/R_1)}{4\pi\varepsilon H}$. Comprobación con $\int\frac12\varepsilon E^2dV$, usando $E=\frac{Q}{2\pi\varepsilon Hr}$ y $dV=2\pi rH\,dr$: da lo mismo \checkmark.
+
+\subsection{Tercer parcial (el real)}
+\sol{P3-10. Dos baterías en paralelo}
+Iguales fem ($2\uu V$): equivalen a $\fem=2\uu V$ con $r_{eq}=\frac{1\cdot1.5}{2.5}=0.6\ohm$. $I=\frac{2}{1.4+0.6}=\boxed{1.0\uu A}$; $U=IR=1.4\uu V$; $I_1=\frac{2-1.4}{1}=\boxed{0.6\uu A}$; $I_2=\frac{0.6}{1.5}=\boxed{0.4\uu A}$.
+
+\sol{P3-11. Amperímetro}
+\emph{Interpretación de la figura}: $R_3$ (con el amperímetro) en paralelo con $R_2$, y ese conjunto en serie con $R_1$. $R_{ext}=5+\frac{6\cdot3}{9}=7\ohm$; $I=\frac{2.1}{7}=0.3\uu A$; tensión en el paralelo $0.3\cdot2=0.6\uu V$; $I_A=\frac{0.6}{3}=\boxed{0.2\uu A}$.
+
+\sol{P3-12. Puente de Wheatstone equilibrado}
+$\frac{R_1}{R_2}=\frac{R_3}{R_4}\Rightarrow R_4=\frac{R_2R_3}{R_1}=300\ohm$. $I_1=I_2=\frac{2}{75}=\boxed{26.7\uu{mA}}$; $I_3=I_4=\frac{2}{500}=\boxed{4.0\uu{mA}}$; corriente total $30.7\uu{mA}$; $I_G=0$.
+
+\sol{P3-13. Carga del capacitor en el circuito}
+En régimen estacionario no pasa corriente por la rama $C$--$R_1$: $I=\frac{\xi}{R_2+r}$, la tensión en $C$ es la de $R_2$ (en $R_1$ no hay caída), y $q=\boxed{\frac{C\xi R_2}{R_2+r}}$.
+
+\sol{P3-14. Tetera con tres resistencias}
+Con la misma red y la misma cantidad de agua, el calor necesario es el mismo: $\frac{U^2}{R_{eq}}t=$ constante, así que $t\propto R_{eq}$. En paralelo, $R/3$, tarda $6\uu{min}$.
+\begin{itemize}
+\item Serie ($3R$): $\boxed{54\uu{min}}$.
+\item $R$ en serie con $(R\|R)$, es decir, $1.5R$: $\boxed{27\uu{min}}$.
+\item $(R+R)\|R=\frac23R$: $\boxed{12\uu{min}}$.
+\end{itemize}
+Suposiciones: tensión y resistencias constantes, pérdidas de calor despreciables.
+
+\sol{P3-15. Octaedro de resistencias $R$; vértices opuestos}
+Los 4 vértices del «ecuador» son equipotenciales por simetría. De $a$ salen 4 resistencias en paralelo ($R/4$) y llegan a $b$ otras 4 ($R/4$): $\boxed{R_{eq}=R/2}$.
+
+\sol{P3-16. Escalera infinita de resistencias iguales}
+$R_\infty=R+\frac{RR_\infty}{R+R_\infty}$, de donde $\boxed{R_\infty=\frac{1+\sqrt5}{2}R}$.
+
+\sol{P3-17. Tres ramas con fem}
+Con $\varphi_B=0$ y cada $\fem_k$ tomada positiva si impulsa hacia el nodo superior $A$:
+\[
+\varphi_A=\frac{\sum\fem_k/R_k}{\sum1/R_k},\qquad I_k=\frac{\fem_k-\varphi_A}{R_k}\ (\text{hacia }A).
+\]
+Hay que plantear 1 ecuación de nodo y 2 de malla.
+
+\sol{P3-18. Red de capacitores}
+En régimen estacionario no pasa corriente por la rama de los capacitores, así que tampoco por $R_2$. $I=\frac{4}{3+1}=1\uu A$ y $U_{R_1}=3\uu V$. Rama superior: $(C_1\|C_2)=10\uu{\mu F}$ en serie con $(C_3\|C_4)=10\uu{\mu F}$, así que cada grupo tiene $1.5\uu V$.
+\[
+Q_1=\boxed{3\uu{\mu C}},\quad Q_2=\boxed{12\uu{\mu C}},\quad Q_3=\boxed{6\uu{\mu C}},\quad Q_4=\boxed{9\uu{\mu C}}\quad(\text{cada grupo: }15\uu{\mu C}\ \checkmark).
+\]
+
+\sol{P3-19. ¿Por qué se funde una bombilla?}
+(1) El tungsteno frío tiene una resistencia de 10 a 15 veces menor que caliente ($\rho$ crece con $T$). Al encender, la corriente inicial es muy grande y la potencia $U^2/R$ provoca un choque térmico. Por eso casi siempre se funden \emph{al encenderlas}. (2) Con el uso, el tungsteno se sublima y el filamento se adelgaza en algunos puntos. Allí $R$ local es mayor; en serie, $dP=I^2dR$, así que ese punto se calienta más y se adelgaza aún más (realimentación positiva) hasta que se corta. Es la ley de Joule--Lenz con $\rho(T)$.
+
+\subsection{Semestral del año anterior}
+\sol{Sem-10. Red infinita de capacitores}
+\emph{La figura no se lee con claridad}. Método: como en la escalera de resistencias, pero con «elastancias» $1/C$ en lugar de resistencias (en serie se suman los $1/C$; en paralelo, las $C$). Para la escalera simple (serie $C$, paralelo $C$): $\frac1{C_\infty}=\frac1C+\frac{1}{C+C_\infty}$, de donde $C_\infty^2+CC_\infty-C^2=0$ y $C_\infty=\frac{\sqrt5-1}{2}C=0.618C$. Si cada celda tiene además los capacitores diagonales, se añaden a la celda y se repite el mismo razonamiento de autosemejanza.
+
+\sol{Sem-11. Planos $\pm0.20\uu{nC/m^2}$ con vidrio ($K=50$)}
+$E=\frac{\sigma}{K\varepsilon_0}=\frac{0.20\times10^{-9}}{50(8.85\times10^{-12})}=0.452\uu{V/m}$ y $U=Ed$. \textbf{El enunciado no da la separación $d$}: hay que señalarlo y dar $U=0.452\,d$ (V, con $d$ en m). Por ejemplo, para $d=1.0\uu{cm}$, $U=4.5\uu{mV}$.
+
+\sol{Sem-13. ¿Cuándo $\xi=\varphi_A-\varphi_K$?}
+Ley de Ohm para la batería: $\varphi_A-\varphi_K=\xi-Ir$. Es igual a $\xi$ si y solo si $Ir=0$: (a) circuito abierto ($S$ abierto, $I=0$) o medición con un instrumento de resistencia muy grande ($R_{ex}\gg r$); o (b) $r=0$ (fuente ideal). Con $S$ cerrado, $\varphi_A-\varphi_K=\xi\frac{R_{ex}}{R_{ex}+r}<\xi$.
+
+\sol{Sem-14. $R_x$ con interruptor}
+Si al cerrar $K$ la resistencia no cambia, por $K$ no pasa corriente: sus extremos están al mismo potencial (puente equilibrado). $\frac{R}{2R}=\frac{R_x}{R}\Rightarrow\boxed{R_x=R/2}$.
+
+%======================================================================
+\section{Práctica: simulacro semestral}
+{\small De las 20 preguntas, resuelva 4: una de cada grupo. Tiempo: 2 horas. 25 puntos por pregunta.}
+\grupo{I}
+\p{1} Describa los aportes de Michael Faraday y de James C. Maxwell a la electricidad y el magnetismo.
+\p{2} ¿Qué propiedades fundamentales tiene la carga eléctrica? Formule la ley de Coulomb en el vacío y en un dieléctrico uniforme, isotrópico e infinito.
+\p{3} ¿Qué es una línea de fuerza? Enuncie sus propiedades y represente las líneas de un dipolo y de dos cargas positivas iguales.
+\p{4} Dos cargas $+q$ y $-q$ están en $(a,0,0)$ y $(-a,0,0)$. Usando la superposición, calcule $\vE$ en un punto $(0,y,0)$ de la mediatriz y en un punto $(x,0,0)$ del eje con $x>a$.
+\p{5} Una esfera conductora de radio $R$ y carga $Q$ está rodeada por una capa dieléctrica concéntrica de radio exterior $R_1$ y constante $K$. Calcule $\vD$, $\vE$ y $\vec P$ en todas las regiones.
+\grupo{II}
+\p{6} Calcule el potencial de una esfera aislante uniformemente cargada ($\rho$, radio $R$) dentro y fuera de ella.
+\p{7} Un cascarón cilíndrico largo aislante, de radios $a<b$, tiene densidad volumétrica $\rho$. Calcule $\vE$ en las tres regiones.
+\p{8} Al medir la tensión en los bornes de una batería se obtienen $1.8\uu V$ con $0.20\uu A$ y $1.6\uu V$ con $0.40\uu A$. Calcule su fem y su resistencia interna. ¿Cuál es la corriente de cortocircuito?
+\p{9} Deduzca la capacitancia y la energía de un capacitor esférico. Obtenga como caso límite la capacitancia de una esfera aislada.
+\p{10} $C_1=2\uu{\mu F}$ y $C_2=3\uu{\mu F}$ en serie, y el conjunto en paralelo con $C_3=4\uu{\mu F}$, conectados a $10\uu V$. Calcule $C_{eq}$ y la carga y la tensión de cada capacitor.
+\grupo{III}
+\p{11} Un capacitor plano ($S=200\uu{cm^2}$, $d=2.0\uu{mm}$) tiene una lámina de vidrio ($K=5$) de $1.0\uu{mm}$ de espesor y el resto aire. Con $U=100\uu V$, calcule $C$, $Q$ y $E$ en el aire y en el vidrio.
+\p{12} En un alambre de radio $a$, la densidad de corriente es $j=j_0(1-r^2/a^2)$. Calcule la intensidad de corriente.
+\p{13} Tres ramas entre los nodos $A$ y $B$: $\fem_1=10\uu V$ con $R_1=2\ohm$; $\fem_2=4\uu V$ con $R_2=4\ohm$ (ambas con el $+$ hacia $A$); $R_3=4\ohm$. Calcule las corrientes y compruebe el balance de potencias.
+\p{14} En la rama superior hay $R$ y $R_x$ en serie; en la inferior, $3R$ y $6R$; un interruptor une los puntos medios. Calcule $R_x$ para que cerrar el interruptor no cambie la resistencia entre los extremos.
+\p{15} $R=10\uu{k\Omega}$, $C=100\uu{\mu F}$, $\fem=12\uu V$. Calcule $\tau$, la corriente inicial, el tiempo para alcanzar el $90\%$ de la carga y la energía final del capacitor.
+\grupo{IV}
+\p{16} Con la ley de Biot--Savart, calcule $B$ en el centro de una espira cuadrada de lado $a$ con corriente $I$.
+\p{17} Deduzca la fuerza por unidad de longitud entre dos alambres paralelos. Calcúlela para $I_1=I_2=10\uu A$ y $d=5.0\uu{cm}$. ¿Se atraen o se repelen?
+\p{18} Un electrón acelerado por $500\uu V$ entra perpendicularmente en un campo $B=1.0\uu{mT}$. Calcule su velocidad, el radio de la órbita y el período.
+\p{19} Una barra de longitud $L$ se desliza con velocidad $v$ sobre rieles cerrados por una resistencia $R$, en un campo $B$ perpendicular. Calcule la fem, la corriente y la fuerza necesaria para mantener $v$ constante, y demuestre que la potencia mecánica es igual a la de Joule (regla de Lenz).
+\p{20} Enuncie la ley de Ampère y úsela para calcular $B$ de un alambre infinito y dentro de un solenoide largo. ¿Por qué Maxwell tuvo que añadir la corriente de desplazamiento?
+
+\subsection*{Soluciones del simulacro}
+\solb{1}{teoría, historia}
+\textbf{Faraday} (1791--1867): descubrió la \emph{inducción electromagnética} (1831). Enrolló dos bobinas en un anillo de hierro y observó que el galvanómetro de la segunda bobina solo se desviaba en el instante de cerrar o abrir el circuito de la primera, es decir, cuando la corriente, y por tanto el flujo magnético, \emph{variaba}. Lo confirmó moviendo un imán dentro de una bobina. Además: introdujo las líneas de fuerza y la idea de campo; enunció las leyes de la electrólisis; estudió los dieléctricos (constante dieléctrica); construyó el primer motor y el primer generador (disco de Faraday); e ideó la jaula de Faraday.
+
+\textbf{Maxwell} (1831--1879): dio forma matemática a las ideas de Faraday y unificó electricidad, magnetismo y óptica en cuatro ecuaciones (1865). Introdujo la \emph{corriente de desplazamiento} $\partial\vD/\partial t$. \textbf{Predicción}: los campos se propagan como ondas con rapidez $c=1/\sqrt{\varepsilon_0\mu_0}\approx3.0\times10^8\uu{m/s}$, igual a la medida de la luz; por lo tanto, la luz es una onda electromagnética. Hertz lo comprobó en 1887.
+
+%--------------------------------------------------------------------
+\solb{2}{teoría}
+Propiedades de la carga: existe en dos signos; está \emph{cuantizada} ($q=ne$); se \emph{conserva} en un sistema aislado; es \emph{invariante} (no depende de la velocidad); es aditiva. \textbf{Carga puntual}: cuerpo cargado de dimensiones despreciables frente a las distancias del problema. \textbf{Carga de prueba}: carga puntual positiva tan pequeña que no altera la distribución que crea el campo.
+\[
+\vec F_{12}=\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{r^2}\hat r_{12}\ \ (\text{vacío}),\qquad\vec F_{12}=\frac{1}{4\pi\varepsilon}\frac{q_1q_2}{r^2}\hat r_{12}=\frac{\vec F_0}{K}\ \ (\text{dieléctrico}).
+\]
+\textbf{Por qué disminuye}: el dieléctrico se polariza. Alrededor de cada carga se acumulan cargas ligadas de signo opuesto que la apantallan parcialmente, así que el campo neto de cada carga es $K$ veces menor.
+
+%--------------------------------------------------------------------
+\solb{3}{teoría}
+Línea de fuerza: curva tangente en cada punto al vector $\vE$, con el sentido de $\vE$. Su densidad (líneas por unidad de área perpendicular) es proporcional a $E$. Propiedades:
+\begin{enumerate}[nosep]
+\item Salen de las cargas positivas y terminan en las negativas o en el infinito.
+\item No se cruzan: en el punto de cruce habría dos tangentes, es decir, dos valores de $\vE$, pero el campo es una función única del punto.
+\item Son perpendiculares a las superficies equipotenciales y a la superficie de los conductores.
+\item En electrostática no son cerradas, porque $\oint\vE\cdot d\vec l=0$.
+\item El número de líneas que sale de una carga es proporcional a $q$ (ley de Gauss).
+\end{enumerate}
+Dipolo: las líneas salen de $+q$ y se curvan hasta $-q$. Dos cargas positivas iguales: las líneas se «repelen» y en el punto medio hay un punto neutro, $\vE=0$.
+
+%--------------------------------------------------------------------
+\solb{4}{superposición}
+\textbf{(a) Mediatriz.} Ambas cargas están a $r=\sqrt{a^2+y^2}$. El campo de $+q$ apunta desde $(a,0)$ hacia el punto: $\frac{kq}{r^2}\frac{(-a,y)}{r}$. El de $-q$ apunta hacia $(-a,0)$: $\frac{kq}{r^2}\frac{(-a,-y)}{r}$. Al sumar, las componentes $y$ se cancelan:
+\[
+\vE=-\frac{2kqa}{(a^2+y^2)^{3/2}}\hat x\ \xrightarrow{\ y\gg a\ }\ \vE\approx-\frac{kp}{y^3}\hat x.
+\]
+\textbf{(b) Eje, $x>a$.}
+\[
+E_x=kq\left[\frac{1}{(x-a)^2}-\frac{1}{(x+a)^2}\right]=\frac{4kqax}{(x^2-a^2)^2}\ \xrightarrow{\ x\gg a\ }\ \vE\approx\frac{2kp}{x^3}\hat x.
+\]
+En el eje el campo lejano es el doble que en la mediatriz y tiene sentido opuesto; ambos decaen como $1/r^3$.
+
+%--------------------------------------------------------------------
+\solb{5}{Gauss en dieléctricos}
+Por simetría, $\vD=D(r)\hat r$. Con una esfera gaussiana de radio $r$: $D\,4\pi r^2=q_{libre}$.
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Región & $D$ & $E$ & $P$\\
+\midrule
+$r<R$ (conductor) & $0$ & $0$ & $0$\\
+$R<r<R_1$ (dieléctrico) & $\dfrac{Q}{4\pi r^2}$ & $\dfrac{Q}{4\pi K\varepsilon_0r^2}$ & $\dfrac{Q}{4\pi r^2}\Big(1-\dfrac1K\Big)$\\
+$r>R_1$ (vacío) & $\dfrac{Q}{4\pi r^2}$ & $\dfrac{Q}{4\pi\varepsilon_0r^2}$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Cargas de polarización ($\sigma_{pol}=\vec P\cdot\hat n$, con $\hat n$ saliendo del dieléctrico):
+\[
+\sigma_{pol}(R)=-\frac{Q}{4\pi R^2}\Big(1-\frac1K\Big),\qquad\sigma_{pol}(R_1)=+\frac{Q}{4\pi R_1^2}\Big(1-\frac1K\Big).
+\]
+Las cargas totales en ambas superficies son $\mp Q(1-1/K)$: el dieléctrico sigue siendo neutro. $D$ es continuo en $R_1$, mientras que $E$ salta en un factor $K$.
+
+%--------------------------------------------------------------------
+\solb{6}{potencial}
+Por Gauss: $E=\frac{\rho r}{3\varepsilon_0}$ dentro y $E=\frac{\rho R^3}{3\varepsilon_0r^2}$ fuera.
+\textbf{Fuera}: $\varphi=\int_r^\infty E\,dr=\frac{\rho R^3}{3\varepsilon_0r}$.
+\textbf{Dentro}:
+\[
+\varphi(r)=\int_r^RE\,dr+\varphi(R)=\frac{\rho}{6\varepsilon_0}(R^2-r^2)+\frac{\rho R^2}{3\varepsilon_0}=\boxed{\frac{\rho(3R^2-r^2)}{6\varepsilon_0}}.
+\]
+$\varphi(0)=\frac{\rho R^2}{2\varepsilon_0}=\frac32\varphi(R)$: el centro está a un potencial $1.5$ veces mayor que la superficie.
+
+%--------------------------------------------------------------------
+\solb{7}{Gauss, simetría cilíndrica}
+Gaussiana: un cilindro coaxial de radio $r$ y longitud $h$; $E\,2\pi rh=q_{int}/\varepsilon_0$.
+\[
+E=\begin{cases}0,& r<a\\[2pt] \dfrac{\rho(r^2-a^2)}{2\varepsilon_0r},& a<r<b\\[8pt] \dfrac{\rho(b^2-a^2)}{2\varepsilon_0r},& r>b\end{cases}
+\]
+Gráfica: nulo hasta $a$; crece desde 0 en $a$ hasta su máximo en $b$; luego decrece como $1/r$. Es continuo en $a$ y en $b$, porque no hay cargas superficiales.
+
+%--------------------------------------------------------------------
+\solb{8}{fuente de corriente}
+\textbf{Fuente de corriente}: dispositivo donde fuerzas no electrostáticas (químicas, magnéticas, etc.) separan las cargas y llevan las positivas al borne $+$ en contra del campo electrostático. \textbf{Fem}: trabajo de las fuerzas extrañas por unidad de carga, $\fem=A^*/q$. \textbf{Resistencia interna}: la de los materiales de la propia fuente.
+
+$U=\fem-Ir$: $1.80=\fem-0.200r$ y $1.60=\fem-0.400r$. Restando, $0.20=0.200r$, de donde
+\[
+r=\boxed{1.00\ohm},\qquad\fem=\boxed{2.00\uu V},\qquad I_{cc}=\frac{\fem}{r}=\boxed{2.00\uu A}.
+\]
+
+%--------------------------------------------------------------------
+\solb{9}{capacitores}
+Con carga $\pm Q$ en las armaduras, por Gauss: $E=\frac{Q}{4\pi\varepsilon r^2}$ para $R_1<r<R_2$.
+\[
+U=\int_{R_1}^{R_2}E\,dr=\frac{Q}{4\pi\varepsilon}\Big(\frac1{R_1}-\frac1{R_2}\Big)\ \Rightarrow\ C=\frac{Q}{U}=\boxed{\frac{4\pi\varepsilon R_1R_2}{R_2-R_1}},\qquad W=\frac{Q^2}{2C}=\frac{Q^2(R_2-R_1)}{8\pi\varepsilon R_1R_2}.
+\]
+\textbf{Verificación}:
+\[
+W=\int_{R_1}^{R_2}\frac{\varepsilon}{2}\Big(\frac{Q}{4\pi\varepsilon r^2}\Big)^24\pi r^2dr=\frac{Q^2}{8\pi\varepsilon}\Big(\frac{1}{R_1}-\frac{1}{R_2}\Big)\ \checkmark.
+\]
+Si $R_2\to\infty$: $C=4\pi\varepsilon R_1$ (esfera aislada).
+
+%--------------------------------------------------------------------
+\solb{10}{redes de capacitores}
+$C_1$ y $C_2$ están en serie: $C_{12}=\frac{2\cdot3}{5}=1.2\uu{\mu F}$. El conjunto está en paralelo con $C_3$: $C_{eq}=\boxed{5.2\uu{\mu F}}$.
+\begin{itemize}[nosep]
+\item Rama serie: $Q_1=Q_2=C_{12}U=12\uu{\mu C}$, $U_1=\frac{12}{2}=6.0\uu V$ y $U_2=\frac{12}{3}=4.0\uu V$ (suman $10\uu V$ \checkmark).
+\item $C_3$: $U_3=10\uu V$ y $Q_3=40\uu{\mu C}$.
+\end{itemize}
+$W=\frac12C_{eq}U^2=\frac12(5.2\times10^{-6})(100)=\boxed{2.6\times10^{-4}\uu J}$.
+
+%--------------------------------------------------------------------
+\solb{11}{capacitor con dos dieléctricos}
+Equivale a dos capacitores en serie, o a la suma de las caídas de tensión: $U=E_ad_a+E_vd_v$, con $D$ igual en ambos medios ($D=\sigma$).
+\[
+U=\frac{\sigma}{\varepsilon_0}\Big(d_a+\frac{d_v}{K}\Big)\ \Rightarrow\ C=\frac{\varepsilon_0S}{d_a+d_v/K}=\frac{8.85\times10^{-12}(0.0200)}{1.0\times10^{-3}+0.2\times10^{-3}}=\boxed{148\uu{pF}}.
+\]
+\begin{itemize}[nosep]
+\item $Q=CU=14.8\uu{nC}$ y $D=\sigma=Q/S=7.38\times10^{-7}\uu{C/m^2}$ (igual en el aire y en el vidrio).
+\item $E_a=\frac{D}{\varepsilon_0}=8.33\times10^4\uu{V/m}$ y $E_v=\frac{E_a}{K}=1.67\times10^4\uu{V/m}$. Comprobación: $83.3+16.7=100\uu V$ \checkmark.
+\item $\sigma_{pol}=P=D\big(1-\frac1K\big)=5.90\times10^{-7}\uu{C/m^2}$, con signo opuesto al de la placa adyacente.
+\end{itemize}
+
+%--------------------------------------------------------------------
+\solb{12}{densidad de corriente}
+Con anillos de área $dA=2\pi r\,dr$:
+\[
+I=\int_0^aj_0\Big(1-\frac{r^2}{a^2}\Big)2\pi r\,dr=2\pi j_0\Big(\frac{a^2}{2}-\frac{a^2}{4}\Big)=\boxed{\frac{\pi a^2j_0}{2}}.
+\]
+Una densidad uniforme equivalente es $\bar j=\frac{I}{\pi a^2}=\frac{j_0}{2}$: la mitad del valor en el eje.
+
+%--------------------------------------------------------------------
+\solb{13}{Kirchhoff}
+Se toman $\varphi_B=0$ y las corrientes $I_1$, $I_2$ subiendo hacia $A$ por sus ramas e $I_3$ bajando por $R_3$. \textbf{Nodo $A$}: $I_1+I_2=I_3$. \textbf{Mallas}:
+\[
+\fem_1-I_1R_1=\varphi_A,\qquad\fem_2-I_2R_2=\varphi_A,\qquad I_3R_3=\varphi_A.
+\]
+Sustituyendo en la ecuación del nodo:
+\[
+\frac{10-\varphi_A}{2}+\frac{4-\varphi_A}{4}=\frac{\varphi_A}{4}\ \Rightarrow\ \varphi_A-\varphi_B=\boxed{6.0\uu V}.
+\]
+$I_1=\boxed{2.0\uu A}$; $I_2=\frac{4-6}{4}=\boxed{-0.50\uu A}$ (circula al revés: la fuente 2 \emph{se carga}); $I_3=\boxed{1.5\uu A}$.
+
+\textbf{Balance}: la fuente 1 entrega $\fem_1I_1=20\uu W$ y la fuente 2 recibe $\fem_2|I_2|=2\uu W$, así que la potencia neta es $18\uu W$. Joule: $I_1^2R_1+I_2^2R_2+I_3^2R_3=8+1+9=18\uu W$ \checkmark.
+
+%--------------------------------------------------------------------
+\solb{14}{puente con interruptor}
+Si al cerrar $K$ no cambia nada, por $K$ no pasa corriente, así que $\varphi_c=\varphi_d$. La caída en $R$ debe ser igual a la caída en $3R$, en la proporción de cada rama:
+\[
+\frac{R}{R+R_x}=\frac{3R}{3R+6R}\ \Rightarrow\ \frac{R}{R_x}=\frac{3R}{6R}\ \Rightarrow\ \boxed{R_x=2R}.
+\]
+Con $K$ abierto: $(R+2R)\|(3R+6R)=\frac{3R\cdot9R}{12R}=\boxed{\tfrac94R}$. Comprobación con $K$ cerrado: $(R\|3R)+(2R\|6R)=\frac34R+\frac32R=\frac94R$ \checkmark.
+
+%--------------------------------------------------------------------
+\solb{15}{circuito RC}
+Malla: $\fem=iR+\frac qC$, con $i=\frac{dq}{dt}$. Separando variables:
+\[
+\int_0^q\frac{dq}{C\fem-q}=\int_0^t\frac{dt}{RC}\ \Rightarrow\ q=C\fem\big(1-e^{-t/\tau}\big),\qquad i=\frac{\fem}{R}e^{-t/\tau},\qquad\tau=RC.
+\]
+\begin{itemize}[nosep]
+\item $\tau=(10^4)(10^{-4})=\boxed{1.00\uu s}$ e $I_0=\frac{12}{10^4}=\boxed{1.20\uu{mA}}$.
+\item $90\%$: $e^{-t/\tau}=0.1$, de donde $t=\tau\ln10=\boxed{2.30\uu s}$.
+\item $W_C=\frac12C\fem^2=\frac12(10^{-4})(144)=\boxed{7.20\uu{mJ}}$.
+\item Calor: $Q=\int_0^\infty i^2R\,dt=\frac{\fem^2}{R}\frac{\tau}{2}=\frac12C\fem^2=\boxed{7.20\uu{mJ}}$. La fuente entrega $C\fem^2=14.4\uu{mJ}$: la mitad queda en el capacitor y la otra mitad se disipa, \emph{sin importar} el valor de $R$.
+\end{itemize}
+
+%--------------------------------------------------------------------
+\solb{16}{Biot--Savart}
+Segmento recto, con $\theta$ medido desde la perpendicular trazada desde el punto: $l=d\tan\theta$, $r=d\sec\theta$ y $|d\vec l\times\hat r|=dl\cos\theta$, de donde
+\[
+B=\frac{\mu_0I}{4\pi}\int\frac{dl\cos\theta}{r^2}=\frac{\mu_0I}{4\pi d}\int_{\theta_1}^{\theta_2}\cos\theta\,d\theta=\frac{\mu_0I}{4\pi d}(\sin\theta_2-\sin\theta_1).
+\]
+\textbf{Espira cuadrada}: cada lado está a $d=a/2$ del centro y lo ve con $\theta$ entre $-45^\circ$ y $45^\circ$:
+\[
+B_{lado}=\frac{\mu_0I}{4\pi(a/2)}\cdot2\cdot\frac{\sqrt2}{2}=\frac{\sqrt2\mu_0I}{2\pi a}.
+\]
+Los cuatro lados dan campos en el mismo sentido (perpendicular al plano, regla de la mano derecha): $B=\boxed{\frac{2\sqrt2\,\mu_0I}{\pi a}}\approx0.900\frac{\mu_0I}{a}$.
+
+\textbf{Comparación}: una espira circular de igual perímetro tiene $2\pi R=4a$, es decir $R=\frac{2a}{\pi}$, y $B=\frac{\mu_0I}{2R}=\frac{\pi\mu_0I}{4a}\approx0.785\frac{\mu_0I}{a}$. El cuadrado da un campo central aproximadamente $15\%$ mayor: sus lados pasan más cerca del centro.
+
+%--------------------------------------------------------------------
+\solb{17}{fuerza de Ampère}
+El alambre 1 crea en el 2 el campo $B_1=\frac{\mu_0I_1}{2\pi d}$ (por Biot--Savart o Ampère), perpendicular al alambre 2. Fuerza de Ampère sobre un tramo $l$ del alambre 2: $F=I_2lB_1$, de donde
+\[
+\frac{F}{l}=\frac{\mu_0I_1I_2}{2\pi d}=\frac{(4\pi\times10^{-7})(10.0)(10.0)}{2\pi(0.050)}=\boxed{4.0\times10^{-4}\uu{N/m}}.
+\]
+\textbf{Mismo sentido: se atraen.} Con $I_1$ hacia $+z$ en el origen, en la posición del alambre 2, $(d,0)$, el campo es $\vB_1=B_1\hat y$. Entonces $\vec F_2=I_2l\,\hat z\times B_1\hat y=-I_2lB_1\hat x$: apunta hacia el alambre 1. Por la tercera ley de Newton, el alambre 1 sufre la fuerza opuesta.
+
+%--------------------------------------------------------------------
+\solb{18}{fuerza de Lorentz}
+Energía: $eU=\frac12mv^2$, de donde
+\[
+v=\sqrt{\frac{2eU}{m}}=\sqrt{\frac{2(1.60\times10^{-19})(500)}{9.11\times10^{-31}}}=\boxed{1.33\times10^7\uu{m/s}}.
+\]
+La fuerza de Lorentz es centrípeta: $evB=\frac{mv^2}{r}$, así que $r=\frac{mv}{eB}=\frac{(9.11\times10^{-31})(1.33\times10^7)}{(1.60\times10^{-19})(1.00\times10^{-3})}=\boxed{7.55\uu{cm}}$.
+\[
+T=\frac{2\pi m}{eB}=\boxed{3.58\times10^{-8}\uu s},\qquad f=\frac1T=\boxed{28.0\uu{MHz}}.
+\]
+\textbf{No cambia la energía}: $\vec F=-e\,\vec v\times\vB$ es siempre perpendicular a $\vec v$, así que su potencia es $\vec F\cdot\vec v=0$. Solo curva la trayectoria. (Es válido no relativista: $v\approx0.044c$.)
+
+%--------------------------------------------------------------------
+\solb{19}{Faraday--Lenz}
+\textbf{Faraday}: si $x$ es la posición de la barra, $\Phi=BLx$ y $|\fem|=\frac{d\Phi}{dt}=BLv$. \textbf{Lorentz}: sobre cada portador, $\vec F=q\vec v\times\vB$, a lo largo de la barra; es una fuerza extraña por unidad de carga $E^*=vB$, y $\fem=\int\vec E^*\cdot d\vec l=vBL$. Las dos vías coinciden.
+
+$I=\frac{BLv}{R}$. \textbf{Sentido} (con $\vB$ entrando al papel y $\vec v$ hacia la derecha): el flujo entrante aumenta. Por Lenz, la corriente crea un campo saliente dentro del circuito, es decir, circula en sentido antihorario: hacia arriba por la barra. Lo mismo da $q\vec v\times\vB$ con $\hat x\times(-\hat z)=+\hat y$.
+
+\textbf{Fuerza}: sobre la barra actúa la fuerza de Ampère $F_A=ILB=\frac{B^2L^2v}{R}$, opuesta a $\vec v$. Para mantener $v$ constante se necesita $F_{ext}=\frac{B^2L^2v}{R}$, en el sentido del movimiento.
+\[
+P_{mec}=F_{ext}v=\frac{B^2L^2v^2}{R}=\frac{(BLv)^2}{R}=I^2R=P_{Joule}\ \checkmark
+\]
+\textbf{Lenz}: la corriente inducida \emph{frena} la barra; si la impulsara, la barra se aceleraría sola y se violaría la conservación de la energía. El signo $-$ de $\fem=-d\Phi/dt$ expresa esa oposición.
+
+%--------------------------------------------------------------------
+\solb{20}{Maxwell}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Integral & Diferencial & Significado\\
+\midrule
+$\oint\vD\cdot d\vec S=q_{libre}$ & $\nabla\cdot\vD=\rho$ & las cargas son fuentes de $\vE$\\
+$\oint\vB\cdot d\vec S=0$ & $\nabla\cdot\vB=0$ & no hay monopolos; líneas de $\vB$ cerradas\\
+$\oint\vE\cdot d\vec l=-\dfrac{d}{dt}\displaystyle\int\vB\cdot d\vec S$ & $\nabla\times\vE=-\dfrac{\partial\vB}{\partial t}$ & $\vB$ variable induce $\vE$ (Faraday)\\
+$\oint\vec H\cdot d\vec l=I+\dfrac{d}{dt}\displaystyle\int\vD\cdot d\vec S$ & $\nabla\times\vec H=\vj+\dfrac{\partial\vD}{\partial t}$ & corrientes y $\vE$ variable crean $\vB$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Ampère} (estática, vacío): $\oint\vB\cdot d\vec l=\mu_0I_{enl}$.
+\begin{itemize}[nosep]
+\item \emph{Alambre}: con una circunferencia de radio $d$, $B\,2\pi d=\mu_0I$, así que $B=\frac{\mu_0I}{2\pi d}$.
+\item \emph{Solenoide} con $n$ espiras por metro: con un rectángulo de lado $l$ (un lado dentro, otro fuera, donde $B\approx0$), $Bl=\mu_0nlI$, así que $B=\mu_0nI$, uniforme.
+\end{itemize}
+\textbf{Corriente de desplazamiento}: al cargar un capacitor, una superficie apoyada en el mismo contorno puede cortar el cable (encierra $I$) o pasar entre las placas (encierra $0$). La ley de Ampère sin corrección da dos resultados distintos. Además, $\nabla\cdot(\nabla\times\vec H)=0$ exige $\nabla\cdot\vj=0$, lo que contradice la continuidad, $\nabla\cdot\vj=-\partial\rho/\partial t$, cuando la carga varía. Con $\partial\vD/\partial t$: $\nabla\cdot\vj+\partial\rho/\partial t=0$ \checkmark. Entre las placas, $\varepsilon_0\frac{d\Phi_E}{dt}=\frac{dQ}{dt}=I$, y la ley queda consistente.
+

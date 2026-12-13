@@ -1,0 +1,595 @@
+%======================================================================
+\section{Carga eléctrica}
+
+\subsection{Un poco de historia}
+La electricidad empezó como una curiosidad: los griegos sabían que el ámbar (en griego, \emph{élektron}) frotado atrae pajitas. Durante dos mil años no se pasó de ahí. El orden en que se entendió todo es, más o menos, este:
+
+\begin{itemize}
+\item \textbf{William Gilbert} (1600), \emph{De Magnete}: distingue la atracción eléctrica de la magnética y muestra que muchos materiales, no solo el ámbar, se electrizan al frotarlos. Inventa el «versorium», el primer electroscopio.
+\item \textbf{Stephen Gray} (1729): la electricidad puede \emph{conducirse} por un hilo de cientos de metros; distingue conductores de aislantes.
+\item \textbf{Charles du Fay} (1733): hay \emph{dos clases} de electricidad, «vítrea» y «resinosa». Las del mismo tipo se repelen y las de tipo distinto se atraen.
+\item \textbf{Benjamin Franklin} (1747--1752): propone un solo «fluido eléctrico». Un cuerpo con exceso es \emph{positivo} y uno con defecto es \emph{negativo} (los nombres que seguimos usando). La electrización no crea fluido, solo lo traslada: es la primera forma de la \emph{conservación de la carga}. Con la cometa muestra que el rayo es una descarga eléctrica e inventa el pararrayos.
+\item \textbf{Joseph Priestley} (1767): no hay fuerza eléctrica dentro de un conductor hueco cargado. Como Newton había probado que dentro de una cáscara esférica la gravedad se anula precisamente porque la fuerza va como $1/r^2$, Priestley infiere que la fuerza eléctrica también va como $1/r^2$.
+\item \textbf{Henry Cavendish} (1771--1773): lo comprueba con dos esferas concéntricas. Además estudia la «capacidad» de los conductores y el efecto del material entre ellos (lo que hoy es la constante dieléctrica). Casi nada lo publica; Maxwell edita sus cuadernos en 1879.
+\item \textbf{Charles Coulomb} (1785): mide la fuerza con la balanza de torsión y enuncia $F=kq_1q_2/r^2$.
+\item \textbf{Alessandro Volta} (1800): la pila, la primera fuente de corriente continua.
+\item \textbf{Hans Christian Oersted} (1820): una corriente desvía la brújula.
+\item \textbf{André-Marie Ampère} (1820--1826): fuerzas entre corrientes; los imanes son corrientes moleculares.
+\item \textbf{Georg Ohm} (1827): la ley de Ohm.
+\item \textbf{Michael Faraday} (1831): inducción electromagnética, líneas de fuerza y la idea de campo.
+\item \textbf{Emil Lenz} (1834): sentido de la corriente inducida; ley de Joule--Lenz.
+\item \textbf{Gustav Kirchhoff} (1845): reglas de nodos y mallas.
+\item \textbf{James Clerk Maxwell} (1865): las ecuaciones del campo; la luz es una onda electromagnética.
+\end{itemize}
+Las fechas son las que dan los libros de texto; según la fuente pueden variar en un año o dos.
+
+\subsection{Propiedades de la carga}
+\begin{enumerate}
+\item \textbf{Hay dos signos.} Cargas iguales se repelen y cargas opuestas se atraen.
+\item \textbf{Está cuantizada:} toda carga observada es un múltiplo entero de la carga elemental, $q=ne$, con $e=1.602\times10^{-19}\uu C$ (Millikan, 1909). Los quarks tienen $\pm e/3$ y $\pm2e/3$, pero nunca aparecen libres.
+\item \textbf{Se conserva:} en un sistema aislado la carga total no cambia. Incluso en la creación de pares, $\gamma\to e^-+e^+$, se crean $-e$ y $+e$ a la vez.
+\item \textbf{Es invariante:} no depende de la velocidad del cuerpo. Un átomo de hidrógeno es neutro aunque el electrón se mueva rápido dentro de él.
+\item \textbf{Es aditiva:} la carga de un cuerpo es la suma algebraica de las de sus partes.
+\end{enumerate}
+
+\textbf{Carga puntual}: cuerpo cargado cuyas dimensiones son despreciables frente a las distancias del problema. \textbf{Carga de prueba}: carga puntual positiva tan pequeña que no altera las cargas que crean el campo que se quiere medir. \textbf{Carga macroscópica}: la de un cuerpo extenso, formada por muchísimas cargas elementales. Se describe con una densidad continua:
+\[
+dq=\lambda\,dl\ \ (\text{línea}),\qquad dq=\sigma\,dS\ \ (\text{superficie}),\qquad dq=\rho\,dV\ \ (\text{volumen}).
+\]
+Que la carga parezca continua es una aproximación: en $1\uu{nC}$ hay unos $6\times10^9$ electrones.
+
+\subsection{Conductores y aislantes}
+En un \textbf{conductor} (metales, electrolitos) hay portadores libres: electrones de conducción o iones. En un \textbf{aislante} o dieléctrico cada electrón queda ligado a su átomo o molécula. Los \textbf{semiconductores} están en medio: su número de portadores crece mucho con la temperatura.
+
+\subsection{Formas de electrizar}
+\textbf{1. Por frotamiento.} Al frotar dos materiales distintos, los electrones pasan al que los retiene con más fuerza (serie triboeléctrica). El vidrio frotado con seda queda positivo y la seda negativa; el plástico frotado con lana queda negativo. Los dos cuerpos terminan con cargas \emph{iguales y opuestas}: la carga no se crea, se reparte.
+
+\textbf{2. Por contacto.} Un conductor cargado toca uno neutro. La carga fluye hasta que los dos quedan al \emph{mismo potencial}, y ambos quedan con carga \emph{del mismo signo}. Si son dos esferas iguales, la carga se reparte por mitades. Si son distintas, como $\varphi=kq/R$, la carga se reparte en proporción a los radios: $q_1/q_2=R_1/R_2$.
+
+\textbf{3. Por inducción (influencia).} Se acerca un cuerpo cargado, sin tocar, a un conductor. Los electrones libres se redistribuyen: del lado cercano se acumula carga de signo opuesto al inductor y del lado lejano carga del mismo signo. El conductor sigue neutro. Si mientras tanto se conecta a tierra, sale (o entra) la carga del lado lejano. Se desconecta la tierra \emph{antes} de alejar el inductor, y el conductor queda con carga \emph{opuesta} a la del inductor.
+
+\textbf{4. Por polarización (en dieléctricos).} No hay transferencia de carga: cada molécula se deforma u orienta y aparece una carga ligada en la superficie. Así el peine cargado atrae papelitos neutros. La fuerza neta es atractiva porque la carga opuesta queda más cerca del peine que la carga del mismo signo, y el campo es más intenso cerca.
+
+\textbf{El electroscopio}, el instrumento que lo prueba: dos hojas metálicas unidas a una varilla. Si se cargan, las hojas se repelen y se separan. Con él se distingue cada caso. Al acercar un cuerpo cargado las hojas se abren sin contacto, por inducción. Si después de cargarlo por inducción con tierra se vuelve a acercar el inductor, las hojas se \emph{cierran}, lo que muestra que su carga era opuesta.
+
+%======================================================================
+\section{Ley de Coulomb y campo eléctrico}
+
+\subsection{Ley de Coulomb}
+Con la balanza de torsión, Coulomb encontró que la fuerza entre dos cargas puntuales es proporcional al producto de las cargas, inversamente proporcional al cuadrado de la distancia y dirigida a lo largo de la recta que las une:
+\[
+\vec F_{12}=\frac{1}{4\pi\varepsilon_0}\,\frac{q_1q_2}{r^2}\,\hat r_{12},\qquad k=\frac{1}{4\pi\varepsilon_0}=8.99\times10^9\uu{N\,m^2/C^2},\qquad\varepsilon_0=8.85\times10^{-12}\uu{F/m}.
+\]
+Aquí $\vec F_{12}$ es la fuerza sobre $q_2$ y $\hat r_{12}$ el unitario que va de $q_1$ a $q_2$. Si $q_1q_2>0$, la fuerza es repulsiva. Se cumple la tercera ley de Newton: $\vec F_{21}=-\vec F_{12}$.
+
+\textbf{En un dieléctrico} uniforme, isótropo e infinito, la fuerza se divide entre la constante dieléctrica $K$:
+\[
+\vec F=\frac{1}{4\pi\varepsilon}\frac{q_1q_2}{r^2}\hat r,\qquad\varepsilon=K\varepsilon_0.
+\]
+La razón: el medio se polariza y alrededor de cada carga queda una capa de carga ligada de signo opuesto que la \emph{apantalla}.
+
+\textbf{Orden de magnitud.} Entre el electrón y el protón del hidrógeno ($r=5.3\times10^{-11}\uu m$), $F_e=8.2\times10^{-8}\uu N$, mientras que la fuerza gravitatoria es $F_g=3.6\times10^{-47}\uu N$: la eléctrica es $10^{39}$ veces mayor. La gravedad domina a gran escala solo porque la materia es casi exactamente neutra.
+
+\subsection{Vector intensidad del campo}
+En lugar de pensar que $q_1$ actúa a distancia sobre $q_2$, se dice que $q_1$ modifica el espacio a su alrededor, creando un \textbf{campo}, y que el campo actúa sobre $q_2$. La definición operativa usa una carga de prueba $q_0$:
+\[
+\vE=\frac{\vec F}{q_0}\qquad(\mathrm{N/C}=\mathrm{V/m}).
+\]
+Como $\vec F\propto q_0$, el cociente no depende de la carga de prueba: es una propiedad del punto. Para una carga puntual:
+\[
+\vE=\frac{kq}{r^2}\hat r.
+\]
+Conocido el campo, la fuerza sobre cualquier carga es $\vec F=q\vE$, que vale también para cargas negativas: la fuerza va contra $\vE$.
+
+\subsection{Principio de superposición}
+El campo de varias cargas es la \emph{suma vectorial} de los campos que cada una crearía sola:
+\[
+\vE=\sum_i\frac{kq_i}{r_i^2}\hat r_i\qquad\longrightarrow\qquad\vE=k\int\frac{dq}{r^2}\hat r.
+\]
+Es un hecho experimental: las ecuaciones del campo son \emph{lineales}. \textbf{Cuándo falla}: con campos enormes, del orden de $10^{18}\uu{V/m}$, donde el vacío cuántico se polariza; en medios no lineales (cristales ferroeléctricos, dieléctricos cerca de la ruptura); y, en la práctica, cuando al acercar una carga a un conductor las cargas de este se redistribuyen. En ese último caso la superposición sigue valiendo, pero hay que aplicarla a la distribución \emph{final}.
+
+\textbf{Receta para distribuciones continuas.}
+\begin{enumerate}
+\item Elegir $dq$ ($\lambda\,dl$, $\sigma\,dS$ o $\rho\,dV$) y escribir el vector $\vec r$ que va de $dq$ al punto.
+\item Escribir $d\vE=k\,dq\,\vec r/r^3$ por componentes.
+\item Usar la simetría para descartar las componentes que se cancelan.
+\item Integrar, poniendo todo en función de una sola variable.
+\end{enumerate}
+
+\subsection{Campo de un alambre recto finito}
+Alambre sobre el eje $x$ con densidad $\lambda$; punto $P$ a distancia perpendicular $a$. El ángulo $\theta$ se mide desde la perpendicular que baja de $P$ al alambre. Con $x=a\tan\theta$, $dx=a\sec^2\theta\,d\theta$ y $r=a\sec\theta$:
+\[
+dE=\frac{k\lambda\,dx}{r^2}=\frac{k\lambda\,a\sec^2\theta\,d\theta}{a^2\sec^2\theta}=\frac{k\lambda}{a}d\theta.
+\]
+La componente perpendicular es $dE\cos\theta$ y la paralela $dE\sin\theta$ (hacia afuera del elemento):
+\[
+E_\perp=\frac{k\lambda}{a}(\sin\theta_2-\sin\theta_1),\qquad E_\parallel=\frac{k\lambda}{a}(\cos\theta_2-\cos\theta_1).
+\]
+\textbf{Casos.} Punto frente al centro de un alambre de longitud $L$: $E_\parallel=0$ y $E_\perp=\frac{2k\lambda}{a}\frac{L/2}{\sqrt{a^2+L^2/4}}$. Alambre infinito ($\theta\to\pm90^\circ$): $E=\frac{2k\lambda}{a}=\frac{\lambda}{2\pi\varepsilon_0a}$. Lejos del alambre ($a\gg L$): $E\approx\frac{k\lambda L}{a^2}$, como una carga puntual $Q=\lambda L$. Esta última comprobación conviene hacerla siempre.
+
+\subsection{Campo en el eje de un anillo}
+Anillo de radio $R$ y carga $Q$; punto a distancia $y$ sobre el eje. Todos los $dq$ están a $r=\sqrt{R^2+y^2}$. Las componentes perpendiculares al eje se cancelan por pares opuestos y las axiales se suman:
+\[
+E_y=\int\frac{k\,dq}{r^2}\cdot\frac{y}{r}=\frac{kQy}{(R^2+y^2)^{3/2}}.
+\]
+Vale $0$ en el centro, como debe ser por simetría, y $kQ/y^2$ lejos. Es máximo en $y=R/\sqrt2$.
+
+\subsection{Campo en el eje de un disco y de un plano}
+El disco se arma con anillos de radio $s$ y ancho $ds$, con $dq=\sigma\,2\pi s\,ds$:
+\[
+E_y=\int_0^R\frac{k\sigma2\pi s\,ds\;y}{(s^2+y^2)^{3/2}}=\frac{\sigma}{2\varepsilon_0}\left(1-\frac{y}{\sqrt{R^2+y^2}}\right).
+\]
+Con $R\to\infty$ queda el \textbf{plano infinito}: $E=\dfrac{\sigma}{2\varepsilon_0}$, uniforme, sin importar la distancia. Por eso entre dos placas con $\pm\sigma$ el campo es $\sigma/\varepsilon_0$ dentro y $0$ fuera.
+
+\subsection{El dipolo}
+Dos cargas $\pm q$ separadas por $2a$ forman un dipolo, con momento $\vec p=q\,\vec d$ (de $-$ a $+$). Lejos, $r\gg a$:
+\[
+\text{en el eje: }E=\frac{2kp}{r^3},\qquad\text{en la mediatriz: }E=\frac{kp}{r^3}\ (\text{opuesto a }\vec p).
+\]
+En un campo uniforme, la fuerza neta sobre el dipolo es cero, pero hay un momento de fuerza $\vec M=\vec p\times\vE$ que lo alinea con el campo. Su energía es $W=-\vec p\cdot\vE$.
+
+\subsection{Líneas de fuerza}
+Son curvas tangentes a $\vE$ en cada punto, dibujadas de modo que su densidad sea proporcional a $E$. Propiedades:
+\begin{itemize}
+\item Empiezan en cargas positivas y terminan en negativas, o van al infinito.
+\item \textbf{No se cruzan}: en un cruce habría dos tangentes, es decir, dos campos en el mismo punto.
+\item Son perpendiculares a las equipotenciales y llegan perpendiculares a la superficie de un conductor.
+\item Las electrostáticas \textbf{no son cerradas}, porque la circulación de $\vE$ es nula. (Las del campo magnético sí lo son.)
+\item El número de líneas que sale de una carga es proporcional a $q$; eso es la ley de Gauss.
+\end{itemize}
+
+%======================================================================
+\section{Flujo y ley de Gauss}
+
+\subsection{Flujo}
+El flujo de $\vE$ a través de una superficie cuenta cuántas líneas la atraviesan:
+\[
+\Phi=\int_S\vE\cdot d\vec S=\int_SE\cos\alpha\,dS.
+\]
+En una superficie cerrada, $d\vec S$ apunta hacia afuera: el flujo es positivo si salen más líneas de las que entran.
+
+\subsection{Demostración de la ley de Gauss}
+Sea una carga $q$ dentro de una superficie cerrada cualquiera. Para un elemento $d\vec S$:
+\[
+d\Phi=\frac{kq}{r^2}\hat r\cdot d\vec S=kq\,\frac{dS\cos\alpha}{r^2}=kq\,d\Omega,
+\]
+donde $d\Omega$ es el ángulo sólido con que se ve $dS$ desde la carga. La superficie rodea a la carga, así que los ángulos sólidos suman $4\pi$:
+\[
+\oint\vE\cdot d\vec S=4\pi kq=\frac{q}{\varepsilon_0}.
+\]
+Si la carga está \emph{fuera}, cada cono que entra por la superficie vuelve a salir. Las contribuciones son iguales y de signo contrario, y el flujo neto es cero. Por superposición:
+\[
+\boxed{\oint_S\vE\cdot d\vec S=\frac{Q_{int}}{\varepsilon_0}}.
+\]
+El paso clave es que $1/r^2$ se cancela con el $r^2$ del ángulo sólido. Si la fuerza no fuera exactamente $1/r^2$, la ley de Gauss sería falsa. Por eso los experimentos de Priestley y Cavendish con conductores huecos son, en el fondo, pruebas del $1/r^2$.
+
+\subsection{Cómo se usa}
+La ley es siempre cierta, pero solo sirve para \emph{calcular} $E$ cuando la simetría permite sacarlo de la integral. Esto ocurre con tres simetrías: esférica, cilíndrica y plana. Pasos:
+\begin{enumerate}
+\item Argumentar la dirección de $\vE$ y de qué variable depende.
+\item Elegir una superficie gaussiana donde $E$ sea constante y paralelo a $d\vec S$, o perpendicular a $d\vec S$.
+\item Calcular la carga encerrada y despejar.
+\end{enumerate}
+
+\textbf{Esfera maciza} con densidad $\rho$ y radio $R$. Con una esfera gaussiana de radio $r$: $E\,4\pi r^2=q_{int}/\varepsilon_0$.
+\[
+r<R:\ q_{int}=\rho\tfrac43\pi r^3\Rightarrow E=\frac{\rho r}{3\varepsilon_0};\qquad r>R:\ E=\frac{\rho R^3}{3\varepsilon_0r^2}=\frac{kQ}{r^2}.
+\]
+Dentro crece linealmente y fuera la esfera se comporta como una carga puntual.
+
+\textbf{Cascarón esférico} ($R_1<r<R_2$) con $\rho$:
+\[
+E=\frac{\rho(r^3-R_1^3)}{3\varepsilon_0r^2}\ \text{en el material};\quad E=0\ \text{en el hueco}.
+\]
+
+\textbf{Cilindro macizo infinito} con $\rho$. La gaussiana es un cilindro coaxial de radio $r$ y longitud $h$; por las tapas no hay flujo, porque $\vE$ es radial:
+\[
+E\,2\pi rh=\frac{q_{int}}{\varepsilon_0}\ \Rightarrow\ E=\frac{\rho r}{2\varepsilon_0}\ (r<R),\qquad E=\frac{\rho R^2}{2\varepsilon_0r}\ (r>R).
+\]
+
+\textbf{Plano infinito} con $\sigma$. La gaussiana es una «lata» que atraviesa el plano; el flujo sale solo por las dos tapas:
+\[
+2EA=\frac{\sigma A}{\varepsilon_0}\ \Rightarrow\ E=\frac{\sigma}{2\varepsilon_0}.
+\]
+
+\subsection{Conductores en equilibrio}
+\begin{enumerate}
+\item \textbf{Dentro de un conductor en equilibrio, $\vE=0$.} Si no fuera cero, los electrones libres se moverían y no habría equilibrio.
+\item \textbf{La carga se queda en la superficie.} Por Gauss, una superficie gaussiana dentro del material tiene flujo nulo, así que no encierra carga.
+\item \textbf{Justo afuera, $\vE$ es perpendicular} a la superficie (si tuviera componente tangencial, movería cargas) y vale $E=\sigma/\varepsilon_0$, como se ve con una lata pequeña con una tapa dentro y otra fuera.
+\item \textbf{El conductor es equipotencial.} Las puntas acumulan más carga: en dos esferas unidas por un hilo, $\sigma_1R_1=\sigma_2R_2$, así que la esfera más pequeña tiene mayor densidad de carga. Por eso funciona el pararrayos.
+\item \textbf{Hueco sin cargas dentro de un conductor:} $\vE=0$ en el hueco. Es la jaula de Faraday.
+\end{enumerate}
+
+%======================================================================
+\section{Potencial eléctrico}
+
+\subsection{El campo electrostático es conservativo}
+El trabajo del campo de una carga puntual al llevar $q_0$ de $A$ a $B$ es
+\[
+W_{AB}=\int_A^Bq_0\frac{kq}{r^2}\hat r\cdot d\vec l=q_0kq\int_{r_A}^{r_B}\frac{dr}{r^2}=kqq_0\left(\frac{1}{r_A}-\frac{1}{r_B}\right),
+\]
+porque $\hat r\cdot d\vec l=dr$: solo cuenta el avance radial. El resultado depende solo de los extremos, no del camino, y por superposición vale para cualquier distribución. En un camino cerrado, $A=B$, así que
+\[
+\oint\vE\cdot d\vec l=0\qquad\Longleftrightarrow\qquad\nabla\times\vE=0.
+\]
+Este es el «segundo teorema fundamental de la electrostática». Gracias a él se puede definir una energía potencial.
+
+\subsection{Potencial y diferencia de potencial}
+El potencial es la energía potencial por unidad de carga:
+\[
+\varphi_A-\varphi_B=\frac{W_{AB}}{q_0}=\int_A^B\vE\cdot d\vec l,\qquad\varphi(\infty)=0\ \Rightarrow\ \varphi(P)=\int_P^\infty\vE\cdot d\vec l\quad(\mathrm{V}=\mathrm{J/C}).
+\]
+\textbf{Carga puntual}: $\varphi=\dfrac{kq}{r}$. \textbf{Sistema de cargas}: $\varphi=\sum\dfrac{kq_i}{r_i}$. Es una suma de \emph{escalares}, más fácil que sumar campos. \textbf{Distribución continua}: $\varphi=k\int\dfrac{dq}{r}$.
+
+\subsection{Del potencial al campo}
+Si $d\varphi=-\vE\cdot d\vec l$, entonces
+\[
+\vE=-\nabla\varphi=-\left(\frac{\partial\varphi}{\partial x},\frac{\partial\varphi}{\partial y},\frac{\partial\varphi}{\partial z}\right).
+\]
+El campo apunta hacia donde el potencial \emph{disminuye} más rápido y es perpendicular a las equipotenciales. Una estrategia muy útil: calcular $\varphi$ (un escalar) y luego derivar.
+
+\textbf{Ejemplo, anillo:} $\varphi=\dfrac{kQ}{\sqrt{R^2+y^2}}$, de donde $E_y=-\dfrac{d\varphi}{dy}=\dfrac{kQy}{(R^2+y^2)^{3/2}}$, que coincide con el cálculo directo.
+
+\textbf{Ejemplo, disco:} $\varphi=\int_0^R\dfrac{k\sigma2\pi s\,ds}{\sqrt{s^2+y^2}}=\dfrac{\sigma}{2\varepsilon_0}\left(\sqrt{R^2+y^2}-y\right)$, y al derivar sale otra vez el campo del disco.
+
+\textbf{Ejemplo, esfera maciza:} fuera, $\varphi=\dfrac{kQ}{r}$. Dentro hay que integrar por tramos:
+\[
+\varphi(r)=\int_r^R\frac{\rho r'}{3\varepsilon_0}dr'+\frac{kQ}{R}=\frac{\rho(3R^2-r^2)}{6\varepsilon_0},\qquad\varphi(0)=\tfrac32\varphi(R).
+\]
+
+\subsection{Energía de un sistema de cargas}
+Se arma trayendo las cargas una a una desde el infinito. La primera no cuesta nada; la segunda cuesta $kq_1q_2/r_{12}$; la tercera, $kq_3(q_1/r_{13}+q_2/r_{23})$, y así sucesivamente:
+\[
+W=\sum_{i<j}\frac{kq_iq_j}{r_{ij}}=\frac12\sum_iq_i\varphi_i,
+\]
+donde $\varphi_i$ es el potencial en la posición de $q_i$ debido a las demás. Para distribuciones continuas, $W=\frac12\int\rho\varphi\,dV$.
+
+%======================================================================
+\section{Dieléctricos}
+
+\subsection{Qué pasa dentro del material}
+Un dieléctrico no tiene cargas libres, pero sus moléculas responden al campo:
+\begin{itemize}
+\item \textbf{Moléculas no polares} ($\mathrm{N_2}$, $\mathrm{CO_2}$): el campo separa un poco la nube electrónica del núcleo y aparece un dipolo \emph{inducido}, $\vec p=\alpha\varepsilon_0\vE$ (polarización electrónica).
+\item \textbf{Moléculas polares} ($\mathrm{H_2O}$, $\mathrm{HCl}$): ya tienen dipolo, pero orientado al azar. El campo los orienta parcialmente, en competencia con la agitación térmica (polarización de orientación, que disminuye al subir la temperatura).
+\end{itemize}
+
+\subsection{Vector de polarización y cargas ligadas}
+\[
+\vec P=\frac{\sum\vec p}{\Delta V}=n\vec p\qquad(\mathrm{C/m^2}).
+\]
+En un material lineal e isótropo, $\vec P=\varepsilon_0\chi\vE$, donde $\chi$ es la \textbf{susceptibilidad eléctrica}. Si la polarización es uniforme, por dentro las cargas de los dipolos vecinos se cancelan y solo quedan cargas sin pareja en la superficie:
+\[
+\sigma_{pol}=\vec P\cdot\hat n,\qquad\rho_{pol}=-\nabla\cdot\vec P\ \ (\text{si }\vec P\text{ no es uniforme}).
+\]
+\textbf{Por qué el campo se debilita}: entre las placas de un capacitor, las cargas ligadas de cada cara del dieléctrico tienen signo opuesto a la placa vecina. Su campo se resta del de las cargas libres:
+\[
+E=\frac{\sigma-\sigma_{pol}}{\varepsilon_0},\qquad\sigma_{pol}=P=\varepsilon_0\chi E\ \Rightarrow\ E=\frac{\sigma}{\varepsilon_0(1+\chi)}=\frac{E_0}{K}.
+\]
+
+\subsection{Vector de inducción $\vD$ y ley de Gauss en dieléctricos}
+La ley de Gauss vale con \emph{todas} las cargas: $\varepsilon_0\oint\vE\cdot d\vec S=q_{libre}+q_{pol}$. La carga ligada que queda dentro de la superficie es la opuesta a la que «salió» con los dipolos: $q_{pol}=-\oint\vec P\cdot d\vec S$. Pasando al otro lado:
+\[
+\oint(\varepsilon_0\vE+\vec P)\cdot d\vec S=q_{libre}\qquad\Rightarrow\qquad\boxed{\vD=\varepsilon_0\vE+\vec P,\quad\oint\vD\cdot d\vec S=q_{libre}}.
+\]
+En un medio lineal, $\vD=\varepsilon_0(1+\chi)\vE=\varepsilon\vE$, con
+\[
+K=1+\chi\ \ (\text{constante dieléctrica, adimensional}),\qquad\varepsilon=K\varepsilon_0\ \ (\text{permitividad}).
+\]
+En el vacío: $\chi=0$, $K=1$, $\varepsilon=\varepsilon_0$. Valores típicos de $K$: aire $1.0006$, papel $3.7$, vidrio de $5$ a $10$, agua $80$.
+
+La ventaja de $\vD$: solo depende de las cargas libres, que son las que uno conoce. Se calcula $\vD$ con Gauss y después $\vE=\vD/\varepsilon$ en cada medio.
+
+\subsection{Condiciones en la frontera entre dos dieléctricos}
+Con una lata pequeña sobre la frontera (sin carga libre en ella) se obtiene $D_{1n}=D_{2n}$: la componente normal de $\vD$ es continua. Con un rectángulo pequeño y $\oint\vE\cdot d\vec l=0$ se obtiene $E_{1t}=E_{2t}$: la componente tangencial de $\vE$ es continua. Consecuencias: las líneas se refractan, con $\tan\alpha_1/\tan\alpha_2=\varepsilon_1/\varepsilon_2$, y en una frontera paralela a las placas $E$ salta en un factor $\varepsilon_2/\varepsilon_1$.
+
+%======================================================================
+\section{Capacitores}
+
+\subsection{Capacitancia}
+Dos conductores con cargas $+Q$ y $-Q$ tienen una diferencia de potencial $U$ proporcional a $Q$. La constante de proporcionalidad depende solo de la geometría y del medio:
+\[
+C=\frac{Q}{U}\qquad(\mathrm{F}=\mathrm{C/V}).
+\]
+\textbf{Método general}: suponer $\pm Q$, calcular $E$ con Gauss, integrar para obtener $U$ y dividir.
+
+\textbf{Plano} (área $S$, separación $d$): $E=\dfrac{\sigma}{\varepsilon}=\dfrac{Q}{\varepsilon S}$, $U=Ed$, de donde
+\[
+C=\frac{\varepsilon S}{d}.
+\]
+\textbf{Cilíndrico} (radios $R_1<R_2$, longitud $H$): $E=\dfrac{Q}{2\pi\varepsilon Hr}$, $U=\dfrac{Q}{2\pi\varepsilon H}\ln\dfrac{R_2}{R_1}$, de donde
+\[
+C=\frac{2\pi\varepsilon H}{\ln(R_2/R_1)}.
+\]
+\textbf{Esférico}: $E=\dfrac{Q}{4\pi\varepsilon r^2}$, $U=\dfrac{Q}{4\pi\varepsilon}\Big(\dfrac1{R_1}-\dfrac1{R_2}\Big)$, de donde
+\[
+C=\frac{4\pi\varepsilon R_1R_2}{R_2-R_1}\ \xrightarrow{R_2\to\infty}\ 4\pi\varepsilon R_1\ \ (\text{esfera aislada}).
+\]
+\textbf{Comprobación}: si en el cilíndrico o en el esférico la separación $d=R_2-R_1$ es pequeña frente al radio, ambos se reducen a $\varepsilon S/d$.
+
+\subsection{Conexiones}
+\textbf{En serie}: la carga es la misma en todos (la placa interior de cada par queda con carga inducida igual y opuesta) y las tensiones se suman:
+\[
+U=\sum\frac{Q}{C_i}\ \Rightarrow\ \frac1{C}=\sum\frac1{C_i}.
+\]
+La capacitancia equivalente es menor que la menor de ellas.
+
+\textbf{En paralelo}: la tensión es la misma y las cargas se suman:
+\[
+Q=\sum C_iU\ \Rightarrow\ C=\sum C_i.
+\]
+
+\subsection{Dieléctrico dentro del capacitor}
+\begin{itemize}
+\item \textbf{Lleno}: $C=KC_0$.
+\item \textbf{Batería desconectada} ($Q$ fija): al meter el dieléctrico, $U$ y $E$ bajan en un factor $K$ y la energía baja. El capacitor \emph{atrae} el dieléctrico hacia adentro.
+\item \textbf{Batería conectada} ($U$ fija): $Q$ sube en un factor $K$ y la energía también.
+\item \textbf{Lámina de espesor $t$} paralela a las placas: es como dos capacitores en serie,
+\[C=\frac{\varepsilon_0S}{d-t+t/K}.\]
+\item \textbf{Dos dieléctricos lado a lado}, cada uno ocupando parte del área: es como dos capacitores en paralelo.
+\end{itemize}
+
+\subsection{Energía almacenada}
+Cargar el capacitor es llevar carga de una placa a la otra contra la tensión que ya hay. Pasar $dq$ cuando hay $q$ cuesta $dW=U(q)\,dq=\frac qC\,dq$:
+\[
+W=\int_0^Q\frac{q}{C}dq=\frac{Q^2}{2C}=\frac12CU^2=\frac12QU.
+\]
+\textbf{¿Dónde está esa energía?} En el campo. En el capacitor plano:
+\[
+W=\frac12\frac{\varepsilon S}{d}(Ed)^2=\frac12\varepsilon E^2(Sd)\ \Rightarrow\ \boxed{w=\frac12\varepsilon E^2=\frac12\vE\cdot\vD}\quad(\mathrm{J/m^3}).
+\]
+Esta expresión vale en general: $W=\int\frac12\varepsilon E^2dV$.
+
+\textbf{Fuerza entre las placas}: con $Q$ fija, $F=-\dfrac{dW}{dx}=\dfrac{Q^2}{2\varepsilon S}=\dfrac12\sigma E$. Es la mitad de $\sigma E$ porque cada placa solo siente el campo de la otra, que es $\sigma/2\varepsilon$.
+
+%======================================================================
+\section{Corriente eléctrica continua}
+
+\subsection{Corriente, intensidad y densidad de corriente}
+La \textbf{corriente eléctrica} es el movimiento ordenado de cargas. La \textbf{intensidad} es la carga que atraviesa una sección por unidad de tiempo:
+\[
+I=\frac{dq}{dt}\qquad(\mathrm{A}=\mathrm{C/s}).
+\]
+El sentido convencional es el de las cargas positivas, opuesto al de los electrones en un metal.
+
+\textbf{Portadores}: electrones en los metales; iones positivos y negativos en los electrolitos y gases; electrones y huecos en los semiconductores.
+
+\textbf{Densidad de corriente.} Sean $n$ portadores por unidad de volumen, con carga $q$ y velocidad de arrastre $\vec v_d$. En un tiempo $dt$ atraviesan $dS$ los que están en un cilindro de volumen $v_d\,dt\,dS\cos\alpha$:
+\[
+dI=nq\,v_d\cos\alpha\,dS\ \Rightarrow\ \boxed{\vj=nq\vec v_d},\qquad I=\int_S\vj\cdot d\vec S.
+\]
+La intensidad es el \emph{flujo} de $\vj$. Corrientes lineal, superficial y volumétrica: $I=\lambda v$, $K=\sigma v$, $j=\rho v$.
+
+\textbf{Orden de magnitud}: en un alambre de cobre de $1\uu{mm^2}$ con $1\uu A$,
+\[v_d=\frac{I}{nqA}\approx\frac{1}{(8.5\times10^{28})(1.6\times10^{-19})(10^{-6})}\approx0.07\uu{mm/s}.\]
+¿Por qué entonces la luz se enciende al instante? Porque lo que viaja casi a la velocidad de la luz es la \emph{señal}, es decir, el campo. Todos los electrones del alambre empiezan a moverse a la vez.
+
+\textbf{Continuidad}: la carga que sale de un volumen es la que se pierde dentro de él:
+\[
+\oint\vj\cdot d\vec S=-\frac{dq_{int}}{dt}\ \Longleftrightarrow\ \nabla\cdot\vj=-\frac{\partial\rho}{\partial t}.
+\]
+En régimen estacionario el lado derecho es cero, y de ahí sale la regla de los nodos.
+
+\subsection{Ley de Ohm}
+\textbf{Forma diferencial} (modelo de Drude). Un electrón se acelera con $a=eE/m$ durante un tiempo medio $\tau$ entre choques con la red y después pierde la dirección:
+\[
+v_d=\frac{eE}{m}\tau\ \Rightarrow\ j=nev_d=\frac{ne^2\tau}{m}E\ \Rightarrow\ \boxed{\vj=\sigma\vE},\qquad\sigma=\frac{ne^2\tau}{m},\qquad\rho=\frac1\sigma.
+\]
+\textbf{Forma integral}. En un alambre homogéneo de longitud $L$ y sección $A$, $U=EL$ e $I=jA=\sigma EA$:
+\[
+I=\frac{\sigma A}{L}U=\frac{U}{R},\qquad R=\rho\frac{L}{A}\qquad(\Omega).
+\]
+\textbf{Temperatura}: en los metales, al calentar, los iones vibran más, $\tau$ baja y $\rho$ sube: $\rho=\rho_0[1+\alpha(T-T_0)]$. En los semiconductores, al calentar, crece $n$ y $\rho$ baja.
+
+\subsection{Fuerza electromotriz}
+Con fuerzas electrostáticas solas no puede haber corriente permanente en un circuito cerrado, porque $\oint\vE\cdot d\vec l=0$: lo que gana una carga al bajar de potencial lo pierde al volver. Hacen falta \textbf{fuerzas extrañas} (químicas en una pila, magnéticas en un generador, luminosas en una celda solar) que lleven las cargas positivas al borne $+$, \emph{contra} el campo electrostático. La fem es el trabajo de esas fuerzas por unidad de carga:
+\[
+\fem=\frac{A^*}{q}=\oint\vE^*\cdot d\vec l\qquad(\mathrm V).
+\]
+\textbf{Ohm generalizada}: $\vj=\sigma(\vE+\vE^*)$. Integrada en un tramo $1\to2$:
+\[
+IR_{12}=\varphi_1-\varphi_2+\fem_{12}.
+\]
+\textbf{Circuito cerrado} ($\varphi_1=\varphi_2$): $I=\dfrac{\fem}{R+r}$. \textbf{Tensión en bornes}: $U=\fem-Ir$, que es igual a $\fem$ solo si $I=0$ (circuito abierto) o si $r=0$.
+
+\textbf{De dónde sale la fem de una pila}: es la energía química liberada por unidad de carga que pasa. En la pila de Daniell ($\mathrm{Zn}+\mathrm{Cu^{2+}}\to\mathrm{Zn^{2+}}+\mathrm{Cu}$), $\Delta G=-212\uu{kJ/mol}$ y pasan $2F$ de carga por mol ($F=96\,485\uu{C/mol}$), así que $\fem=\dfrac{-\Delta G}{2F}\approx1.10\uu V$.
+
+\subsection{Reglas de Kirchhoff}
+\textbf{Nodos}: $\sum I=0$, que es la continuidad en régimen estacionario. \textbf{Mallas}: $\sum IR=\sum\fem$, que es la ley de Ohm generalizada sumada a lo largo de un camino cerrado.
+
+\textbf{Método}:
+\begin{enumerate}
+\item Dibujar una corriente con sentido arbitrario en cada rama.
+\item Escribir $N-1$ ecuaciones de nodo, si hay $N$ nodos.
+\item Escribir una ecuación por cada malla independiente, recorriéndola en un sentido. Una resistencia recorrida a favor de su corriente aporta $-IR$; una fuente recorrida de $-$ a $+$ aporta $+\fem$.
+\item Si una corriente sale negativa, su sentido real es el contrario. No hay que repetir el problema.
+\end{enumerate}
+\textbf{Atajo (método de los potenciales de nodo)}: con dos nodos y ramas $(\fem_k,R_k)$, el potencial del nodo superior es $\varphi=\dfrac{\sum\fem_k/R_k}{\sum1/R_k}$ (teorema de Millman).
+
+\textbf{Resistencias}: en serie, $R=\sum R_i$; en paralelo, $\frac1R=\sum\frac1{R_i}$. Dos en paralelo dan $\frac{R_1R_2}{R_1+R_2}$, que es menor que cada una, porque se abre un camino más para la corriente.
+
+\textbf{Puente equilibrado}: si $R_1/R_2=R_3/R_4$, los dos puntos medios tienen el mismo potencial. Por la rama central no pasa corriente, y se puede quitar o cortocircuitar sin cambiar nada.
+
+\textbf{Simetría}: los puntos que por simetría tienen el mismo potencial se pueden unir. Las redes infinitas se resuelven con autosemejanza: quitar una celda no cambia la resistencia.
+
+\subsection{Ley de Joule--Lenz y potencia}
+Al pasar por una resistencia, cada carga $dq$ baja $U$ voltios y el campo hace un trabajo $U\,dq$. Ese trabajo no aumenta la energía cinética (en promedio $v_d$ es constante), así que se convierte en calor:
+\[
+P=UI=I^2R=\frac{U^2}{R},\qquad\text{por unidad de volumen: }w=jE=\sigma E^2.
+\]
+\textbf{Máxima potencia}: $P=\dfrac{\fem^2R}{(R+r)^2}$ es máxima cuando $R=r$, y entonces el rendimiento es solo del $50\%$.
+
+\subsection{Circuito RC}
+\textbf{Carga}: $\fem=iR+\dfrac qC$, con $i=\dfrac{dq}{dt}$. Separando variables:
+\[
+\int_0^q\frac{dq}{C\fem-q}=\int_0^t\frac{dt}{RC}\ \Rightarrow\ q=C\fem\big(1-e^{-t/\tau}\big),\quad i=\frac{\fem}{R}e^{-t/\tau},\quad\tau=RC.
+\]
+\textbf{Descarga}: $0=iR+\dfrac qC$, de donde $q=Q_0e^{-t/\tau}$ e $i=-\dfrac{Q_0}{RC}e^{-t/\tau}$.
+
+Después de $\tau$, la carga llega al $63\%$; después de $5\tau$, a más del $99\%$. \textbf{Balance de energía en la carga}: la fuente entrega $Q\fem=C\fem^2$. El capacitor guarda $\frac12C\fem^2$ y la resistencia disipa $\int i^2R\,dt=\frac12C\fem^2$, la otra mitad, \emph{sea cual sea} $R$.
+
+%======================================================================
+\section{Magnetismo}
+
+\subsection{Experimento de Oersted}
+En 1820, Oersted colocó una brújula paralela a un alambre. Al pasar corriente, la aguja giró hasta quedar casi perpendicular al alambre; al invertir la corriente, giró al otro lado. \textbf{Conclusiones}: las corrientes crean campo magnético; ese campo no es radial, sino que «da vueltas» alrededor del alambre; electricidad y magnetismo están relacionados. Con limaduras se ve que las líneas de $\vB$ son circunferencias concéntricas al alambre, con el sentido de la regla de la mano derecha: el pulgar va con la corriente y los dedos indican $\vB$.
+
+\subsection{Ley de Biot--Savart}
+Es la «ley de Coulomb» del magnetismo: da el campo de un elemento de corriente $I\,d\vec l$:
+\[
+\boxed{d\vB=\frac{\mu_0}{4\pi}\frac{I\,d\vec l\times\hat r}{r^2}},\qquad\mu_0=4\pi\times10^{-7}\uu{T\,m/A}.
+\]
+Igual que en electrostática, el campo va como $1/r^2$, pero ahora es \emph{perpendicular} a la vez a $d\vec l$ y a $\hat r$. Para cargas en movimiento y corrientes distribuidas: $I\,d\vec l=q\vec v=\vj\,dV$.
+
+\textbf{Segmento recto} (distancia $a$, ángulos desde la perpendicular). Con $l=a\tan\theta$, $dl=a\sec^2\theta\,d\theta$, $r=a\sec\theta$ y $|d\vec l\times\hat r|=dl\cos\theta$:
+\[
+B=\frac{\mu_0I}{4\pi}\int\frac{a\sec^2\theta\cos\theta\,d\theta}{a^2\sec^2\theta}=\frac{\mu_0I}{4\pi a}(\sin\theta_2-\sin\theta_1).
+\]
+Alambre infinito: $\boxed{B=\dfrac{\mu_0I}{2\pi a}}$. Por ejemplo, $10\uu A$ a $1\uu{cm}$ dan $0.2\uu{mT}$, unas cuatro veces el campo terrestre.
+
+\textbf{Espira circular}, en un punto del eje. Cada $d\vec l$ es perpendicular a $\vec r$, así que $dB=\dfrac{\mu_0I\,dl}{4\pi(R^2+y^2)}$. Las componentes perpendiculares al eje se cancelan y las axiales llevan el factor $\dfrac{R}{\sqrt{R^2+y^2}}$:
+\[
+B_y=\frac{\mu_0IR^2}{2(R^2+y^2)^{3/2}},\qquad\text{en el centro }B=\frac{\mu_0I}{2R}.
+\]
+\textbf{Arco} de ángulo $\phi$ en su centro: $B=\dfrac{\mu_0I\phi}{4\pi R}$.
+
+\textbf{Solenoide} de $n$ espiras por metro: se suman espiras a lo largo del eje y, en el centro de uno muy largo, queda $B=\mu_0nI$.
+
+\subsection{Ley de Ampère y ley de Gauss magnética}
+\textbf{Circulación}: $\oint\vB\cdot d\vec l=\mu_0I_{enl}$. Para una circunferencia alrededor de un alambre infinito: $B\,2\pi a=\mu_0I$, que es lo mismo que Biot--Savart, ahora en una línea.
+
+\textbf{Solenoide}: se toma un rectángulo con un lado $l$ dentro y otro fuera, donde $B\approx0$; los lados perpendiculares no aportan. Entonces $Bl=\mu_0(nl)I$, de donde $B=\mu_0nI$, uniforme en todo el interior.
+
+\textbf{Toroide} de $N$ espiras: $B=\dfrac{\mu_0NI}{2\pi r}$ dentro y $0$ fuera.
+
+\textbf{Gauss magnética}: $\oint\vB\cdot d\vec S=0$. No hay «cargas magnéticas» (monopolos): las líneas de $\vB$ son cerradas.
+
+\subsection{Fuerza de Lorentz}
+Sobre una carga que se mueve en presencia de campos:
+\[
+\boxed{\vec F=q\vE+q\vec v\times\vB}.
+\]
+La parte magnética es perpendicular a $\vec v$, así que su potencia es $\vec F\cdot\vec v=0$: \emph{no hace trabajo}. Cambia la dirección de la velocidad, no su rapidez.
+
+\textbf{Movimiento en un campo uniforme} con $\vec v\perp\vB$: la fuerza es centrípeta.
+\[
+qvB=\frac{mv^2}{r}\ \Rightarrow\ r=\frac{mv}{qB},\qquad T=\frac{2\pi m}{qB},\qquad\omega=\frac{qB}{m}.
+\]
+El período no depende de la velocidad: en eso se basa el \textbf{ciclotrón}. Si $\vec v$ tiene una componente paralela a $\vB$, la trayectoria es una hélice.
+
+\textbf{Aplicaciones}:
+\begin{itemize}
+\item \textbf{Selector de velocidades}: $\vE$ y $\vB$ cruzados; solo pasan sin desviarse las partículas con $qE=qvB$, es decir, con $v=E/B$.
+\item \textbf{Espectrómetro de masas}: después del selector, $r=\dfrac{mv}{qB}$ separa los isótopos por su masa.
+\item \textbf{Efecto Hall}: en una placa con corriente dentro de un campo $\vB$, los portadores se desvían hacia un borde hasta que el campo eléctrico que se forma los equilibra. Aparece una tensión transversal $U_H=\dfrac{IB}{nqt}$, cuyo signo revela el signo de los portadores.
+\item Auroras polares, tubos de rayos catódicos, la botella magnética del plasma.
+\end{itemize}
+
+\subsection{Fuerza de Ampère}
+En un conductor con corriente hay $nA\,dl$ portadores en un tramo $dl$, y cada uno sufre $q\vec v_d\times\vB$:
+\[
+d\vec F=nA\,dl\,q\vec v_d\times\vB=I\,d\vec l\times\vB.
+\]
+En un tramo recto dentro de un campo uniforme, $F=BIL\sin\alpha$.
+
+\textbf{Dos alambres paralelos}: el primero crea en el segundo $B_1=\dfrac{\mu_0I_1}{2\pi d}$, perpendicular al alambre 2, así que
+\[
+\frac{F}{l}=I_2B_1=\frac{\mu_0I_1I_2}{2\pi d}.
+\]
+Con corrientes en el mismo sentido se \textbf{atraen}; en sentidos opuestos, se repelen. (Al contrario que las cargas: iguales se atraen.) Hasta 2019 esta fuerza definía el amperio: $2\times10^{-7}\uu{N/m}$ entre dos alambres a $1\uu m$ con $1\uu A$ cada uno.
+
+\textbf{Aplicaciones}: motores, altavoces, galvanómetros, rieles electromagnéticos.
+
+\subsection{Espira en un campo uniforme}
+\textbf{Fuerza neta}: $\vec F=I\oint d\vec l\times\vB=I\Big(\oint d\vec l\Big)\times\vB=0$, porque al dar la vuelta completa los $d\vec l$ suman cero.
+
+\textbf{Momento de fuerza}. Espira rectangular de lados $a$ (paralelo al eje de giro) y $b$; su normal forma un ángulo $\theta$ con $\vB$. Sobre los lados $a$ actúan fuerzas $IaB$, iguales y opuestas, que no están en la misma línea. Cada una tiene un brazo $\frac b2\sin\theta$:
+\[
+M=2(IaB)\frac{b}{2}\sin\theta=I(ab)B\sin\theta\ \Rightarrow\ \boxed{\vec M=\vec p_m\times\vB},\quad\vec p_m=IS\hat n.
+\]
+$\vec p_m$ es el \textbf{momento magnético} de la espira, en $\mathrm{A\,m^2}$, con $\hat n$ dado por la regla de la mano derecha según el sentido de $I$. Vale para espiras de cualquier forma plana. El momento tiende a alinear $\vec p_m$ con $\vB$, y la energía es $W=-\vec p_m\cdot\vB$. Así funcionan el galvanómetro (espira con un resorte: el ángulo es proporcional a $I$) y el motor de corriente continua (el conmutador invierte la corriente cada media vuelta para que el giro continúe).
+
+\subsection{¿Qué es un imán?}
+Un cuerpo que crea un campo magnético permanente sin corriente visible. La explicación es la \textbf{hipótesis de Ampère}: cada átomo es una espira microscópica. Hoy sabemos que se trata del momento orbital y del espín de los electrones. En la mayoría de los materiales esos momentos se cancelan o se orientan al azar. En los \textbf{ferromagnéticos} (hierro, níquel, cobalto) se alinean en regiones llamadas \emph{dominios}; si los dominios quedan orientados, el material es un imán permanente. Por encima de la temperatura de Curie (unos $770\,^\circ\mathrm C$ en el hierro) el orden se pierde. Un imán siempre tiene norte y sur: al partirlo se obtienen dos imanes, porque $\oint\vB\cdot d\vec S=0$. Por fuera, sus líneas van del norte al sur; por dentro, del sur al norte, y se cierran.
+
+%======================================================================
+\section{Inducción electromagnética y ecuaciones de Maxwell}
+
+\subsection{Ley de Faraday}
+\textbf{Experimentos} (1831):
+\begin{enumerate}
+\item Dos bobinas enrolladas en un anillo de hierro. Al \emph{cerrar} o \emph{abrir} el circuito de la primera, el galvanómetro de la segunda se mueve; con corriente constante, no se mueve.
+\item Al acercar o alejar un imán de una bobina hay corriente; con el imán quieto, no. Cuanto más rápido se mueve, mayor es la corriente.
+\item Al mover un conductor dentro de un campo magnético también aparece corriente.
+\end{enumerate}
+Lo común a todos: \textbf{cambia el flujo magnético} que atraviesa el circuito, $\Phi=\int\vB\cdot d\vec S$ (en weber, $\mathrm{Wb}=\mathrm{T\,m^2}$).
+\[
+\boxed{\fem_i=-\frac{d\Phi}{dt}},\qquad\text{con }N\text{ espiras: }\fem_i=-N\frac{d\Phi}{dt}.
+\]
+El flujo puede cambiar porque cambia $B$, porque cambia el área o porque cambia el ángulo.
+
+\subsection{Regla de Lenz}
+La corriente inducida tiene el sentido que hace que su propio campo \emph{se oponga a la variación} del flujo que la produce. Si el flujo aumenta, el campo inducido va en contra; si disminuye, va a favor. Es el signo $-$ de la ley de Faraday y es una consecuencia de la \textbf{conservación de la energía}: si la corriente inducida favoreciera el cambio, el cambio crecería solo y se obtendría energía de la nada.
+
+\subsection{Barra que se desliza}
+Barra de longitud $L$ sobre rieles cerrados por $R$, en un campo $B$ perpendicular, con velocidad $v$.
+\begin{itemize}
+\item \textbf{Por Faraday}: $\Phi=BLx$, así que $|\fem|=BLv$.
+\item \textbf{Por Lorentz}: cada portador de la barra siente $qvB$ a lo largo de ella. Es una fuerza extraña con $E^*=vB$, y $\fem=E^*L=BLv$. Las dos vías coinciden.
+\item \textbf{Energía}: $I=\dfrac{BLv}{R}$; la fuerza de Ampère sobre la barra es $F=ILB=\dfrac{B^2L^2v}{R}$ y la frena (Lenz). Para mantener $v$ hay que empujar con esa fuerza, y la potencia es $Fv=\dfrac{(BLv)^2}{R}=I^2R$: todo el trabajo mecánico se convierte en calor de Joule.
+\end{itemize}
+
+\subsection{Generador de corriente alterna}
+Una bobina de $N$ espiras y área $S$ gira con velocidad angular $\omega$ en un campo $B$ uniforme. El flujo es $\Phi=BS\cos\omega t$, así que
+\[
+\fem=-N\frac{d\Phi}{dt}=NBS\omega\sin\omega t.
+\]
+Es una fem alterna de amplitud $NBS\omega$. Así se genera la electricidad de la red, a $60\uu{Hz}$ en Panamá.
+
+\subsection{Autoinducción y energía magnética}
+Una corriente crea su propio flujo, $\Phi=LI$, donde $L$ es la \textbf{inductancia} (en henrios, $\mathrm{H}$). Si $I$ cambia, aparece una fem que se opone: $\fem=-L\dfrac{dI}{dt}$. En un solenoide de longitud $l$ y área $S$ con $N=nl$ espiras:
+\[
+\Phi_{total}=N(\mu_0nI)S\ \Rightarrow\ L=\mu_0n^2(lS).
+\]
+Establecer la corriente cuesta trabajo contra esa fem: $W=\int LI\,dI=\frac12LI^2$. En el solenoide esto da $\frac12\mu_0n^2I^2(lS)=\dfrac{B^2}{2\mu_0}(lS)$, así que la energía está en el campo con densidad $w=\dfrac{B^2}{2\mu_0}$, igual que la eléctrica, $\frac12\varepsilon_0E^2$.
+
+\subsection{Formulación de Maxwell}
+Faraday pensaba en circuitos. Maxwell dio un paso más: un $\vB$ que varía crea \emph{en el espacio} un campo eléctrico $\vE$, haya o no un conductor. El conductor solo pone en evidencia ese campo. Como la fem es la circulación de ese campo:
+\[
+\oint_L\vE\cdot d\vec l=-\frac{d}{dt}\int_S\vB\cdot d\vec S\quad\Longleftrightarrow\quad\nabla\times\vE=-\frac{\partial\vB}{\partial t}.
+\]
+\textbf{Consecuencia importante}: este campo inducido tiene circulación distinta de cero, así que \emph{no es conservativo}. Sus líneas son cerradas, como las de $\vB$. No se le puede asociar un potencial; solo el campo electrostático lo admite.
+
+\subsection{Corriente de desplazamiento}
+La ley de Ampère, $\oint\vB\cdot d\vec l=\mu_0I$, falla mientras se carga un capacitor. Para el mismo contorno alrededor del cable, una superficie plana atraviesa el cable y encierra $I$, mientras que una superficie en forma de bolsa que pasa entre las placas no encierra corriente. Además, matemáticamente $\nabla\cdot(\nabla\times\vec H)=0$ obligaría a que $\nabla\cdot\vj=0$ siempre, lo que contradice la continuidad cuando la carga cambia.
+
+Maxwell observó que entre las placas $D=\sigma=q/S$ cambia: $\dfrac{d}{dt}\displaystyle\int\vD\cdot d\vec S=\dfrac{dq}{dt}=I$. Por eso añadió la \textbf{corriente de desplazamiento}:
+\[
+\oint\vec H\cdot d\vec l=I+\frac{d}{dt}\int\vD\cdot d\vec S,\qquad\nabla\times\vec H=\vj+\frac{\partial\vD}{\partial t}.
+\]
+Así un campo eléctrico variable crea campo magnético, la situación simétrica de la ley de Faraday.
+
+\subsection{Las cuatro ecuaciones de Maxwell}
+\begin{center}
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Integral & Diferencial & Qué dice\\
+\midrule
+$\oint\vD\cdot d\vec S=q_{libre}$ & $\nabla\cdot\vD=\rho$ & las cargas son fuentes de $\vE$\\
+$\oint\vB\cdot d\vec S=0$ & $\nabla\cdot\vB=0$ & no hay monopolos\\
+$\oint\vE\cdot d\vec l=-\dfrac{d\Phi_B}{dt}$ & $\nabla\times\vE=-\dfrac{\partial\vB}{\partial t}$ & $\vB$ variable crea $\vE$\\
+$\oint\vec H\cdot d\vec l=I+\dfrac{d\Phi_D}{dt}$ & $\nabla\times\vec H=\vj+\dfrac{\partial\vD}{\partial t}$ & corrientes y $\vE$ variable crean $\vB$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Relaciones del medio: $\vD=\varepsilon\vE$, $\vB=\mu\vec H$ y $\vj=\sigma\vE$.
+
+\textbf{Paso de la forma integral a la diferencial}: con el teorema de Gauss--Ostrogradski, $\oint\vec A\cdot d\vec S=\int\nabla\cdot\vec A\,dV$, y con el de Stokes, $\oint\vec A\cdot d\vec l=\int(\nabla\times\vec A)\cdot d\vec S$. Como las igualdades valen para cualquier volumen o superficie, los integrandos tienen que ser iguales.
+
+\textbf{Ondas electromagnéticas}: en el vacío, sin cargas, al tomar el rotacional de la ecuación de Faraday y usar la de Ampère--Maxwell se obtiene
+\[
+\nabla^2\vE=\varepsilon_0\mu_0\frac{\partial^2\vE}{\partial t^2},
+\]
+una ecuación de onda con rapidez $c=\dfrac{1}{\sqrt{\varepsilon_0\mu_0}}=3.00\times10^8\uu{m/s}$. Esa es la velocidad medida de la luz: la luz es una onda electromagnética. Hertz produjo y detectó esas ondas en 1887.
